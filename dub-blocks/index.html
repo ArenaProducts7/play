@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dub Blocks: One tap. How high can you stack the sound?">
+<meta property="og:description" content="Dub Blocks: One tap. How high can you stack the sound? Free to play. Works offline after one visit.">
+<meta property="og:url" content="https://arenaproducts7.github.io/play/dub-blocks/">
+<meta property="og:image" content="https://arenaproducts7.github.io/play/dub-blocks/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dub Blocks game artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dub Blocks: One tap. How high can you stack the sound?">
+<meta name="twitter:description" content="Dub Blocks: One tap. How high can you stack the sound?">
+<meta name="twitter:image" content="https://arenaproducts7.github.io/play/dub-blocks/share.jpg">
+<link rel="canonical" href="https://arenaproducts7.github.io/play/dub-blocks/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Dub Blocks: One tap. How high can you stack the sound?">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Dub Blocks</title>
+<style>
+  :root { --u: 1px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #050505; color: #fff; color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: none;
+  }
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: #111; overflow: hidden;
+  }
+  canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .overlay {
+    position: absolute; inset: 0; z-index: 2;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: calc(20 * var(--u));
+    background: rgba(12, 12, 16, 0.84);
+  }
+  .overlay.show { display: flex; }
+  h1 {
+    font-size: calc(46 * var(--u)); font-weight: 900; letter-spacing: calc(2 * var(--u));
+    line-height: 1.05;
+  }
+  h1 .g { color: #1B7A3D; } h1 .y { color: #E8B10E; } h1 .r { color: #C0392B; }
+  h2 { font-size: calc(26 * var(--u)); font-weight: 800; letter-spacing: calc(1 * var(--u)); }
+  .sub { font-size: calc(15 * var(--u)); opacity: 0.85; margin-top: calc(10 * var(--u)); line-height: 1.4; max-width: calc(280 * var(--u)); }
+  .mix {
+    margin-top: calc(14 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 700; color: #E8B10E;
+    border: calc(2 * var(--u)) solid #E8B10E; border-radius: calc(20 * var(--u));
+    padding: calc(5 * var(--u)) calc(14 * var(--u));
+  }
+  .challenge {
+    display: none; margin-top: calc(12 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 900;
+    color: #111; background: #E8B10E; border-radius: calc(8 * var(--u));
+    padding: calc(6 * var(--u)) calc(14 * var(--u)); transform: rotate(-2deg);
+  }
+  .challenge.show { display: block; }
+  .btn {
+    font: inherit; font-weight: 800; color: #fff; border: 0; cursor: pointer;
+    border-radius: calc(12 * var(--u));
+  }
+  .btn-main {
+    margin-top: calc(20 * var(--u)); background: #1B7A3D;
+    font-size: calc(22 * var(--u)); letter-spacing: calc(1 * var(--u));
+    padding: calc(13 * var(--u)) calc(46 * var(--u));
+    box-shadow: 0 calc(4 * var(--u)) 0 #0f4a24;
+  }
+  .btn-share {
+    background: transparent;
+    border: calc(2 * var(--u)) solid #E8B10E; color: #E8B10E;
+    font-size: calc(15 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u));
+    min-width: calc(150 * var(--u)); white-space: nowrap;
+  }
+  .share-row { display: flex; gap: calc(8 * var(--u)); margin-top: calc(12 * var(--u)); align-items: stretch; }
+  .name-input {
+    width: calc(112 * var(--u)); font: inherit; font-size: 16px; color: #fff;
+    background: #1d1d22; border: calc(1 * var(--u)) solid #444; border-radius: calc(10 * var(--u));
+    padding: 0 calc(10 * var(--u)); -webkit-user-select: text; user-select: text; touch-action: auto;
+  }
+  .name-input::placeholder { color: #888; }
+  .best { margin-top: calc(12 * var(--u)); font-size: calc(16 * var(--u)); opacity: 0.85; }
+  .streak { margin-top: calc(4 * var(--u)); font-size: calc(14 * var(--u)); color: #E8B10E; min-height: 1em; }
+  .skins { margin-top: calc(16 * var(--u)); display: flex; align-items: center; gap: calc(10 * var(--u)); }
+  .arrow {
+    background: #1d1d22; color: #fff; font-size: calc(18 * var(--u));
+    width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: 50%;
+  }
+  .skin-info { width: calc(170 * var(--u)); }
+  .skin-name { font-size: calc(15 * var(--u)); font-weight: 800; }
+  .skin-lock { font-size: calc(12 * var(--u)); opacity: 0.75; margin-top: calc(2 * var(--u)); min-height: 1.2em; }
+  .swatch { display: flex; justify-content: center; gap: calc(4 * var(--u)); margin-top: calc(5 * var(--u)); }
+  .swatch i { display: block; width: calc(22 * var(--u)); height: calc(12 * var(--u)); border-radius: calc(2 * var(--u)); }
+  .swatch.locked { opacity: 0.3; }
+  .skin-label { font-size: calc(11 * var(--u)); letter-spacing: calc(2 * var(--u)); opacity: 0.6; margin-top: calc(14 * var(--u)); }
+  .score-big { font-size: calc(64 * var(--u)); font-weight: 900; line-height: 1; margin-top: calc(4 * var(--u)); }
+  .score-label { font-size: calc(13 * var(--u)); opacity: 0.7; margin-top: calc(10 * var(--u)); text-transform: uppercase; letter-spacing: calc(2 * var(--u)); }
+  .bests { margin-top: calc(8 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.5; }
+  .newbest {
+    margin-top: calc(8 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 900; color: #E8B10E;
+    display: none; animation: pulse 0.8s ease-in-out infinite alternate;
+  }
+  .newbest.show { display: block; }
+  .note { font-size: calc(14 * var(--u)); margin-top: calc(6 * var(--u)); display: none; line-height: 1.35; max-width: calc(300 * var(--u)); }
+  .note.show { display: block; }
+  .note.gold { color: #E8B10E; font-weight: 700; }
+  .note.green { color: #4cd07d; font-weight: 700; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .newbest { animation: none; } }
+  .signup {
+    margin-top: calc(14 * var(--u)); width: calc(290 * var(--u));
+    background: #1a1a1f; border: calc(1 * var(--u)) solid #333; border-radius: calc(12 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u));
+  }
+  .signup-streak { font-size: calc(13 * var(--u)); color: #E8B10E; font-weight: 700; }
+  .signup-btn {
+    display: block; margin-top: calc(6 * var(--u)); background: #C0392B; color: #fff; text-decoration: none;
+    font-weight: 800; font-size: calc(15 * var(--u)); border-radius: calc(9 * var(--u));
+    padding: calc(9 * var(--u)) calc(10 * var(--u));
+  }
+  .signup-small { font-size: calc(11 * var(--u)); opacity: 0.7; margin-top: calc(5 * var(--u)); }
+  .powered {
+    margin-top: calc(10 * var(--u)); font-size: calc(12 * var(--u)); color: #bbb;
+    text-decoration: underline; padding: calc(6 * var(--u));
+  }
+  .share-text {
+    display: none; margin-top: calc(8 * var(--u)); max-width: calc(290 * var(--u));
+    font-size: calc(13 * var(--u)); background: #222; border-radius: calc(8 * var(--u));
+    padding: calc(8 * var(--u)) calc(10 * var(--u)); line-height: 1.4; word-break: break-all;
+    -webkit-user-select: text; user-select: text; touch-action: auto;
+  }
+  .share-text.show { display: block; }
+  .resume { font-size: calc(26 * var(--u)); font-weight: 800; }
+  #muteBtn {
+    position: absolute; z-index: 5; top: calc(10 * var(--u)); right: calc(10 * var(--u));
+    width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+  }
+  #muteBtn svg { width: 60%; height: 60%; }
+  #radioBtn {
+    position: absolute; z-index: 5; top: calc(10 * var(--u)); right: calc(58 * var(--u));
+    width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; justify-content: center;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: calc(6 * var(--u));
+    font-size: calc(13 * var(--u)); max-width: calc(200 * var(--u));
+  }
+  #radioBtn svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); flex: none; }
+  #radioBtn span { display: none; }
+  #radioBtn.on { background: #1B7A3D; }
+  #radioPanel {
+    position: absolute; z-index: 6; inset: 0; display: none; flex-direction: column;
+    background: rgba(10, 10, 14, 0.96); padding: calc(16 * var(--u));
+  }
+  #radioPanel.show { display: flex; }
+  .radio-head { display: flex; align-items: center; justify-content: space-between; }
+  .radio-head h3 { font-size: calc(22 * var(--u)); font-weight: 900; }
+  .radio-close { background: #1d1d22; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; font-size: calc(18 * var(--u)); }
+  .radio-status { font-size: calc(13 * var(--u)); color: #E8B10E; margin-top: calc(6 * var(--u)); min-height: 1.3em; }
+  .radio-list { flex: 1; overflow-y: auto; margin-top: calc(10 * var(--u)); display: flex; flex-direction: column; gap: calc(6 * var(--u)); touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+  .station {
+    display: flex; align-items: center; gap: calc(10 * var(--u)); text-align: left; width: 100%;
+    background: #1a1a1f; border: calc(1 * var(--u)) solid #2c2c33; border-radius: calc(10 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u)); color: #fff; font: inherit; cursor: pointer;
+  }
+  .station.on { border-color: #1B7A3D; background: #12301f; }
+  .station b { display: block; font-size: calc(15 * var(--u)); }
+  .station small { display: block; font-size: calc(12 * var(--u)); opacity: 0.7; margin-top: calc(2 * var(--u)); }
+  .station .dot { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #444; flex: none; }
+  .station.on .dot { background: #4cd07d; }
+  .radio-stop { margin-top: calc(10 * var(--u)); background: #C0392B; font-size: calc(15 * var(--u)); padding: calc(10 * var(--u)); }
+  .radio-credit { font-size: calc(12 * var(--u)); color: #bbb; margin-top: calc(4 * var(--u)); display: none; }
+  .radio-credit.show { display: block; }
+  .radio-note { font-size: calc(11 * var(--u)); opacity: 0.6; margin-top: calc(8 * var(--u)); line-height: 1.4; }
+  .radio-group { font-size: calc(11 * var(--u)); letter-spacing: 0.08em; text-transform: uppercase; color: #E8B10E; margin: calc(8 * var(--u)) 0 calc(2 * var(--u)); font-weight: 800; }
+  .radio-empty { font-size: calc(14 * var(--u)); opacity: 0.8; line-height: 1.5; padding: calc(10 * var(--u)) 0; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: calc(2 * var(--u)) solid #E8B10E; outline-offset: calc(2 * var(--u)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <button class="btn" id="muteBtn" type="button" tabindex="-1" data-noplay="1" aria-label="Sound on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>
+      <path id="muteWaves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>
+      <path id="muteCross" d="M16 9l5 6M21 9l-5 6" style="display:none"/>
+    </svg>
+  </button>
+
+  <button class="btn" id="radioBtn" type="button" tabindex="-1" data-noplay="1" aria-label="Radio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6 12h4M6 16h4"/>
+    </svg><span id="radioLabel">Music</span>
+  </button>
+
+  <div id="radioPanel" data-noplay="1">
+    <div class="radio-head"><h3>Music &amp; Radio</h3>
+      <button class="btn radio-close" id="radioClose" type="button" tabindex="-1" aria-label="Close radio">&#10005;</button></div>
+    <div class="radio-status" id="radioStatus">Tap anywhere to start the music. Pick a game tune or a live station.</div>
+    <a class="radio-credit" id="radioCredit" target="_blank" rel="noopener" href="#"></a>
+    <div class="radio-list" id="radioList"></div>
+    <button class="btn radio-stop" id="radioStop" type="button" tabindex="-1">Music off</button>
+    <div class="radio-note" id="radioNote"></div>
+  </div>
+
+  <div class="overlay show" id="titleScreen">
+    <h1><span class="g">DUB</span> <span class="y">BLO</span><span class="r">CKS</span></h1>
+    <p class="sub">Stack the sound. Tap, click or press Space to drop.</p>
+    <div class="mix" id="mixLabel">Today's Mix</div>
+    <div class="challenge" id="challengeBanner"></div>
+    <button class="btn btn-main" id="playBtn" type="button" tabindex="-1">PLAY</button>
+    <div class="best" id="titleBest">Best: 0</div>
+    <div class="streak" id="titleStreak"></div>
+    <div class="skin-label">SOUND SYSTEM</div>
+    <div class="skins" data-noplay="1">
+      <button class="btn arrow" id="skinPrev" type="button" tabindex="-1" aria-label="Previous skin">&#9664;</button>
+      <div class="skin-info">
+        <div class="skin-name" id="skinName">Roots</div>
+        <div class="swatch" id="skinSwatch"><i></i><i></i><i></i></div>
+        <div class="skin-lock" id="skinLock"></div>
+      </div>
+      <button class="btn arrow" id="skinNext" type="button" tabindex="-1" aria-label="Next skin">&#9654;</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overScreen">
+    <h2>Today's run</h2>
+    <div class="score-label">Score</div>
+    <div class="score-big" id="overScore">0</div>
+    <div class="newbest" id="newBest">NEW BEST TODAY!</div>
+    <div class="note gold" id="newAll">New all-time best too</div>
+    <div class="note" id="challengeResult"></div>
+    <div class="bests">
+      <div id="overToday">Today's best: 0</div>
+      <div id="overAll">All-time best: 0</div>
+    </div>
+    <div class="note gold" id="unlockNote"></div>
+    <button class="btn btn-main" id="againBtn" type="button" tabindex="-1">PLAY AGAIN</button>
+    <div class="share-row" data-noplay="1">
+      <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="Your name"
+             autocomplete="nickname" autocapitalize="words" spellcheck="false" aria-label="Your name for the challenge link">
+      <button class="btn btn-share" id="shareBtn" type="button" tabindex="-1">Share my score</button>
+    </div>
+    <div class="share-text" id="shareText" data-noplay="1"></div>
+    <div class="signup" data-noplay="1">
+      <div class="signup-streak" id="signupStreak">Day 1 streak</div>
+      <a class="signup-btn" id="signupBtn" target="_blank" rel="noopener" href="#">Save your streak &amp; get early access</a>
+      <div class="signup-small">World Reggae Link opens 1 Dec. Free to join.</div>
+    </div>
+    <a class="powered" id="poweredLink" data-noplay="1" target="_blank" rel="noopener"
+       href="https://worldreggaelink.com/?utm_source=wrl-game&amp;utm_campaign=dub-blocks">Powered by World Reggae Link</a>
+  </div>
+
+  <div class="overlay" id="pauseScreen">
+    <div class="resume">Tap to resume</div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   WRL games kit v1 (shared by Dub Blocks and Sound Yard)
+   - share links that open the game, with UTM tags
+   - numbered daily (#1 = 1 Dec 2026, the WRL launch day)
+   - a small, anonymous event log (no cookies, nothing personal)
+   - 9 original reggae game tunes, generated live in WebAudio (no samples,
+     no copyrighted music)
+   - WRL radio with automatic retry, failover to the next station, and
+     fallback to the game tunes when there is no signal
+   ========================================================================== */
+var WRLKit = (function () {
+  'use strict';
+  var LAUNCH_UTC = Date.UTC(2026, 10, 30);   // day #1 = 1 Dec 2026
+  function sget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  // ---- Stations: World Reggae Link directory, all 17 tested live 17 Nov 2026 --
+  // RIGHTS: third-party streams. WRL must confirm each station's OK before launch.
+  var STATIONS = [
+    { id: 'intl-exclusive-bob-marley', name: 'Exclusively Bob Marley', info: 'International · Roots · ad-free', url: 'https://streaming.exclusive.radio/er/bobmarley/icecast.audio' },
+    { id: 'jm-irie-fm', name: 'Irie FM', info: 'Jamaica · Roots', url: 'https://stream.iriefm.net:8008/stream' },
+    { id: 'gb-roots-fm-uk', name: 'Roots FM UK', info: 'United Kingdom · Roots', url: 'https://s2.radio.co/s2b2b68744/listen' },
+    { id: 'uk-dub-london', name: 'Dub London', info: 'United Kingdom · Dub', url: 'https://puma.streemlion.com:5515/stream' },
+    { id: 'gb-vibes-fm', name: 'Vibes FM', info: 'United Kingdom · Reggae', url: 'https://a10.asurahosting.com:9040/radio.mp3' },
+    { id: 'uk-nts-island', name: 'Island Time (NTS)', info: 'United Kingdom · Reggae · ad-free', url: 'https://stream-mixtape-geo.ntslive.net/mixtape21' },
+    { id: 'gb-imperial-voice-radio', name: 'Imperial Voice Radio', info: 'United Kingdom · Roots', url: 'https://radio.imperialvoice.com/stream' },
+    { id: 'intl-exclusive-marley-hits', name: 'Exclusively Bob Marley Hits', info: 'International · Roots · ad-free', url: 'https://streaming.exclusive.radio/er/bobmarleyhits/icecast.audio' },
+    { id: 'jm-irie-storm', name: 'IRIE Storm Radio', info: 'Jamaica · Roots', url: 'https://auds1.intacs.com/iriestormradio' },
+    { id: 'us-181-reggae-roots', name: '181.FM Reggae Roots', info: 'United States · Roots', url: 'https://listen.181fm.com/181-reggae_128k.mp3' },
+    { id: 'intl-sensimedia-roots', name: 'Sensimedia Roots Reggae', info: 'United States · Roots', url: 'https://sensiroots.radioca.st/;' },
+    { id: 'us-sensimedia-dancehall', name: 'Sensimedia Dancehall Radio', info: 'United States · Dancehall', url: 'https://sensidancehall.radioca.st/;' },
+    { id: 'fr-nova-reggae', name: 'Nova Reggae', info: 'France · Roots', url: 'https://nova-reggae.ice.infomaniak.ch/nova-reggae-128.mp3' },
+    { id: 'fr-roots-legacy-dub', name: 'Roots Legacy Dub Night', info: 'France · Dub · ad-free', url: 'https://n.rootslegacy.fr/stream/1/' },
+    { id: 'de-reggae-classics', name: 'Reggae Classics (laut.fm)', info: 'Germany · Roots', url: 'https://stream.laut.fm/reggae-classics' },
+    { id: 'be-classic21-reggae', name: 'Classic 21 Reggae', info: 'Belgium · Roots', url: 'https://radios.rtbf.be/wr-eventradio-128.mp3' },
+    { id: 'intl-kingdub', name: 'King Dub Radio', info: 'International · Dub · ad-free', url: 'https://kingdub.tv:8443/kingdub.mp3' }
+  ];
+  var WRL_STATION_PAGE = 'https://worldreggaelink.com/radio/';
+
+  // ---- The 9 game tunes (original compositions, generated from these numbers) --
+  // chords: [semitones above the key root, quality] one per bar.
+  // bass: [step 0-15, semitones above the chord root, length in steps].
+  var TUNES = [
+    { name: 'Yard Bubble', style: 'One drop', riddim: 'onedrop', bpm: 76, key: 45, minor: true, swing: 0.14,
+      chords: [[0, 'm'], [0, 'm'], [5, 'm'], [7, 'm']],
+      bass: [[0, 0, 3], [3, 0, 1], [6, 7, 2], [8, 10, 3], [12, 7, 2], [14, 5, 2]], seed: 11 },
+    { name: 'Steppers Run', style: 'Steppers', riddim: 'steppers', bpm: 80, key: 43, minor: true, swing: 0.08,
+      chords: [[0, 'm'], [10, 'M'], [8, 'M'], [10, 'M']],
+      bass: [[0, 0, 2], [2, 0, 1], [4, 12, 2], [6, 7, 2], [8, 0, 2], [10, 3, 2], [12, 5, 2], [14, 7, 2]], seed: 23 },
+    { name: 'Rockers Ride', style: 'Rockers', riddim: 'rockers', bpm: 78, key: 47, minor: true, swing: 0.12,
+      chords: [[0, 'm'], [3, 'M'], [5, 'm'], [3, 'M']],
+      bass: [[0, 0, 2], [3, 0, 1], [4, 7, 2], [7, 10, 1], [8, 12, 2], [11, 10, 1], [12, 7, 3]], seed: 37 },
+    { name: 'Ladbroke Lovers', style: 'Lovers rock', riddim: 'lovers', bpm: 74, key: 41, minor: false, swing: 0.16,
+      chords: [[0, 'M7'], [9, 'm7'], [2, 'm7'], [7, '7']],
+      bass: [[0, 0, 4], [6, 7, 2], [8, 4, 3], [12, 7, 2], [14, 9, 2]], seed: 41 },
+    { name: 'Tube Dub', style: 'Dub', riddim: 'dub', bpm: 70, key: 40, minor: true, swing: 0.15,
+      chords: [[0, 'm'], [0, 'm'], [0, 'm'], [5, 'm']],
+      bass: [[0, 0, 4], [6, 0, 1], [7, 3, 1], [8, 5, 4], [14, 3, 2]], seed: 53 },
+    { name: 'Skanking Feet', style: 'Ska', riddim: 'ska', bpm: 118, key: 43, minor: false, swing: 0.05,
+      chords: [[0, 'M'], [5, 'M'], [7, '7'], [0, 'M']],
+      bass: [[0, 0, 2], [4, 4, 2], [8, 7, 2], [12, 9, 2]], seed: 67 },
+    { name: 'Rocksteady Sunday', style: 'Rocksteady', riddim: 'rocksteady', bpm: 72, key: 46, minor: false, swing: 0.12,
+      chords: [[0, 'M'], [0, 'M'], [5, 'M'], [7, 'M']],
+      bass: [[0, 0, 3], [4, 4, 2], [6, 7, 2], [8, 9, 2], [10, 7, 2], [12, 4, 2], [14, 2, 2]], seed: 71 },
+    { name: 'Dancehall Session', style: 'Dancehall', riddim: 'dancehall', bpm: 96, key: 42, minor: true, swing: 0.04,
+      chords: [[0, 'm'], [0, 'm'], [8, 'M'], [10, 'M']],
+      bass: [[0, 0, 3], [3, 0, 2], [6, 0, 1], [8, 12, 2], [11, 10, 2], [14, 7, 2]], seed: 83 },
+    { name: 'Binghi Heartbeat', style: 'Nyabinghi', riddim: 'binghi', bpm: 72, key: 38, minor: true, swing: 0.0,
+      chords: [[0, 'm'], [0, 'm'], [10, 'M'], [0, 'm']],
+      bass: [[0, 0, 6], [8, 7, 4], [12, 10, 4]], seed: 97 }
+  ];
+  var QUAL = { m: [0, 3, 7], M: [0, 4, 7], '7': [0, 4, 7, 10], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10] };
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  // Seeded melody: an 8-bar hook built from a 2-bar motif (A A' B A).
+  function makeMelody(T) {
+    var s = T.seed * 9301 + 49297, r = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    var scale = T.minor ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9];
+    var rhythms = [[0, 3, 6, 8, 10, 14], [0, 2, 6, 8, 12], [2, 4, 6, 10, 12, 14], [0, 4, 6, 7, 10], [0, 3, 6, 10, 12]];
+    function motif() {
+      var bars = [], deg = 2 + Math.floor(r() * 3);
+      for (var b = 0; b < 2; b++) {
+        var rh = rhythms[Math.floor(r() * rhythms.length)], notes = [];
+        for (var i = 0; i < rh.length; i++) {
+          deg += [-2, -1, -1, 1, 1, 2, 0][Math.floor(r() * 7)];
+          if (deg < 0) deg = 1; if (deg > 9) deg = 8;
+          var len = (i + 1 < rh.length ? rh[i + 1] : 16) - rh[i];
+          notes.push([rh[i], deg, Math.max(1, len - (r() < 0.3 ? 1 : 0))]);
+        }
+        bars.push(notes);
+      }
+      return bars;
+    }
+    var A = motif(), B = motif();
+    var A2 = [A[0], A[1].map(function (n, i, a) { return i === a.length - 1 ? [n[0], 0, n[2]] : n; })];
+    var all = A.concat(A2, B, A2);
+    return { bars: all, toMidi: function (deg) { var o = Math.floor(deg / 5); return T.key + 24 + 12 * o + scale[((deg % 5) + 5) % 5]; } };
+  }
+
+  // ---- Synth --------------------------------------------------------------
+  var M = { ctx: null, out: null, bus: null, echo: null, noise: null, timer: null, tune: -1, step: 0, nextT: 0, playing: false, vol: 0.42, muted: false, mel: null };
+  function getCtx() {
+    if (!M.ctx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { M.ctx = new C(); } catch (e) { return null; }
+      buildGraph(M.ctx);
+    }
+    if (M.ctx.state === 'suspended') { try { M.ctx.resume(); } catch (e) {} }
+    return M.ctx;
+  }
+  function buildGraph(c) {
+    {
+      M.out = c.createGain(); M.out.gain.value = M.muted ? 0 : M.vol;
+      var comp = c.createDynamicsCompressor();
+      try { comp.threshold.value = -16; comp.ratio.value = 3; } catch (e) {}
+      M.out.connect(comp); comp.connect(c.destination);
+      M.bus = c.createGain(); M.bus.gain.value = 0.9; M.bus.connect(M.out);
+      var d = c.createDelay(2); d.delayTime.value = 0.4;
+      var fb = c.createGain(); fb.gain.value = 0.4;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300;
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 280;
+      M.echo = c.createGain(); M.echo.gain.value = 1;
+      M.echo.connect(d); d.connect(lp); lp.connect(hp); hp.connect(fb); fb.connect(d); hp.connect(M.bus);
+      M.delay = d; M.fb = fb;
+      var nb = c.createBuffer(1, Math.floor(c.sampleRate * 0.6), c.sampleRate), da = nb.getChannelData(0), sd = 12345;
+      for (var i = 0; i < da.length; i++) { sd = (sd * 16807) % 2147483647; da[i] = sd / 1073741823.5 - 1; }
+      M.noise = nb;
+    }
+  }
+  // Offline render of a tune (used by tests to check levels; not used in play).
+  function renderTune(i, seconds, fromBar) {
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100;
+    var keep = { ctx: M.ctx, out: M.out, bus: M.bus, echo: M.echo, noise: M.noise, delay: M.delay, fb: M.fb, mel: M.mel };
+    var c = new OC(2, Math.floor(sr * seconds), sr);
+    M.ctx = c; buildGraph(c); M.out.gain.value = M.vol;
+    var T = TUNES[i], sd = stepDur(T), t = 0.05, st = (fromBar || 0) * 16; M.mel = makeMelody(T);
+    while (t < seconds - 0.5) { playStep(T, st, t + ((st % 2) ? T.swing * sd : 0)); st++; t += sd; }
+    var p = c.startRendering();
+    for (var k in keep) M[k] = keep[k];
+    return p;
+  }
+  function env(g, t, peak, a, hold, rel) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a);
+    if (hold) g.gain.setValueAtTime(Math.max(0.0002, peak), t + a + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + (hold || 0) + rel);
+  }
+  function send(node, amt) { if (amt > 0) { var g = M.ctx.createGain(); g.gain.value = amt; node.connect(g); g.connect(M.echo); } }
+  function noise(t, dur, type, freq, q, v, echoAmt) {
+    var c = M.ctx, n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    n.buffer = M.noise; f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+    env(g, t, v, 0.002, 0, dur);
+    n.connect(f); f.connect(g); g.connect(M.bus); send(g, echoAmt || 0);
+    n.start(t, Math.random() * 0.3); n.stop(t + dur + 0.05);
+  }
+  function osc(t, type, f0, f1, slide, dur, v, filt, echoAmt, a) {
+    var c = M.ctx, o = c.createOscillator(), g = c.createGain(), last = o;
+    o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + slide);
+    if (filt) { var fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = filt; o.connect(fl); last = fl; }
+    env(g, t, v, a || 0.004, dur * 0.6, dur * 0.4 + 0.04);
+    last.connect(g); g.connect(M.bus); send(g, echoAmt || 0);
+    o.start(t); o.stop(t + dur + 0.12);
+  }
+  var I = {
+    kick: function (t, v) { osc(t, 'sine', 120, 42, 0.16, 0.32, 0.9 * v); noise(t, 0.012, 'highpass', 3000, 0, 0.12 * v); },
+    rim: function (t, v, e) { noise(t, 0.05, 'bandpass', 1900, 3, 0.55 * v, e); osc(t, 'triangle', 830, 0, 0, 0.03, 0.18 * v, 0, e); },
+    snare: function (t, v, e) { noise(t, 0.16, 'bandpass', 1500, 0.8, 0.5 * v, e); osc(t, 'triangle', 190, 160, 0.08, 0.08, 0.2 * v); },
+    hat: function (t, v, open) { noise(t, open ? 0.14 : 0.03, 'highpass', 7500, 0, 0.16 * v); },
+    shaker: function (t, v) { noise(t, 0.05, 'bandpass', 6000, 1, 0.08 * v); },
+    tom: function (t, v, hi) { osc(t, 'sine', hi ? 210 : 105, hi ? 170 : 75, 0.25, 0.35, 0.6 * v); },
+    bass: function (t, m, dur, v) {
+      var f = mtof(m);
+      osc(t, 'sine', f, 0, 0, dur, 0.55 * v, 0, 0, 0.012);
+      osc(t, 'triangle', f, 0, 0, dur, 0.22 * v, 420, 0, 0.012);
+    },
+    skank: function (t, notes, v, e, bright) {
+      for (var i = 0; i < notes.length; i++) osc(t, 'square', mtof(notes[i]), 0, 0, 0.09, 0.05 * v, bright || 1800, e);
+    },
+    bubble: function (t, notes, v) {
+      for (var i = 0; i < notes.length; i++) { osc(t, 'sine', mtof(notes[i]), 0, 0, 0.08, 0.05 * v); osc(t, 'sine', mtof(notes[i] + 12), 0, 0, 0.06, 0.02 * v); }
+    },
+    keys: function (t, notes, dur, v) {
+      for (var i = 0; i < notes.length; i++) osc(t, 'triangle', mtof(notes[i]), 0, 0, dur, 0.035 * v, 1600, 0.15, 0.03);
+    },
+    lead: function (t, m, dur, v, e, type) { osc(t, type || 'triangle', mtof(m), 0, 0, dur, 0.13 * v, 2600, e, 0.01); },
+    horn: function (t, m, dur, v) { osc(t, 'sawtooth', mtof(m), 0, 0, dur, 0.06 * v, 1500, 0.1, 0.02); osc(t, 'square', mtof(m - 12), 0, 0, dur, 0.03 * v, 900, 0, 0.02); },
+    siren: function (t) {
+      var c = M.ctx, o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(900, t + 1.2);
+      l.frequency.value = 6; lg.gain.value = 160; l.connect(lg); lg.connect(o.frequency);
+      env(g, t, 0.05, 0.05, 0.8, 0.5); o.connect(g); g.connect(M.bus); send(g, 0.6);
+      o.start(t); l.start(t); o.stop(t + 1.5); l.stop(t + 1.5);
+    }
+  };
+  function voicing(root, q, lo) {   // chord notes folded into [lo, lo+12)
+    var iv = QUAL[q] || QUAL.M, out = [];
+    for (var i = 0; i < iv.length; i++) { var n = root + iv[i]; while (n < lo) n += 12; while (n >= lo + 12) n -= 12; out.push(n); }
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  // Song form over 32 bars: intro (drums+bass), A (full), B (full + hook), dub break, B again.
+  function section(bar) { var b = bar % 32; return b < 4 ? 'intro' : b < 12 ? 'A' : b < 20 ? 'B' : b < 24 ? 'dub' : 'B'; }
+  function playStep(T, gstep, t) {
+    var step = gstep % 16, bar = Math.floor(gstep / 16), sec = section(bar);
+    var ch = T.chords[bar % T.chords.length], root = T.key + ch[0];
+    var full = sec !== 'intro', dub = sec === 'dub', hook = sec === 'B';
+    var sk = voicing(root, ch[1], 60), lowv = voicing(root, ch[1], 52);
+    var R = T.riddim;
+    // drums
+    if (R === 'onedrop' || R === 'lovers' || R === 'dub' || R === 'rocksteady') {
+      if (step === 8) { I.kick(t, 1); I.rim(t, R === 'lovers' ? 0.6 : 0.9, dub ? 0.5 : 0.12); }
+      if (step % 2 === 0 && !(dub && step % 4)) I.hat(t, step % 4 ? 0.6 : 0.9, step === 14 && bar % 2);
+      if (R === 'dub' && step === 15 && bar % 4 === 3) I.rim(t, 0.7, 0.7);
+    } else if (R === 'steppers') {
+      if (step % 4 === 0) I.kick(t, 1);
+      if (step === 8) I.rim(t, 0.9, 0.15);
+      I.hat(t, step % 2 ? 0.45 : 0.75, step % 4 === 2);
+    } else if (R === 'rockers') {
+      if (step === 0 || step === 8 || step === 10) I.kick(t, step === 10 ? 0.7 : 1);
+      if (step === 4 || step === 12) I.rim(t, 0.8, 0.12);
+      if (step % 2 === 0) I.hat(t, 0.7, step === 6);
+    } else if (R === 'ska') {
+      if (step === 0 || step === 8) I.kick(t, 0.9);
+      if (step === 4 || step === 12) I.snare(t, 0.8, 0.05);
+      if (step % 2 === 0) I.hat(t, 0.6);
+    } else if (R === 'dancehall') {
+      if (step === 0 || step === 8) I.kick(t, 1);
+      if (step === 3 || step === 6 || step === 11 || step === 14) I.snare(t, 0.75, 0.04);
+      if (step % 2 === 0) I.hat(t, 0.55);
+    } else if (R === 'binghi') {
+      if (step === 0) I.tom(t, 1, false);
+      if (step === 8) I.tom(t, 0.8, false);
+      if (step === 4 || step === 12) I.tom(t, 0.5, true);
+      if (full && (step === 6 || step === 14 || (bar % 2 && step === 10))) I.tom(t, 0.45, true);
+      I.shaker(t, step % 4 === 0 ? 1 : 0.5);
+    }
+    // bass
+    if (!(dub && bar % 4 === 1 && step >= 8)) {
+      for (var i = 0; i < T.bass.length; i++) {
+        var bn = T.bass[i];
+        if (bn[0] === step) I.bass(t, root - 12 + bn[1], bn[2] * stepDur(T) * 0.92, 1);
+      }
+    }
+    if (!full && R !== 'binghi') return;
+    // chords
+    if (R === 'ska') { if (step % 4 === 2) I.skank(t, sk, 1, 0.05, 2200); if (hook && step % 8 === 0) I.keys(t, lowv, stepDur(T) * 3, 1); }
+    else if (R === 'dancehall') { if (step === 3 || step === 11) I.skank(t, sk, 0.9, 0.1, 2000); }
+    else if (R === 'binghi') { if (full && step === 0) I.keys(t, lowv, stepDur(T) * 14, 0.9); }
+    else {
+      var skankOn = (step === 4 || step === 12) || (R === 'steppers' && (step === 6 || step === 14));
+      if (dub) { if (step === 4 && bar % 2 === 0) I.skank(t, sk, 1.1, 0.75); }
+      else if (skankOn) I.skank(t, sk, 1, R === 'dub' ? 0.45 : 0.12, R === 'lovers' ? 1400 : 1900);
+      if (!dub && (R === 'onedrop' || R === 'rockers' || R === 'steppers') && (step === 2 || step === 6 || step === 10 || step === 14)) I.bubble(t, lowv, 0.9);
+      if (R === 'lovers' && step === 0) I.keys(t, lowv, stepDur(T) * 15, 1);
+      if (R === 'rocksteady' && (step === 6 || step === 14)) I.bubble(t, lowv, 0.8);
+    }
+    if (dub && step === 0 && bar % 4 === 2) I.siren(t);
+    // hook
+    if (hook) {
+      var mb = M.mel.bars[bar % 8];
+      for (var j = 0; j < mb.length; j++) {
+        if (mb[j][0] === step) {
+          var m = M.mel.toMidi(mb[j][1]), d = mb[j][2] * stepDur(T);
+          if (R === 'ska') I.horn(t, m, d, 1); else I.lead(t, m, d, 1, R === 'dub' || R === 'binghi' ? 0.5 : 0.25, R === 'dancehall' ? 'square' : 'triangle');
+        }
+      }
+    }
+  }
+  function stepDur(T) { return 60 / T.bpm / 4; }
+  function tick() {
+    var c = M.ctx; if (!c || !M.playing || M.tune < 0) return;
+    var T = TUNES[M.tune], sd = stepDur(T);
+    if (M.nextT < c.currentTime - 0.25) M.nextT = c.currentTime + 0.05;
+    while (M.nextT < c.currentTime + 0.18) {
+      var swing = (M.step % 2) ? T.swing * sd : 0;
+      try { playStep(T, M.step, M.nextT + swing); } catch (e) {}
+      M.step++; M.nextT += sd;
+    }
+  }
+  function musicPlay(i) {
+    if (!getCtx()) return false;
+    M.tune = ((i % TUNES.length) + TUNES.length) % TUNES.length;
+    M.mel = makeMelody(TUNES[M.tune]);
+    M.step = 0; M.nextT = M.ctx.currentTime + 0.08; M.playing = true;
+    try { M.out.gain.cancelScheduledValues(M.ctx.currentTime); M.out.gain.setValueAtTime(M.muted ? 0 : M.vol, M.ctx.currentTime); } catch (e) {}
+    if (!M.timer) M.timer = setInterval(tick, 30);
+    tick();
+    return true;
+  }
+  function musicStop() {
+    M.playing = false;
+    if (M.ctx && M.out) { try { var t = M.ctx.currentTime; M.out.gain.cancelScheduledValues(t); M.out.gain.setValueAtTime(M.out.gain.value, t); M.out.gain.linearRampToValueAtTime(0, t + 0.25); } catch (e) {} }
+  }
+  function musicLevel() {
+    if (!M.ctx || !M.out) return;
+    try { M.out.gain.setTargetAtTime(M.muted || !M.playing ? 0 : M.vol, M.ctx.currentTime, 0.05); } catch (e) {}
+  }
+
+  // ---- Kit factory -------------------------------------------------------
+  function create(cfg) {
+    var game = cfg.game, kit = { STATIONS: STATIONS, TUNES: TUNES, WRL_STATION_PAGE: WRL_STATION_PAGE };
+
+    // Links: wherever the game is hosted, shares point back to that page.
+    kit.gameLink = function () {
+      try {
+        var l = window.location;
+        if ((l.protocol === 'https:' || l.protocol === 'http:') && !/(^|\.)(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$|^localhost$|^127\.0\.0\.1$/.test(l.hostname)) return l.origin + l.pathname;
+      } catch (e) {}
+      return cfg.fallbackLink;
+    };
+    kit.shareUrl = function (content, hash) {
+      return kit.gameLink() + '?utm_source=share&utm_medium=social&utm_campaign=' + game + '&utm_content=' + encodeURIComponent(content) + (hash || '');
+    };
+
+    // Numbered daily: #1 is 1 Dec 2026. Before then it is a countdown preview.
+    kit.dayNo = function (d) { d = d || new Date(); return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - LAUNCH_UTC) / 864e5); };
+    kit.dayTag = function (d) { var n = kit.dayNo(d); return n >= 1 ? '#' + n : 'Preview'; };
+    kit.daysToLaunch = function (d) { var n = kit.dayNo(d); return n >= 1 ? 0 : 1 - n; };
+    kit.dayLine = function (title, d) {
+      var n = kit.dayNo(d);
+      return n >= 1 ? title + ' #' + n : title + ' Preview · ' + (1 - n) + (1 - n === 1 ? ' day' : ' days') + ' to WRL launch';
+    };
+    kit.emojiRows = function (list, perRow, max) {
+      var out = [], shown = list.slice(0, max);
+      for (var i = 0; i < shown.length; i += perRow) out.push(shown.slice(i, i + perRow).join(''));
+      if (list.length > max) out.push('+' + (list.length - max) + ' more');
+      return out.join('\n');
+    };
+
+    // Event log: anonymous, local first. Set cfg.endpoint to send batches (POST JSON).
+    var QK = 'wrl_events', uid = sget('wrl_uid');
+    if (!uid) { uid = 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sset('wrl_uid', uid); }
+    var firstKey = 'wrl_first_' + game, first = sget(firstKey), today = dayKey(new Date());
+    if (!first) { first = today; sset(firstKey, first); }
+    var memQ = [];
+    function readQ() { try { var q = JSON.parse(sget(QK) || '[]'); return Array.isArray(q) ? q : memQ; } catch (e) { return memQ; } }
+    function writeQ(q) { memQ = q; sset(QK, JSON.stringify(q)); }
+    kit.track = function (name, props) {
+      try {
+        var d = new Date(), ev = { e: name, g: game, t: d.getTime(), day: dayKey(d), n: kit.dayNo(d), u: uid,
+          dsf: Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.parse(first + 'T00:00:00Z')) / 864e5), p: props || {} };
+        var q = readQ(); q.push(ev); if (q.length > 400) q = q.slice(q.length - 400); writeQ(q);
+        if (cfg.endpoint && q.length >= 20) kit.flush();
+      } catch (e) {}
+    };
+    kit.flush = function () {
+      if (!cfg.endpoint || !navigator.sendBeacon || navigator.onLine === false) return;
+      var q = readQ(); if (!q.length) return;
+      try { if (navigator.sendBeacon(cfg.endpoint, JSON.stringify(q))) writeQ([]); } catch (e) {}
+    };
+    kit.events = function () { return readQ(); };
+    document.addEventListener('visibilitychange', function () { if (document.hidden) kit.flush(); });
+    window.addEventListener('online', function () { kit.flush(); });
+    (function () {
+      var src = 'direct', qs = window.location.search || '', h = window.location.hash || '';
+      var m = /utm_source=([^&]+)/.exec(qs); if (m) src = decodeURIComponent(m[1]);
+      if (/^#(beat|riddim)-/.test(h)) src = 'challenge';
+      var cm = /utm_content=([^&]+)/.exec(qs);
+      kit.track('session_start', { src: src, content: cm ? decodeURIComponent(cm[1]) : '', ref: document.referrer ? 'yes' : 'no' });
+    })();
+
+    // ---- Music + radio controller ----------------------------------------
+    // pref: 'tune:N' | 'radio:<id>' | 'off'.  Default: this game's own tune.
+    var PK = 'wrl_audio_' + game, pref = sget(PK) || ('tune:' + (cfg.defaultTune || 0));
+    var A = { mode: 'off', tune: -1, st: -1, status: '', audio: null, tries: 0, hops: 0, timer: null, retry: null, started: false, listeners: [] };
+    kit.audio = A;
+    function emit() { for (var i = 0; i < A.listeners.length; i++) { try { A.listeners[i](A); } catch (e) {} } }
+    function setStatus(s) { A.status = s; emit(); }
+    A.onChange = function (cb) { A.listeners.push(cb); };
+    A.stationIndex = function (id) { for (var i = 0; i < STATIONS.length; i++) if (STATIONS[i].id === id) return i; return -1; };
+    A.radioPlaying = function () { return A.mode === 'radio' && A.audio && !A.audio.paused && A.audio.readyState >= 3; };
+    A.label = function () {
+      if (A.mode === 'tune') return 'Tune: ' + TUNES[A.tune].name;
+      if (A.mode === 'radio') return 'Radio: ' + STATIONS[A.st].name;
+      return 'Music off';
+    };
+    A.setVolume = function (v) { M.vol = Math.max(0, Math.min(1, v)) * 0.75; musicLevel(); if (A.audio) A.audio.volume = Math.max(0, Math.min(1, v)); };
+    A.setMuted = function (m) { M.muted = !!m; musicLevel(); };
+    function killRadio() {
+      clearTimeout(A.timer); clearTimeout(A.retry); A.timer = A.retry = null;
+      if (A.audio) { try { A.audio.pause(); A.audio.removeAttribute('src'); A.audio.load(); } catch (e) {} }
+    }
+    A.playTune = function (i, why) {
+      killRadio();
+      if (!musicPlay(i)) { setStatus('Music is not supported on this browser.'); return; }
+      A.mode = 'tune'; A.tune = M.tune; A.st = -1;
+      pref = 'tune:' + A.tune; sset(PK, pref);
+      setStatus(why || ('Playing "' + TUNES[A.tune].name + '" (' + TUNES[A.tune].style + '), an original WRL game tune.'));
+      kit.track('tune_play', { tune: TUNES[A.tune].name });
+    };
+    A.nextTune = function () { A.playTune((A.mode === 'tune' ? A.tune : (cfg.defaultTune || 0)) + 1); };
+    function ensureAudioEl() {
+      if (A.audio) return A.audio;
+      var a = new Audio(); a.preload = 'none'; a.setAttribute('playsinline', ''); A.audio = a;
+      a.addEventListener('playing', function () {
+        if (A.mode !== 'radio') return;
+        clearTimeout(A.timer); A.tries = 0; A.hops = 0;
+        setStatus('Live: ' + STATIONS[A.st].name + '. Keeps playing while you play.');
+        kit.track('radio_live', { station: STATIONS[A.st].id });
+      });
+      a.addEventListener('waiting', function () { if (A.mode === 'radio') setStatus('Buffering ' + STATIONS[A.st].name + '...'); });
+      var lost = function () { if (A.mode === 'radio') reconnect(); };
+      a.addEventListener('error', function () {
+        if (A.mode !== 'radio') return;
+        // An instant "not supported" error on every station means the page itself blocks outside audio (e.g. a preview window).
+        if (a.error && a.error.code === 4 && Date.now() - A.t0 < 1500) {
+          A.blocked = (A.blocked || 0) + 1;
+          if (A.blocked >= 2) {
+            killRadio(); A.blocked = 0; var keep = pref;
+            A.playTune(A.tune >= 0 ? A.tune : (cfg.defaultTune || 0), 'Live radio can’t reach the stations from here (this preview window or network is blocking outside audio), so here is a WRL game tune. The radio plays in the hosted game or the downloaded file.');
+            pref = keep; sset(PK, pref); kit.track('radio_blocked', {}); return;
+          }
+          clearTimeout(A.retry); A.retry = null; failover(STATIONS[A.st].name + " isn't answering."); return;
+        }
+        lost();
+      });
+      a.addEventListener('ended', lost);
+      a.addEventListener('stalled', function () { if (A.mode === 'radio' && a.readyState < 3) reconnect(); });
+      a.addEventListener('pause', function () { emit(); });
+      return a;
+    }
+    function startStream() {
+      var a = ensureAudioEl(), s = STATIONS[A.st];
+      a.volume = cfg.radioVolume == null ? 0.8 : cfg.radioVolume;
+      A.t0 = Date.now();
+      a.src = s.url;                    // live stream: reloading the URL rejoins the live edge
+      clearTimeout(A.timer);
+      A.timer = setTimeout(function () { if (A.mode === 'radio' && (a.paused || a.readyState < 3)) failover(STATIONS[A.st].name + ' is slow to answer.'); }, 9000);
+      var p; try { p = a.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { A.mode = 'off'; setStatus('Tap a station to start the radio.'); return; }
+        if (A.mode === 'radio') failover(STATIONS[A.st].name + " isn't answering.");
+      });
+    }
+    function reconnect() {
+      if (A.retry) return;
+      A.tries++;
+      if (navigator.onLine === false) { offlineFallback(); return; }
+      if (A.tries > 3) { A.tries = 0; failover('Lost ' + STATIONS[A.st].name + '.'); return; }
+      setStatus('Signal dropped. Reconnecting to ' + STATIONS[A.st].name + '...');
+      A.retry = setTimeout(function () { A.retry = null; if (A.mode === 'radio') startStream(); }, 1000 * Math.pow(2, A.tries));
+    }
+    function failover(why) {
+      clearTimeout(A.retry); A.retry = null;
+      kit.track('radio_fail', { station: STATIONS[A.st].id, why: why });
+      if (navigator.onLine === false) { offlineFallback(); return; }
+      A.hops++;
+      if (A.hops > 3) { A.hops = 0; A.playTune(A.tune >= 0 ? A.tune : (cfg.defaultTune || 0), "Radio can't connect right now, so here is a WRL game tune. Pick a station to try again."); return; }
+      var next = (A.st + 1) % STATIONS.length;
+      A.st = next; A.tries = 0;
+      setStatus(why + ' Switching to ' + STATIONS[next].name + '...');
+      startStream(); emit();
+    }
+    function offlineFallback() {
+      var keep = pref;
+      A.playTune(A.tune >= 0 ? A.tune : (cfg.defaultTune || 0), 'No signal, so here is a WRL game tune. The radio comes back when you are online.');
+      pref = keep; sset(PK, pref);           // remember the station for when signal returns
+    }
+    A.playStation = function (i) {
+      if (!STATIONS[i]) return;
+      musicStop(); killRadio();
+      A.mode = 'radio'; A.st = i; A.tries = 0; A.hops = 0;
+      pref = 'radio:' + STATIONS[i].id; sset(PK, pref);
+      kit.track('radio_play', { station: STATIONS[i].id });
+      if (navigator.onLine === false) { offlineFallback(); return; }
+      setStatus('Connecting to ' + STATIONS[i].name + '...');
+      startStream(); emit();
+    };
+    A.stopAll = function () {
+      musicStop(); killRadio(); A.mode = 'off'; pref = 'off'; sset(PK, pref);
+      setStatus('Music off. Pick a game tune or a station.'); kit.track('music_off', {});
+    };
+    A.pref = function () { return pref; };
+    // Start the saved choice on the first tap (browsers only allow sound after a tap).
+    A.start = function () {
+      if (A.started) { if (M.ctx && M.ctx.state === 'suspended' && M.playing) { try { M.ctx.resume(); } catch (e) {} } return; }
+      A.started = true;
+      try { if (navigator.audioSession && pref !== 'off') navigator.audioSession.type = 'playback'; } catch (e) {}
+      if (pref === 'off') { getCtx(); emit(); return; }
+      var m = /^radio:(.+)$/.exec(pref);
+      if (m && A.stationIndex(m[1]) >= 0) { A.playStation(A.stationIndex(m[1])); return; }
+      var t = /^tune:(\d+)$/.exec(pref);
+      A.playTune(t ? +t[1] : (cfg.defaultTune || 0));
+    };
+    window.addEventListener('online', function () {
+      var m = /^radio:(.+)$/.exec(pref);
+      if (m && A.mode === 'tune' && A.stationIndex(m[1]) >= 0) A.playStation(A.stationIndex(m[1]));
+      else if (A.mode === 'radio' && A.audio && A.audio.paused) { A.tries = 0; startStream(); }
+    });
+    // Game tunes pause with the page (radio keeps going, like a radio app).
+    document.addEventListener('visibilitychange', function () {
+      if (!M.ctx) return;
+      try { if (document.hidden) { if (M.playing) M.ctx.suspend(); } else if (M.playing) M.ctx.resume(); } catch (e) {}
+    });
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) {
+      document.addEventListener(ev, function () { A.start(); }, true);
+    });
+
+    // Renders "Game tunes" + "Live radio" into a list element using the game's own item maker.
+    A.renderList = function (list, makeItem, makeHeader) {
+      list.innerHTML = '';
+      list.appendChild(makeHeader('Game tunes · original, play offline'));
+      TUNES.forEach(function (tn, i) {
+        var el = makeItem(tn.name, tn.style + ' · ' + tn.bpm + ' bpm', A.mode === 'tune' && A.tune === i);
+        el.setAttribute('data-kind', 'tune'); el.setAttribute('data-i', i);
+        el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); A.playTune(i); });
+        list.appendChild(el);
+      });
+      list.appendChild(makeHeader('Live radio · from World Reggae Link'));
+      STATIONS.forEach(function (st, i) {
+        var el = makeItem(st.name, st.info, A.mode === 'radio' && A.st === i);
+        el.setAttribute('data-kind', 'radio'); el.setAttribute('data-i', i);
+        el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (A.mode === 'radio' && A.st === i) A.stopAll(); else A.playStation(i); });
+        list.appendChild(el);
+      });
+    };
+    A.markList = function (list, onClass) {
+      var items = list.querySelectorAll('[data-kind]');
+      for (var i = 0; i < items.length; i++) {
+        var k = items[i].getAttribute('data-kind'), n = +items[i].getAttribute('data-i');
+        items[i].classList.toggle(onClass, (k === 'tune' && A.mode === 'tune' && A.tune === n) || (k === 'radio' && A.mode === 'radio' && A.st === n));
+      }
+    };
+    A._music = M;   // for tests
+    return kit;
+  }
+  return { create: create, TUNES: TUNES, STATIONS: STATIONS, renderTune: renderTune };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  // ---- Config -------------------------------------------------------------
+  // Share links point at wherever this page is hosted. GAME_LINK is only the fallback for
+  // previews and local copies. PLACEHOLDER: set it to the real hosted page once WRL confirms it.
+  var GAME_LINK = 'https://worldreggaelink.com/games/dub-blocks/';
+  // Optional: an HTTPS endpoint that accepts POSTed JSON event batches. Empty = keep events on the device only.
+  var ANALYTICS_URL = '';
+  // PLACEHOLDER: swap for WRL's real early-access form once they confirm it keeps UTM tags.
+  var SIGNUP_URL = 'https://worldreggaelink.com/?utm_source=wrl-game&utm_medium=game&utm_campaign=dub-blocks&utm_content=early-access';
+
+  var RADIO_NOTE = 'Game tunes are original and play offline. Live stations are run by each station and listed on World Reggae Link; radio needs a signal and falls back to a game tune when there is none.';
+
+  var W = 360, H = 640;                 // logical 9:16 play area
+  var BOX_H = 34;                       // box height
+  var FLOOR = H - 70;                   // screen y of the base box's bottom (unscrolled)
+  var START_W = W * 0.6;                // base / starting width
+  var PERFECT_TOL = W * 0.04;           // perfect-drop tolerance
+  var START_SPEED = W / 2.0;            // crosses play area in 2.0 s
+  var MAX_SPEED = W / 0.6;              // cap: crosses in 0.6 s
+  var SPEED_UP = 1.04;                  // +4% per landed box
+  var MAX_MULT = 5;                     // combo multiplier cap
+  var ZONE_AT = [0, 10, 25];            // boxes landed to reach yard / dance / stadium
+  var ZONE_NAMES = ['THE YARD', 'THE DANCE', 'THE STADIUM'];
+  var ZONE_SUBS = ['', 'The sound is building', 'The sound goes global'];
+  var SKINS = [
+    { name: 'Roots',         at: 0,  c: ['#1B7A3D', '#E8B10E', '#C0392B'], k: ['#0d4220', '#8a6806', '#6e1f17'] },
+    { name: 'Dub Plate',     at: 15, c: ['#4A515C', '#8A949F', '#C9CED4'], k: ['#22262c', '#4a5059', '#7d848c'] },
+    { name: 'Sunsplash',     at: 30, c: ['#E8632B', '#E83A8C', '#1FB5A8'], k: ['#8a3612', '#8a1f50', '#0f6a62'] },
+    { name: 'Steppers',      at: 50, c: ['#6B3FA0', '#3F6FD8', '#2FB3E0'], k: ['#3a2058', '#203d7a', '#16647e'] },
+    { name: 'Gold Selector', at: 75, c: ['#B8860B', '#E8B10E', '#F5D76E'], k: ['#5e4405', '#8a6806', '#a8902f'] }
+  ];
+  var INPUT_LOCK_MS = 400;
+  var OVER_DELAY_MS = 450;              // let the missed box fall before the screen
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var KEY_ALL = 'dubblocks_best_all';
+  var KEY_DAY_PREFIX = 'dubblocks_best_day_';
+  var KEY_SKIN = 'dubblocks_skin';
+  var KEY_NAME = 'dubblocks_name';
+  var KEY_MUTED = 'dubblocks_muted';
+  var KEY_STREAK = 'dubblocks_streak';
+  var KEY_LASTDAY = 'dubblocks_lastday';
+  var KEY_STATION = 'dubblocks_station';
+  var KIT = WRLKit.create({ game: 'dub-blocks', fallbackLink: GAME_LINK, endpoint: ANALYTICS_URL, defaultTune: 1 });
+  var STATIONS = KIT.STATIONS, WRL_STATION_PAGE = KIT.WRL_STATION_PAGE, AUDIO = KIT.audio;
+  var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+  // ---- Storage (safe) -----------------------------------------------------
+  var memStore = {};
+  function storeGet(k) {
+    try { var v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+    return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+  }
+  function storeSet(k, v) {
+    memStore[k] = String(v);
+    try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+  function getInt(k) { var n = parseInt(storeGet(k), 10); return isFinite(n) && n > 0 ? n : 0; }
+  function pruneOldDays(keep) {
+    try {
+      var ls = window.localStorage, old = [];
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i);
+        if (k && k.indexOf(KEY_DAY_PREFIX) === 0 && k !== KEY_DAY_PREFIX + keep) old.push(k);
+      }
+      for (var j = 0; j < old.length; j++) ls.removeItem(old[j]);
+    } catch (e) {}
+  }
+
+  // ---- Daily seed ---------------------------------------------------------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function localDateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function mixLabel(d) {
+    var n = KIT.dayNo(d), when = d.getDate() + ' ' + MONTHS[d.getMonth()];
+    return n >= 1 ? "Today's Mix #" + n + ': ' + when : "Today's Mix: " + when + ' · ' + KIT.daysToLaunch(d) + ' days to WRL launch';
+  }
+  function hashString(str) {           // FNV-1a 32-bit
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function fixed01(tag, i) { return (hashString(tag + ':' + i) % 100000) / 100000; } // decor only
+
+  // ---- Daily play streak --------------------------------------------------
+  function streakNow() {               // streak as it stands today (0 if it has lapsed)
+    var last = storeGet(KEY_LASTDAY), n = getInt(KEY_STREAK), d = new Date();
+    var today = localDateKey(d);
+    var y = localDateKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+    return (last === today || last === y) ? n : 0;
+  }
+  function markPlayedToday() {
+    var d = new Date(), today = localDateKey(d);
+    var y = localDateKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+    var last = storeGet(KEY_LASTDAY), n = getInt(KEY_STREAK);
+    if (last === today) return;
+    n = (last === y) ? n + 1 : 1;
+    storeSet(KEY_STREAK, n); storeSet(KEY_LASTDAY, today);
+  }
+
+  // ---- Friend challenge (#beat-23-Zion) -----------------------------------
+  function cleanName(s) { return String(s || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12); }
+  var challenge = null;
+  (function () {
+    var m = /^#beat-(\d{1,5})(?:-([A-Za-z0-9]{1,12}))?$/.exec(window.location.hash || '');
+    if (m && +m[1] > 0) { challenge = { score: +m[1], name: m[2] || '' }; KIT.track('challenge_open', { target: challenge.score }); }
+  })();
+  function challengerLabel() { return challenge.name ? challenge.name + "'s" : "your mate's"; }
+  function shareLink(sc) {
+    var n = cleanName(storeGet(KEY_NAME));
+    return KIT.shareUrl('challenge', '#beat-' + sc + (n ? '-' + n : ''));
+  }
+
+  // ---- Audio (synthesised, no files) --------------------------------------
+  var AC = null, master = null, echoIn = null, noiseBuf = null;
+  var muted = storeGet(KEY_MUTED) === '1';
+  var radioOn = false;                  // sound effects sit under the radio while it plays
+  function sfxLevel() { return muted ? 0 : (radioOn ? 0.3 : 0.8); }
+  function applySfxLevel() {
+    if (!master || !AC) return;
+    try { master.gain.setTargetAtTime(sfxLevel(), AC.currentTime, 0.08); } catch (e) { master.gain.value = sfxLevel(); }
+  }
+  function ensureAudio() {
+    if (AC) { if (AC.state === 'suspended' && AC.resume) { try { AC.resume(); } catch (e) {} } return; }
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    try {
+      AC = new C();
+      master = AC.createGain(); master.gain.value = sfxLevel();
+      var comp = AC.createDynamicsCompressor();
+      master.connect(comp); comp.connect(AC.destination);
+      // dub echo bus
+      var delay = AC.createDelay(1.0); delay.delayTime.value = 0.32;
+      var fb = AC.createGain(); fb.gain.value = 0.42;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700;
+      echoIn = AC.createGain(); echoIn.gain.value = 0.5;
+      echoIn.connect(delay); delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(master);
+      noiseBuf = AC.createBuffer(1, Math.floor(AC.sampleRate * 0.05), AC.sampleRate);
+      var data = noiseBuf.getChannelData(0);
+      for (var i = 0; i < data.length; i++) data[i] = fixed01('n', i) * 2 - 1;
+      if (AC.state === 'suspended' && AC.resume) AC.resume();
+    } catch (e) { AC = null; }
+  }
+  function audioOK() { return AC && !muted && AC.state === 'running'; }
+  function env(g, t, peak, attack, release) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release);
+  }
+  function sfxThud(h) {                 // bass hit; h = 0..1 heaviness from stack height
+    if (!audioOK()) return;
+    try {
+      var t = AC.currentTime, f0 = 140 - 55 * h;
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(36, t + 0.3 + 0.15 * h);
+      env(g, t, 0.5 + 0.4 * h, 0.006, 0.3 + 0.3 * h);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.75);
+      if (h > 0.2) {                    // sub layer for the heavy end
+        var s = AC.createOscillator(), sg = AC.createGain(), f = AC.createBiquadFilter();
+        s.type = 'square'; s.frequency.setValueAtTime(f0 / 2, t);
+        s.frequency.exponentialRampToValueAtTime(28, t + 0.4);
+        f.type = 'lowpass'; f.frequency.value = 140;
+        env(sg, t, 0.12 + 0.25 * h, 0.01, 0.45);
+        s.connect(f); f.connect(sg); sg.connect(master); s.start(t); s.stop(t + 0.6);
+      }
+      var n = AC.createBufferSource(), ng = AC.createGain(), bp = AC.createBiquadFilter();
+      n.buffer = noiseBuf; bp.type = 'bandpass'; bp.frequency.value = 1800;
+      env(ng, t, 0.18, 0.002, 0.04);
+      n.connect(bp); bp.connect(ng); ng.connect(master); n.start(t);
+    } catch (e) {}
+  }
+  function sfxSiren(base, dur, rise) {  // dub siren with echo
+    if (!audioOK()) return;
+    try {
+      var t = AC.currentTime;
+      var o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+      var lfo = AC.createOscillator(), lg = AC.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(base, t);
+      o.frequency.exponentialRampToValueAtTime(base * rise, t + dur);
+      lfo.type = 'sine'; lfo.frequency.value = 7; lg.gain.value = base * 0.35;
+      lfo.connect(lg); lg.connect(o.frequency);
+      f.type = 'lowpass'; f.frequency.value = 2400;
+      env(g, t, 0.16, 0.02, dur);
+      o.connect(f); f.connect(g); g.connect(master); g.connect(echoIn);
+      o.start(t); lfo.start(t); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  function sfxGameOver() {
+    if (!audioOK()) return;
+    try {
+      var t = AC.currentTime;
+      var o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(420, t);
+      o.frequency.exponentialRampToValueAtTime(50, t + 0.9);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(2000, t); f.frequency.exponentialRampToValueAtTime(200, t + 0.9);
+      env(g, t, 0.22, 0.01, 0.95);
+      o.connect(f); f.connect(g); g.connect(master); g.connect(echoIn);
+      o.start(t); o.stop(t + 1.0);
+    } catch (e) {}
+  }
+  function sfxUnlock() {
+    if (!audioOK()) return;
+    try {
+      var t = AC.currentTime, notes = [523.25, 659.25, 783.99, 1046.5];
+      for (var i = 0; i < notes.length; i++) {
+        var o = AC.createOscillator(), g = AC.createGain(), st = t + i * 0.09;
+        o.type = 'triangle'; o.frequency.value = notes[i];
+        env(g, st, 0.18, 0.01, 0.25);
+        o.connect(g); g.connect(master); g.connect(echoIn); o.start(st); o.stop(st + 0.3);
+      }
+    } catch (e) {}
+  }
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+  // ---- DOM ----------------------------------------------------------------
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), canvas = $('game'), ctx = canvas.getContext('2d');
+  var titleScreen = $('titleScreen'), overScreen = $('overScreen'), pauseScreen = $('pauseScreen');
+  var shareBtn = $('shareBtn'), nameInput = $('nameInput');
+  var scale = 1, dpr = 1;
+
+  function resize() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(vw, vh * 9 / 16), h = w * 16 / 9;
+    stage.style.width = w + 'px'; stage.style.height = h + 'px';
+    stage.style.setProperty('--u', (w / W) + 'px');
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    scale = (w * dpr) / W;
+    render();
+  }
+
+  // ---- State --------------------------------------------------------------
+  var marks = [];                       // P perfect, G cut, X miss (for the shared result)
+  var state = 'title';                  // title | play | dying | over
+  var paused = false;
+  var stack = null, moving = null, pieces = [], score = 0, combo = 0, mult = 1, speed = START_SPEED;
+  var cam = 0, camTarget = 0, boxIndex = 0, clock = 0;
+  var zone = 0, zoneBlend = 0, callout = null, perfectFlash = 0, beatAnnounced = false;
+  var rng, runDateKey, prevDayBest = 0, prevAllBest = 0;
+  var inputLockUntil = 0, overTimer = null, lastT = 0;
+  var skinIdx = 0, viewSkin = 0;
+
+  // ---- Skins --------------------------------------------------------------
+  function unlocked(i, best) { return best >= SKINS[i].at; }
+  function loadSkin() {
+    var s = parseInt(storeGet(KEY_SKIN), 10);
+    skinIdx = (isFinite(s) && s >= 0 && s < SKINS.length && unlocked(s, getInt(KEY_ALL))) ? s : 0;
+    viewSkin = skinIdx;
+  }
+  function refreshSkinPicker() {
+    var best = getInt(KEY_ALL), sk = SKINS[viewSkin], open = unlocked(viewSkin, best);
+    $('skinName').textContent = sk.name + (viewSkin === skinIdx ? ' ✓' : '');
+    var sw = $('skinSwatch').children;
+    for (var i = 0; i < 3; i++) sw[i].style.background = sk.c[i];
+    $('skinSwatch').classList.toggle('locked', !open);
+    $('skinLock').textContent = open ? (viewSkin === skinIdx ? 'Equipped' : '') : 'Score ' + sk.at + ' to unlock';
+  }
+  function stepSkin(d) {
+    viewSkin = (viewSkin + d + SKINS.length) % SKINS.length;
+    if (unlocked(viewSkin, getInt(KEY_ALL))) { skinIdx = viewSkin; storeSet(KEY_SKIN, skinIdx); }
+    refreshSkinPicker(); render();
+  }
+  $('skinPrev').addEventListener('click', function (e) { e.preventDefault(); stepSkin(-1); this.blur(); });
+  $('skinNext').addEventListener('click', function (e) { e.preventDefault(); stepSkin(1); this.blur(); });
+
+  function refreshTitle() {
+    var now = new Date();
+    $('mixLabel').textContent = mixLabel(now);
+    $('titleBest').textContent = 'Best: ' + getInt(KEY_ALL);
+    var st = streakNow();
+    $('titleStreak').textContent = st > 0 ? 'Day ' + st + ' streak' : '';
+    var cb = $('challengeBanner');
+    if (challenge) { cb.textContent = 'Beat ' + challengerLabel() + ' ' + challenge.score; cb.classList.add('show'); }
+    refreshSkinPicker();
+  }
+
+  // ---- Game flow ----------------------------------------------------------
+  function zoneFor(n) { var z = 0; for (var i = 0; i < ZONE_AT.length; i++) if (n >= ZONE_AT[i]) z = i; return z; }
+  function say(text, sub, color, dur) { callout = { text: text, sub: sub || '', color: color, t: 0, dur: dur || 1.2 }; }
+
+  function nextBox() {
+    var top = stack[stack.length - 1];
+    var w = top.w;
+    if (combo > 0 && combo % 3 === 0) w = Math.min(START_W, w + START_W * 0.1);
+    // Seeded values, always three per box, in the same order every run.
+    var rSide = rng(), rPos = rng(), rSpeed = rng();
+    var fromLeft = rSide < 0.5;
+    var travel = Math.max(0, W - w);
+    var offset = rPos * 0.25 * travel;
+    var vary = 0.9 + rSpeed * 0.2;      // ±10%
+    moving = {
+      x: fromLeft ? offset : travel - offset,
+      w: w, dir: fromLeft ? 1 : -1, v: speed * vary, color: boxIndex % 3
+    };
+    boxIndex++;
+  }
+
+  function startRun() {
+    clearTimeout(overTimer);
+    if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
+    var now = new Date();
+    runDateKey = localDateKey(now);
+    rng = mulberry32(hashString('dub-blocks:' + runDateKey));
+    pruneOldDays(runDateKey);
+    markPlayedToday();
+    prevDayBest = getInt(KEY_DAY_PREFIX + runDateKey);
+    prevAllBest = getInt(KEY_ALL);
+    stack = [{ x: (W - START_W) / 2, w: START_W, color: 0 }];
+    boxIndex = 1;
+    pieces = []; score = 0; combo = 0; mult = 1; speed = START_SPEED; marks = [];
+    KIT.track('run_start', { challenge: challenge ? challenge.score : 0, streak: streakNow() });
+    cam = 0; camTarget = 0; perfectFlash = 0; callout = null;
+    zone = 0; zoneBlend = 0; beatAnnounced = false;
+    nextBox();
+    state = 'play'; paused = false;
+    titleScreen.classList.remove('show');
+    overScreen.classList.remove('show');
+    pauseScreen.classList.remove('show');
+    lastT = performance.now();
+  }
+
+  function levelScreenY(level) {        // screen y of the TOP edge of a box at this level
+    return FLOOR - (level + 1) * BOX_H + cam;
+  }
+
+  function drop() {
+    var top = stack[stack.length - 1];
+    var m = moving;
+    var level = stack.length;
+    var left = Math.max(m.x, top.x), right = Math.min(m.x + m.w, top.x + top.w);
+    var overlap = right - left;
+    var y = levelScreenY(level) - cam;  // unscrolled y
+    var heavy = Math.min(1, stack.length / 40);
+
+    if (Math.abs(m.x - top.x) <= PERFECT_TOL) {
+      // Perfect: snap, no cut. Combo multiplier grows every 3 in a row.
+      stack.push({ x: top.x, w: m.w, color: m.color });
+      marks.push('P');
+      combo++;
+      mult = Math.min(MAX_MULT, 1 + Math.floor(combo / 3));
+      score += 2 * mult;
+      perfectFlash = 1;
+      sfxThud(heavy);
+      if (combo % 3 === 0) {
+        say('BIG UP!', '×' + mult + ' points', '#E8B10E', 1.4);
+        sfxSiren(560, 0.9, 1.6);
+        buzz([30, 40, 30, 40, 60]);
+      } else {
+        sfxSiren(620 + Math.min(combo, 10) * 40, 0.4, 1.25);
+        buzz([20, 30, 20]);
+      }
+    } else if (overlap <= 0) {
+      pieces.push({ x: m.x, y: y, w: m.w, vy: 0, color: m.color });
+      marks.push('X');
+      moving = null;
+      gameOver();
+      return;
+    } else {
+      if (m.x < left) pieces.push({ x: m.x, y: y, w: left - m.x, vy: 0, color: m.color });
+      if (m.x + m.w > right) pieces.push({ x: right, y: y, w: m.x + m.w - right, vy: 0, color: m.color });
+      stack.push({ x: left, w: overlap, color: m.color });
+      marks.push('G');
+      combo = 0; mult = 1;
+      score += 1;
+      sfxThud(heavy);
+      buzz(15);
+    }
+    if (challenge && !beatAnnounced && score > challenge.score) {
+      beatAnnounced = true;
+      say('YOU BEAT ' + (challenge.name ? challenge.name.toUpperCase() : 'YOUR MATE') + '!', 'Keep stacking', '#4cd07d', 1.6);
+    }
+    var z = zoneFor(stack.length - 1);
+    if (z > zone) { zone = z; say(ZONE_NAMES[z], ZONE_SUBS[z], '#fff', 1.8); }
+    speed = Math.min(MAX_SPEED, speed * SPEED_UP);
+    updateCamTarget();
+    nextBox();
+  }
+
+  function updateCamTarget() {
+    var topY = FLOOR - stack.length * BOX_H;   // unscrolled screen y of stack top
+    camTarget = topY < H * 0.5 ? H * 0.4 - topY : 0;
+    if (camTarget < 0) camTarget = 0;
+  }
+
+  function gameOver() {
+    state = 'dying';
+    combo = 0; mult = 1;
+    sfxGameOver();
+    buzz([80, 40, 140]);
+    var isNewDay = score > prevDayBest;
+    var isNewAll = score > prevAllBest;
+    if (isNewDay) storeSet(KEY_DAY_PREFIX + runDateKey, score);
+    if (isNewAll) storeSet(KEY_ALL, score);
+    KIT.track('run_end', { score: score, boxes: stack.length - 1, perfects: marks.filter(function (k) { return k === 'P'; }).length, newDay: isNewDay, newAll: isNewAll, challenge: challenge ? challenge.score : 0 });
+    var dayBest = Math.max(score, prevDayBest), allBest = Math.max(score, prevAllBest);
+    $('overScore').textContent = score;
+    $('overToday').textContent = "Today's best: " + dayBest;
+    $('overAll').textContent = 'All-time best: ' + allBest;
+    $('newBest').classList.toggle('show', isNewDay);
+    $('newAll').classList.toggle('show', isNewAll && prevAllBest > 0);
+
+    // Skins unlocked by this run: equip the best new one.
+    var newly = [];
+    for (var i = 1; i < SKINS.length; i++) if (!unlocked(i, prevAllBest) && unlocked(i, allBest)) newly.push(i);
+    var un = $('unlockNote');
+    if (newly.length) {
+      var last = newly[newly.length - 1];
+      skinIdx = viewSkin = last; storeSet(KEY_SKIN, skinIdx);
+      un.textContent = 'New sound system unlocked: ' + SKINS[last].name + '! Equipped.';
+      un.classList.add('show');
+    } else {
+      var nxt = null;
+      for (var j = 1; j < SKINS.length; j++) if (!unlocked(j, allBest)) { nxt = j; break; }
+      un.textContent = nxt !== null ? 'Score ' + SKINS[nxt].at + ' to unlock the ' + SKINS[nxt].name + ' skin' : '';
+      un.classList.toggle('show', nxt !== null);
+    }
+
+    var cr = $('challengeResult');
+    if (challenge) {
+      if (score > challenge.score) { cr.textContent = 'You beat ' + challengerLabel() + ' ' + challenge.score + '! Send it back.'; cr.className = 'note green show'; }
+      else { cr.textContent = (challenge.name || 'Your mate') + "'s " + challenge.score + ' still stands. ' + (challenge.score - score + 1) + ' to go.'; cr.className = 'note show'; }
+    } else { cr.className = 'note'; }
+
+    var st = Math.max(1, streakNow());
+    $('signupStreak').textContent = 'Day ' + st + ' streak 🔥';
+    $('signupBtn').href = SIGNUP_URL;
+    nameInput.value = cleanName(storeGet(KEY_NAME));
+    resetShareLabel();
+    inputLockUntil = performance.now() + OVER_DELAY_MS + INPUT_LOCK_MS;
+    overTimer = setTimeout(function () {
+      state = 'over';
+      overScreen.classList.add('show');
+      if (newly.length) sfxUnlock();
+      inputLockUntil = performance.now() + INPUT_LOCK_MS;
+    }, OVER_DELAY_MS);
+  }
+
+  // ---- Update -------------------------------------------------------------
+  function update(dt) {
+    clock += dt;
+    if (state === 'play' && moving) {
+      var travel = Math.max(0, W - moving.w);
+      moving.x += moving.dir * moving.v * dt;
+      if (moving.x <= 0) { moving.x = -moving.x; moving.dir = 1; }
+      if (moving.x >= travel) { moving.x = travel - (moving.x - travel); moving.dir = -1; }
+      if (moving.x < 0) moving.x = 0;
+    }
+    cam += (camTarget - cam) * Math.min(1, dt * 6);
+    zoneBlend += (zone - zoneBlend) * Math.min(1, dt * 1.5);
+    for (var i = pieces.length - 1; i >= 0; i--) {
+      var p = pieces[i];
+      p.vy += 1800 * dt; p.y += p.vy * dt;
+      if (p.y + cam > H + 50) pieces.splice(i, 1);
+    }
+    if (perfectFlash > 0) perfectFlash = Math.max(0, perfectFlash - dt * 1.6);
+    if (callout) { callout.t += dt; if (callout.t > callout.dur) callout = null; }
+  }
+
+  // ---- Backgrounds --------------------------------------------------------
+  var STARS = [], CROWD = [], BULB = ['#C0392B', '#E8B10E', '#1B7A3D'];
+  for (var si = 0; si < 46; si++) STARS.push({ x: fixed01('sx', si) * W, y: fixed01('sy', si) * H, p: fixed01('sp', si) * 6.28, r: 0.6 + fixed01('sr', si) * 1.1 });
+  for (var ci = 0; ci < 110; ci++) {
+    var side = ci % 2;
+    CROWD.push({ x: side ? W - 8 - fixed01('cx', ci) * 62 : 8 + fixed01('cx', ci) * 62, y: fixed01('cy', ci) * 520, p: fixed01('cp', ci) * 6.28, s: 0.8 + fixed01('cs', ci) * 2.2 });
+  }
+  function wrap(v, m) { return ((v % m) + m) % m; }
+  function vgrad(a, b) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); return g; }
+
+  function drawYard() {
+    ctx.fillStyle = vgrad('#0b1124', '#2b1a31'); ctx.fillRect(0, 0, W, H);
+    for (var i = 0; i < STARS.length; i++) {
+      var s = STARS[i];
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.3 * Math.sin(clock * 1.7 + s.p)).toFixed(3) + ')';
+      ctx.fillRect(s.x, wrap(s.y + cam * 0.1, H), s.r, s.r);
+    }
+    var my = 92 + cam * 0.05;
+    if (my < H + 30) {
+      ctx.fillStyle = 'rgba(243,231,196,0.12)'; ctx.beginPath(); ctx.arc(288, my, 34, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#f3e7c4'; ctx.beginPath(); ctx.arc(288, my, 20, 0, 6.283); ctx.fill();
+    }
+    var gy = FLOOR + cam;              // world-space scenery at ground level
+    if (gy - 170 < H) {
+      for (var x = 0, k = 0; x < W; x += 40, k++) {   // zinc fence
+        ctx.fillStyle = k % 2 ? '#3b4453' : '#465061';
+        ctx.fillRect(x, gy - 62 + (k % 3) * 3, 40, 62 - (k % 3) * 3);
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        for (var c = x + 4; c < x + 40; c += 7) ctx.fillRect(c, gy - 58 + (k % 3) * 3, 2, 58 - (k % 3) * 3);
+      }
+      ctx.strokeStyle = '#090c16'; ctx.lineWidth = 7; ctx.lineCap = 'round';   // palm tree
+      ctx.beginPath(); ctx.moveTo(36, gy); ctx.quadraticCurveTo(30, gy - 90, 58, gy - 160); ctx.stroke();
+      ctx.lineWidth = 5;
+      var fr = [[-46, 10], [-30, -18], [8, -26], [40, -6], [46, 22], [-14, 28]];
+      for (var f = 0; f < fr.length; f++) {
+        var sway = Math.sin(clock * 1.2 + f) * 3;
+        ctx.beginPath(); ctx.moveTo(58, gy - 160);
+        ctx.quadraticCurveTo(58 + fr[f][0] * 0.5, gy - 172 + fr[f][1] * 0.3 - 12, 58 + fr[f][0] + sway, gy - 160 + fr[f][1]);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawDance() {
+    ctx.fillStyle = vgrad('#1a0c25', '#43122f'); ctx.fillRect(0, 0, W, H);
+    for (var side = 0; side < 2; side++) {             // speaker walls at the edges
+      var sx = side ? W - 30 : 0;
+      ctx.fillStyle = '#12090f'; ctx.fillRect(sx, 0, 30, H);
+      ctx.fillStyle = '#2a1626';
+      for (var y = wrap(cam * 0.5, 44) - 44; y < H; y += 44) {
+        ctx.beginPath(); ctx.arc(sx + 15, y + 22, 11, 0, 6.283); ctx.fill();
+      }
+    }
+    for (var k = 0; k < 3; k++) {                       // string lights
+      var y0 = wrap(70 + k * 120 + cam * 0.35, 360) - 20;
+      var sag = 26 + Math.sin(clock * 0.9 + k) * 4;
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (var x = -10; x <= W + 10; x += 10) {
+        var t = (x - W / 2) / (W / 2), yy = y0 + sag * (1 - t * t);
+        if (x === -10) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+      for (var b = 0, bx = 12; bx < W; bx += 28, b++) {
+        var tb = (bx - W / 2) / (W / 2), by = y0 + sag * (1 - tb * tb) + 4;
+        var col = BULB[(b + k) % 3], pulse = 0.55 + 0.45 * Math.sin(clock * 3 + b * 0.8 + k);
+        ctx.globalAlpha = bgA * 0.22 * pulse; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(bx, by, 9, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = bgA * (0.6 + 0.4 * pulse);
+        ctx.beginPath(); ctx.arc(bx, by, 2.8, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = bgA;
+      }
+    }
+  }
+
+  function drawStadium() {
+    ctx.fillStyle = vgrad('#050e1d', '#0f2648'); ctx.fillRect(0, 0, W, H);
+    var sweep = Math.sin(clock * 0.6) * 0.5;            // sweeping beam
+    ctx.save(); ctx.translate(W / 2, H + 40); ctx.rotate(sweep);
+    var bg = ctx.createLinearGradient(0, 0, 0, -H);
+    bg.addColorStop(0, 'rgba(232,177,14,0.10)'); bg.addColorStop(1, 'rgba(232,177,14,0)');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.lineTo(110, -H - 40); ctx.lineTo(-110, -H - 40); ctx.fill();
+    ctx.restore();
+    for (var i = 0; i < CROWD.length; i++) {            // crowd phone lights in the stands
+      var c = CROWD[i], a = 0.12 + 0.45 * Math.max(0, Math.sin(clock * 2.2 + c.p));
+      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+      ctx.fillRect(c.x, wrap(c.y + cam * 0.25, 520) + 110, c.s, c.s);
+    }
+    for (var s = 0; s < 2; s++) {                       // floodlight towers
+      var tx = s ? W - 28 : 28, dir = s ? -1 : 1;
+      ctx.fillStyle = '#1b2b45'; ctx.fillRect(tx - 2, 70, 4, H);
+      var cg = ctx.createLinearGradient(tx, 70, W / 2, H * 0.7);
+      cg.addColorStop(0, 'rgba(255,250,225,0.16)'); cg.addColorStop(1, 'rgba(255,250,225,0)');
+      ctx.fillStyle = cg; ctx.beginPath();
+      ctx.moveTo(tx, 64); ctx.lineTo(tx + dir * 250, H * 0.75); ctx.lineTo(tx + dir * 60, H * 0.8); ctx.fill();
+      ctx.fillStyle = '#fffbe6'; ctx.fillRect(tx - 18, 52, 36, 16);
+      ctx.fillStyle = '#c9c3a6';
+      for (var l = 0; l < 4; l++) ctx.fillRect(tx - 16 + l * 9, 54, 6, 5);
+    }
+  }
+  var ZONE_DRAW = [drawYard, drawDance, drawStadium];
+  var bgA = 1;                          // alpha of the zone layer being drawn (for cross-fades)
+
+  function drawBackground() {
+    var i0 = Math.min(ZONE_DRAW.length - 1, Math.floor(zoneBlend + 1e-4)), f = zoneBlend - i0;
+    bgA = 1; ctx.globalAlpha = 1; ZONE_DRAW[i0]();
+    if (f > 0.01 && i0 + 1 < ZONE_DRAW.length) { bgA = f; ctx.globalAlpha = f; ZONE_DRAW[i0 + 1](); }
+    bgA = 1; ctx.globalAlpha = 1;
+  }
+
+  // ---- Render -------------------------------------------------------------
+  function drawBox(x, y, w, ci) {
+    var sk = SKINS[skinIdx];
+    ctx.fillStyle = sk.c[ci];
+    ctx.fillRect(x, y, w, BOX_H);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(x, y + BOX_H - 3, w, 3);
+    var r = Math.min(w, BOX_H) * 0.36;
+    if (r > 1.5) {
+      ctx.fillStyle = sk.k[ci];
+      ctx.beginPath(); ctx.arc(x + w / 2, y + BOX_H / 2, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.arc(x + w / 2, y + BOX_H / 2, r * 0.38, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function text(str, x, y, size, weight, color, align) {
+    ctx.font = weight + ' ' + size + 'px ' + FONT;
+    ctx.fillStyle = color; ctx.textAlign = align || 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(str, x, y);
+  }
+
+  function render() {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.globalAlpha = 1;
+    drawBackground();
+    var groundY = FLOOR + cam;
+    if (groundY < H) { ctx.fillStyle = '#1c1c1c'; ctx.fillRect(0, groundY, W, H - groundY); }
+    if (!stack) { drawIdle(); return; }
+
+    for (var i = 0; i < stack.length; i++) {
+      var y = levelScreenY(i);
+      if (y > H || y + BOX_H < 0) continue;
+      drawBox(stack[i].x, y, stack[i].w, stack[i].color);
+    }
+    if (moving && state === 'play') drawBox(moving.x, levelScreenY(stack.length), moving.w, moving.color);
+    for (var j = 0; j < pieces.length; j++) { var p = pieces[j]; drawBox(p.x, p.y + cam, p.w, p.color); }
+
+    if (state === 'play' || state === 'dying') {
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.arc(W / 2, 52, 40, 0, 6.283); ctx.fill();
+      text(String(score), W / 2, 28, 44, '900', '#fff');
+      if (combo >= 1) text('Combo ' + combo, W / 2, 78, 15, '700', '#E8B10E');
+      if (mult > 1) text('×' + mult + ' POINTS', W / 2, 97, 13, '800', '#fff');
+      if (challenge) {
+        var beat = score > challenge.score;
+        text(beat ? 'Beaten ✓' : 'Beat ' + (challenge.name || 'mate') + ': ' + challenge.score, 12, 16, 13, '700', beat ? '#4cd07d' : '#E8B10E', 'left');
+      }
+      if (callout) {
+        var c = callout, k = c.t / c.dur;
+        var pop = c.t < 0.15 ? 0.6 + (c.t / 0.15) * 0.5 : 1.1 - Math.min(0.1, (c.t - 0.15));
+        ctx.save();
+        ctx.globalAlpha = k > 0.75 ? Math.max(0, (1 - k) / 0.25) : 1;
+        ctx.translate(W / 2, H * 0.22); ctx.scale(pop, pop);
+        ctx.font = '900 40px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.strokeText(c.text, 0, 0);
+        ctx.fillStyle = c.color; ctx.fillText(c.text, 0, 0);
+        if (c.sub) { ctx.font = '700 16px ' + FONT; ctx.fillStyle = '#fff'; ctx.fillText(c.sub, 0, 32); }
+        ctx.restore();
+      } else if (perfectFlash > 0) {
+        ctx.globalAlpha = Math.min(1, perfectFlash * 1.5);
+        text('PERFECT!', W / 2, H * 0.2 - (1 - perfectFlash) * 20, 34, '900', '#E8B10E');
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  function drawIdle() {                 // decorative stack behind the title
+    for (var i = 0; i < 4; i++) {
+      var w = START_W - i * 18;
+      drawBox((W - w) / 2 + (i % 2 ? 6 : -6), FLOOR - (i + 1) * BOX_H, w, i % 3);
+    }
+  }
+
+  function frame(t) {
+    var dt = (t - lastT) / 1000; lastT = t;
+    if (dt > 0.05) dt = 0.05;           // avoid jumps after stalls
+    if (dt < 0) dt = 0;
+    if (!paused) update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  // ---- Input --------------------------------------------------------------
+  function action() {
+    var now = performance.now();
+    if (now < inputLockUntil) return;
+    if (paused) {
+      paused = false; pauseScreen.classList.remove('show'); lastT = now;
+      inputLockUntil = now + 150;
+      return;
+    }
+    if (state === 'title' || state === 'over') startRun();
+    else if (state === 'play') drop();
+  }
+  function isField(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'); }
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button > 0) return;   // primary only
+    if (e.target && e.target.closest && e.target.closest('[data-noplay]')) return;
+    if (e.cancelable) e.preventDefault();               // no synthetic mouse/click double-fire, no focus
+    if (isField(document.activeElement)) document.activeElement.blur();
+    if (e.pointerType === 'mouse') ensureAudio();
+    action();
+  }, { passive: false });
+
+  // Stop iOS double-tap zoom / ghost clicks on the play area.
+  document.addEventListener('touchstart', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-noplay]')) return;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+
+  // Audio can only start inside a user-activation event (touchend / pointerup / click / keydown).
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, ensureAudio, true);
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (isField(e.target)) { if (e.key === 'Enter') e.target.blur(); return; }
+    if ($('radioPanel').classList.contains('show')) {
+      if (e.key === 'Escape' || e.code === 'Space' || e.key === ' ') { e.preventDefault(); closeRadio(); }
+      return;
+    }
+    if (e.code === 'Space' || e.key === ' ' || e.keyCode === 32) {
+      e.preventDefault();
+      if (!e.repeat) action();
+    }
+  });
+  window.addEventListener('keyup', function (e) {
+    if (isField(e.target)) return;
+    if (e.code === 'Space' || e.key === ' ' || e.keyCode === 32) e.preventDefault();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && state === 'play' && !paused) {
+      paused = true; pauseScreen.classList.add('show');
+    }
+    if (!document.hidden) { lastT = performance.now(); if (state === 'title') refreshTitle(); }
+  });
+
+  // ---- Mute ---------------------------------------------------------------
+  function refreshMute() {
+    $('muteWaves').style.display = muted ? 'none' : '';
+    $('muteCross').style.display = muted ? '' : 'none';
+    $('muteBtn').setAttribute('aria-label', muted ? 'Sound off' : 'Sound on');
+    if (master) master.gain.value = sfxLevel();
+    AUDIO.setMuted(muted);
+  }
+  $('muteBtn').addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    muted = !muted; storeSet(KEY_MUTED, muted ? '1' : '0');
+    ensureAudio(); refreshMute(); this.blur();
+  });
+
+  // ---- Name for challenge links -------------------------------------------
+  nameInput.addEventListener('input', function () {
+    var c = cleanName(nameInput.value);
+    if (c !== nameInput.value) nameInput.value = c;
+    storeSet(KEY_NAME, c);
+  });
+
+  // ---- Share --------------------------------------------------------------
+  var shareTimer = null;
+  function resetShareLabel() {
+    clearTimeout(shareTimer); shareBtn.textContent = 'Share my score';
+    $('shareText').classList.remove('show');
+  }
+  function showCopied() {
+    shareBtn.textContent = 'Copied!';
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(function () { shareBtn.textContent = 'Share my score'; }, 2000);
+  }
+  function legacyCopy(str) {
+    var ta = document.createElement('textarea');
+    ta.value = str; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, str.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyFailed(str) {            // last resort: show the text so it can be copied by hand
+    var box = $('shareText');
+    box.textContent = str; box.classList.add('show');
+    shareBtn.textContent = 'Copy the text below';
+  }
+  function copyText(str) {
+    var fallback = function () { if (legacyCopy(str)) showCopied(); else copyFailed(str); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      try { navigator.clipboard.writeText(str).then(showCopied, fallback); } catch (e) { fallback(); }
+    } else {
+      fallback();
+    }
+  }
+  function shareMessage() {
+    var sym = { P: '🟩', G: '🟨', X: '🟥' }, list = marks.map(function (k) { return sym[k]; });
+    var st = streakNow(), lines = [KIT.dayLine('DUB BLOCKS') + ' 🔊', score + ' points · ' + (stack.length - 1) + ' boxes stacked', KIT.emojiRows(list, 8, 40)];
+    if (st > 1) lines.push('🔥 ' + st + '-day streak');
+    if (challenge && score > challenge.score) lines.push('Beat ' + challengerLabel() + ' ' + challenge.score + ' 💪');
+    lines.push('Beat me: ' + shareLink(score));
+    return lines.join('\n');
+  }
+  function isMobile() {
+    try { if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true; } catch (e) {}
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  }
+  shareBtn.addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var msg = shareMessage();
+    KIT.track('share_tap', { score: score, kind: challenge ? 'reply' : 'daily' });
+    if (isMobile() && navigator.share) {
+      navigator.share({ text: msg }).catch(function (err) {
+        if (!err || err.name !== 'AbortError') copyText(msg);
+      });
+    } else {
+      copyText(msg);
+    }
+    shareBtn.blur();
+  });
+  ['poweredLink', 'signupBtn'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { e.stopPropagation(); if (id === 'signupBtn') KIT.track('signup_tap', { streak: streakNow() }); });
+  });
+
+  // ---- Music & radio (game tunes + WRL stations; logic lives in the WRL kit) --
+  var radioPausedGame = false;
+  function radioStatus(s) { $('radioStatus').textContent = s; }
+  function makeItem(name, info, on) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'station' + (on ? ' on' : ''); b.tabIndex = -1;
+    var dot = document.createElement('span'); dot.className = 'dot';
+    var txt = document.createElement('span');
+    var nm = document.createElement('b'); nm.textContent = name;
+    var inf = document.createElement('small'); inf.textContent = info || '';
+    txt.appendChild(nm); txt.appendChild(inf); b.appendChild(dot); b.appendChild(txt);
+    return b;
+  }
+  function makeHeader(text) { var h = document.createElement('div'); h.className = 'radio-group'; h.textContent = text; return h; }
+  function radioUI() {
+    var btn = $('radioBtn'), A = AUDIO;
+    btn.classList.toggle('on', A.mode !== 'off');
+    var lbl = A.mode === 'off' ? 'Music' : A.label();
+    $('radioLabel').textContent = lbl; btn.setAttribute('aria-label', lbl);
+    A.markList($('radioList'), 'on');
+    $('radioStop').style.display = A.mode !== 'off' ? '' : 'none';
+    var cr = $('radioCredit'), cs = A.mode === 'radio' ? STATIONS[A.st] : null;
+    if (cs) { cr.textContent = cs.name + ' on World Reggae Link'; cr.href = WRL_STATION_PAGE + encodeURIComponent(cs.id) + '?utm_source=wrl-game&utm_campaign=dub-blocks'; cr.classList.add('show'); }
+    else cr.classList.remove('show');
+    if (A.status) radioStatus(A.status);
+    radioOn = A.mode === 'radio';
+    applySfxLevel();
+    if (navigator.mediaSession) {
+      try { navigator.mediaSession.metadata = cs && window.MediaMetadata ? new MediaMetadata({ title: cs.name, artist: 'WRL Radio', album: 'Dub Blocks' }) : null; } catch (e) {}
+    }
+  }
+  function openRadio() {
+    if (state === 'play' && !paused) { paused = true; radioPausedGame = true; }
+    $('radioPanel').classList.add('show');
+  }
+  function closeRadio() {
+    $('radioPanel').classList.remove('show');
+    if (radioPausedGame) { radioPausedGame = false; pauseScreen.classList.add('show'); }
+  }
+  $('radioBtn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openRadio(); this.blur(); });
+  $('radioClose').addEventListener('click', function (e) { e.preventDefault(); closeRadio(); this.blur(); });
+  $('radioStop').addEventListener('click', function (e) { e.preventDefault(); AUDIO.stopAll(); this.blur(); });
+  AUDIO.renderList($('radioList'), makeItem, makeHeader);
+  $('radioNote').textContent = RADIO_NOTE;
+  AUDIO.onChange(radioUI);
+  AUDIO.setMuted(muted);
+  radioUI();
+  window.__DB = { kit: KIT, shareMessage: function () { return shareMessage(); }, state: function () { return { state: state, score: score, marks: marks.join('') }; } };   // test hook
+
+  // ---- Boot ---------------------------------------------------------------
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+  loadSkin();
+  refreshMute();
+  refreshTitle();
+  resize();
+  requestAnimationFrame(function (t) { lastT = t; requestAnimationFrame(frame); });
+})();
+</script>
+<script>/* offline kit: caches the whole game on this phone after the first visit */
+(function(){try{var l=location,ok=(l.protocol==='https:'||l.hostname==='localhost'||l.hostname==='127.0.0.1')&&!/(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(l.hostname);
+if(!ok||!('serviceWorker' in navigator))return;var first=!navigator.serviceWorker.controller;
+navigator.serviceWorker.register('sw.js').then(function(r){if(!first||1===0)return;var w=r.installing||r.waiting;if(!w){return}
+w.addEventListener('statechange',function(){if(w.state!=='activated')return;try{if(localStorage.getItem('offline-ready-dub-blocks'))return;localStorage.setItem('offline-ready-dub-blocks','1')}catch(e){}
+var d=document.createElement('div');d.textContent='✓ Saved on this phone: plays offline now';d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:rgba(10,14,20,.92);color:#fff;font:600 14px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .5s';
+document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},3600);setTimeout(function(){d.remove()},4300)})}).catch(function(){})}catch(e){}})();
+</script>
+</body>
+</html>

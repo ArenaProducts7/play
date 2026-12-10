@@ -1,0 +1,32 @@
+{
+ "name": "Daily Lab",
+ "short_name": "Daily Lab",
+ "description": "Daily Lab: one new reaction or memory challenge a day from Ironvale Athletic Club. Keep your streak and challenge your friends.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=daily-lab",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0A1113",
+ "theme_color": "#0A1113",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "orientation": "portrait"
+}

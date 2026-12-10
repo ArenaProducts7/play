@@ -1,0 +1,32 @@
+{
+ "name": "Glowline",
+ "short_name": "Glowline",
+ "description": "Glowline: top-view paddle tennis with glowing paddles. Angle it, curve it, smash it. Climb the CPU ladder, play a friend on one device, or play online.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=glowline",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#04060C",
+ "theme_color": "#04060C",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "orientation": "portrait"
+}

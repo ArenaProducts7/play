@@ -1,0 +1,31 @@
+{
+ "name": "Glimbs",
+ "short_name": "Glimbs",
+ "description": "Glimbs: light up every bone and muscle. A daily anatomy game with spaced repetition, a tappable glowing body, move-and-name challenges and a classroom mode.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=glimbs",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0B1020",
+ "theme_color": "#0B1020",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

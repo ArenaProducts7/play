@@ -1,0 +1,32 @@
+{
+ "name": "Riddim Rush",
+ "short_name": "Riddim Rush",
+ "description": "Riddim Rush: a one-thumb reggae runner from World Reggae Link. Swipe lanes, collect vinyl, steer through the right riddim gate.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=riddim-rush",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#111111",
+ "theme_color": "#111111",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "orientation": "portrait"
+}

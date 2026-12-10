@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sound Man: Pack the van. String up. Win the clash.">
+<meta property="og:description" content="Sound Man: String Up. Load the truck on the way in, let the crew string up, then win the clash on the way home. From World Reggae Link. Free to play. Works offline after one visit.">
+<meta property="og:url" content="https://arenaproducts7.github.io/play/sound-man/">
+<meta property="og:image" content="https://arenaproducts7.github.io/play/sound-man/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sound Man game artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sound Man: Pack the van. String up. Win the clash.">
+<meta name="twitter:description" content="Sound Man: String Up. Load the truck on the way in, let the crew string up, then win the clash on the way home. From World Reggae Link.">
+<meta name="twitter:image" content="https://arenaproducts7.github.io/play/sound-man/share.jpg">
+<link rel="canonical" href="https://arenaproducts7.github.io/play/sound-man/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Sound Man: String Up. Load the truck on the way in, let the crew string up, then win the clash on the way home. From World Reggae Link.">
+<title>Sound Man: String Up</title>
+<style>
+<style>
+  :root { --u: 1px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #050505; color: #fff; color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: none;
+  }
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: #111; overflow: hidden;
+  }
+  canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .overlay {
+    position: absolute; inset: 0; z-index: 2;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: calc(20 * var(--u));
+    background: rgba(12, 12, 16, 0.84);
+  }
+  .overlay.show { display: flex; }
+  h1 {
+    font-size: calc(46 * var(--u)); font-weight: 900; letter-spacing: calc(2 * var(--u));
+    line-height: 1.05;
+  }
+  h1 .g { color: #1B7A3D; } h1 .y { color: #E8B10E; } h1 .r { color: #C0392B; }
+  h2 { font-size: calc(26 * var(--u)); font-weight: 800; letter-spacing: calc(1 * var(--u)); }
+  .sub { font-size: calc(15 * var(--u)); opacity: 0.85; margin-top: calc(10 * var(--u)); line-height: 1.4; max-width: calc(280 * var(--u)); }
+  .mix {
+    margin-top: calc(14 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 700; color: #E8B10E;
+    border: calc(2 * var(--u)) solid #E8B10E; border-radius: calc(20 * var(--u));
+    padding: calc(5 * var(--u)) calc(14 * var(--u));
+  }
+  .challenge {
+    display: none; margin-top: calc(12 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 900;
+    color: #111; background: #E8B10E; border-radius: calc(8 * var(--u));
+    padding: calc(6 * var(--u)) calc(14 * var(--u)); transform: rotate(-2deg);
+  }
+  .challenge.show { display: block; }
+  .btn {
+    font: inherit; font-weight: 800; color: #fff; border: 0; cursor: pointer;
+    border-radius: calc(12 * var(--u));
+  }
+  .btn-main {
+    margin-top: calc(20 * var(--u)); background: #1B7A3D;
+    font-size: calc(22 * var(--u)); letter-spacing: calc(1 * var(--u));
+    padding: calc(13 * var(--u)) calc(46 * var(--u));
+    box-shadow: 0 calc(4 * var(--u)) 0 #0f4a24;
+  }
+  .btn-share {
+    background: transparent;
+    border: calc(2 * var(--u)) solid #E8B10E; color: #E8B10E;
+    font-size: calc(15 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u));
+    min-width: calc(150 * var(--u)); white-space: nowrap;
+  }
+  .share-row { display: flex; gap: calc(8 * var(--u)); margin-top: calc(12 * var(--u)); align-items: stretch; }
+  .name-input {
+    width: calc(112 * var(--u)); font: inherit; font-size: 16px; color: #fff;
+    background: #1d1d22; border: calc(1 * var(--u)) solid #444; border-radius: calc(10 * var(--u));
+    padding: 0 calc(10 * var(--u)); -webkit-user-select: text; user-select: text; touch-action: auto;
+  }
+  .name-input::placeholder { color: #888; }
+  .best { margin-top: calc(12 * var(--u)); font-size: calc(16 * var(--u)); opacity: 0.85; }
+  .streak { margin-top: calc(4 * var(--u)); font-size: calc(14 * var(--u)); color: #E8B10E; min-height: 1em; }
+  .skins { margin-top: calc(16 * var(--u)); display: flex; align-items: center; gap: calc(10 * var(--u)); }
+  .arrow {
+    background: #1d1d22; color: #fff; font-size: calc(18 * var(--u));
+    width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: 50%;
+  }
+  .skin-info { width: calc(170 * var(--u)); }
+  .skin-name { font-size: calc(15 * var(--u)); font-weight: 800; }
+  .skin-lock { font-size: calc(12 * var(--u)); opacity: 0.75; margin-top: calc(2 * var(--u)); min-height: 1.2em; }
+  .swatch { display: flex; justify-content: center; gap: calc(4 * var(--u)); margin-top: calc(5 * var(--u)); }
+  .swatch i { display: block; width: calc(22 * var(--u)); height: calc(12 * var(--u)); border-radius: calc(2 * var(--u)); }
+  .swatch.locked { opacity: 0.3; }
+  .skin-label { font-size: calc(11 * var(--u)); letter-spacing: calc(2 * var(--u)); opacity: 0.6; margin-top: calc(14 * var(--u)); }
+  .score-big { font-size: calc(64 * var(--u)); font-weight: 900; line-height: 1; margin-top: calc(4 * var(--u)); }
+  .score-label { font-size: calc(13 * var(--u)); opacity: 0.7; margin-top: calc(10 * var(--u)); text-transform: uppercase; letter-spacing: calc(2 * var(--u)); }
+  .bests { margin-top: calc(8 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.5; }
+  .newbest {
+    margin-top: calc(8 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 900; color: #E8B10E;
+    display: none; animation: pulse 0.8s ease-in-out infinite alternate;
+  }
+  .newbest.show { display: block; }
+  .note { font-size: calc(14 * var(--u)); margin-top: calc(6 * var(--u)); display: none; line-height: 1.35; max-width: calc(300 * var(--u)); }
+  .note.show { display: block; }
+  .note.gold { color: #E8B10E; font-weight: 700; }
+  .note.green { color: #4cd07d; font-weight: 700; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .newbest { animation: none; } }
+  .signup {
+    margin-top: calc(14 * var(--u)); width: calc(290 * var(--u));
+    background: #1a1a1f; border: calc(1 * var(--u)) solid #333; border-radius: calc(12 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u));
+  }
+  .signup-streak { font-size: calc(13 * var(--u)); color: #E8B10E; font-weight: 700; }
+  .signup-btn {
+    display: block; margin-top: calc(6 * var(--u)); background: #C0392B; color: #fff; text-decoration: none;
+    font-weight: 800; font-size: calc(15 * var(--u)); border-radius: calc(9 * var(--u));
+    padding: calc(9 * var(--u)) calc(10 * var(--u));
+  }
+  .signup-small { font-size: calc(11 * var(--u)); opacity: 0.7; margin-top: calc(5 * var(--u)); }
+  .powered {
+    margin-top: calc(10 * var(--u)); font-size: calc(12 * var(--u)); color: #bbb;
+    text-decoration: underline; padding: calc(6 * var(--u));
+  }
+  .share-text {
+    display: none; margin-top: calc(8 * var(--u)); max-width: calc(290 * var(--u));
+    font-size: calc(13 * var(--u)); background: #222; border-radius: calc(8 * var(--u));
+    padding: calc(8 * var(--u)) calc(10 * var(--u)); line-height: 1.4; word-break: break-all;
+    -webkit-user-select: text; user-select: text; touch-action: auto;
+  }
+  .share-text.show { display: block; }
+  .resume { font-size: calc(26 * var(--u)); font-weight: 800; }
+  #muteBtn {
+    position: absolute; z-index: 5; top: calc(10 * var(--u)); right: calc(10 * var(--u));
+    width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+  }
+  #muteBtn svg { width: 60%; height: 60%; }
+  #radioBtn {
+    position: absolute; z-index: 5; top: calc(10 * var(--u)); right: calc(58 * var(--u));
+    width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; justify-content: center;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: calc(6 * var(--u));
+    font-size: calc(13 * var(--u)); max-width: calc(200 * var(--u));
+  }
+  #radioBtn svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); flex: none; }
+  #radioBtn span { display: none; }
+  #radioBtn.on { background: #1B7A3D; }
+  #radioPanel {
+    position: absolute; z-index: 6; inset: 0; display: none; flex-direction: column;
+    background: rgba(10, 10, 14, 0.96); padding: calc(16 * var(--u));
+  }
+  #radioPanel.show { display: flex; }
+  .radio-head { display: flex; align-items: center; justify-content: space-between; }
+  .radio-head h3 { font-size: calc(22 * var(--u)); font-weight: 900; }
+  .radio-close { background: #1d1d22; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; font-size: calc(18 * var(--u)); }
+  .radio-status { font-size: calc(13 * var(--u)); color: #E8B10E; margin-top: calc(6 * var(--u)); min-height: 1.3em; }
+  .radio-list { flex: 1; overflow-y: auto; margin-top: calc(10 * var(--u)); display: flex; flex-direction: column; gap: calc(6 * var(--u)); touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+  .station {
+    display: flex; align-items: center; gap: calc(10 * var(--u)); text-align: left; width: 100%;
+    background: #1a1a1f; border: calc(1 * var(--u)) solid #2c2c33; border-radius: calc(10 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u)); color: #fff; font: inherit; cursor: pointer;
+  }
+  .station.on { border-color: #1B7A3D; background: #12301f; }
+  .station b { display: block; font-size: calc(15 * var(--u)); }
+  .station small { display: block; font-size: calc(12 * var(--u)); opacity: 0.7; margin-top: calc(2 * var(--u)); }
+  .station .dot { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #444; flex: none; }
+  .station.on .dot { background: #4cd07d; }
+  .radio-stop { margin-top: calc(10 * var(--u)); background: #C0392B; font-size: calc(15 * var(--u)); padding: calc(10 * var(--u)); }
+  .radio-credit { font-size: calc(12 * var(--u)); color: #bbb; margin-top: calc(4 * var(--u)); display: none; }
+  .radio-credit.show { display: block; }
+  .radio-note { font-size: calc(11 * var(--u)); opacity: 0.6; margin-top: calc(8 * var(--u)); line-height: 1.4; }
+  .radio-group { font-size: calc(11 * var(--u)); letter-spacing: 0.08em; text-transform: uppercase; color: #E8B10E; margin: calc(8 * var(--u)) 0 calc(2 * var(--u)); font-weight: 800; }
+  .radio-empty { font-size: calc(14 * var(--u)); opacity: 0.8; line-height: 1.5; padding: calc(10 * var(--u)) 0; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: calc(2 * var(--u)) solid #E8B10E; outline-offset: calc(2 * var(--u)); }
+
+  .overlay { overflow-y: auto; justify-content: flex-start; padding-top: calc(58 * var(--u)); touch-action: pan-y; }
+  .overlay.center { justify-content: center; padding-top: calc(20 * var(--u)); }
+  h1 { font-size: calc(40 * var(--u)); }
+  .tag { font-size: calc(12 * var(--u)); letter-spacing: 0.14em; opacity: 0.7; margin-top: calc(4 * var(--u)); font-weight: 700; }
+  .soundname { margin-top: calc(10 * var(--u)); display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(13 * var(--u)); }
+  .soundname input { width: calc(190 * var(--u)); height: calc(34 * var(--u)); }
+  .steps { margin-top: calc(12 * var(--u)); width: calc(320 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); text-align: left; }
+  .step { background: #1a1a1f; border: calc(1 * var(--u)) solid #2c2c33; border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); }
+  .step.done { border-color: #1B7A3D; }
+  .step-head { display: flex; justify-content: space-between; align-items: center; gap: calc(8 * var(--u)); }
+  .step-title { font-size: calc(15 * var(--u)); font-weight: 900; }
+  .step-sub { font-size: calc(12 * var(--u)); opacity: 0.8; margin-top: calc(3 * var(--u)); line-height: 1.35; }
+  .step-btn { background: #1B7A3D; font-size: calc(14 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); white-space: nowrap; box-shadow: 0 calc(3 * var(--u)) 0 #0f4a24; }
+  .step-btn.gold { background: #E8B10E; color: #111; box-shadow: 0 calc(3 * var(--u)) 0 #8a6806; }
+  .step-btn.red { background: #C0392B; box-shadow: 0 calc(3 * var(--u)) 0 #6e1f17; }
+  .step-btn:disabled { background: #333; color: #888; box-shadow: none; cursor: default; }
+  .bar { margin-top: calc(7 * var(--u)); height: calc(8 * var(--u)); background: #2a2a31; border-radius: calc(4 * var(--u)); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1B7A3D, #E8B10E); }
+  .pips { margin-top: calc(6 * var(--u)); font-size: calc(16 * var(--u)); letter-spacing: calc(2 * var(--u)); }
+  .rush-row { display: flex; gap: calc(6 * var(--u)); margin-top: calc(7 * var(--u)); align-items: center; flex-wrap: wrap; }
+  .mini { font-size: calc(11 * var(--u)); opacity: 0.75; }
+  .ups { margin-top: calc(10 * var(--u)); width: calc(320 * var(--u)); text-align: left; }
+  .ups h4, .school h4 { font-size: calc(11 * var(--u)); letter-spacing: 0.08em; text-transform: uppercase; color: #E8B10E; margin-bottom: calc(5 * var(--u)); }
+  .up { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); background: #15151a; border-radius: calc(10 * var(--u)); padding: calc(7 * var(--u)) calc(10 * var(--u)); margin-bottom: calc(5 * var(--u)); }
+  .up b { font-size: calc(13 * var(--u)); } .up small { display: block; font-size: calc(11 * var(--u)); opacity: 0.75; margin-top: calc(1 * var(--u)); }
+  .up button { background: #E8B10E; color: #111; font-size: calc(12 * var(--u)); padding: calc(6 * var(--u)) calc(10 * var(--u)); white-space: nowrap; }
+  .up button:disabled { background: #333; color: #888; }
+  .wallet { margin-top: calc(8 * var(--u)); font-size: calc(14 * var(--u)); color: #E8B10E; font-weight: 700; }
+  .badge { display: none; margin-top: calc(8 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 800; letter-spacing: 0.06em; color: #111; background: linear-gradient(90deg, #1B7A3D, #E8B10E, #C0392B); border-radius: calc(20 * var(--u)); padding: calc(4 * var(--u)) calc(12 * var(--u)); }
+  .badge.show { display: inline-block; }
+  .school { margin-top: calc(10 * var(--u)); width: calc(320 * var(--u)); text-align: left; background: #15151a; border-left: calc(3 * var(--u)) solid #E8B10E; border-radius: calc(8 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)); }
+  .school p { font-size: calc(13 * var(--u)); line-height: 1.4; }
+  .daycard { margin-top: calc(10 * var(--u)); width: calc(320 * var(--u)); background: #12301f; border: calc(1 * var(--u)) solid #1B7A3D; border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)); display: none; }
+  .daycard.show { display: block; }
+  .daycard .score-big { font-size: calc(40 * var(--u)); }
+  .register { display: block; margin-top: calc(8 * var(--u)); font-size: calc(13 * var(--u)); color: #E8B10E; text-decoration: underline; }
+  .offline-note { font-size: calc(11 * var(--u)); color: #4cd07d; margin-top: calc(6 * var(--u)); min-height: 1em; }
+  #pauseBtn, #homeBtn {
+    position: absolute; z-index: 5; top: calc(10 * var(--u)); left: calc(10 * var(--u));
+    width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; display: none;
+    background: rgba(255,255,255,0.08); color: #fff; font-size: calc(16 * var(--u)); font-weight: 900; align-items: center; justify-content: center;
+  }
+  #pauseBtn.show { display: flex; }
+  .intro h2 { font-size: calc(30 * var(--u)); }
+  .intro .sub { max-width: calc(300 * var(--u)); }
+  .rule { margin-top: calc(10 * var(--u)); font-size: calc(12 * var(--u)); color: #E8B10E; max-width: calc(300 * var(--u)); line-height: 1.4; }
+  .result-list { margin-top: calc(10 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <button class="btn" id="pauseBtn" type="button" tabindex="-1" data-noplay="1" aria-label="Pause">II</button>
+
+  <button class="btn" id="muteBtn" type="button" tabindex="-1" data-noplay="1" aria-label="Sound on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>
+      <path id="muteWaves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>
+      <path id="muteCross" d="M16 9l5 6M21 9l-5 6" style="display:none"/>
+    </svg>
+  </button>
+
+  <button class="btn" id="radioBtn" type="button" tabindex="-1" data-noplay="1" aria-label="Radio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6 12h4M6 16h4"/>
+    </svg><span id="radioLabel">Music</span>
+  </button>
+
+  <div id="radioPanel" data-noplay="1">
+    <div class="radio-head"><h3>Music &amp; Radio</h3>
+      <button class="btn radio-close" id="radioClose" type="button" tabindex="-1" aria-label="Close radio">&#10005;</button></div>
+    <div class="radio-status" id="radioStatus">Tap anywhere to start the music. Pick a game tune or a live station.</div>
+    <a class="radio-credit" id="radioCredit" target="_blank" rel="noopener" href="#"></a>
+    <div class="radio-list" id="radioList"></div>
+    <button class="btn radio-stop" id="radioStop" type="button" tabindex="-1">Music off</button>
+    <div class="radio-note" id="radioNote"></div>
+  </div>
+
+  <!-- The yard: today's three steps -->
+  <div class="overlay show" id="hubScreen" data-noplay="1">
+    <h1><span class="g">SOUND</span> <span class="y">MAN</span></h1>
+    <div class="tag">STRING UP · COMMUTER MODE</div>
+    <div class="mix" id="dayLabel">Today's Dance</div>
+    <div class="challenge" id="challengeBanner"></div>
+    <div class="soundname"><span>Your sound:</span><input class="name-input" id="soundInput" type="text" maxlength="22" spellcheck="false" autocomplete="off" aria-label="Your sound system's name"></div>
+    <div class="steps">
+      <div class="step" id="stepLoad">
+        <div class="step-head"><div><div class="step-title">🌅 Morning: load the truck</div><div class="step-sub" id="loadSub">Pack 3 vans, one per stop. Fill every space.</div></div>
+          <button class="btn step-btn" id="loadBtn" type="button" tabindex="-1">LOAD UP</button></div>
+        <div class="pips" id="loadPips"></div>
+      </div>
+      <div class="step" id="stepString">
+        <div class="step-head"><div><div class="step-title">☀️ Day: the crew strings up</div><div class="step-sub" id="stringSub">Load the truck first.</div></div></div>
+        <div class="bar"><i id="stringBar"></i></div>
+        <div class="rush-row" id="rushRow"><button class="btn step-btn gold" id="rushBtn" type="button" tabindex="-1">Rush it · 30 💿</button><span class="mini" id="rushNote">Earn Riddim Coins in Riddim Rush</span></div>
+      </div>
+      <div class="step" id="stepClash">
+        <div class="step-head"><div><div class="step-title">🌙 Evening: the clash</div><div class="step-sub" id="clashSub">3 rounds of 90 seconds. Saved after each round.</div></div>
+          <button class="btn step-btn red" id="clashBtn" type="button" tabindex="-1">CLASH</button></div>
+        <div class="pips" id="clashPips"></div>
+      </div>
+    </div>
+    <div class="daycard" id="dayCard">
+      <div class="score-label">Today's dance</div>
+      <div class="score-big" id="dayScore">0</div>
+      <div class="note show" id="dayLine"></div>
+      <div class="note green" id="dayChallenge"></div>
+      <div class="share-row">
+        <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="Your name" autocomplete="nickname" autocapitalize="words" spellcheck="false" aria-label="Your name for the challenge link">
+        <button class="btn btn-share" id="shareBtn" type="button" tabindex="-1">Share my dance</button>
+      </div>
+      <div class="share-text" id="shareText"></div>
+      <div class="mini" style="margin-top:6px">Come back tomorrow for a new truck, a new rival and a new crowd.</div>
+    </div>
+    <div class="wallet" id="hubCoins"></div>
+    <div class="streak" id="hubStreak"></div>
+    <div class="badge" id="foundBadge" title="You played before World Reggae Link opens on 1 Dec 2026">FOUNDING SELECTOR · played before launch</div>
+    <div class="ups"><h4>Build your sound (spend Riddim Coins)</h4><div id="upList"></div></div>
+    <div class="school"><h4>Sound school</h4><p id="schoolFact"></p></div>
+    <div class="signup">
+      <div class="signup-streak" id="signupStreak">Keep your sound safe</div>
+      <a class="signup-btn" id="signupBtn" target="_blank" rel="noopener" href="#">Save your sound &amp; get early access</a>
+      <div class="signup-small" id="signupSmall">World Reggae Link opens 1 Dec. Free to join.</div>
+      <a class="register" id="registerBtn" target="_blank" rel="noopener" href="#">Run a real sound system? Put it on World Reggae Link</a>
+    </div>
+    <div class="offline-note" id="offlineNote"></div>
+    <a class="powered" id="poweredLink" target="_blank" rel="noopener" href="https://worldreggaelink.com/?utm_source=wrl-game&amp;utm_campaign=sound-man">Powered by World Reggae Link</a>
+  </div>
+
+  <!-- Intro card before a van or a clash round -->
+  <div class="overlay center intro" id="introScreen">
+    <div class="tag" id="introTag">STOP 1 OF 3</div>
+    <h2 id="introTitle">Van 1</h2>
+    <p class="sub" id="introSub"></p>
+    <div class="rule" id="introRule"></div>
+    <button class="btn btn-main" id="introGo" type="button" tabindex="-1">GO</button>
+    <button class="btn powered" id="introBack" type="button" tabindex="-1" style="background:none">Back to the yard</button>
+  </div>
+
+  <!-- Result after a van or a round -->
+  <div class="overlay center" id="resultScreen">
+    <h2 id="resTitle">Loaded!</h2>
+    <div class="score-big" id="resScore">0</div>
+    <div class="result-list" id="resList"></div>
+    <div class="note gold" id="resNote"></div>
+    <button class="btn btn-main" id="resNext" type="button" tabindex="-1">NEXT STOP</button>
+    <button class="btn powered" id="resHome" type="button" tabindex="-1" style="background:none">Save &amp; back to the yard</button>
+  </div>
+
+  <div class="overlay center" id="pauseScreen">
+    <div class="resume">Paused</div>
+    <p class="sub">Tap to carry on. Your day is saved.</p>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   WRL games kit v1 (shared by Dub Blocks and Sound Yard)
+   - share links that open the game, with UTM tags
+   - numbered daily (#1 = 1 Dec 2026, the WRL launch day)
+   - a small, anonymous event log (no cookies, nothing personal)
+   - 9 original reggae game tunes, generated live in WebAudio (no samples,
+     no copyrighted music)
+   - WRL radio with automatic retry, failover to the next station, and
+     fallback to the game tunes when there is no signal
+   ========================================================================== */
+var WRLKit = (function () {
+  'use strict';
+  var LAUNCH_UTC = Date.UTC(2026, 10, 30);   // day #1 = 1 Dec 2026
+  function sget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  // ---- Stations: World Reggae Link directory, all 17 tested live 17 Nov 2026 --
+  // RIGHTS: third-party streams. WRL must confirm each station's OK before launch.
+  var STATIONS = [
+    { id: 'intl-exclusive-bob-marley', name: 'Exclusively Bob Marley', info: 'International · Roots · ad-free', url: 'https://streaming.exclusive.radio/er/bobmarley/icecast.audio' },
+    { id: 'jm-irie-fm', name: 'Irie FM', info: 'Jamaica · Roots', url: 'https://stream.iriefm.net:8008/stream' },
+    { id: 'gb-roots-fm-uk', name: 'Roots FM UK', info: 'United Kingdom · Roots', url: 'https://s2.radio.co/s2b2b68744/listen' },
+    { id: 'uk-dub-london', name: 'Dub London', info: 'United Kingdom · Dub', url: 'https://puma.streemlion.com:5515/stream' },
+    { id: 'gb-vibes-fm', name: 'Vibes FM', info: 'United Kingdom · Reggae', url: 'https://a10.asurahosting.com:9040/radio.mp3' },
+    { id: 'uk-nts-island', name: 'Island Time (NTS)', info: 'United Kingdom · Reggae · ad-free', url: 'https://stream-mixtape-geo.ntslive.net/mixtape21' },
+    { id: 'gb-imperial-voice-radio', name: 'Imperial Voice Radio', info: 'United Kingdom · Roots', url: 'https://radio.imperialvoice.com/stream' },
+    { id: 'intl-exclusive-marley-hits', name: 'Exclusively Bob Marley Hits', info: 'International · Roots · ad-free', url: 'https://streaming.exclusive.radio/er/bobmarleyhits/icecast.audio' },
+    { id: 'jm-irie-storm', name: 'IRIE Storm Radio', info: 'Jamaica · Roots', url: 'https://auds1.intacs.com/iriestormradio' },
+    { id: 'us-181-reggae-roots', name: '181.FM Reggae Roots', info: 'United States · Roots', url: 'https://listen.181fm.com/181-reggae_128k.mp3' },
+    { id: 'intl-sensimedia-roots', name: 'Sensimedia Roots Reggae', info: 'United States · Roots', url: 'https://sensiroots.radioca.st/;' },
+    { id: 'us-sensimedia-dancehall', name: 'Sensimedia Dancehall Radio', info: 'United States · Dancehall', url: 'https://sensidancehall.radioca.st/;' },
+    { id: 'fr-nova-reggae', name: 'Nova Reggae', info: 'France · Roots', url: 'https://nova-reggae.ice.infomaniak.ch/nova-reggae-128.mp3' },
+    { id: 'fr-roots-legacy-dub', name: 'Roots Legacy Dub Night', info: 'France · Dub · ad-free', url: 'https://n.rootslegacy.fr/stream/1/' },
+    { id: 'de-reggae-classics', name: 'Reggae Classics (laut.fm)', info: 'Germany · Roots', url: 'https://stream.laut.fm/reggae-classics' },
+    { id: 'be-classic21-reggae', name: 'Classic 21 Reggae', info: 'Belgium · Roots', url: 'https://radios.rtbf.be/wr-eventradio-128.mp3' },
+    { id: 'intl-kingdub', name: 'King Dub Radio', info: 'International · Dub · ad-free', url: 'https://kingdub.tv:8443/kingdub.mp3' }
+  ];
+  var WRL_STATION_PAGE = 'https://worldreggaelink.com/radio/';
+
+  // ---- The 9 game tunes (original compositions, generated from these numbers) --
+  // chords: [semitones above the key root, quality] one per bar.
+  // bass: [step 0-15, semitones above the chord root, length in steps].
+  var TUNES = [
+    { name: 'Yard Bubble', style: 'One drop', riddim: 'onedrop', bpm: 76, key: 45, minor: true, swing: 0.14,
+      chords: [[0, 'm'], [0, 'm'], [5, 'm'], [7, 'm']],
+      bass: [[0, 0, 3], [3, 0, 1], [6, 7, 2], [8, 10, 3], [12, 7, 2], [14, 5, 2]], seed: 11 },
+    { name: 'Steppers Run', style: 'Steppers', riddim: 'steppers', bpm: 80, key: 43, minor: true, swing: 0.08,
+      chords: [[0, 'm'], [10, 'M'], [8, 'M'], [10, 'M']],
+      bass: [[0, 0, 2], [2, 0, 1], [4, 12, 2], [6, 7, 2], [8, 0, 2], [10, 3, 2], [12, 5, 2], [14, 7, 2]], seed: 23 },
+    { name: 'Rockers Ride', style: 'Rockers', riddim: 'rockers', bpm: 78, key: 47, minor: true, swing: 0.12,
+      chords: [[0, 'm'], [3, 'M'], [5, 'm'], [3, 'M']],
+      bass: [[0, 0, 2], [3, 0, 1], [4, 7, 2], [7, 10, 1], [8, 12, 2], [11, 10, 1], [12, 7, 3]], seed: 37 },
+    { name: 'Ladbroke Lovers', style: 'Lovers rock', riddim: 'lovers', bpm: 74, key: 41, minor: false, swing: 0.16,
+      chords: [[0, 'M7'], [9, 'm7'], [2, 'm7'], [7, '7']],
+      bass: [[0, 0, 4], [6, 7, 2], [8, 4, 3], [12, 7, 2], [14, 9, 2]], seed: 41 },
+    { name: 'Tube Dub', style: 'Dub', riddim: 'dub', bpm: 70, key: 40, minor: true, swing: 0.15,
+      chords: [[0, 'm'], [0, 'm'], [0, 'm'], [5, 'm']],
+      bass: [[0, 0, 4], [6, 0, 1], [7, 3, 1], [8, 5, 4], [14, 3, 2]], seed: 53 },
+    { name: 'Skanking Feet', style: 'Ska', riddim: 'ska', bpm: 118, key: 43, minor: false, swing: 0.05,
+      chords: [[0, 'M'], [5, 'M'], [7, '7'], [0, 'M']],
+      bass: [[0, 0, 2], [4, 4, 2], [8, 7, 2], [12, 9, 2]], seed: 67 },
+    { name: 'Rocksteady Sunday', style: 'Rocksteady', riddim: 'rocksteady', bpm: 72, key: 46, minor: false, swing: 0.12,
+      chords: [[0, 'M'], [0, 'M'], [5, 'M'], [7, 'M']],
+      bass: [[0, 0, 3], [4, 4, 2], [6, 7, 2], [8, 9, 2], [10, 7, 2], [12, 4, 2], [14, 2, 2]], seed: 71 },
+    { name: 'Dancehall Session', style: 'Dancehall', riddim: 'dancehall', bpm: 96, key: 42, minor: true, swing: 0.04,
+      chords: [[0, 'm'], [0, 'm'], [8, 'M'], [10, 'M']],
+      bass: [[0, 0, 3], [3, 0, 2], [6, 0, 1], [8, 12, 2], [11, 10, 2], [14, 7, 2]], seed: 83 },
+    { name: 'Binghi Heartbeat', style: 'Nyabinghi', riddim: 'binghi', bpm: 72, key: 38, minor: true, swing: 0.0,
+      chords: [[0, 'm'], [0, 'm'], [10, 'M'], [0, 'm']],
+      bass: [[0, 0, 6], [8, 7, 4], [12, 10, 4]], seed: 97 }
+  ];
+  var QUAL = { m: [0, 3, 7], M: [0, 4, 7], '7': [0, 4, 7, 10], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10] };
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  // Seeded melody: an 8-bar hook built from a 2-bar motif (A A' B A).
+  function makeMelody(T) {
+    var s = T.seed * 9301 + 49297, r = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    var scale = T.minor ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9];
+    var rhythms = [[0, 3, 6, 8, 10, 14], [0, 2, 6, 8, 12], [2, 4, 6, 10, 12, 14], [0, 4, 6, 7, 10], [0, 3, 6, 10, 12]];
+    function motif() {
+      var bars = [], deg = 2 + Math.floor(r() * 3);
+      for (var b = 0; b < 2; b++) {
+        var rh = rhythms[Math.floor(r() * rhythms.length)], notes = [];
+        for (var i = 0; i < rh.length; i++) {
+          deg += [-2, -1, -1, 1, 1, 2, 0][Math.floor(r() * 7)];
+          if (deg < 0) deg = 1; if (deg > 9) deg = 8;
+          var len = (i + 1 < rh.length ? rh[i + 1] : 16) - rh[i];
+          notes.push([rh[i], deg, Math.max(1, len - (r() < 0.3 ? 1 : 0))]);
+        }
+        bars.push(notes);
+      }
+      return bars;
+    }
+    var A = motif(), B = motif();
+    var A2 = [A[0], A[1].map(function (n, i, a) { return i === a.length - 1 ? [n[0], 0, n[2]] : n; })];
+    var all = A.concat(A2, B, A2);
+    return { bars: all, toMidi: function (deg) { var o = Math.floor(deg / 5); return T.key + 24 + 12 * o + scale[((deg % 5) + 5) % 5]; } };
+  }
+
+  // ---- Synth --------------------------------------------------------------
+  var M = { ctx: null, out: null, bus: null, echo: null, noise: null, timer: null, tune: -1, step: 0, nextT: 0, playing: false, vol: 0.42, muted: false, mel: null };
+  function getCtx() {
+    if (!M.ctx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { M.ctx = new C(); } catch (e) { return null; }
+      buildGraph(M.ctx);
+    }
+    if (M.ctx.state === 'suspended') { try { M.ctx.resume(); } catch (e) {} }
+    return M.ctx;
+  }
+  function buildGraph(c) {
+    {
+      M.out = c.createGain(); M.out.gain.value = M.muted ? 0 : M.vol;
+      var comp = c.createDynamicsCompressor();
+      try { comp.threshold.value = -16; comp.ratio.value = 3; } catch (e) {}
+      M.out.connect(comp); comp.connect(c.destination);
+      M.bus = c.createGain(); M.bus.gain.value = 0.9; M.bus.connect(M.out);
+      var d = c.createDelay(2); d.delayTime.value = 0.4;
+      var fb = c.createGain(); fb.gain.value = 0.4;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300;
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 280;
+      M.echo = c.createGain(); M.echo.gain.value = 1;
+      M.echo.connect(d); d.connect(lp); lp.connect(hp); hp.connect(fb); fb.connect(d); hp.connect(M.bus);
+      M.delay = d; M.fb = fb;
+      var nb = c.createBuffer(1, Math.floor(c.sampleRate * 0.6), c.sampleRate), da = nb.getChannelData(0), sd = 12345;
+      for (var i = 0; i < da.length; i++) { sd = (sd * 16807) % 2147483647; da[i] = sd / 1073741823.5 - 1; }
+      M.noise = nb;
+    }
+  }
+  // Offline render of a tune (used by tests to check levels; not used in play).
+  function renderTune(i, seconds, fromBar) {
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100;
+    var keep = { ctx: M.ctx, out: M.out, bus: M.bus, echo: M.echo, noise: M.noise, delay: M.delay, fb: M.fb, mel: M.mel };
+    var c = new OC(2, Math.floor(sr * seconds), sr);
+    M.ctx = c; buildGraph(c); M.out.gain.value = M.vol;
+    var T = TUNES[i], sd = stepDur(T), t = 0.05, st = (fromBar || 0) * 16; M.mel = makeMelody(T);
+    while (t < seconds - 0.5) { playStep(T, st, t + ((st % 2) ? T.swing * sd : 0)); st++; t += sd; }
+    var p = c.startRendering();
+    for (var k in keep) M[k] = keep[k];
+    return p;
+  }
+  function env(g, t, peak, a, hold, rel) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a);
+    if (hold) g.gain.setValueAtTime(Math.max(0.0002, peak), t + a + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + (hold || 0) + rel);
+  }
+  function send(node, amt) { if (amt > 0) { var g = M.ctx.createGain(); g.gain.value = amt; node.connect(g); g.connect(M.echo); } }
+  function noise(t, dur, type, freq, q, v, echoAmt) {
+    var c = M.ctx, n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    n.buffer = M.noise; f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+    env(g, t, v, 0.002, 0, dur);
+    n.connect(f); f.connect(g); g.connect(M.bus); send(g, echoAmt || 0);
+    n.start(t, Math.random() * 0.3); n.stop(t + dur + 0.05);
+  }
+  function osc(t, type, f0, f1, slide, dur, v, filt, echoAmt, a) {
+    var c = M.ctx, o = c.createOscillator(), g = c.createGain(), last = o;
+    o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + slide);
+    if (filt) { var fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = filt; o.connect(fl); last = fl; }
+    env(g, t, v, a || 0.004, dur * 0.6, dur * 0.4 + 0.04);
+    last.connect(g); g.connect(M.bus); send(g, echoAmt || 0);
+    o.start(t); o.stop(t + dur + 0.12);
+  }
+  var I = {
+    kick: function (t, v) { osc(t, 'sine', 120, 42, 0.16, 0.32, 0.9 * v); noise(t, 0.012, 'highpass', 3000, 0, 0.12 * v); },
+    rim: function (t, v, e) { noise(t, 0.05, 'bandpass', 1900, 3, 0.55 * v, e); osc(t, 'triangle', 830, 0, 0, 0.03, 0.18 * v, 0, e); },
+    snare: function (t, v, e) { noise(t, 0.16, 'bandpass', 1500, 0.8, 0.5 * v, e); osc(t, 'triangle', 190, 160, 0.08, 0.08, 0.2 * v); },
+    hat: function (t, v, open) { noise(t, open ? 0.14 : 0.03, 'highpass', 7500, 0, 0.16 * v); },
+    shaker: function (t, v) { noise(t, 0.05, 'bandpass', 6000, 1, 0.08 * v); },
+    tom: function (t, v, hi) { osc(t, 'sine', hi ? 210 : 105, hi ? 170 : 75, 0.25, 0.35, 0.6 * v); },
+    bass: function (t, m, dur, v) {
+      var f = mtof(m);
+      osc(t, 'sine', f, 0, 0, dur, 0.55 * v, 0, 0, 0.012);
+      osc(t, 'triangle', f, 0, 0, dur, 0.22 * v, 420, 0, 0.012);
+    },
+    skank: function (t, notes, v, e, bright) {
+      for (var i = 0; i < notes.length; i++) osc(t, 'square', mtof(notes[i]), 0, 0, 0.09, 0.05 * v, bright || 1800, e);
+    },
+    bubble: function (t, notes, v) {
+      for (var i = 0; i < notes.length; i++) { osc(t, 'sine', mtof(notes[i]), 0, 0, 0.08, 0.05 * v); osc(t, 'sine', mtof(notes[i] + 12), 0, 0, 0.06, 0.02 * v); }
+    },
+    keys: function (t, notes, dur, v) {
+      for (var i = 0; i < notes.length; i++) osc(t, 'triangle', mtof(notes[i]), 0, 0, dur, 0.035 * v, 1600, 0.15, 0.03);
+    },
+    lead: function (t, m, dur, v, e, type) { osc(t, type || 'triangle', mtof(m), 0, 0, dur, 0.13 * v, 2600, e, 0.01); },
+    horn: function (t, m, dur, v) { osc(t, 'sawtooth', mtof(m), 0, 0, dur, 0.06 * v, 1500, 0.1, 0.02); osc(t, 'square', mtof(m - 12), 0, 0, dur, 0.03 * v, 900, 0, 0.02); },
+    siren: function (t) {
+      var c = M.ctx, o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(900, t + 1.2);
+      l.frequency.value = 6; lg.gain.value = 160; l.connect(lg); lg.connect(o.frequency);
+      env(g, t, 0.05, 0.05, 0.8, 0.5); o.connect(g); g.connect(M.bus); send(g, 0.6);
+      o.start(t); l.start(t); o.stop(t + 1.5); l.stop(t + 1.5);
+    }
+  };
+  function voicing(root, q, lo) {   // chord notes folded into [lo, lo+12)
+    var iv = QUAL[q] || QUAL.M, out = [];
+    for (var i = 0; i < iv.length; i++) { var n = root + iv[i]; while (n < lo) n += 12; while (n >= lo + 12) n -= 12; out.push(n); }
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  // Song form over 32 bars: intro (drums+bass), A (full), B (full + hook), dub break, B again.
+  function section(bar) { var b = bar % 32; return b < 4 ? 'intro' : b < 12 ? 'A' : b < 20 ? 'B' : b < 24 ? 'dub' : 'B'; }
+  function playStep(T, gstep, t) {
+    var step = gstep % 16, bar = Math.floor(gstep / 16), sec = section(bar);
+    var ch = T.chords[bar % T.chords.length], root = T.key + ch[0];
+    var full = sec !== 'intro', dub = sec === 'dub', hook = sec === 'B';
+    var sk = voicing(root, ch[1], 60), lowv = voicing(root, ch[1], 52);
+    var R = T.riddim;
+    // drums
+    if (R === 'onedrop' || R === 'lovers' || R === 'dub' || R === 'rocksteady') {
+      if (step === 8) { I.kick(t, 1); I.rim(t, R === 'lovers' ? 0.6 : 0.9, dub ? 0.5 : 0.12); }
+      if (step % 2 === 0 && !(dub && step % 4)) I.hat(t, step % 4 ? 0.6 : 0.9, step === 14 && bar % 2);
+      if (R === 'dub' && step === 15 && bar % 4 === 3) I.rim(t, 0.7, 0.7);
+    } else if (R === 'steppers') {
+      if (step % 4 === 0) I.kick(t, 1);
+      if (step === 8) I.rim(t, 0.9, 0.15);
+      I.hat(t, step % 2 ? 0.45 : 0.75, step % 4 === 2);
+    } else if (R === 'rockers') {
+      if (step === 0 || step === 8 || step === 10) I.kick(t, step === 10 ? 0.7 : 1);
+      if (step === 4 || step === 12) I.rim(t, 0.8, 0.12);
+      if (step % 2 === 0) I.hat(t, 0.7, step === 6);
+    } else if (R === 'ska') {
+      if (step === 0 || step === 8) I.kick(t, 0.9);
+      if (step === 4 || step === 12) I.snare(t, 0.8, 0.05);
+      if (step % 2 === 0) I.hat(t, 0.6);
+    } else if (R === 'dancehall') {
+      if (step === 0 || step === 8) I.kick(t, 1);
+      if (step === 3 || step === 6 || step === 11 || step === 14) I.snare(t, 0.75, 0.04);
+      if (step % 2 === 0) I.hat(t, 0.55);
+    } else if (R === 'binghi') {
+      if (step === 0) I.tom(t, 1, false);
+      if (step === 8) I.tom(t, 0.8, false);
+      if (step === 4 || step === 12) I.tom(t, 0.5, true);
+      if (full && (step === 6 || step === 14 || (bar % 2 && step === 10))) I.tom(t, 0.45, true);
+      I.shaker(t, step % 4 === 0 ? 1 : 0.5);
+    }
+    // bass
+    if (!(dub && bar % 4 === 1 && step >= 8)) {
+      for (var i = 0; i < T.bass.length; i++) {
+        var bn = T.bass[i];
+        if (bn[0] === step) I.bass(t, root - 12 + bn[1], bn[2] * stepDur(T) * 0.92, 1);
+      }
+    }
+    if (!full && R !== 'binghi') return;
+    // chords
+    if (R === 'ska') { if (step % 4 === 2) I.skank(t, sk, 1, 0.05, 2200); if (hook && step % 8 === 0) I.keys(t, lowv, stepDur(T) * 3, 1); }
+    else if (R === 'dancehall') { if (step === 3 || step === 11) I.skank(t, sk, 0.9, 0.1, 2000); }
+    else if (R === 'binghi') { if (full && step === 0) I.keys(t, lowv, stepDur(T) * 14, 0.9); }
+    else {
+      var skankOn = (step === 4 || step === 12) || (R === 'steppers' && (step === 6 || step === 14));
+      if (dub) { if (step === 4 && bar % 2 === 0) I.skank(t, sk, 1.1, 0.75); }
+      else if (skankOn) I.skank(t, sk, 1, R === 'dub' ? 0.45 : 0.12, R === 'lovers' ? 1400 : 1900);
+      if (!dub && (R === 'onedrop' || R === 'rockers' || R === 'steppers') && (step === 2 || step === 6 || step === 10 || step === 14)) I.bubble(t, lowv, 0.9);
+      if (R === 'lovers' && step === 0) I.keys(t, lowv, stepDur(T) * 15, 1);
+      if (R === 'rocksteady' && (step === 6 || step === 14)) I.bubble(t, lowv, 0.8);
+    }
+    if (dub && step === 0 && bar % 4 === 2) I.siren(t);
+    // hook
+    if (hook) {
+      var mb = M.mel.bars[bar % 8];
+      for (var j = 0; j < mb.length; j++) {
+        if (mb[j][0] === step) {
+          var m = M.mel.toMidi(mb[j][1]), d = mb[j][2] * stepDur(T);
+          if (R === 'ska') I.horn(t, m, d, 1); else I.lead(t, m, d, 1, R === 'dub' || R === 'binghi' ? 0.5 : 0.25, R === 'dancehall' ? 'square' : 'triangle');
+        }
+      }
+    }
+  }
+  function stepDur(T) { return 60 / T.bpm / 4; }
+  function tick() {
+    var c = M.ctx; if (!c || !M.playing || M.tune < 0) return;
+    var T = TUNES[M.tune], sd = stepDur(T);
+    if (M.nextT < c.currentTime - 0.25) M.nextT = c.currentTime + 0.05;
+    while (M.nextT < c.currentTime + 0.18) {
+      var swing = (M.step % 2) ? T.swing * sd : 0;
+      try { playStep(T, M.step, M.nextT + swing); } catch (e) {}
+      M.step++; M.nextT += sd;
+    }
+  }
+  function musicPlay(i) {
+    if (!getCtx()) return false;
+    M.tune = ((i % TUNES.length) + TUNES.length) % TUNES.length;
+    M.mel = makeMelody(TUNES[M.tune]);
+    M.step = 0; M.nextT = M.ctx.currentTime + 0.08; M.playing = true;
+    try { M.out.gain.cancelScheduledValues(M.ctx.currentTime); M.out.gain.setValueAtTime(M.muted ? 0 : M.vol, M.ctx.currentTime); } catch (e) {}
+    if (!M.timer) M.timer = setInterval(tick, 30);
+    tick();
+    return true;
+  }
+  function musicStop() {
+    M.playing = false;
+    if (M.ctx && M.out) { try { var t = M.ctx.currentTime; M.out.gain.cancelScheduledValues(t); M.out.gain.setValueAtTime(M.out.gain.value, t); M.out.gain.linearRampToValueAtTime(0, t + 0.25); } catch (e) {} }
+  }
+  function musicLevel() {
+    if (!M.ctx || !M.out) return;
+    try { M.out.gain.setTargetAtTime(M.muted || !M.playing ? 0 : M.vol, M.ctx.currentTime, 0.05); } catch (e) {}
+  }
+
+  // ---- Kit factory -------------------------------------------------------
+  function create(cfg) {
+    var game = cfg.game, kit = { STATIONS: STATIONS, TUNES: TUNES, WRL_STATION_PAGE: WRL_STATION_PAGE };
+
+    // Links: wherever the game is hosted, shares point back to that page.
+    kit.gameLink = function () {
+      try {
+        var l = window.location;
+        if ((l.protocol === 'https:' || l.protocol === 'http:') && !/(^|\.)(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$|^localhost$|^127\.0\.0\.1$/.test(l.hostname)) return l.origin + l.pathname;
+      } catch (e) {}
+      return cfg.fallbackLink;
+    };
+    kit.shareUrl = function (content, hash) {
+      return kit.gameLink() + '?utm_source=share&utm_medium=social&utm_campaign=' + game + '&utm_content=' + encodeURIComponent(content) + (hash || '');
+    };
+
+    // Numbered daily: #1 is 1 Dec 2026. Before then it is a countdown preview.
+    kit.dayNo = function (d) { d = d || new Date(); return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - LAUNCH_UTC) / 864e5); };
+    kit.dayTag = function (d) { var n = kit.dayNo(d); return n >= 1 ? '#' + n : 'Preview'; };
+    kit.daysToLaunch = function (d) { var n = kit.dayNo(d); return n >= 1 ? 0 : 1 - n; };
+    kit.dayLine = function (title, d) {
+      var n = kit.dayNo(d);
+      return n >= 1 ? title + ' #' + n : title + ' Preview · ' + (1 - n) + (1 - n === 1 ? ' day' : ' days') + ' to WRL launch';
+    };
+    kit.emojiRows = function (list, perRow, max) {
+      var out = [], shown = list.slice(0, max);
+      for (var i = 0; i < shown.length; i += perRow) out.push(shown.slice(i, i + perRow).join(''));
+      if (list.length > max) out.push('+' + (list.length - max) + ' more');
+      return out.join('\n');
+    };
+
+    // Event log: anonymous, local first. Set cfg.endpoint to send batches (POST JSON).
+    var QK = 'wrl_events', uid = sget('wrl_uid');
+    if (!uid) { uid = 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sset('wrl_uid', uid); }
+    var firstKey = 'wrl_first_' + game, first = sget(firstKey), today = dayKey(new Date());
+    if (!first) { first = today; sset(firstKey, first); }
+    var memQ = [];
+    function readQ() { try { var q = JSON.parse(sget(QK) || '[]'); return Array.isArray(q) ? q : memQ; } catch (e) { return memQ; } }
+    function writeQ(q) { memQ = q; sset(QK, JSON.stringify(q)); }
+    kit.track = function (name, props) {
+      try {
+        var d = new Date(), ev = { e: name, g: game, t: d.getTime(), day: dayKey(d), n: kit.dayNo(d), u: uid,
+          dsf: Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.parse(first + 'T00:00:00Z')) / 864e5), p: props || {} };
+        var q = readQ(); q.push(ev); if (q.length > 400) q = q.slice(q.length - 400); writeQ(q);
+        if (cfg.endpoint && q.length >= 20) kit.flush();
+      } catch (e) {}
+    };
+    kit.flush = function () {
+      if (!cfg.endpoint || !navigator.sendBeacon || navigator.onLine === false) return;
+      var q = readQ(); if (!q.length) return;
+      try { if (navigator.sendBeacon(cfg.endpoint, JSON.stringify(q))) writeQ([]); } catch (e) {}
+    };
+    kit.events = function () { return readQ(); };
+    document.addEventListener('visibilitychange', function () { if (document.hidden) kit.flush(); });
+    window.addEventListener('online', function () { kit.flush(); });
+    (function () {
+      var src = 'direct', qs = window.location.search || '', h = window.location.hash || '';
+      var m = /utm_source=([^&]+)/.exec(qs); if (m) src = decodeURIComponent(m[1]);
+      if (/^#(beat|riddim)-/.test(h)) src = 'challenge';
+      var cm = /utm_content=([^&]+)/.exec(qs);
+      kit.track('session_start', { src: src, content: cm ? decodeURIComponent(cm[1]) : '', ref: document.referrer ? 'yes' : 'no' });
+    })();
+
+    // ---- Music + radio controller ----------------------------------------
+    // pref: 'tune:N' | 'radio:<id>' | 'off'.  Default: this game's own tune.
+    var PK = 'wrl_audio_' + game, pref = sget(PK) || ('tune:' + (cfg.defaultTune || 0));
+    var A = { mode: 'off', tune: -1, st: -1, status: '', audio: null, tries: 0, hops: 0, timer: null, retry: null, started: false, listeners: [] };
+    kit.audio = A;
+    function emit() { for (var i = 0; i < A.listeners.length; i++) { try { A.listeners[i](A); } catch (e) {} } }
+    function setStatus(s) { A.status = s; emit(); }
+    A.onChange = function (cb) { A.listeners.push(cb); };
+    A.stationIndex = function (id) { for (var i = 0; i < STATIONS.length; i++) if (STATIONS[i].id === id) return i; return -1; };
+    A.radioPlaying = function () { return A.mode === 'radio' && A.audio && !A.audio.paused && A.audio.readyState >= 3; };
+    A.label = function () {
+      if (A.mode === 'tune') return 'Tune: ' + TUNES[A.tune].name;
+      if (A.mode === 'radio') return 'Radio: ' + STATIONS[A.st].name;
+      return 'Music off';
+    };
+    A.setVolume = function (v) { M.vol = Math.max(0, Math.min(1, v)) * 0.75; musicLevel(); if (A.audio) A.audio.volume = Math.max(0, Math.min(1, v)); };
+    A.setMuted = function (m) { M.muted = !!m; musicLevel(); };
+    function killRadio() {
+      clearTimeout(A.timer); clearTimeout(A.retry); A.timer = A.retry = null;
+      if (A.audio) { try { A.audio.pause(); A.audio.removeAttribute('src'); A.audio.load(); } catch (e) {} }
+    }
+    A.playTune = function (i, why) {
+      killRadio();
+      if (!musicPlay(i)) { setStatus('Music is not supported on this browser.'); return; }
+      A.mode = 'tune'; A.tune = M.tune; A.st = -1;
+      pref = 'tune:' + A.tune; sset(PK, pref);
+      setStatus(why || ('Playing "' + TUNES[A.tune].name + '" (' + TUNES[A.tune].style + '), an original WRL game tune.'));
+      kit.track('tune_play', { tune: TUNES[A.tune].name });
+    };
+    A.nextTune = function () { A.playTune((A.mode === 'tune' ? A.tune : (cfg.defaultTune || 0)) + 1); };
+    function ensureAudioEl() {
+      if (A.audio) return A.audio;
+      var a = new Audio(); a.preload = 'none'; a.setAttribute('playsinline', ''); A.audio = a;
+      a.addEventListener('playing', function () {
+        if (A.mode !== 'radio') return;
+        clearTimeout(A.timer); A.tries = 0; A.hops = 0;
+        setStatus('Live: ' + STATIONS[A.st].name + '. Keeps playing while you play.');
+        kit.track('radio_live', { station: STATIONS[A.st].id });
+      });
+      a.addEventListener('waiting', function () { if (A.mode === 'radio') setStatus('Buffering ' + STATIONS[A.st].name + '...'); });
+      var lost = function () { if (A.mode === 'radio') reconnect(); };
+      a.addEventListener('error', function () {
+        if (A.mode !== 'radio') return;
+        // An instant "not supported" error on every station means the page itself blocks outside audio (e.g. a preview window).
+        if (a.error && a.error.code === 4 && Date.now() - A.t0 < 1500) {
+          A.blocked = (A.blocked || 0) + 1;
+          if (A.blocked >= 2) {
+            killRadio(); A.blocked = 0; var keep = pref;
+            A.playTune(A.tune >= 0 ? A.tune : (cfg.defaultTune || 0), 'Live radio can’t reach the stations from here (this preview window or network is blocking outside audio), so here is a WRL game tune. The radio plays in the hosted game or the downloaded file.');
+            pref = keep; sset(PK, pref); kit.track('radio_blocked', {}); return;
+          }
+          clearTimeout(A.retry); A.retry = null; failover(STATIONS[A.st].name + " isn't answering."); return;
+        }
+        lost();
+      });
+      a.addEventListener('ended', lost);
+      a.addEventListener('stalled', function () { if (A.mode === 'radio' && a.readyState < 3) reconnect(); });
+      a.addEventListener('pause', function () { emit(); });
+      return a;
+    }
+    function startStream() {
+      var a = ensureAudioEl(), s = STATIONS[A.st];
+      a.volume = cfg.radioVolume == null ? 0.8 : cfg.radioVolume;
+      A.t0 = Date.now();
+      a.src = s.url;                    // live stream: reloading the URL rejoins the live edge
+      clearTimeout(A.timer);
+      A.timer = setTimeout(function () { if (A.mode === 'radio' && (a.paused || a.readyState < 3)) failover(STATIONS[A.st].name + ' is slow to answer.'); }, 9000);
+      var p; try { p = a.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { A.mode = 'off'; setStatus('Tap a station to start the radio.'); return; }
+        if (A.mode === 'radio') failover(STATIONS[A.st].name + " isn't answering.");
+      });
+    }
+    function reconnect() {
+      if (A.retry) return;
+      A.tries++;
+      if (navigator.onLine === false) { offlineFallback(); return; }
+      if (A.tries > 3) { A.tries = 0; failover('Lost ' + STATIONS[A.st].name + '.'); return; }
+      setStatus('Signal dropped. Reconnecting to ' + STATIONS[A.st].name + '...');
+      A.retry = setTimeout(function () { A.retry = null; if (A.mode === 'radio') startStream(); }, 1000 * Math.pow(2, A.tries));
+    }
+    function failover(why) {
+      clearTimeout(A.retry); A.retry = null;
+      kit.track('radio_fail', { station: STATIONS[A.st].id, why: why });
+      if (navigator.onLine === false) { offlineFallback(); return; }
+      A.hops++;
+      if (A.hops > 3) { A.hops = 0; A.playTune(A.tune >= 0 ? A.tune : (cfg.defaultTune || 0), "Radio can't connect right now, so here is a WRL game tune. Pick a station to try again."); return; }
+      var next = (A.st + 1) % STATIONS.length;
+      A.st = next; A.tries = 0;
+      setStatus(why + ' Switching to ' + STATIONS[next].name + '...');
+      startStream(); emit();
+    }
+    function offlineFallback() {
+      var keep = pref;
+      A.playTune(A.tune >= 0 ? A.tune : (cfg.defaultTune || 0), 'No signal, so here is a WRL game tune. The radio comes back when you are online.');
+      pref = keep; sset(PK, pref);           // remember the station for when signal returns
+    }
+    A.playStation = function (i) {
+      if (!STATIONS[i]) return;
+      musicStop(); killRadio();
+      A.mode = 'radio'; A.st = i; A.tries = 0; A.hops = 0;
+      pref = 'radio:' + STATIONS[i].id; sset(PK, pref);
+      kit.track('radio_play', { station: STATIONS[i].id });
+      if (navigator.onLine === false) { offlineFallback(); return; }
+      setStatus('Connecting to ' + STATIONS[i].name + '...');
+      startStream(); emit();
+    };
+    A.stopAll = function () {
+      musicStop(); killRadio(); A.mode = 'off'; pref = 'off'; sset(PK, pref);
+      setStatus('Music off. Pick a game tune or a station.'); kit.track('music_off', {});
+    };
+    A.pref = function () { return pref; };
+    // Start the saved choice on the first tap (browsers only allow sound after a tap).
+    A.start = function () {
+      if (A.started) { if (M.ctx && M.ctx.state === 'suspended' && M.playing) { try { M.ctx.resume(); } catch (e) {} } return; }
+      A.started = true;
+      try { if (navigator.audioSession && pref !== 'off') navigator.audioSession.type = 'playback'; } catch (e) {}
+      if (pref === 'off') { getCtx(); emit(); return; }
+      var m = /^radio:(.+)$/.exec(pref);
+      if (m && A.stationIndex(m[1]) >= 0) { A.playStation(A.stationIndex(m[1])); return; }
+      var t = /^tune:(\d+)$/.exec(pref);
+      A.playTune(t ? +t[1] : (cfg.defaultTune || 0));
+    };
+    window.addEventListener('online', function () {
+      var m = /^radio:(.+)$/.exec(pref);
+      if (m && A.mode === 'tune' && A.stationIndex(m[1]) >= 0) A.playStation(A.stationIndex(m[1]));
+      else if (A.mode === 'radio' && A.audio && A.audio.paused) { A.tries = 0; startStream(); }
+    });
+    // Game tunes pause with the page (radio keeps going, like a radio app).
+    document.addEventListener('visibilitychange', function () {
+      if (!M.ctx) return;
+      try { if (document.hidden) { if (M.playing) M.ctx.suspend(); } else if (M.playing) M.ctx.resume(); } catch (e) {}
+    });
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) {
+      document.addEventListener(ev, function () { A.start(); }, true);
+    });
+
+    // Renders "Game tunes" + "Live radio" into a list element using the game's own item maker.
+    A.renderList = function (list, makeItem, makeHeader) {
+      list.innerHTML = '';
+      list.appendChild(makeHeader('Game tunes · original, play offline'));
+      TUNES.forEach(function (tn, i) {
+        var el = makeItem(tn.name, tn.style + ' · ' + tn.bpm + ' bpm', A.mode === 'tune' && A.tune === i);
+        el.setAttribute('data-kind', 'tune'); el.setAttribute('data-i', i);
+        el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); A.playTune(i); });
+        list.appendChild(el);
+      });
+      list.appendChild(makeHeader('Live radio · from World Reggae Link'));
+      STATIONS.forEach(function (st, i) {
+        var el = makeItem(st.name, st.info, A.mode === 'radio' && A.st === i);
+        el.setAttribute('data-kind', 'radio'); el.setAttribute('data-i', i);
+        el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (A.mode === 'radio' && A.st === i) A.stopAll(); else A.playStation(i); });
+        list.appendChild(el);
+      });
+    };
+    A.markList = function (list, onClass) {
+      var items = list.querySelectorAll('[data-kind]');
+      for (var i = 0; i < items.length; i++) {
+        var k = items[i].getAttribute('data-kind'), n = +items[i].getAttribute('data-i');
+        items[i].classList.toggle(onClass, (k === 'tune' && A.mode === 'tune' && A.tune === n) || (k === 'radio' && A.mode === 'radio' && A.st === n));
+      }
+    };
+    A._music = M;   // for tests
+    return kit;
+  }
+  return { create: create, TUNES: TUNES, STATIONS: STATIONS, renderTune: renderTune };
+})();
+
+</script>
+
+<script>
+/* ==========================================================================
+   WRL shared save v1 (Riddim Rush and Sound Man; same copy in both files)
+   - ONE daily streak across every WRL game on the same site, with a free
+     "Dub Plate Save" each week that covers one missed day
+   - Riddim Coins: earned in the quick games, spent in Sound Man
+   - offline: registers sw.js + the web-app manifest when the game is hosted
+     next to them, so it installs from a link and plays with no signal
+   Everything stays on the device (localStorage). Nothing personal is kept.
+   ========================================================================== */
+var WRLSave = (function () {
+  'use strict';
+  var mem = {};
+  function get(k) { try { var v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }
+  function set(k, v) { mem[k] = String(v); try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+  function int(k) { var n = parseInt(get(k), 10); return isFinite(n) && n > 0 ? n : 0; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dayNum(k) { var p = String(k || '').split('-'); return p.length === 3 ? Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5) : NaN; }
+  function today() { return key(new Date()); }
+
+  // Bring over an older single-game streak (Dub Blocks) the first time.
+  (function migrate() {
+    if (get('wrl_streak_last')) return;
+    var last = get('dubblocks_lastday'), n = int('dubblocks_streak');
+    if (last && n) { set('wrl_streak_last', last); set('wrl_streak_n', n); }
+  })();
+
+  var S = {};
+  // A save is earned every 7 days (max 1 held). Day of the last top-up is kept.
+  function topUpSaves() {
+    var t = dayNum(today()), last = dayNum(get('wrl_save_topup'));
+    if (!isFinite(last)) { set('wrl_save_topup', today()); set('wrl_saves', 1); return; }
+    if (t - last >= 7) { set('wrl_save_topup', today()); set('wrl_saves', 1); }
+  }
+  S.saves = function () { topUpSaves(); return Math.min(1, int('wrl_saves')); };
+  // Streak as it stands today (0 if it has lapsed beyond what a save can cover).
+  S.streak = function () {
+    var last = get('wrl_streak_last'), n = int('wrl_streak_n'); if (!last) return 0;
+    var gap = dayNum(today()) - dayNum(last);
+    if (gap <= 1) return n;
+    if (gap === 2 && S.saves() > 0) return n;   // a save will cover the missed day
+    return 0;
+  };
+  S.playedToday = function () { return get('wrl_streak_last') === today(); };
+  // Call once a run/round is finished. Returns { n, usedSave, isNew }.
+  S.markPlayed = function (game) {
+    var t = today(), last = get('wrl_streak_last'), n = int('wrl_streak_n'), used = false;
+    if (last === t) return { n: n, usedSave: false, isNew: false };
+    var gap = last ? dayNum(t) - dayNum(last) : 99;
+    if (gap === 1) n = n + 1;
+    else if (gap === 2 && S.saves() > 0) { n = n + 1; used = true; set('wrl_saves', 0); }
+    else n = 1;
+    set('wrl_streak_n', n); set('wrl_streak_last', t); set('wrl_streak_game', game || '');
+    var best = int('wrl_streak_best'); if (n > best) set('wrl_streak_best', n);
+    return { n: n, usedSave: used, isNew: true };
+  };
+  S.bestStreak = function () { return Math.max(int('wrl_streak_best'), S.streak()); };
+
+  // Riddim Coins (shared wallet).
+  S.coins = function () { return int('wrl_coins'); };
+  S.addCoins = function (n) { n = Math.max(0, Math.round(n || 0)); set('wrl_coins', S.coins() + n); return S.coins(); };
+  S.spendCoins = function (n) { if (S.coins() < n) return false; set('wrl_coins', S.coins() - n); return true; };
+
+  // "Founding Selector": anyone who plays before WRL opens on 1 Dec 2026.
+  S.founding = function () {
+    if (get('wrl_founding') === '1') return true;
+    if (Date.now() < Date.UTC(2026, 11, 1)) { set('wrl_founding', '1'); return true; }
+    return false;
+  };
+
+  // Offline web app: only when hosted for real (not in a preview or a local file).
+  S.hosted = function () {
+    try { var l = window.location; return (l.protocol === 'https:' || l.protocol === 'http:') && !/(^|\.)(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(l.hostname); } catch (e) { return false; }
+  };
+  S.offlineReady = false;
+  S.installOffline = function (name, color) {
+    if (!S.hosted() || !('serviceWorker' in navigator)) return;
+    try {
+      navigator.serviceWorker.register('sw.js').then(function () {
+        S.offlineReady = true;
+        if (!document.querySelector('link[rel="manifest"]')) {
+          var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
+        }
+      }).catch(function () {});
+    } catch (e) {}
+  };
+  S.get = get; S.set = set; S.int = int; S.dayKey = key;
+  return S;
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Config -------------------------------------------------------------
+  // Share links point at wherever this page is hosted. GAME_LINK is only the fallback for
+  // previews and local copies. PLACEHOLDER: set it to the real hosted page once WRL confirms it.
+  var GAME_LINK = 'https://worldreggaelink.com/games/sound-man/';
+  var ANALYTICS_URL = '';   // optional HTTPS endpoint for POSTed JSON event batches. Empty = on the device only.
+  // PLACEHOLDERS: swap for WRL's real forms once they confirm they keep UTM tags.
+  var SIGNUP_URL = 'https://worldreggaelink.com/?utm_source=wrl-game&utm_medium=game&utm_campaign=sound-man&utm_content=early-access';
+  var REGISTER_URL = 'https://worldreggaelink.com/?utm_source=wrl-game&utm_medium=game&utm_campaign=sound-man&utm_content=register-sound';
+  var RADIO_NOTE = 'Game tunes are original and play offline. In the clash each tune you drop plays its own riddim. Live stations are run by each station and listed on World Reggae Link; radio needs a signal and falls back to a game tune when there is none.';
+
+  var W = 360, H = 640;
+  var STRING_MIN = 20;                  // real minutes for the crew to string up
+  var RUSH_COST = 30, STARTER_COINS = 30;
+  var ROUND_SECS = 90;
+  var VANS = [{ cols: 4, rows: 4, secs: 40 }, { cols: 4, rows: 5, secs: 50 }, { cols: 5, rows: 6, secs: 65 }];
+  var ROUNDS = [
+    { name: 'Juggling', sub: 'Your set. Read the crowd and keep the tunes coming.', rule: 'In a clash, the first round is often a juggling set: each sound plays for a set time.', rival: false, dub: false, mult: 1 },
+    { name: 'Tune fi tune', sub: 'You and the rival take turns, one tune each.', rule: 'Tune fi tune: the sounds swap, tune for tune. Drop on the beat and give the crowd what it calls for.', rival: true, dub: false, mult: 1.1, rivalMult: 1 },
+    { name: 'Dub fi dub', sub: 'Specials only. Every dubplate carries your sound’s name.', rule: 'Real clash rule: play a dubplate on a riddim already used and you risk disqualification. Here it costs you big. Remember your riddims.', rival: true, dub: true, mult: 1.2, rivalMult: 1.05 }
+  ];
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var KEY_SAVE = 'soundman_save', KEY_NAME = 'soundman_name', KEY_MUTED = 'soundman_muted', KEY_BEST = 'soundman_best_all', KEY_FACT = 'soundman_fact';
+  var KIT = WRLKit.create({ game: 'sound-man', fallbackLink: GAME_LINK, endpoint: ANALYTICS_URL, defaultTune: 2 });
+  var SAVE = WRLSave, TUNES = KIT.TUNES;
+  var STATIONS = KIT.STATIONS, WRL_STATION_PAGE = KIT.WRL_STATION_PAGE, AUDIO = KIT.audio;
+  var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+  // Sound school: each fact checked on two independent sources (see sound-man-sources.md).
+  var FACTS = [
+    'Early sound systems loaded a truck with turntables, a generator and huge speakers to play street parties in Kingston.',
+    'The selector picks the records. The deejay talks, or "toasts", over the riddim.',
+    'In the 1950s Coxsone Dodd’s Downbeat could run five sound systems in Kingston on the same night.',
+    'Duke Reid, "The Trojan", was Coxsone Dodd’s great sound system rival.',
+    'King Tubby started out repairing radios and sound systems, then built his own sound, Home Town Hi-Fi, in 1968.',
+    'A dubplate is an acetate disc. Specials are often cut with vocals that namecheck the sound playing them.',
+    'In a clash, playing a dubplate on a riddim that has already been played can get a sound disqualified.',
+    'A clash can move from a juggling round to tune fi tune, then dub fi dub.'
+  ];
+
+  // Gear for the truck (shapes as [row, col] cells). All names and art are our own.
+  var GEAR = [
+    { name: 'Scoop bin', cells: [[0,0],[0,1],[1,0],[1,1]], col: '#1B7A3D', w: 3 },
+    { name: 'Amp rack', cells: [[0,0],[0,1],[0,2]], col: '#3F6FD8', w: 3 },
+    { name: 'Mid-top', cells: [[0,0],[0,1]], col: '#E8B10E', w: 2 },
+    { name: 'Tweeter', cells: [[0,0]], col: '#C9CED4', w: 1 },
+    { name: 'Deck case', cells: [[0,0],[1,0],[1,1]], col: '#E8632B', w: 2 },
+    { name: 'Generator', cells: [[0,0],[1,0],[2,0],[2,1]], col: '#C0392B', w: 2 },
+    { name: 'Mixer', cells: [[0,0],[0,1],[0,2],[1,1]], col: '#6B3FA0', w: 2 }
+  ];
+  // Invented rival sounds and tune titles (no real sound systems or songs).
+  var RIVALS = ['Bad Weather Hi-Fi', 'Cold Pepper Sound', 'Kettle Drum Disco', 'Midnight Mango Sound', 'Rusty Gate Hi-Fi', 'Zinc Fence International', 'Breadfruit Rockers', 'Night Bus Hi-Fi'];
+  var TITLES = ['Sunrise Skank', 'Heavy Hand', 'Bassline Prayer', 'Kettle Boil', 'Night Bus Home', 'Zinc Fence', 'Moonlight Lawn', 'Rain Come Down', 'Yard Gate', 'Steam Train', 'Red Earth', 'Big Ship Sail', 'Cool Breeze', 'Street Lamp', 'Hill Top', 'Corner Shop', 'Paper Plane', 'Warm Ground', 'Long Road', 'Golden Hour'];
+  // Style families for partial credit when the crowd's call is not in your hand.
+  var FAMILY = { 'One drop': 'roots', 'Steppers': 'roots', 'Rockers': 'roots', 'Nyabinghi': 'roots', 'Dub': 'roots', 'Ska': 'vintage', 'Rocksteady': 'vintage', 'Lovers rock': 'lovers', 'Dancehall': 'dance' };
+  var STYLE_COL = { 'One drop': '#1B7A3D', 'Steppers': '#3F6FD8', 'Rockers': '#E8632B', 'Lovers rock': '#E83A8C', 'Dub': '#4A515C', 'Ska': '#E8B10E', 'Rocksteady': '#1FB5A8', 'Dancehall': '#C0392B', 'Nyabinghi': '#8a5a2b' };
+  var UPGRADES = [
+    { id: 'bass', name: 'Bass bins', what: ['+10% points on every drop', '+20% points', '+30% points'] },
+    { id: 'amp', name: 'Amp', what: ['Wider beat window', 'Wider still', 'Widest beat window'] },
+    { id: 'crate', name: 'Record crate', what: ['4 tunes in your hand', 'Pull-ups pay 25% more', 'Pull-ups pay 50% more'] }
+  ];
+  var UP_COST = [40, 90, 160];
+
+  // ---- Storage + helpers ---------------------------------------------------------------
+  var memStore = {};
+  function storeGet(k) { try { var v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+  function storeSet(k, v) { memStore[k] = String(v); try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+  function getInt(k) { var n = parseInt(storeGet(k), 10); return isFinite(n) && n > 0 ? n : 0; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function localDateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function hashString(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-GB'); }
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function cleanName(s) { return String(s || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12); }
+  function cleanSound(s) { return String(s || '').replace(/[^A-Za-z0-9 '&\-]/g, '').replace(/\s+/g, ' ').slice(0, 22); }
+
+  // ---- Save (one record; daily parts reset each local day) ------------------------------------
+  function freshDay(k) { return { day: k, vans: [], loadPts: 0, stringStart: 0, rushed: false, rounds: [], clashPts: 0 }; }
+  var S = null;
+  function loadSave() {
+    var raw = null; try { raw = JSON.parse(storeGet(KEY_SAVE) || 'null'); } catch (e) { raw = null; }
+    if (!raw || typeof raw !== 'object') raw = {};
+    S = {
+      sound: cleanSound(raw.sound) || 'Mighty Riddim Hi-Fi',
+      up: { bass: clamp((raw.up && raw.up.bass) | 0, 0, 3), amp: clamp((raw.up && raw.up.amp) | 0, 0, 3), crate: clamp((raw.up && raw.up.crate) | 0, 0, 3) },
+      wins: raw.wins | 0, clashes: raw.clashes | 0, starter: !!raw.starter,
+      d: raw.d && raw.d.day ? raw.d : freshDay(localDateKey(new Date()))
+    };
+    rollDay();
+    if (!S.starter) { S.starter = true; SAVE.addCoins(STARTER_COINS); persist(); }
+  }
+  function rollDay() { var k = localDateKey(new Date()); if (S.d.day !== k) { S.d = freshDay(k); persist(); } }
+  function persist() { storeSet(KEY_SAVE, JSON.stringify(S)); }
+
+  // ---- Daily seed: today's vans, rival, crowd calls and crate are the same for everyone -----
+  var DAY = null;
+  function buildDay() {
+    var k = S.d.day, rng = mulberry32(hashString('sound-man:' + k));
+    var vans = VANS.map(function (v, i) { return makeVan(v, mulberry32(hashString('sound-man:' + k + ':van' + i))); });
+    var rival = RIVALS[Math.floor(rng() * RIVALS.length)];
+    var calls = [], rivalPts = [], deck = [], luck = [];
+    for (var i = 0; i < 400; i++) { calls.push(Math.floor(rng() * TUNES.length)); rivalPts.push(rng()); deck.push({ s: Math.floor(rng() * TUNES.length), t: Math.floor(rng() * TITLES.length) }); luck.push(rng()); }
+    DAY = { key: k, vans: vans, rival: rival, calls: calls, rivalPts: rivalPts, deck: deck, luck: luck };
+  }
+
+  // Random tiling of the van floor, so every van can be filled exactly.
+  function rotations(cells) {
+    var out = [], cur = cells.map(function (c) { return [c[0], c[1]]; });
+    for (var r = 0; r < 4; r++) {
+      var mr = Math.min.apply(null, cur.map(function (c) { return c[0]; })), mc = Math.min.apply(null, cur.map(function (c) { return c[1]; }));
+      var n = cur.map(function (c) { return [c[0] - mr, c[1] - mc]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      var key = JSON.stringify(n); if (out.every(function (o) { return o.key !== key; })) out.push({ key: key, cells: n });
+      cur = cur.map(function (c) { return [c[1], -c[0]]; });
+    }
+    return out.map(function (o) { return o.cells; });
+  }
+  function makeVan(v, rng) {
+    for (var attempt = 0; attempt < 60; attempt++) {
+      var grid = [], pieces = [], ones = 0;
+      for (var r = 0; r < v.rows; r++) { grid.push([]); for (var c = 0; c < v.cols; c++) grid[r].push(-1); }
+      var ok = fill(grid, v, pieces, rng, 0);
+      if (ok) {
+        ones = pieces.filter(function (p) { return p.g === 3; }).length;
+        if (ones <= 2) {
+          // hand pieces over turned at random, so the player has to turn some
+          pieces.forEach(function (p) { var rs = rotations(GEAR[p.g].cells); p.cells = rs[Math.floor(rng() * rs.length)]; p.placed = null; });
+          for (var i = pieces.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = pieces[i]; pieces[i] = pieces[j]; pieces[j] = t; }
+          return { cols: v.cols, rows: v.rows, secs: v.secs, pieces: pieces };
+        }
+      }
+    }
+    return null;
+  }
+  function fill(grid, v, pieces, rng, depth) {
+    if (depth > 400) return false;
+    var r0 = -1, c0 = -1;
+    outer: for (var r = 0; r < v.rows; r++) for (var c = 0; c < v.cols; c++) if (grid[r][c] < 0) { r0 = r; c0 = c; break outer; }
+    if (r0 < 0) return true;
+    var order = [];
+    GEAR.forEach(function (g, gi) { for (var k = 0; k < g.w; k++) order.push(gi); });
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    var tried = {};
+    for (var oi = 0; oi < order.length; oi++) {
+      var gi = order[oi]; if (tried[gi]) continue; tried[gi] = 1;
+      var rots = rotations(GEAR[gi].cells);
+      for (var ri = 0; ri < rots.length; ri++) {
+        var cells = rots[ri], a = cells[0], dr = r0 - a[0], dc = c0 - a[1], fits = true;
+        for (var k2 = 0; k2 < cells.length; k2++) { var rr2 = cells[k2][0] + dr, cc2 = cells[k2][1] + dc; if (rr2 < 0 || cc2 < 0 || rr2 >= v.rows || cc2 >= v.cols || grid[rr2][cc2] >= 0) { fits = false; break; } }
+        if (!fits) continue;
+        var id = pieces.length;
+        cells.forEach(function (cc) { grid[cc[0] + dr][cc[1] + dc] = id; });
+        pieces.push({ g: gi });
+        if (fill(grid, v, pieces, rng, depth + 1)) return true;
+        pieces.pop(); cells.forEach(function (cc) { grid[cc[0] + dr][cc[1] + dc] = -1; });
+      }
+    }
+    return false;
+  }
+
+  // ---- Friend challenge (#beat-1840-Zion) -------------------------------------------------------------
+  var challenge = null;
+  (function () {
+    var m = /^#beat-(\d{1,6})(?:-([A-Za-z0-9]{1,12}))?$/.exec(window.location.hash || '');
+    if (m && +m[1] > 0) { challenge = { score: +m[1], name: m[2] || '' }; KIT.track('challenge_open', { target: challenge.score }); }
+  })();
+  function challengerLabel() { return challenge.name ? challenge.name + "'s" : "your mate's"; }
+  function shareLink(sc) { var n = cleanName(storeGet(KEY_NAME)); return KIT.shareUrl('challenge', '#beat-' + sc + (n ? '-' + n : '')); }
+
+  // ---- Sound effects ---------------------------------------------------------------------------------
+  var AC = null, master = null, radioOn = false, muted = storeGet(KEY_MUTED) === '1';
+  function sfxLevel() { return muted ? 0 : (radioOn ? 0.3 : 0.7); }
+  function applySfxLevel() { if (master && AC) { try { master.gain.setTargetAtTime(sfxLevel(), AC.currentTime, 0.08); } catch (e) { master.gain.value = sfxLevel(); } } }
+  function ensureAudio() {
+    if (AC) { if (AC.state === 'suspended' && AC.resume) { try { AC.resume(); } catch (e) {} } return; }
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    try { AC = new C(); master = AC.createGain(); master.gain.value = sfxLevel(); var comp = AC.createDynamicsCompressor(); master.connect(comp); comp.connect(AC.destination); if (AC.state === 'suspended' && AC.resume) AC.resume(); } catch (e) { AC = null; }
+  }
+  function tone(type, f0, f1, dur, peak, delay) {
+    if (!AC || muted || AC.state !== 'running') return;
+    try {
+      var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  var sfx = {
+    pick: function () { tone('square', 700, 900, 0.06, 0.08); },
+    place: function () { tone('sine', 160, 60, 0.18, 0.5); },
+    bad: function () { tone('square', 200, 140, 0.15, 0.12); },
+    done: function () { tone('triangle', 520, 1040, 0.25, 0.2); tone('triangle', 780, 1560, 0.25, 0.15, 0.12); },
+    siren: function () { for (var i = 0; i < 3; i++) tone('sawtooth', 500, 1300, 0.28, 0.13, i * 0.3); },
+    boo: function () { tone('sawtooth', 160, 90, 0.7, 0.2); },
+    horn: function () { tone('sawtooth', 330, 340, 0.4, 0.15); tone('sawtooth', 440, 450, 0.4, 0.12, 0.05); },
+    tick: function () { tone('sine', 1000, 1000, 0.03, 0.06); }
+  };
+
+  // ---- DOM ------------------------------------------------------------------------------------------
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), canvas = $('game'), ctx = canvas.getContext('2d');
+  var hubScreen = $('hubScreen'), introScreen = $('introScreen'), resultScreen = $('resultScreen'), pauseScreen = $('pauseScreen');
+  var scale = 1, dpr = 1;
+  function resize() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(vw, vh * 9 / 16), h = w * 16 / 9;
+    stage.style.width = w + 'px'; stage.style.height = h + 'px';
+    stage.style.setProperty('--u', (w / W) + 'px');
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    scale = (w * dpr) / W;
+    render();
+  }
+  function showOnly(el) {
+    [hubScreen, introScreen, resultScreen, pauseScreen].forEach(function (o) { o.classList.toggle('show', o === el); });
+    if (el) el.scrollTop = 0;
+  }
+  function toLogical(e) { var r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+
+  // ---- Scenes: 'hub' | 'intro' | 'load' | 'clash' | 'result' --------------------------------------------
+  var scene = 'hub', paused = false, clock = 0, lastT = 0, inputLockUntil = 0;
+  function setPaused(p) {
+    if (scene !== 'load' && scene !== 'clash') return;
+    paused = p; pauseScreen.classList.toggle('show', p);
+    if (!p) { lastT = performance.now(); inputLockUntil = performance.now() + 150; }
+  }
+
+  // ==== MORNING: load the truck ============================================================================
+  var L = null;   // current van session
+  var GRID_TOP = 128;
+  function startVan(i) {
+    var v = DAY.vans[i];
+    var cs = Math.floor(Math.min(296 / v.cols, 250 / v.rows));
+    var pieces = v.pieces.map(function (p) { return { g: p.g, cells: p.cells.map(function (c) { return [c[0], c[1]]; }), placed: null }; });
+    L = { i: i, cols: v.cols, rows: v.rows, cs: cs, gx: Math.round((W - cs * v.cols) / 2), gy: GRID_TOP, pieces: pieces, tLeft: v.secs, secs: v.secs, drag: null, done: false, msg: '', msgT: 0, moves: 0 };
+    layoutTray();
+    scene = 'load'; paused = false; showOnly(null); $('pauseBtn').classList.add('show');
+    KIT.track('van_start', { van: i + 1 });
+  }
+  function occ() {
+    var g = []; for (var r = 0; r < L.rows; r++) { g.push([]); for (var c = 0; c < L.cols; c++) g[r].push(-1); }
+    L.pieces.forEach(function (p, pi) { if (p.placed) p.cells.forEach(function (c) { g[c[0] + p.placed[0]][c[1] + p.placed[1]] = pi; }); });
+    return g;
+  }
+  function fits(p, r0, c0) {
+    var g = occ();
+    for (var k = 0; k < p.cells.length; k++) { var r = p.cells[k][0] + r0, c = p.cells[k][1] + c0; if (r < 0 || c < 0 || r >= L.rows || c >= L.cols || g[r][c] >= 0) return false; }
+    return true;
+  }
+  function filledCells() { var n = 0; L.pieces.forEach(function (p) { if (p.placed) n += p.cells.length; }); return n; }
+  var TRAY_TOP = 0, TRAY_CS = 20;
+  function layoutTray() {
+    TRAY_TOP = L.gy + L.rows * L.cs + 70;
+    var x = 16, y = TRAY_TOP, rowH = 0, maxX = W - 16;
+    L.pieces.forEach(function (p) {
+      if (p.placed) { p.tray = null; return; }
+      var bw = (Math.max.apply(null, p.cells.map(function (c) { return c[1]; })) + 1) * TRAY_CS, bh = (Math.max.apply(null, p.cells.map(function (c) { return c[0]; })) + 1) * TRAY_CS;
+      var slot = 3 * TRAY_CS + 8;
+      if (x + slot > maxX) { x = 16; y += rowH + 10; rowH = 0; }
+      p.tray = { x: x + (slot - 8 - bw) / 2, y: y + (3 * TRAY_CS - bh) / 2, w: bw, h: bh, sx: x, sy: y, sw: slot - 8, sh: 3 * TRAY_CS };
+      x += slot; rowH = Math.max(rowH, 3 * TRAY_CS);
+    });
+  }
+  function rotatePiece(p) {
+    p.cells = p.cells.map(function (c) { return [c[1], -c[0]]; });
+    var mr = Math.min.apply(null, p.cells.map(function (c) { return c[0]; })), mc = Math.min.apply(null, p.cells.map(function (c) { return c[1]; }));
+    p.cells = p.cells.map(function (c) { return [c[0] - mr, c[1] - mc]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  }
+  function loadDown(pt) {
+    if (L.done) return;
+    // pick up a placed piece from the van
+    if (pt.x >= L.gx && pt.y >= L.gy && pt.x < L.gx + L.cols * L.cs && pt.y < L.gy + L.rows * L.cs) {
+      var g = occ(), r = Math.floor((pt.y - L.gy) / L.cs), c = Math.floor((pt.x - L.gx) / L.cs), pi = g[r][c];
+      if (pi >= 0) { var p0 = L.pieces[pi]; L.drag = { touch: pt.touch, pi: pi, ox: pt.x, oy: pt.y, x: pt.x, y: pt.y, moved: false, from: p0.placed.slice(), t: performance.now() }; p0.placed = null; sfx.pick(); }
+      return;
+    }
+    for (var i = 0; i < L.pieces.length; i++) {
+      var p = L.pieces[i], t = p.tray; if (p.placed || !t) continue;
+      if (pt.x >= t.sx - 2 && pt.x <= t.sx + t.sw + 2 && pt.y >= t.sy - 4 && pt.y <= t.sy + t.sh + 4) { L.drag = { touch: pt.touch, pi: i, ox: pt.x, oy: pt.y, x: pt.x, y: pt.y, moved: false, from: null, t: performance.now() }; sfx.pick(); return; }
+    }
+  }
+  function dragAnchor(d) {   // grid cell for the dragged piece's top-left (piece is lifted above the thumb)
+    d = d || L.drag; var p = L.pieces[d.pi];
+    var bw = (Math.max.apply(null, p.cells.map(function (c) { return c[1]; })) + 1) * L.cs, bh = (Math.max.apply(null, p.cells.map(function (c) { return c[0]; })) + 1) * L.cs;
+    var lift = d.touch ? Math.min(L.cs * 1.1, bh / 2 + 20) : 0;   // lift above the thumb on touch screens
+    var x = d.x - bw / 2, y = d.y - bh / 2 - lift;
+    var r0 = Math.round((y - L.gy) / L.cs), c0 = Math.round((x - L.gx) / L.cs);
+    if (!fits(p, r0, c0)) {                                          // forgiving snap: nearest cell that fits
+      var best = null, bd = 1e9;
+      for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+        var rr3 = r0 + dr, cc3 = c0 + dc; if (!fits(p, rr3, cc3)) continue;
+        var dd = Math.pow(L.gx + cc3 * L.cs - x, 2) + Math.pow(L.gy + rr3 * L.cs - y, 2);
+        if (dd < bd && dd < Math.pow(L.cs * 0.95, 2)) { bd = dd; best = [rr3, cc3]; }
+      }
+      if (best) { r0 = best[0]; c0 = best[1]; }
+    }
+    return { x: x, y: y, c: c0, r: r0 };
+  }
+  function loadMove(pt) { if (!L.drag) return; var d = L.drag; d.x = pt.x; d.y = pt.y; if (Math.abs(pt.x - d.ox) + Math.abs(pt.y - d.oy) > 8) d.moved = true; }
+  function loadUp() {
+    var d = L.drag; if (!d) return; L.drag = null;
+    var p = L.pieces[d.pi];
+    if (!d.moved) {                                     // a tap: turn the piece (or put it back if it came from the van)
+      if (d.from) { rotatePiece(p); if (fits(p, d.from[0], d.from[1])) p.placed = d.from; else { p.placed = null; } }
+      else rotatePiece(p);
+      sfx.pick(); layoutTray(); return;
+    }
+    var a = dragAnchor(d);
+    if (fits(p, a.r, a.c)) { p.placed = [a.r, a.c]; L.moves++; sfx.place(); buzz(12); }
+    else { sfx.bad(); }
+    layoutTray(); checkVan();
+  }
+  function checkVan() {
+    if (filledCells() === L.rows * L.cols) finishVan(true);
+  }
+  function finishVan(full) {
+    if (L.done) return; L.done = true;
+    var pct = filledCells() / (L.rows * L.cols), pts = Math.round(pct * 100 + (full ? Math.ceil(L.tLeft) * 5 : 0));
+    S.d.vans[L.i] = { pct: Math.round(pct * 100), pts: pts, full: full, secs: Math.round(L.secs - L.tLeft) };
+    S.d.loadPts = S.d.vans.reduce(function (a, v) { return a + (v ? v.pts : 0); }, 0);
+    if (S.d.vans.filter(Boolean).length === VANS.length && !S.d.stringStart) S.d.stringStart = Date.now();
+    persist();
+    if (full) { sfx.done(); buzz([20, 30, 20]); } else sfx.boo();
+    KIT.track('van_end', { van: L.i + 1, full: full, pct: Math.round(pct * 100), secs: Math.round(L.secs - L.tLeft), moves: L.moves });
+    setTimeout(function () { showVanResult(full, pct, pts); }, 650);
+  }
+  function showVanResult(full, pct, pts) {
+    scene = 'result'; $('pauseBtn').classList.remove('show');
+    var last = L.i >= VANS.length - 1;
+    $('resTitle').textContent = full ? 'Van ' + (L.i + 1) + ' loaded!' : 'Van ' + (L.i + 1) + ' had to go';
+    $('resScore').textContent = '+' + fmt(pts);
+    $('resList').textContent = Math.round(pct * 100) + '% full' + (full ? ' · ' + Math.ceil(L.tLeft) + ' s to spare' : ' · gaps cost you power tonight');
+    $('resNote').textContent = last ? 'Truck loaded. The crew strings up while you travel: full power in ' + STRING_MIN + ' minutes.' : 'Next stop, next van.';
+    $('resNote').classList.add('show');
+    $('resNext').textContent = last ? 'BACK TO THE YARD' : 'NEXT VAN';
+    resultNext = last ? function () { goHub(); } : function () { introVan(L.i + 1); };
+    showOnly(resultScreen); inputLockUntil = performance.now() + 250;
+  }
+  function updateLoad(dt) {
+    if (L.done) return;
+    L.tLeft -= dt;
+    if (L.tLeft <= 0) { L.tLeft = 0; if (L.drag) { L.drag = null; layoutTray(); } finishVan(filledCells() === L.rows * L.cols); }
+  }
+  function drawBox(x, y, w, h, col, label, small) {
+    ctx.fillStyle = '#17171c'; rr(x + 1, y + 1, w - 2, h - 2, 4); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+    var r = Math.min(w, h) * 0.3;
+    ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, r * 0.35, 0, Math.PI * 2); ctx.fill();
+  }
+  function drawPiece(p, x0, y0, cs, alpha, tint) {
+    var G = GEAR[p.g]; ctx.globalAlpha = alpha;
+    p.cells.forEach(function (c) { drawBox(x0 + c[1] * cs, y0 + c[0] * cs, cs, cs, tint || G.col); });
+    ctx.globalAlpha = 1;
+  }
+  function renderLoad() {
+    var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#f2a65a'); bg.addColorStop(0.35, '#7a5a8c'); bg.addColorStop(1, '#1d1d24');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#26262c'; ctx.fillRect(0, L.gy - 30, W, H);
+    // header
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.font = '900 18px ' + FONT;
+    ctx.fillText('Van ' + (L.i + 1) + ' of ' + VANS.length, W / 2, 30);
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; rr(W / 2 - 74, 41, 148, 22, 11); ctx.fill();
+    ctx.font = '800 13px ' + FONT; ctx.fillStyle = L.tLeft < 10 && Math.floor(clock * 4) % 2 ? '#ff6b5b' : '#fff';
+    ctx.fillText('⏱ ' + Math.ceil(L.tLeft) + 's  ·  ' + Math.round(filledCells() / (L.rows * L.cols) * 100) + '% full', W / 2, 52);
+    // the van: cab on top, open bed below
+    var gx = L.gx, gy = L.gy, gw = L.cols * L.cs, gh = L.rows * L.cs;
+    ctx.fillStyle = '#E8B10E'; rr(gx + gw * 0.15, gy - 50, gw * 0.7, 40, 10); ctx.fill();
+    ctx.fillStyle = '#9fd3ff'; rr(gx + gw * 0.22, gy - 44, gw * 0.56, 16, 4); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = '800 10px ' + FONT; ctx.fillText(S.sound.toUpperCase(), W / 2, gy - 18);
+    ctx.fillStyle = '#C0392B'; rr(gx - 10, gy - 8, gw + 20, gh + 16, 8); ctx.fill();
+    ctx.fillStyle = '#3a2f28'; ctx.fillRect(gx, gy, gw, gh);
+    for (var r = 0; r < L.rows; r++) for (var c = 0; c < L.cols; c++) { ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1; ctx.strokeRect(gx + c * L.cs + 0.5, gy + r * L.cs + 0.5, L.cs - 1, L.cs - 1); }
+    ctx.fillStyle = '#111'; [[-14, 0.15], [-14, 0.8], [gw + 4, 0.15], [gw + 4, 0.8]].forEach(function (w) { rr(gx + w[0], gy + gh * w[1] - 14, 10, 28, 3); ctx.fill(); });
+    L.pieces.forEach(function (p) { if (p.placed) drawPiece(p, gx + p.placed[1] * L.cs, gy + p.placed[0] * L.cs, L.cs, 1); });
+    // tray
+    ctx.textAlign = 'left'; ctx.font = '700 12px ' + FONT; ctx.fillStyle = '#bbb';
+    ctx.fillText('Drag gear into the van · tap a piece to turn it', 16, TRAY_TOP - 18);
+    L.pieces.forEach(function (p, i) {
+      if (p.placed || !p.tray || (L.drag && L.drag.pi === i)) return;
+      var t = p.tray; ctx.fillStyle = 'rgba(255,255,255,0.05)'; rr(t.sx, t.sy, t.sw, t.sh, 8); ctx.fill();
+      drawPiece(p, t.x, t.y, TRAY_CS, 1);
+    });
+    // dragged piece + ghost
+    if (L.drag) {
+      var p = L.pieces[L.drag.pi], a = dragAnchor(), ok = fits(p, a.r, a.c);
+      if (L.drag.moved && a.r > -3 && a.c > -3 && a.r < L.rows + 2 && a.c < L.cols + 2) {
+        p.cells.forEach(function (cc) { var rr2 = a.r + cc[0], c2 = a.c + cc[1]; if (rr2 >= 0 && c2 >= 0 && rr2 < L.rows && c2 < L.cols) { ctx.fillStyle = ok ? 'rgba(76,208,125,0.35)' : 'rgba(192,57,43,0.35)'; ctx.fillRect(gx + c2 * L.cs, gy + rr2 * L.cs, L.cs, L.cs); } });
+      }
+      drawPiece(p, a.x, a.y, L.cs, 0.92);
+      ctx.fillStyle = '#fff'; ctx.font = '800 12px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(GEAR[p.g].name, clamp(a.x + (Math.max.apply(null, p.cells.map(function (c) { return c[1]; })) + 1) * L.cs / 2, 40, W - 40), a.y - 8);
+    }
+  }
+
+  // ==== EVENING: the clash ================================================================================
+  var K = null;   // current clash round
+  var DROP = { x: W / 2, y: 398, r: 42 };
+  var CARD_Y = 482, CARD_H = 124;
+  function handSize() { return S.up.crate >= 1 ? 4 : 3; }
+  function powerNow() {
+    var load = S.d.vans.length ? S.d.vans.reduce(function (a, v) { return a + (v ? v.pct : 0); }, 0) / (VANS.length * 100) : 0;
+    return 0.55 + 0.25 * load + 0.2 * stringPct();
+  }
+  function startRound(ri) {
+    var R = ROUNDS[ri];
+    K = { ri: ri, R: R, tLeft: ROUND_SECS, you: 0, rival: 0, turn: 0, phase: 'pick', phaseT: 0, cued: -1, hand: [], call: 0, marks: [], used: {}, fb: null, rivalCard: null, pull: null, deckI: ri * 120, power: powerNow(), crowd: 0.5, drops: 0, perfects: 0, fouls: 0 };
+    if (!R.rival) K.rivalTarget = Math.round(sumRivalJuggle());
+    newTurn();
+    scene = 'clash'; paused = false; showOnly(null); $('pauseBtn').classList.add('show');
+    KIT.track('round_start', { round: ri + 1, power: Math.round(K.power * 100) });
+  }
+  function sumRivalJuggle() { var s = 0; for (var i = 0; i < 20; i++) s += 160 + 110 * DAY.rivalPts[i]; return s; }
+  function drawCard() {
+    var c = DAY.deck[K.deckI++ % DAY.deck.length];
+    return { s: c.s, title: K.R.dub ? S.sound + ' Special' : TITLES[c.t], riddim: TUNES[c.s].name, style: TUNES[c.s].style, dub: K.R.dub };
+  }
+  function newTurn() {
+    K.call = DAY.calls[(K.ri * 60 + K.turn) % DAY.calls.length];
+    var n = handSize();
+    while (K.hand.length < n) K.hand.push(drawCard());
+    // The crate usually holds what the crowd wants (65% of turns), so reading the call pays off.
+    var lk = DAY.luck[(K.ri * 60 + K.turn) % DAY.luck.length], want = K.call;
+    if (lk < 0.65 && !K.hand.some(function (c) { return c.s === want && !(K.R.dub && K.used[c.s]); }) && !(K.R.dub && K.used[want])) {
+      var slot = Math.floor(lk / 0.65 * n) % n;
+      K.hand[slot] = { s: want, title: K.R.dub ? S.sound + ' Special' : TITLES[(K.turn * 7 + want) % TITLES.length], riddim: TUNES[want].name, style: TUNES[want].style, dub: K.R.dub };
+    }
+    if (K.R.dub && Object.keys(K.used).length >= TUNES.length) { K.used = {}; K.fb = { text: 'FRESH CRATE!', sub: 'Every riddim played. The slate is clean.', col: '#E8B10E', t: 1.6 }; }
+    if (K.R.dub) {                                       // always leave at least one fresh riddim in the hand
+      var fresh = K.hand.some(function (c) { return !K.used[c.s]; });
+      if (!fresh) { for (var s = 0; s < TUNES.length; s++) if (!K.used[s]) { K.hand[K.hand.length - 1] = { s: s, title: S.sound + ' Special', riddim: TUNES[s].name, style: TUNES[s].style, dub: true }; break; } }
+    }
+    K.cued = -1; K.phase = 'pick'; K.phaseT = 0;
+  }
+  // Beat clock: follows the game tune that is playing, else a steady 80 bpm count.
+  var internalBeat0 = 0, internalBpm = 80;
+  function beatInfo() {
+    var M = AUDIO._music;
+    try {
+      if (AUDIO.mode === 'tune' && M && M.playing && M.ctx && M.tune >= 0 && !muted) {
+        var T = TUNES[M.tune], sd = 60 / T.bpm / 4, t0 = M.nextT - M.step * sd, el = M.ctx.currentTime - t0;
+        return { ph: ((el / (4 * sd)) % 1 + 1) % 1, dur: 4 * sd };
+      }
+    } catch (e) {}
+    var d = 60 / internalBpm, e2 = (performance.now() / 1000 - internalBeat0) / d;
+    return { ph: ((e2 % 1) + 1) % 1, dur: d };
+  }
+  function playStyle(s) {
+    internalBpm = TUNES[s].bpm; internalBeat0 = performance.now() / 1000;
+    if (AUDIO.mode === 'tune') AUDIO.playTune(s, 'Now playing the ' + TUNES[s].name + ' riddim (' + TUNES[s].style + ').');
+  }
+  function cue(i) {
+    if (scene !== 'clash' || paused || K.phase !== 'pick' || !K.hand[i]) return;
+    K.cued = K.cued === i ? -1 : i; sfx.pick();
+  }
+  function windows() { return { perfect: 0.075 + 0.02 * S.up.amp, good: 0.17 + 0.03 * S.up.amp }; }
+  function drop() {
+    if (scene !== 'clash' || paused) return;
+    if (K.phase === 'pull') { pullUp(); return; }
+    if (K.phase !== 'pick') return;
+    if (K.cued < 0) { K.fb = { text: 'Pick a tune first', col: '#E8B10E', t: 1 }; sfx.bad(); return; }
+    var b = beatInfo(), err = Math.min(b.ph, 1 - b.ph) * b.dur, w = windows();
+    var timing = err <= w.perfect ? 'PERFECT' : err <= w.good ? 'GOOD' : 'OFF BEAT';
+    var tm = timing === 'PERFECT' ? 1 : timing === 'GOOD' ? 0.72 : 0.35;
+    var card = K.hand.splice(K.cued, 1)[0]; K.cued = -1;
+    var want = TUNES[K.call].style, match = card.style === want ? 3 : FAMILY[card.style] === FAMILY[want] ? 1.5 : 0.5;
+    var foul = K.R.dub && K.used[card.s];
+    var pts = Math.round(100 * match * tm * K.power * (1 + 0.1 * S.up.bass) * K.R.mult);
+    var mark;
+    if (foul) { pts = -150; K.fouls++; mark = '⛔'; sfx.boo(); buzz([80, 40, 80]); K.fb = { text: 'RIDDIM PLAYED ALREADY!', sub: card.riddim + ' was used this round. The crowd turns.', col: '#ff6b5b', t: 2.2 }; }
+    else {
+      mark = match === 3 && timing === 'PERFECT' ? '🟩' : match >= 1.5 && timing !== 'OFF BEAT' ? '🟨' : '🟥';
+      if (timing === 'PERFECT') K.perfects++;
+      K.fb = { text: timing + (match === 3 ? ' · BIG TUNE!' : match >= 1.5 ? ' · close call' : ' · wrong vibe'), sub: '+' + pts, col: match === 3 ? '#4cd07d' : match >= 1.5 ? '#E8B10E' : '#ff6b5b', t: 1.6 };
+      if (match === 3) sfx.horn(); buzz(timing === 'PERFECT' ? 25 : 12);
+    }
+    if (K.R.dub) K.used[card.s] = true;
+    K.you = Math.max(0, K.you + pts); K.drops++; K.marks.push(mark);
+    K.crowd = clamp(K.crowd + (pts > 0 ? pts / 1200 : -0.12), 0.05, 0.95);
+    playStyle(card.s);
+    K.playing = card;
+    // A big tune on the beat can get a pull up (the crowd wants it again)
+    if (!foul && match === 3 && timing !== 'OFF BEAT') { K.phase = 'pull'; K.phaseT = 0; K.pull = { pts: Math.round(pts * (0.5 + 0.25 * Math.max(0, S.up.crate - 1))), s: card.s }; }
+    else { K.phase = 'play'; K.phaseT = 0; }
+  }
+  function pullUp() {
+    if (K.phase !== 'pull') return;
+    K.you += K.pull.pts; K.crowd = clamp(K.crowd + 0.06, 0.05, 0.95);
+    K.fb = { text: 'PULL UP! REWIND!', sub: '+' + K.pull.pts, col: '#4cd07d', t: 1.6 };
+    sfx.siren(); buzz([15, 30, 15, 30, 15]);
+    playStyle(K.pull.s);                                 // the selector lifts the needle and runs it again
+    K.marks[K.marks.length - 1] = '🔁';
+    K.pull = null; K.phase = 'play'; K.phaseT = 0.6;
+  }
+  function rivalTurn() {
+    var r = DAY.rivalPts[(K.ri * 60 + K.turn) % DAY.rivalPts.length], c = drawCard();
+    var pts = Math.round((115 + 150 * r) * K.R.rivalMult);
+    K.rival += pts; K.crowd = clamp(K.crowd - pts / 1300, 0.05, 0.95);
+    K.rivalCard = { card: c, pts: pts };
+    playStyle(c.s);
+    K.phase = 'rival'; K.phaseT = 0;
+  }
+  function updateClash(dt) {
+    K.tLeft -= dt; K.phaseT += dt;
+    if (K.fb) { K.fb.t -= dt; if (K.fb.t <= 0) K.fb = null; }
+    if (K.phase === 'pick' && K.phaseT > 8) {           // dead air: the crowd gets restless
+      K.crowd = clamp(K.crowd - 0.1, 0.05, 0.95); K.fb = { text: 'DEAD AIR!', sub: 'Keep the tunes coming', col: '#ff6b5b', t: 1.4 }; K.phaseT = 0; K.marks.push('⬛'); sfx.boo();
+      if (K.R.rival) { K.turn++; rivalTurn(); }
+    }
+    if (K.phase === 'pull' && K.phaseT > 1.6) { K.pull = null; K.phase = 'play'; }
+    if (K.phase === 'play' && K.phaseT > (K.R.rival ? 3.4 : 1.8)) {
+      K.turn++;
+      if (K.R.rival) rivalTurn(); else newTurn();
+    }
+    if (K.phase === 'rival' && K.phaseT > 3) { K.rivalCard = null; newTurn(); }
+    if (!K.R.rival) K.rival = Math.round(K.rivalTarget * Math.min(1, (ROUND_SECS - K.tLeft) / ROUND_SECS));
+    if (K.tLeft <= 0) endRound();
+  }
+  function endRound() {
+    if (scene !== 'clash') return;
+    K.tLeft = 0; if (!K.R.rival) K.rival = K.rivalTarget;
+    var won = K.you > K.rival;
+    S.d.rounds[K.ri] = { you: K.you, rival: K.rival, won: won, marks: K.marks.join(''), perfects: K.perfects, fouls: K.fouls };
+    S.d.clashPts = S.d.rounds.reduce(function (a, r) { return a + (r ? r.you : 0); }, 0);
+    var coins = (won ? 20 : 5) + K.perfects;
+    SAVE.addCoins(coins);
+    var last = K.ri >= ROUNDS.length - 1, wonN = S.d.rounds.filter(function (r) { return r && r.won; }).length;
+    if (last) { S.clashes++; if (wonN >= 2) S.wins++; }
+    persist();
+    var st = SAVE.markPlayed('sound-man');
+    KIT.track('round_end', { round: K.ri + 1, you: K.you, rival: K.rival, won: won, drops: K.drops, perfects: K.perfects, fouls: K.fouls, streak: st.n, challenge: challenge ? challenge.score : 0 });
+    if (last) { var tot = dayTotal(); if (tot > getInt(KEY_BEST)) storeSet(KEY_BEST, tot); KIT.track('clash_end', { roundsWon: wonN, total: tot }); }
+    scene = 'result'; $('pauseBtn').classList.remove('show');
+    $('resTitle').textContent = (won ? 'You took the ' : 'The rival took the ') + K.R.name + ' round';
+    $('resScore').textContent = fmt(K.you) + ' – ' + fmt(K.rival);
+    $('resList').textContent = S.sound + ' vs ' + DAY.rival + ' · ' + K.perfects + ' perfect drops' + (K.fouls ? ' · ' + K.fouls + ' riddim fouls' : '');
+    $('resNote').textContent = '+' + coins + ' Riddim Coins' + (last ? (wonN >= 2 ? ' · You killed the sound! ' + wonN + '–' + (3 - wonN) : ' · The rival won the clash ' + (3 - wonN) + '–' + wonN + '. New rival tomorrow.') : ' · Round saved. Play the next one now or at the next stop.');
+    $('resNote').classList.add('show');
+    $('resNext').textContent = last ? 'SEE TODAY’S DANCE' : 'NEXT ROUND';
+    resultNext = last ? function () { goHub(); } : function () { introRound(K.ri + 1); };
+    showOnly(resultScreen); inputLockUntil = performance.now() + 250;
+  }
+  function cardRect(i) { var n = handSize(), gap = 8, cw = (W - 24 - gap * (n - 1)) / n; return { x: 12 + i * (cw + gap), y: CARD_Y, w: cw, h: CARD_H }; }
+  function clashDown(pt) {
+    var dx = pt.x - DROP.x, dy = pt.y - DROP.y;
+    if (dx * dx + dy * dy <= (DROP.r + 16) * (DROP.r + 16)) { drop(); return; }
+    for (var i = 0; i < K.hand.length; i++) { var r = cardRect(i); if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) { cue(i); return; } }
+    if (K.phase === 'pull') pullUp();
+  }
+  function wrapText(text, x, y, maxW, lh, maxLines) {
+    var words = String(text).split(' '), lines = [], line = '';
+    for (var i = 0; i < words.length; i++) { var t = line ? line + ' ' + words[i] : words[i]; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = words[i]; } else line = t; }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] += '…'; }
+    for (var j = 0; j < lines.length; j++) {
+      var ln = lines[j]; while (ctx.measureText(ln).width > maxW && ln.length > 2) ln = ln.slice(0, -2) + '…';
+      ctx.fillText(ln, x, y + j * lh);
+    }
+  }
+  function renderClash() {
+    var b = beatInfo(), pulse = Math.pow(1 - b.ph, 3);
+    var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0d0b1a'); bg.addColorStop(0.5, '#1d1430'); bg.addColorStop(1, '#0b0b0e');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // scoreboard
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#E8B10E'; ctx.font = '800 11px ' + FONT; ctx.fillText('ROUND ' + (K.ri + 1) + ' · ' + K.R.name.toUpperCase(), W / 2, 22);
+    ctx.fillStyle = K.tLeft < 10 && Math.floor(clock * 4) % 2 ? '#ff6b5b' : '#fff'; ctx.font = '900 20px ' + FONT; ctx.fillText(Math.ceil(K.tLeft) + 's', W / 2, 44);
+    ctx.textAlign = 'left'; ctx.font = '800 11px ' + FONT; ctx.fillStyle = '#4cd07d'; wrapText(S.sound.toUpperCase(), 14, 74, 150, 12, 1);
+    ctx.font = '900 24px ' + FONT; ctx.fillStyle = '#fff'; ctx.fillText(fmt(K.you), 14, 96);
+    ctx.textAlign = 'right'; ctx.font = '800 11px ' + FONT; ctx.fillStyle = '#ff8a7a'; wrapText(DAY.rival.toUpperCase(), W - 14, 74, 150, 12, 1);
+    ctx.font = '900 24px ' + FONT; ctx.fillStyle = '#fff'; ctx.fillText(fmt(K.rival) + (K.R.rival ? '' : ' target'), W - 14, 96);
+    // crowd meter (tug of war)
+    ctx.fillStyle = '#2a2a31'; rr(14, 114, W - 28, 10, 5); ctx.fill();
+    ctx.fillStyle = '#1B7A3D'; rr(14, 114, (W - 28) * K.crowd, 10, 5); ctx.fill();
+    ctx.fillStyle = '#C0392B'; rr(14 + (W - 28) * K.crowd, 114, (W - 28) * (1 - K.crowd), 10, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(14 + (W - 28) * K.crowd, 119, 7, 0, Math.PI * 2); ctx.fill();
+    // speaker stacks
+    function stack(x, big, col, flip) {
+      var rows = 3 + big, bw = 46, bh = 34;
+      for (var r = 0; r < rows; r++) {
+        var y = 318 - (r + 1) * bh, s = 1 + (r === 0 ? 0.04 * pulse : 0);
+        ctx.fillStyle = '#15151a'; rr(x, y, bw, bh - 3, 4); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#2b2b33'; ctx.beginPath(); ctx.arc(x + bw / 2, y + bh / 2 - 1, 11 * s + (r < 2 ? pulse * 2 : 0), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    stack(10, Math.min(3, S.up.bass + 1), '#4cd07d'); stack(W - 56, 2, '#ff8a7a');
+    // crowd
+    for (var i = 0; i < 16; i++) {
+      var cx = 66 + (i % 8) * 29 + (i >= 8 ? 14 : 0), cy = (i >= 8 ? 318 : 300), hop = (K.crowd > 0.5 ? pulse : pulse * 0.4) * 6 * ((i * 7) % 3 === 0 ? 1 : 0.6);
+      ctx.fillStyle = i >= 8 ? '#22222a' : '#33333d';
+      ctx.beginPath(); ctx.arc(cx, cy - 26 - hop, 7, 0, Math.PI * 2); ctx.fill();
+      rr(cx - 8, cy - 18 - hop, 16, 24, 6); ctx.fill();
+      if (K.crowd > 0.62 && i % 3 === 0) { ctx.strokeStyle = '#33333d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + 6, cy - 14 - hop); ctx.lineTo(cx + 12, cy - 34 - hop); ctx.stroke(); }
+    }
+    ctx.fillStyle = '#0f0f13'; ctx.fillRect(0, 318, W, 6);
+    // call bubble / rival tune
+    var want = TUNES[K.call];
+    ctx.textAlign = 'center';
+    if (K.phase === 'rival' && K.rivalCard) {
+      ctx.fillStyle = 'rgba(192,57,43,0.92)'; rr(56, 138, W - 112, 64, 12); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px ' + FONT; ctx.fillText(DAY.rival.toUpperCase() + ' PLAYS', W / 2, 154);
+      ctx.font = '900 16px ' + FONT; ctx.fillText(K.rivalCard.card.title + ' · ' + K.rivalCard.card.style, W / 2, 174);
+      ctx.font = '800 13px ' + FONT; ctx.fillText('+' + K.rivalCard.pts, W / 2, 192);
+    } else {
+      ctx.fillStyle = '#fff'; rr(70, 138, W - 140, 62, 14); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W / 2 - 10, 200); ctx.lineTo(W / 2 + 6, 214); ctx.lineTo(W / 2 + 10, 200); ctx.fill();
+      ctx.fillStyle = '#555'; ctx.font = '800 11px ' + FONT; ctx.fillText('THE CROWD WANTS', W / 2, 154);
+      ctx.fillStyle = STYLE_COL[want.style] || '#111'; ctx.font = '900 22px ' + FONT; ctx.fillText(want.style.toUpperCase(), W / 2, 180);
+    }
+    // drop button with the beat ring
+    var playing = K.phase === 'play' || K.phase === 'rival';
+    var ringR = DROP.r + 6 + (1 - b.ph) * 24;
+    if (K.phase === 'pick' && K.cued >= 0) { ctx.strokeStyle = 'rgba(232,177,14,' + (0.35 + 0.65 * (1 - b.ph)).toFixed(2) + ')'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(DROP.x, DROP.y, ringR, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(DROP.x, DROP.y, DROP.r + 6, 0, Math.PI * 2); ctx.stroke();
+    var dcol = K.phase === 'pull' ? '#1B7A3D' : (K.phase === 'pick' && K.cued >= 0 ? '#C0392B' : '#3a3a42');
+    ctx.fillStyle = dcol; ctx.beginPath(); ctx.arc(DROP.x, DROP.y, DROP.r * (1 + 0.05 * pulse), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '900 ' + (K.phase === 'pull' ? 15 : 18) + 'px ' + FONT;
+    ctx.fillText(K.phase === 'pull' ? 'PULL UP!' : 'DROP', DROP.x, DROP.y + (K.phase === 'pull' ? -2 : 0));
+    if (K.phase === 'pull') { ctx.font = '700 10px ' + FONT; ctx.fillText('tap to rewind', DROP.x, DROP.y + 14); }
+    ctx.font = '700 12px ' + FONT; ctx.fillStyle = '#ccc';
+    var hint = K.phase === 'pick' ? (K.cued < 0 ? 'Pick a tune below' : 'Tap DROP as the ring hits the beat') : K.phase === 'pull' ? 'The crowd wants it again!' : K.phase === 'rival' ? 'Rival on the mic. Get your next tune ready.' : (K.playing ? 'Playing: ' + K.playing.title + ' (' + K.playing.riddim + ' riddim)' : '');
+    ctx.fillStyle = K.phase === 'pick' && K.cued >= 0 ? '#E8B10E' : '#ccc'; wrapText(hint, W / 2, CARD_Y + CARD_H + 18, W - 30, 14, 1);
+    // feedback
+    if (K.fb) {
+      ctx.globalAlpha = Math.min(1, K.fb.t * 2);
+      ctx.fillStyle = K.fb.col; ctx.font = '900 20px ' + FONT; ctx.fillText(K.fb.text, W / 2, 238);
+      if (K.fb.sub) { ctx.fillStyle = '#fff'; ctx.font = '700 13px ' + FONT; wrapText(K.fb.sub, W / 2, 258, W - 40, 15, 2); }
+      ctx.globalAlpha = 1;
+    }
+    // hand
+    for (var j = 0; j < K.hand.length; j++) {
+      var c = K.hand[j], r2 = cardRect(j), cued = j === K.cued, lift = cued ? 10 : 0, dim = K.phase !== 'pick';
+      ctx.globalAlpha = dim ? 0.55 : 1;
+      ctx.fillStyle = '#16161b'; rr(r2.x, r2.y - lift, r2.w, r2.h, 10); ctx.fill();
+      ctx.strokeStyle = cued ? '#E8B10E' : '#33333b'; ctx.lineWidth = cued ? 3 : 1.5; ctx.stroke();
+      var vx = r2.x + r2.w / 2, vy = r2.y - lift + 34;
+      ctx.fillStyle = '#0a0a0a'; ctx.beginPath(); ctx.arc(vx, vy, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(vx, vy, 17, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = STYLE_COL[c.style]; ctx.beginPath(); ctx.arc(vx, vy, 9, 0, Math.PI * 2); ctx.fill();
+      if (c.dub) { ctx.fillStyle = '#E8B10E'; rr(r2.x + 4, r2.y - lift + 4, 30, 13, 4); ctx.fill(); ctx.fillStyle = '#111'; ctx.font = '900 8px ' + FONT; ctx.fillText('DUB', r2.x + 19, r2.y - lift + 11); }
+      ctx.fillStyle = STYLE_COL[c.style]; rr(r2.x + 6, r2.y - lift + 64, r2.w - 12, 17, 5); ctx.fill();
+      ctx.fillStyle = c.style === 'Ska' ? '#111' : '#fff'; ctx.font = '800 10px ' + FONT; ctx.fillText(c.style, vx, r2.y - lift + 73);
+      ctx.fillStyle = '#fff'; ctx.font = '800 10.5px ' + FONT; wrapText(c.dub ? c.riddim + ' special' : c.title, vx, r2.y - lift + 94, r2.w - 8, 12, 1);
+      ctx.fillStyle = '#999'; ctx.font = '600 9.5px ' + FONT; wrapText(c.riddim + ' riddim', vx, r2.y - lift + 110, r2.w - 8, 11, 1);
+      if (handSize() === 4 || true) { ctx.fillStyle = '#666'; ctx.font = '700 9px ' + FONT; ctx.fillText(String(j + 1), r2.x + r2.w - 9, r2.y - lift + 10); }
+      ctx.globalAlpha = 1;
+    }
+    ctx.textAlign = 'left'; ctx.fillStyle = '#888'; ctx.font = '700 9px ' + FONT;
+    if (K.R.dub) { ctx.fillText('NEVER REPEAT', 12, 340); ctx.fillText('A RIDDIM', 12, 352); }
+    else if (!isMobile()) { ctx.fillText('Keys: 1-' + handSize() + ' pick', 12, 340); ctx.fillText('Space: drop', 12, 352); }
+    ctx.textAlign = 'center';
+  }
+
+  // ---- Shared drawing helpers ---------------------------------------------------------------------------
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function renderYard() {
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1a1426'); g.addColorStop(1, '#0b0b0e');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var b = beatInfo(), p = Math.pow(1 - b.ph, 3);
+    for (var i = 0; i < 6; i++) {
+      var x = 20 + i * 56, y = H - 40 - (i % 2) * 20;
+      ctx.fillStyle = '#121217'; rr(x, y - 70, 48, 70, 5); ctx.fill();
+      ctx.fillStyle = '#25252c'; ctx.beginPath(); ctx.arc(x + 24, y - 35, 16 + p * 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function render() {
+    if (!ctx) return;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    if (scene === 'load' && L) renderLoad();
+    else if (scene === 'clash' && K) renderClash();
+    else renderYard();
+  }
+  function frame(t) {
+    var dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)); lastT = t; clock += dt;
+    if (!paused) {
+      if (scene === 'load' && L) updateLoad(dt);
+      else if (scene === 'clash' && K) updateClash(dt);
+    }
+    if (scene === 'hub' && Math.floor(clock) !== Math.floor(clock - dt)) refreshString();
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  // ==== THE YARD (hub) =======================================================================================
+  var resultNext = null;
+  function stringPct() {
+    if (S.d.rushed) return 1;
+    if (!S.d.stringStart) return 0;
+    return clamp((Date.now() - S.d.stringStart) / (STRING_MIN * 60000), 0, 1);
+  }
+  function loadDone() { return S.d.vans.filter(Boolean).length >= VANS.length; }
+  function nextVan() { for (var i = 0; i < VANS.length; i++) if (!S.d.vans[i]) return i; return -1; }
+  function nextRound() { for (var i = 0; i < ROUNDS.length; i++) if (!S.d.rounds[i]) return i; return -1; }
+  function dayTotal() { return S.d.loadPts + S.d.clashPts; }
+  function dayLabel(d) { var n = KIT.dayNo(d), when = d.getDate() + ' ' + MONTHS[d.getMonth()]; return n >= 1 ? "Today's Dance #" + n + ': ' + when : "Today's Dance: " + when + ' · ' + KIT.daysToLaunch(d) + ' days to WRL launch'; }
+  function refreshString() {
+    var pct = stringPct(), ld = loadDone();
+    $('stringBar').style.width = Math.round(pct * 100) + '%';
+    $('stepString').classList.toggle('done', pct >= 1);
+    if (!ld) $('stringSub').textContent = 'Load the truck first. Then the crew strings up while you travel.';
+    else if (pct >= 1) $('stringSub').textContent = 'Strung up and sounding sweet. Full power for the clash.';
+    else {
+      var left = Math.ceil((1 - pct) * STRING_MIN), at = new Date(S.d.stringStart + STRING_MIN * 60000);
+      $('stringSub').textContent = 'Strung up ' + Math.round(pct * 100) + '% · full power at ' + pad(at.getHours()) + ':' + pad(at.getMinutes()) + ' (' + left + ' min). You can clash now at ' + Math.round(powerNow() * 100) + '% power.';
+    }
+    var showRush = ld && pct < 1 && nextRound() >= 0;
+    $('rushRow').style.display = showRush ? '' : 'none';
+    $('rushBtn').disabled = SAVE.coins() < RUSH_COST;
+    $('rushNote').textContent = SAVE.coins() < RUSH_COST ? 'You have ' + SAVE.coins() + ' 💿. Earn more in Riddim Rush.' : 'Skip the wait. Coins come from Riddim Rush and clashes.';
+  }
+  function refreshHub() {
+    rollDay(); if (!DAY || DAY.key !== S.d.day) buildDay();
+    var d = new Date();
+    $('dayLabel').textContent = dayLabel(d);
+    var cb = $('challengeBanner');
+    if (challenge) { cb.textContent = 'Beat ' + challengerLabel() + ' ' + fmt(challenge.score) + ' on today’s dance!'; cb.classList.add('show'); } else cb.classList.remove('show');
+    $('soundInput').value = S.sound;
+    // load
+    var nv = nextVan(), vans = S.d.vans;
+    $('loadPips').textContent = VANS.map(function (_, i) { return vans[i] ? (vans[i].full ? '🚚' : '🚛') : '○'; }).join(' ') + (S.d.loadPts ? '   +' + fmt(S.d.loadPts) : '');
+    $('stepLoad').classList.toggle('done', nv < 0);
+    $('loadBtn').disabled = nv < 0;
+    $('loadBtn').textContent = nv < 0 ? 'LOADED' : nv === 0 ? 'LOAD UP' : 'VAN ' + (nv + 1);
+    $('loadSub').textContent = nv < 0 ? 'Truck packed: ' + Math.round(vans.reduce(function (a, v) { return a + v.pct; }, 0) / VANS.length) + '% full on average.' : 'Pack 3 vans, one per stop. Fill every space for full power.';
+    refreshString();
+    // clash
+    var nr = nextRound(), rounds = S.d.rounds;
+    $('clashBtn').disabled = !loadDone() || nr < 0;
+    $('clashBtn').textContent = nr < 0 ? 'DONE' : nr === 0 ? 'CLASH' : 'ROUND ' + (nr + 1);
+    $('clashSub').textContent = !loadDone() ? 'Tonight: ' + S.sound + ' vs ' + DAY.rival + '. Load the truck to unlock.' : nr < 0 ? 'Clash over: ' + rounds.filter(function (r) { return r.won; }).length + ' of 3 rounds won.' : S.sound + ' vs ' + DAY.rival + '. 3 rounds of 90 seconds, saved after each.';
+    $('clashPips').textContent = ROUNDS.map(function (R, i) { return rounds[i] ? (rounds[i].won ? '🏆' : '❌') : '○'; }).join(' ') + (S.d.clashPts ? '   +' + fmt(S.d.clashPts) : '');
+    $('stepClash').classList.toggle('done', nr < 0);
+    // day card
+    var finished = nr < 0, dc0 = $('dayCard'), steps = hubScreen.querySelector('.steps');
+    if (finished && dc0.nextElementSibling !== steps) hubScreen.insertBefore(dc0, steps);
+    dc0.classList.toggle('show', finished);
+    if (finished) {
+      var tot = dayTotal(), best = getInt(KEY_BEST);
+      $('dayScore').textContent = fmt(tot);
+      var wonN = rounds.filter(function (r) { return r.won; }).length;
+      $('dayLine').textContent = (wonN >= 2 ? 'You won the clash ' + wonN + '–' + (3 - wonN) + '. ' : 'Lost the clash ' + wonN + '–' + (3 - wonN) + '. ') + 'Best day: ' + fmt(Math.max(best, tot)) + '.';
+      var dc = $('dayChallenge');
+      if (challenge) { dc.textContent = tot > challenge.score ? 'You beat ' + challengerLabel() + ' ' + fmt(challenge.score) + '! Send it back.' : (challenge.name || 'Your mate') + "'s " + fmt(challenge.score) + ' still stands.'; dc.classList.add('show'); dc.className = 'note ' + (tot > challenge.score ? 'green ' : '') + 'show'; }
+      else dc.className = 'note';
+      $('nameInput').value = cleanName(storeGet(KEY_NAME));
+    }
+    // wallet, streak, upgrades, fact
+    $('hubCoins').textContent = '💿 ' + SAVE.coins() + ' Riddim Coins · ' + S.wins + ' clash' + (S.wins === 1 ? '' : 'es') + ' won';
+    var st = SAVE.streak();
+    $('hubStreak').textContent = st > 0 ? '🔥 ' + st + '-day WRL streak' + (SAVE.playedToday() ? '' : ' · play a round today to keep it') + (SAVE.saves() ? ' · 1 Dub Plate Save ready' : '') : 'Play a clash round today to start your WRL streak.';
+    $('foundBadge').classList.toggle('show', SAVE.founding());
+    renderUps();
+    var fi = getInt(KEY_FACT) % FACTS.length; $('schoolFact').textContent = FACTS[fi];
+    $('signupStreak').textContent = st > 1 ? 'Day ' + st + ' streak 🔥 Keep your sound safe' : 'Keep your sound safe';
+    $('signupBtn').href = SIGNUP_URL; $('registerBtn').href = REGISTER_URL;
+    $('signupSmall').textContent = navigator.onLine === false ? 'No signal right now. Your sound, coins and streak are saved on this phone, so join when you are back online.' : 'World Reggae Link opens 1 Dec. Free to join.';
+    $('offlineNote').textContent = navigator.onLine === false ? 'No signal? The whole day plays offline.' : (SAVE.offlineReady ? 'Saved for offline play.' : '');
+  }
+  function renderUps() {
+    var box = $('upList'); box.innerHTML = '';
+    UPGRADES.forEach(function (u) {
+      var lv = S.up[u.id], row = document.createElement('div'); row.className = 'up';
+      var txt = document.createElement('div'), b = document.createElement('b'); b.textContent = u.name + ' ' + '●'.repeat(lv) + '○'.repeat(3 - lv);
+      var sm = document.createElement('small'); sm.textContent = lv < 3 ? 'Next: ' + u.what[lv] : 'Maxed out';
+      txt.appendChild(b); txt.appendChild(sm);
+      var btn = document.createElement('button'); btn.className = 'btn'; btn.type = 'button'; btn.tabIndex = -1;
+      btn.textContent = lv < 3 ? UP_COST[lv] + ' 💿' : 'MAX'; btn.disabled = lv >= 3 || SAVE.coins() < UP_COST[lv];
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); if (S.up[u.id] >= 3) return;
+        var cost = UP_COST[S.up[u.id]];
+        if (SAVE.spendCoins(cost)) { S.up[u.id]++; persist(); sfx.done(); KIT.track('upgrade', { item: u.id, level: S.up[u.id], cost: cost }); refreshHub(); }
+      });
+      row.appendChild(txt); row.appendChild(btn); box.appendChild(row);
+    });
+  }
+  function goHub() {
+    scene = 'hub'; L = null; K = null; paused = false; $('pauseBtn').classList.remove('show');
+    storeSet(KEY_FACT, getInt(KEY_FACT) + 1);
+    refreshHub(); showOnly(hubScreen);
+    inputLockUntil = performance.now() + 300;
+  }
+  var introGo = null;
+  function introVan(i) {
+    scene = 'intro'; $('pauseBtn').classList.remove('show');
+    var v = VANS[i];
+    $('introTag').textContent = 'MORNING · STOP ' + (i + 1) + ' OF ' + VANS.length;
+    $('introTitle').textContent = 'Van ' + (i + 1) + ': ' + v.cols + ' × ' + v.rows;
+    $('introSub').textContent = 'Drag every piece of gear into the van. Tap a piece to turn it. You have ' + v.secs + ' seconds.';
+    $('introRule').textContent = FACTS[0];
+    $('introGo').textContent = 'LOAD';
+    introGo = function () { startVan(i); };
+    showOnly(introScreen); inputLockUntil = performance.now() + 300;
+  }
+  function introRound(i) {
+    scene = 'intro'; $('pauseBtn').classList.remove('show');
+    var R = ROUNDS[i];
+    $('introTag').textContent = 'EVENING · ROUND ' + (i + 1) + ' OF 3';
+    $('introTitle').textContent = R.name;
+    $('introSub').textContent = R.sub + ' Pick a tune that fits what the crowd wants, then tap DROP on the beat. Sound power: ' + Math.round(powerNow() * 100) + '%.';
+    $('introRule').textContent = R.rule;
+    $('introGo').textContent = 'START ROUND';
+    introGo = function () { startRound(i); };
+    showOnly(introScreen); inputLockUntil = performance.now() + 300;
+  }
+  $('loadBtn').addEventListener('click', function (e) { e.preventDefault(); var nv = nextVan(); if (nv >= 0) introVan(nv); });
+  $('clashBtn').addEventListener('click', function (e) { e.preventDefault(); var nr = nextRound(); if (loadDone() && nr >= 0) introRound(nr); });
+  $('rushBtn').addEventListener('click', function (e) {
+    e.preventDefault(); if (stringPct() >= 1) return;
+    if (SAVE.spendCoins(RUSH_COST)) { S.d.rushed = true; persist(); sfx.done(); KIT.track('rush', { cost: RUSH_COST }); refreshHub(); }
+  });
+  $('introGo').addEventListener('click', function (e) { e.preventDefault(); if (performance.now() < inputLockUntil) return; if (introGo) { var f = introGo; introGo = null; f(); } });
+  $('introBack').addEventListener('click', function (e) { e.preventDefault(); goHub(); });
+  $('resNext').addEventListener('click', function (e) { e.preventDefault(); if (performance.now() < inputLockUntil) return; if (resultNext) { var f = resultNext; resultNext = null; f(); } });
+  $('resHome').addEventListener('click', function (e) { e.preventDefault(); goHub(); });
+  $('soundInput').addEventListener('input', function () { var c = cleanSound(this.value); if (c !== this.value) this.value = c; if (c.trim()) { S.sound = c.trim(); persist(); } });
+  $('soundInput').addEventListener('blur', function () { this.value = S.sound; refreshHub(); });
+  $('nameInput').addEventListener('input', function () { var c = cleanName(this.value); if (c !== this.value) this.value = c; storeSet(KEY_NAME, c); });
+  $('registerBtn').addEventListener('click', function () { KIT.track('register_sound_tap', { sound: 'set' }); });
+  $('signupBtn').addEventListener('click', function () { KIT.track('signup_tap', { streak: SAVE.streak(), online: navigator.onLine !== false }); });
+
+  // ---- Input on the canvas scenes ---------------------------------------------------------------------------
+  function isField(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'); }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button > 0) return;
+    ensureAudio();
+    if (e.target && e.target.closest && e.target.closest('[data-noplay], a, input, button, #introScreen, #resultScreen')) return;
+    if (isField(document.activeElement)) document.activeElement.blur();
+    if (paused) { setPaused(false); if (e.cancelable) e.preventDefault(); return; }
+    if (performance.now() < inputLockUntil) return;
+    if (e.cancelable) e.preventDefault();
+    var pt = toLogical(e); pt.touch = e.pointerType === 'touch' || e.pointerType === 'pen';
+    if (scene === 'load' && L) { loadDown(pt); try { canvas.setPointerCapture && e.target === canvas && canvas.setPointerCapture(e.pointerId); } catch (er) {} }
+    else if (scene === 'clash' && K) clashDown(pt);
+  }, { passive: false });
+  document.addEventListener('pointermove', function (e) { if (scene === 'load' && L && L.drag) { if (e.cancelable) e.preventDefault(); loadMove(toLogical(e)); } }, { passive: false });
+  document.addEventListener('pointerup', function (e) { if (scene === 'load' && L && L.drag) { loadMove(toLogical(e)); loadUp(); } });
+  document.addEventListener('pointercancel', function () { if (scene === 'load' && L && L.drag) { var d = L.drag; L.drag = null; if (d.from) L.pieces[d.pi].placed = d.from; layoutTray(); } });
+  document.addEventListener('touchstart', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-noplay], a, input, button, .overlay')) return;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, ensureAudio, true); });
+  $('pauseBtn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setPaused(!paused); this.blur(); });
+  pauseScreen.addEventListener('click', function () { setPaused(false); });
+
+  window.addEventListener('keydown', function (e) {
+    if (isField(e.target)) { if (e.key === 'Enter') e.target.blur(); return; }
+    if ($('radioPanel').classList.contains('show')) { if (e.key === 'Escape') { e.preventDefault(); closeRadio(); } return; }
+    var k = e.key;
+    if ((k === 'p' || k === 'P' || k === 'Escape') && (scene === 'load' || scene === 'clash')) { e.preventDefault(); setPaused(!paused); return; }
+    if (paused) { if (k === ' ' || k === 'Enter') { e.preventDefault(); setPaused(false); } return; }
+    if (scene === 'intro' && (k === ' ' || k === 'Enter')) { e.preventDefault(); $('introGo').click(); return; }
+    if (scene === 'result' && (k === ' ' || k === 'Enter')) { e.preventDefault(); $('resNext').click(); return; }
+    if (scene === 'clash' && K) {
+      if (/^[1-4]$/.test(k)) { e.preventDefault(); cue(+k - 1); }
+      else if (k === ' ' || k === 'Enter') { e.preventDefault(); if (!e.repeat) drop(); }
+    }
+    if (scene === 'load' && L && (k === 'r' || k === 'R') && L.drag) { rotatePiece(L.pieces[L.drag.pi]); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && (scene === 'load' || scene === 'clash') && !paused) setPaused(true);
+    if (!document.hidden) { lastT = performance.now(); if (scene === 'hub') refreshHub(); }
+  });
+  window.addEventListener('blur', function () { if ((scene === 'load' || scene === 'clash') && !paused) setPaused(true); });
+  window.addEventListener('online', function () { if (scene === 'hub') refreshHub(); });
+  window.addEventListener('offline', function () { if (scene === 'hub') refreshHub(); });
+
+  // ---- Mute ------------------------------------------------------------------------------------------------
+  function refreshMute() {
+    $('muteWaves').style.display = muted ? 'none' : ''; $('muteCross').style.display = muted ? '' : 'none';
+    $('muteBtn').setAttribute('aria-label', muted ? 'Sound off' : 'Sound on');
+    applySfxLevel(); AUDIO.setMuted(muted);
+  }
+  $('muteBtn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); muted = !muted; storeSet(KEY_MUTED, muted ? '1' : '0'); ensureAudio(); refreshMute(); this.blur(); });
+
+  // ---- Share -----------------------------------------------------------------------------------------------
+  var shareBtn = $('shareBtn'), shareTimer = null;
+  function showCopied() { shareBtn.textContent = 'Copied!'; clearTimeout(shareTimer); shareTimer = setTimeout(function () { shareBtn.textContent = 'Share my dance'; }, 2000); }
+  function legacyCopy(str) {
+    var ta = document.createElement('textarea'); ta.value = str; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, str.length); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(ta); return ok;
+  }
+  function copyFailed(str) { var box = $('shareText'); box.textContent = str; box.classList.add('show'); shareBtn.textContent = 'Copy the text below'; }
+  function copyText(str) {
+    var fallback = function () { if (legacyCopy(str)) showCopied(); else copyFailed(str); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) { try { navigator.clipboard.writeText(str).then(showCopied, fallback); } catch (e) { fallback(); } } else fallback();
+  }
+  function shareMessage() {
+    var rounds = S.d.rounds, wonN = rounds.filter(function (r) { return r && r.won; }).length, tot = dayTotal();
+    var vans = S.d.vans.map(function (v) { return v.full ? '🚚' : '🚛'; }).join('');
+    var lines = [KIT.dayLine('SOUND MAN') + ' 🔊', S.sound + ' vs ' + DAY.rival,
+      'Load-up ' + vans + ' · Clash ' + rounds.map(function (r) { return r.won ? '🏆' : '❌'; }).join('') + ' ' + wonN + '–' + (rounds.length - wonN)];
+    var drops = []; rounds.forEach(function (r) { drops = drops.concat(Array.from(r.marks || '')); });
+    if (drops.length) lines.push(KIT.emojiRows(drops, 10, 30));
+    lines.push(fmt(tot) + ' points');
+    var st = SAVE.streak(); if (st > 1) lines.push('🔥 ' + st + '-day streak');
+    if (challenge && tot > challenge.score) lines.push('Beat ' + challengerLabel() + ' ' + fmt(challenge.score) + ' 💪');
+    lines.push('Clash me on the same dance: ' + shareLink(tot));
+    return lines.join('\n');
+  }
+  function isMobile() { try { if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true; } catch (e) {} return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''); }
+  shareBtn.addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var msg = shareMessage(); KIT.track('share_tap', { score: dayTotal(), kind: challenge ? 'reply' : 'daily' });
+    if (isMobile() && navigator.share) navigator.share({ text: msg }).catch(function (err) { if (!err || err.name !== 'AbortError') copyText(msg); });
+    else copyText(msg);
+    shareBtn.blur();
+  });
+
+  // ---- Music & radio ----------------------------------------------------------------------------------------
+  var radioPaused = false;
+  function makeItem(name, info, on) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'station' + (on ? ' on' : ''); b.tabIndex = -1;
+    var dot = document.createElement('span'); dot.className = 'dot'; var txt = document.createElement('span');
+    var nm = document.createElement('b'); nm.textContent = name; var inf = document.createElement('small'); inf.textContent = info || '';
+    txt.appendChild(nm); txt.appendChild(inf); b.appendChild(dot); b.appendChild(txt); return b;
+  }
+  function makeHeader(text) { var h = document.createElement('div'); h.className = 'radio-group'; h.textContent = text; return h; }
+  function radioUI() {
+    var btn = $('radioBtn'), A = AUDIO;
+    btn.classList.toggle('on', A.mode !== 'off');
+    var lbl = A.mode === 'off' ? 'Music' : A.label(); $('radioLabel').textContent = lbl; btn.setAttribute('aria-label', lbl);
+    A.markList($('radioList'), 'on');
+    $('radioStop').style.display = A.mode !== 'off' ? '' : 'none';
+    var cr = $('radioCredit'), cs = A.mode === 'radio' ? STATIONS[A.st] : null;
+    if (cs) { cr.textContent = cs.name + ' on World Reggae Link'; cr.href = WRL_STATION_PAGE + encodeURIComponent(cs.id) + '?utm_source=wrl-game&utm_campaign=sound-man'; cr.classList.add('show'); } else cr.classList.remove('show');
+    if (A.status) $('radioStatus').textContent = A.status;
+    radioOn = A.mode === 'radio'; applySfxLevel();
+    if (navigator.mediaSession) { try { navigator.mediaSession.metadata = cs && window.MediaMetadata ? new MediaMetadata({ title: cs.name, artist: 'WRL Radio', album: 'Sound Man' }) : null; } catch (e) {} }
+  }
+  function openRadio() { if ((scene === 'load' || scene === 'clash') && !paused) { setPaused(true); radioPaused = true; } $('radioPanel').classList.add('show'); }
+  function closeRadio() { $('radioPanel').classList.remove('show'); radioPaused = false; }
+  $('radioBtn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openRadio(); this.blur(); });
+  $('radioClose').addEventListener('click', function (e) { e.preventDefault(); closeRadio(); this.blur(); });
+  $('radioStop').addEventListener('click', function (e) { e.preventDefault(); AUDIO.stopAll(); this.blur(); });
+  AUDIO.renderList($('radioList'), makeItem, makeHeader);
+  $('radioNote').textContent = RADIO_NOTE;
+  AUDIO.onChange(radioUI); AUDIO.setMuted(muted); radioUI();
+
+  // ---- Test hook ---------------------------------------------------------------------------------------------
+  window.__SM = {
+    kit: KIT, save: SAVE, facts: FACTS,
+    scene: function () { return scene; }, S: function () { return S; }, day: function () { return DAY; },
+    L: function () { return L; }, K: function () { return K; }, fits: function (p, r, c) { return fits(p, r, c); },
+    placeAll: function () { DAY.vans[L.i]; },
+    solveVan: function () {   // test helper: place every piece using the generated solution
+      var v = makeVan(VANS[L.i], mulberry32(hashString('sound-man:' + S.d.day + ':van' + L.i)));
+      return v ? v.pieces.length : 0;
+    },
+    cue: cue, drop: drop, pullUp: pullUp, beat: beatInfo, shareMessage: function () { return shareMessage(); },
+    endRound: function () { if (K) K.tLeft = 0; }, finishVan: function (full) { finishVan(full); }, goHub: goHub
+  };
+
+  // ---- Boot --------------------------------------------------------------------------------------------------
+  loadSave(); buildDay();
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+  SAVE.installOffline();
+  refreshMute(); goHub(); resize();
+  KIT.track('day_view', { vans: S.d.vans.filter(Boolean).length, rounds: S.d.rounds.filter(Boolean).length, string: Math.round(stringPct() * 100) });
+  requestAnimationFrame(function (t) { lastT = t; requestAnimationFrame(frame); });
+})();
+</script>
+<script>/* offline kit: caches the whole game on this phone after the first visit */
+(function(){try{var l=location,ok=(l.protocol==='https:'||l.hostname==='localhost'||l.hostname==='127.0.0.1')&&!/(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(l.hostname);
+if(!ok||!('serviceWorker' in navigator))return;var first=!navigator.serviceWorker.controller;
+navigator.serviceWorker.register('sw.js').then(function(r){if(!first||0===0)return;var w=r.installing||r.waiting;if(!w){return}
+w.addEventListener('statechange',function(){if(w.state!=='activated')return;try{if(localStorage.getItem('offline-ready-sound-man'))return;localStorage.setItem('offline-ready-sound-man','1')}catch(e){}
+var d=document.createElement('div');d.textContent='✓ Saved on this phone: plays offline now';d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:rgba(10,14,20,.92);color:#fff;font:600 14px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .5s';
+document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},3600);setTimeout(function(){d.remove()},4300)})}).catch(function(){})}catch(e){}})();
+</script>
+</body>
+</html>

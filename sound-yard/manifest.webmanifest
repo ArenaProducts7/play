@@ -1,0 +1,32 @@
+{
+ "name": "Sound Yard",
+ "short_name": "Sound Yard",
+ "description": "Sound Yard: Match the riddims. Build the yard dance.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=sound-yard",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0B0F0C",
+ "theme_color": "#0B0F0C",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "orientation": "portrait"
+}

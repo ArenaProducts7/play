@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glimbs: Light up every bone and muscle.">
+<meta property="og:description" content="Glimbs: light up every bone and muscle. A daily anatomy game with spaced repetition, a tappable glowing body, move-and-name challenges and a classroom mode. Free to play. Works offline after one visit.">
+<meta property="og:url" content="https://arenaproducts7.github.io/play/glimbs/">
+<meta property="og:image" content="https://arenaproducts7.github.io/play/glimbs/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glimbs game artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Glimbs: Light up every bone and muscle.">
+<meta name="twitter:description" content="Glimbs: light up every bone and muscle. A daily anatomy game with spaced repetition, a tappable glowing body, move-and-name challenges and a classroom mode.">
+<meta name="twitter:image" content="https://arenaproducts7.github.io/play/glimbs/share.jpg">
+<link rel="canonical" href="https://arenaproducts7.github.io/play/glimbs/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<title>Glimbs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Glimbs: light up every bone and muscle. A daily anatomy game with spaced repetition, a tappable glowing body, move-and-name challenges and a classroom mode.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: phone = one column (figure above, task panel below). Wide screens (laptop, classroom board) = figure with both views on the left, panel on the right. One dark "night lab" look so the body can glow. */
+:root{
+  color-scheme:dark;
+  --ink:#0B1020; --ink2:#10172B; --panel:#151E36; --panel2:#1C2742; --line:#26324F; --line2:#33416A;
+  --fg:#EEF1FA; --mute:#A3ADC8; --dim:#6B7596;
+  --glow:#FFD66B; --glow2:#FFB84D; --bone:#BFE6F2; --musc:#FF8E7A;
+  --good:#6EE7A8; --bad:#FF6B81; --sel:#7CC8FF; --syn:#5ED6C6;
+  --display:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--glow);outline-offset:2px;border-radius:10px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;letter-spacing:.01em;text-wrap:balance}
+p{margin:0}
+a{color:var(--glow)}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.muted{color:var(--mute)}
+#app{position:relative;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#162147 0%,var(--ink) 60%)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.wrap{max-width:1080px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:rgba(11,16,32,.85);backdrop-filter:blur(10px);z-index:3;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:8px}
+.brand b{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.01em;background:linear-gradient(90deg,#FFE28A,#FF9F7A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grow{flex:1}
+.icbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);flex-shrink:0}
+.icbtn svg{width:20px;height:20px}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.vtog.on{color:var(--glow);border-color:rgba(255,214,107,.45)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:13px}
+.chip svg{width:16px;height:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;font-size:16px;background:linear-gradient(180deg,#FFE08A,#FFB84D);color:#2A1A00;box-shadow:0 6px 20px rgba(255,184,77,.25)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--panel2);color:var(--fg);box-shadow:none;border:1px solid var(--line2)}
+.btn.wide{width:100%}
+.btn.sm{white-space:nowrap;min-height:38px;padding:0 14px;font-size:14px;border-radius:11px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* home */
+.hero{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){.hero{grid-template-columns:1.1fr .9fr;align-items:stretch}}
+.card{background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:20px;padding:16px}
+.today h2{font-size:26px;margin:4px 0 6px}
+.today .meta{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 14px;color:var(--mute);font-weight:700;font-size:14px}
+.today .meta b{color:var(--fg);font-size:18px;font-family:var(--display)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stat b{display:block;font-family:var(--display);font-size:22px}
+.stat span{font-size:12px;color:var(--mute);font-weight:700}
+.mapcard{display:flex;flex-direction:column;align-items:center}
+.mapcard .fig{width:100%;max-width:420px;height:300px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mute);font-weight:700;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media (min-width:700px){.modes{grid-template-columns:repeat(4,1fr)}}
+.mode{text-align:left;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:120px}
+.mode .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.mode .ic svg{width:22px;height:22px}
+.mode b{font-family:var(--display);font-size:18px;font-weight:600}
+.mode span{font-size:13px;color:var(--mute)}
+.sect{margin:22px 2px 10px;display:flex;align-items:baseline;justify-content:space-between}
+.sect h3{font-size:19px}
+.regions{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:700px){.regions{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.regions{grid-template-columns:repeat(3,1fr)}}
+.reg{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left;width:100%}
+.reg .ring{width:44px;height:44px;flex-shrink:0}
+.reg b{display:block;font-family:var(--display);font-weight:600;font-size:16px}
+.reg span{font-size:12.5px;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{padding:8px 12px;border-radius:999px;border:1px dashed var(--line2);color:var(--dim);font-size:13px;font-weight:700}
+.badge.on{border-style:solid;border-color:rgba(255,214,107,.5);color:var(--glow);background:rgba(255,214,107,.08)}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* play layout */
+.play{flex:1;display:flex;flex-direction:column;min-height:0}
+.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 8px 0}
+.stage .fig{width:100%;height:100%}
+.panel{flex-shrink:0;background:linear-gradient(180deg,rgba(21,30,54,.96),var(--ink2));border-top:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:56%;overflow-y:auto}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .play{flex-direction:row}
+  .stage{padding:10px}
+  .panel{width:440px;max-height:none;border-top:0;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:24px}
+  .panel.tall{justify-content:flex-start}
+}
+@media (min-width:1400px) and (min-aspect-ratio:1/1){.panel{width:520px;font-size:17px}.prompt{font-size:34px!important}.opt{min-height:64px!important;font-size:19px!important}}
+.hud{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#FFE08A,#FF9F7A);border-radius:99px;transition:width .3s}
+.combo{font-family:var(--display);font-weight:700;color:var(--glow);min-width:50px;text-align:right}
+.ask{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-top:2px}
+.prompt{font-family:var(--display);font-size:27px;font-weight:600;line-height:1.15;margin:4px 0 10px}
+.sub{color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+@media (min-width:520px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{min-height:52px;padding:10px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);text-align:left;font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:10px}
+.opt kbd{font:inherit;font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:0 6px}
+.opt.ok{background:rgba(110,231,168,.15);border-color:var(--good);color:#C9F7DF}
+.opt.bad{background:rgba(255,107,129,.13);border-color:var(--bad);color:#FFC9D2}
+.opt.dim{opacity:.5}
+.fb{margin-top:10px;padding:12px 14px;border-radius:14px;font-weight:600}
+.fb.ok{background:rgba(110,231,168,.12);color:#C9F7DF}
+.fb.bad{background:rgba(255,107,129,.12);color:#FFD0D8}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.tools{position:absolute;top:8px;right:10px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.tools .icbtn{background:rgba(21,30,54,.9)}
+.vlabel{position:absolute;left:12px;top:10px;font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--mute);text-transform:uppercase}
+.facts{display:grid;gap:6px;margin:10px 0}
+.facts div{display:grid;grid-template-columns:86px 1fr;gap:8px;font-size:14px}
+.facts dt,.facts .k{color:var(--glow);font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.hook{background:rgba(255,214,107,.08);border:1px solid rgba(255,214,107,.25);border-radius:14px;padding:10px 12px;font-weight:600;margin:8px 0}
+.hook b{color:var(--glow)}
+.touch{background:rgba(124,200,255,.08);border:1px solid rgba(124,200,255,.25);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.touch svg{width:22px;height:22px;flex-shrink:0;margin-top:1px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tag.b{background:rgba(191,230,242,.14);color:var(--bone)}
+.tag.m{background:rgba(255,142,122,.15);color:var(--musc)}
+.timer{font-family:var(--display);font-size:22px;font-weight:700;color:var(--glow);min-width:56px;text-align:right}
+.big{font-family:var(--display);font-size:64px;font-weight:700;line-height:1;color:var(--glow);text-align:center}
+.center{text-align:center}
+
+/* figure */
+.fig .part{cursor:pointer}
+.fig .vis{transition:fill .2s,stroke .2s,opacity .2s}
+.fig .hit{fill:transparent;stroke:transparent;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.fig .ol{fill:#1A2645;stroke:#2B3B66;stroke-width:1.2}
+.fig .b .vis{fill:rgba(191,230,242,.16);stroke:rgba(191,230,242,.55);stroke-width:1.1}
+.fig .b .vis.st{fill:none;stroke:rgba(191,230,242,.6)}
+.fig .m .vis{fill:rgba(255,142,122,.2);stroke:rgba(255,142,122,.6);stroke-width:1}
+.fig .m .vis.st{fill:none;stroke:rgba(255,142,122,.55)}
+.fig.L-m .b,.fig.L-b .m{display:none}
+.fig.L-m .ghostb{display:inline}
+.fig .ghostb{display:none;opacity:.18;pointer-events:none}
+.fig .part:hover .vis{stroke:#fff}
+.fig .part.glow .vis{fill:rgba(255,214,107,.85);stroke:#FFF3C4;filter:url(#gl)}
+.fig .part.glow .vis.st{fill:none;stroke:#FFD66B}
+.fig .part.pulse .vis{animation:pulse 1s ease-in-out infinite}
+.fig .part.ok .vis{fill:rgba(110,231,168,.8);stroke:#D8FFEA;filter:url(#gl)}
+.fig .part.ok .vis.st{fill:none;stroke:var(--good)}
+.fig .part.bad .vis{fill:rgba(255,107,129,.75);stroke:#FFD6DD}
+.fig .part.bad .vis.st{fill:none;stroke:var(--bad)}
+.fig .part.sel .vis{fill:rgba(124,200,255,.7);stroke:#E3F4FF;filter:url(#gl)}
+.fig .part.sel .vis.st{fill:none;stroke:var(--sel)}
+.fig .part.syn .vis{fill:rgba(94,214,198,.55);stroke:#CFFFF8}
+.fig .part.syn .vis.st{fill:none;stroke:var(--syn)}
+.fig .part.lv1 .vis{fill:rgba(255,214,107,.22);stroke:rgba(255,214,107,.6)}
+.fig .part.lv2 .vis{fill:rgba(255,214,107,.42);stroke:rgba(255,224,140,.8)}
+.fig .part.lv3 .vis{fill:rgba(255,214,107,.75);stroke:#FFF0C0;filter:url(#gl)}
+.fig .part.lv1 .vis.st,.fig .part.lv2 .vis.st,.fig .part.lv3 .vis.st{fill:none;stroke:var(--glow)}
+.fig .lbl{fill:var(--dim);font:800 9px var(--body);letter-spacing:.16em;text-anchor:middle}
+.fig.nohit .part{pointer-events:none}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.fig .part.pulse .vis{animation:none}}
+
+/* sheet, toast */
+.toast{opacity:0;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-120%);background:var(--panel2);border:1px solid rgba(255,214,107,.4);color:var(--fg);padding:10px 16px;border-radius:14px;font-weight:800;z-index:20;transition:transform .35s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.float{position:absolute;pointer-events:none;font-family:var(--display);font-weight:700;color:var(--glow);font-size:22px;animation:up 1s forwards;z-index:5}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(5,8,18,.7);display:flex;align-items:flex-end;justify-content:center;z-index:15}
+@media (min-width:700px){.modal{align-items:center}}
+.sheet{background:var(--panel);border:1px solid var(--line2);border-radius:22px 22px 0 0;width:100%;max-width:620px;max-height:88%;overflow-y:auto;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+@media (min-width:700px){.sheet{border-radius:22px}}
+.sheet h2{font-size:24px;margin-bottom:6px}
+.sheet h3{font-size:17px;margin:16px 0 6px}
+.sheet p,.sheet li{color:#D5DBEC;font-size:14.5px}
+.sheet ul{padding-left:20px;margin:6px 0}
+.sheet li{margin:4px 0}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set select{background:var(--ink2);color:var(--fg);border:1px solid var(--line2);border-radius:10px;padding:8px}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--line2);position:relative;flex-shrink:0}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:#E3A83C}.sw.on::after{left:23px}
+.list{display:grid;gap:6px;margin-top:10px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--ink2);border:1px solid var(--line);text-align:left;width:100%}
+.li b{flex:1;font-weight:700}
+input.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--ink2);color:var(--fg);font:inherit}
+.teams{display:flex;gap:10px}
+.team{flex:1;padding:12px;border-radius:16px;background:var(--panel2);border:2px solid var(--line2);text-align:center}
+.team.on{border-color:var(--glow);box-shadow:0 0 0 3px rgba(255,214,107,.15)}
+.team b{display:block;font-family:var(--display);font-size:40px;line-height:1.1}
+.team span{font-weight:800;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.mv{padding:12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);text-align:left;width:100%}
+.mv b{display:block;font-family:var(--display);font-weight:600;font-size:16px}
+.mv span{font-size:13px;color:var(--mute)}
+.mvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res .big{font-size:56px}
+.sticky-next{position:sticky;bottom:-14px;background:linear-gradient(180deg,rgba(21,30,54,0),var(--panel) 30%);padding:14px 0 6px;margin-top:10px;z-index:2}
+</style>
+</head><body>
+<div id="app">
+  <section class="screen" id="home"></section>
+  <section class="screen" id="play" hidden></section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ================= Glimbs knowledge base =================
+   Every attachment, action, nerve and count below was cross-checked against
+   TeachMeAnatomy and Kenhub (see glimbs-sources.md). Wording is simplified for
+   learners; where sources differ we use the common textbook version and say so.
+   k = "b" bone, "m" muscle. r = region id. v = views it appears in (f front, b back). */
+var REGIONS={
+  head:{n:"Skull Summit",d:"Head and neck",c:"#F6C177"},
+  trunk:{n:"Spine Ridge",d:"Spine, ribs and core",c:"#9CCFD8"},
+  shoulder:{n:"Shoulder Peaks",d:"Shoulder girdle and rotator cuff",c:"#C4A7E7"},
+  arm:{n:"Arm Valley",d:"Arm, forearm and hand",c:"#EBBCBA"},
+  hip:{n:"Hip Basin",d:"Pelvis and glutes",c:"#F2A97A"},
+  leg:{n:"Leg Trail",d:"Thigh, leg and foot",c:"#A3D9A5"}
+};
+var ITEMS=[
+/* ---------------- BONES ---------------- */
+{id:"frontal",k:"b",n:"Frontal bone",r:"head",v:"f",cnt:1,
+ hook:"Frontal = front. It is your forehead.",fact:"Forms the forehead and the roof of the eye sockets.",
+ touch:"Press two fingers on your forehead. That hard plate is your frontal bone."},
+{id:"parietal",k:"b",n:"Parietal bones",r:"head",v:"fb",cnt:2,
+ hook:"Paries = wall (Latin). The two walls of your skull.",fact:"A pair that forms the top and upper sides of the skull."},
+{id:"temporal",k:"b",n:"Temporal bones",r:"head",v:"fb",cnt:2,
+ hook:"Temporal = the temples, on the sides of your head, above the ears.",fact:"Holds the ear canal. Its mastoid process is the bump behind your ear.",
+ touch:"Feel the bump just behind your ear lobe: the mastoid process of the temporal bone."},
+{id:"occipital",k:"b",n:"Occipital bone",r:"head",v:"b",cnt:1,
+ hook:"Occipital = the back of the head. Your 'O' at the back.",fact:"Forms the back and base of the skull. The spinal cord passes through its foramen magnum.",
+ touch:"Run your fingers up the back of your neck until you hit the bony bump of the occipital bone."},
+{id:"zygomatic",k:"b",n:"Zygomatic bones",r:"head",v:"f",cnt:2,
+ hook:"Zygon = yoke (Greek). It yokes the face to the side of the skull.",fact:"Your cheekbones.",
+ touch:"Press below the outer corner of each eye. That ridge is the zygomatic bone."},
+{id:"maxilla",k:"b",n:"Maxillae",r:"head",v:"f",cnt:2,
+ hook:"Maxilla holds the 'max' (upper) teeth.",fact:"Two fused bones forming the upper jaw and holding the upper teeth."},
+{id:"nasal",k:"b",n:"Nasal bones",r:"head",v:"f",cnt:2,
+ hook:"Nasal = nose. Only the top bridge is bone, the rest is cartilage.",fact:"Two small bones forming the bridge of the nose.",
+ touch:"Pinch the top of your nose bridge: hard bone. Move down: soft cartilage."},
+{id:"mandible",k:"b",n:"Mandible",r:"head",v:"f",cnt:1,
+ hook:"Mandere = to chew (Latin).",fact:"The lower jaw. It moves at the temporomandibular joint (TMJ), just in front of your ear.",
+ touch:"Open and close your mouth with a hand on your chin and feel the mandible move."},
+{id:"hyoid",k:"b",n:"Hyoid bone",r:"head",v:"f",cnt:1,
+ hook:"Hyoid = U-shaped (Greek letter upsilon).",fact:"A small U-shaped bone at the front of the neck, above the voice box."},
+{id:"cervical",k:"b",n:"Cervical vertebrae",r:"trunk",v:"b",cnt:7,
+ hook:"Breakfast at 7, lunch at 12, dinner at 5: 7 cervical, 12 thoracic, 5 lumbar.",fact:"Seven neck vertebrae. C1 is the atlas, C2 the axis.",
+ touch:"Bend your head forward and feel the big bump at the base of your neck: usually C7, whose spinous process is longer than those above it."},
+{id:"thoracic",k:"b",n:"Thoracic vertebrae",r:"trunk",v:"b",cnt:12,
+ hook:"Thorax = chest. 12 thoracic vertebrae for 12 pairs of ribs.",fact:"Twelve vertebrae of the upper and mid back. Each one joins a pair of ribs."},
+{id:"lumbar",k:"b",n:"Lumbar vertebrae",r:"trunk",v:"b",cnt:5,
+ hook:"Lumbar = loin. Five big blocks carry your upper body weight.",fact:"Five large vertebrae of the lower back."},
+{id:"sacrum",k:"b",n:"Sacrum",r:"trunk",v:"b",cnt:1,
+ hook:"Os sacrum = 'sacred bone' (Latin).",fact:"A triangle of five fused vertebrae that joins the two hip bones."},
+{id:"coccyx",k:"b",n:"Coccyx",r:"trunk",v:"b",cnt:1,
+ hook:"Kokkyx = cuckoo (Greek): its shape looks like a cuckoo's beak.",fact:"The tailbone: 3 to 5 small fused vertebrae."},
+{id:"sternum",k:"b",n:"Sternum",r:"trunk",v:"f",cnt:1,
+ hook:"Picture a sword: manubrium (handle), body (blade), xiphoid (tip).",fact:"The breastbone. Three parts: manubrium, body and xiphoid process.",
+ touch:"Run a finger down the middle of your chest. That flat bone is your sternum."},
+{id:"ribs",k:"b",n:"Ribs",r:"trunk",v:"fb",cnt:24,
+ hook:"7 true, 3 false, 2 floating on each side: 7-3-2.",fact:"12 pairs. Pairs 1 to 7 attach straight to the sternum (true), 8 to 10 attach indirectly (false), 11 and 12 float free.",
+ touch:"Place your hands on your sides and breathe in deeply. Feel your ribs lift and spread."},
+{id:"clavicle",k:"b",n:"Clavicle",r:"shoulder",v:"f",cnt:2,
+ hook:"Clavicula = little key (Latin).",fact:"The collarbone. It attaches the arm to the trunk, and its slim shape makes it prone to fracture.",
+ touch:"Trace the bone running sideways from the base of your throat to your shoulder: your clavicle."},
+{id:"scapula",k:"b",n:"Scapula",r:"shoulder",v:"b",cnt:2,
+ hook:"Scapula = shoulder blade. Think 'scoop' shape.",fact:"A flat triangular bone on the upper back. Its spine and acromion form the point of the shoulder.",
+ touch:"Reach one hand over the opposite shoulder and feel the ridge of your shoulder blade (the spine of the scapula)."},
+{id:"humerus",k:"b",n:"Humerus",r:"arm",v:"fb",cnt:2,
+ hook:"The 'funny bone' tingle is the ulnar nerve beside the humerus, not humour.",fact:"The upper arm bone, from shoulder to elbow."},
+{id:"radius",k:"b",n:"Radius",r:"arm",v:"fb",cnt:2,
+ hook:"Radius rotates around the ulna, on the thumb side.",fact:"The forearm bone on the thumb side. It rolls over the ulna when you turn your palm down.",
+ touch:"Feel the bony point on the thumb side of your wrist: the styloid process of the radius."},
+{id:"ulna",k:"b",n:"Ulna",r:"arm",v:"fb",cnt:2,
+ hook:"Ulna lines up with the little finger.",fact:"The forearm bone on the little-finger side. Its olecranon is the point of your elbow.",
+ touch:"Bend your elbow and feel its bony point: the olecranon of the ulna."},
+{id:"carpals",k:"b",n:"Carpals",r:"arm",v:"fb",cnt:16,
+ hook:"8 per wrist: 'Some Lovers Try Positions That They Can't Handle' (scaphoid, lunate, triquetrum, pisiform, trapezium, trapezoid, capitate, hamate).",fact:"Eight small wrist bones in each hand."},
+{id:"metacarpals",k:"b",n:"Metacarpals",r:"arm",v:"fb",cnt:10,
+ hook:"Meta = beyond: the bones beyond the wrist. Your knuckles are their heads.",fact:"Five bones of the palm in each hand."},
+{id:"phalangesH",k:"b",n:"Phalanges (hand)",r:"arm",v:"fb",cnt:28,
+ hook:"Phalanx = a line of soldiers. 3 per finger, 2 in the thumb.",fact:"14 finger bones in each hand."},
+{id:"ilium",k:"b",n:"Ilium",r:"hip",v:"fb",cnt:0,
+ hook:"Hands on hips? You are resting them on the iliac crest.",fact:"The large upper wing of the hip bone. The hip bone forms from ilium, ischium and pubis fused together.",
+ touch:"Put your hands on your hips. The curved ridge under them is the iliac crest."},
+{id:"ischium",k:"b",n:"Ischium",r:"hip",v:"b",cnt:0,
+ hook:"You 'sit-chium' on it: when you sit, your weight rests on the ischial tuberosities.",fact:"The lower back part of the hip bone. The hamstrings start here.",
+ touch:"Sit on your hands. The two bony points pressing down are your ischial tuberosities."},
+{id:"pubis",k:"b",n:"Pubis",r:"hip",v:"f",cnt:0,
+ hook:"The two pubic bones meet at the front in the pubic symphysis.",fact:"The front part of the hip bone. Left and right meet at the pubic symphysis."},
+{id:"femur",k:"b",n:"Femur",r:"leg",v:"fb",cnt:2,
+ hook:"Femur = thigh (Latin). The longest bone in the body.",fact:"The thigh bone, from hip to knee.",
+ touch:"Press the side of your upper thigh just below the hip and swing your leg: the bump that moves is the greater trochanter of the femur."},
+{id:"patella",k:"b",n:"Patella",r:"leg",v:"f",cnt:2,
+ hook:"Patella = little plate or pan (Latin).",fact:"The kneecap, the largest sesamoid bone (a bone that sits inside a tendon).",
+ touch:"Straighten your leg and relax it. Gently slide your kneecap side to side."},
+{id:"tibia",k:"b",n:"Tibia",r:"leg",v:"fb",cnt:2,
+ hook:"Tibia is the thick one, fibula the thin 'fib' beside it.",fact:"The shin bone, the main weight-bearing bone of the lower leg. Its medial malleolus is the inner ankle bump.",
+ touch:"Run your hand down the front of your shin. That sharp edge is the tibia."},
+{id:"fibula",k:"b",n:"Fibula",r:"leg",v:"fb",cnt:2,
+ hook:"Fibula = brooch pin (Latin): thin, beside the tibia like a pin.",fact:"The thin bone on the outside of the lower leg. Its lateral malleolus is the outer ankle bump.",
+ touch:"Feel the bump on the outside of your ankle: the lateral malleolus of the fibula."},
+{id:"calcaneus",k:"b",n:"Calcaneus",r:"leg",v:"b",cnt:0,
+ hook:"Calcaneus = heel (Latin).",fact:"The heel bone, the largest of the tarsals. The Achilles tendon attaches to it.",
+ touch:"Squeeze the back of your heel. You are holding your calcaneus."},
+{id:"tarsals",k:"b",n:"Tarsals",r:"leg",v:"f",cnt:14,
+ hook:"7 per foot, including the talus (ankle) and calcaneus (heel).",fact:"Seven ankle and rear-foot bones in each foot: talus, calcaneus, navicular, cuboid and three cuneiforms."},
+{id:"metatarsals",k:"b",n:"Metatarsals",r:"leg",v:"f",cnt:10,
+ hook:"Meta-tarsal: beyond the tarsals, just like the hand.",fact:"Five long bones of the mid-foot in each foot."},
+{id:"phalangesF",k:"b",n:"Phalanges (foot)",r:"leg",v:"f",cnt:28,
+ hook:"Same pattern as the hand: 2 in the big toe, 3 in each other toe.",fact:"14 toe bones in each foot."},
+
+/* ---------------- MUSCLES ---------------- */
+{id:"masseter",k:"m",n:"Masseter",r:"head",v:"f",
+ o:"Zygomatic arch and maxillary process of the zygomatic bone",i:"Lateral surface of the ramus of the mandible",
+ a:"Elevates the mandible (closes the jaw)",nv:"Mandibular nerve (CN V3)",ex:"Chewing. It is not a gym muscle!",
+ hook:"Masseter sounds like 'masticate', which means chew.",touch:"Clench your teeth with fingers on your cheeks near the jaw angle. Feel the masseter bulge.",
+ move:"clench"},
+{id:"scm",k:"m",n:"Sternocleidomastoid",r:"head",v:"f",
+ o:"Sternal head: manubrium of the sternum. Clavicular head: medial third of the clavicle",i:"Mastoid process of the temporal bone and superior nuchal line of the occipital bone",
+ a:"One side: tilts the head to the same side and turns the face to the opposite side. Both sides: flex the lower neck and extend the head at the top of the neck",nv:"Accessory nerve (CN XI), with C2 and C3 fibres",ex:"Neck flexion, such as lying head lifts",
+ hook:"The name is its map: sterno (sternum) + cleido (clavicle) + mastoid.",touch:"Turn your head to the left. Feel the strap that stands out on the right of your neck: your right SCM."},
+{id:"trapezius",k:"m",n:"Trapezius",r:"shoulder",v:"bf",
+ o:"Occipital bone, ligamentum nuchae and spinous processes of C7 to T12",i:"Clavicle (outer third), acromion and spine of the scapula",
+ a:"Upper fibres elevate the scapula and help rotate it as you raise your arm, middle fibres retract it, lower fibres depress it",nv:"Accessory nerve (CN XI), plus fibres from C3 and C4",ex:"Shrugs (upper), rows and face pulls (middle), prone Y raises (lower)",
+ hook:"Both trapezius muscles together make a trapezium (kite) shape on your back.",touch:"Shrug your shoulders up to your ears and feel the top of your shoulders tighten."},
+{id:"deltoid",k:"m",n:"Deltoid",r:"shoulder",v:"fb",
+ o:"Lateral third of the clavicle, acromion and spine of the scapula",i:"Deltoid tuberosity of the humerus",
+ a:"Front part flexes and medially rotates the arm, middle part abducts it (after the first 15 degrees), back part extends and laterally rotates it",nv:"Axillary nerve",ex:"Overhead press, lateral raise, reverse fly",
+ hook:"Shaped like the Greek letter delta, an upside-down triangle.",touch:"Lift your arm out to the side and feel the rounded cap of your shoulder harden."},
+{id:"pecmajor",k:"m",n:"Pectoralis major",r:"trunk",v:"f",
+ o:"Clavicular head: medial clavicle. Sternocostal head: sternum and costal cartilages of ribs 1 to 6",i:"Lateral lip of the intertubercular groove (crest of the greater tubercle) of the humerus",
+ a:"Adducts and medially rotates the arm. Clavicular head flexes the arm",nv:"Medial and lateral pectoral nerves",ex:"Bench press, push-up, cable fly",
+ hook:"Pectus = chest. Major = the big one.",touch:"Press your palms together hard in front of your chest and feel your pecs tighten."},
+{id:"serratus",k:"m",n:"Serratus anterior",r:"trunk",v:"f",
+ o:"Outer surfaces of the upper 8 or 9 ribs",i:"Front (costal) surface of the medial border of the scapula",
+ a:"Protracts the scapula and rotates it upwards, holding it against the ribs",nv:"Long thoracic nerve",ex:"Push-up plus, scapular punches",
+ hook:"Serratus = saw-toothed. Its finger-like slips look like a saw.",touch:"Punch slowly forward and reach further at the end. Feel the side of your ribs work."},
+{id:"lats",k:"m",n:"Latissimus dorsi",r:"trunk",v:"b",
+ o:"Spinous processes of the lower thoracic vertebrae, thoracolumbar fascia, iliac crest and the lowest ribs",i:"Floor of the intertubercular groove of the humerus",
+ a:"Extends, adducts and medially rotates the arm",nv:"Thoracodorsal nerve",ex:"Pull-up, lat pulldown, rows",
+ hook:"Latissimus dorsi = 'widest of the back'.",touch:"Press your arms down hard against the sides of a chair and feel the sides of your back tighten."},
+{id:"rhomboids",k:"m",n:"Rhomboids",r:"shoulder",v:"b",
+ o:"Minor: spinous processes of C7 and T1. Major: spinous processes of T2 to T5",i:"Medial border of the scapula",
+ a:"Retract the scapula (pull it towards the spine) and rotate it",nv:"Dorsal scapular nerve",ex:"Seated row, band pull-apart",
+ hook:"Rhombus-shaped muscles that squeeze the shoulder blades together.",touch:"Squeeze your shoulder blades together as if holding a pencil between them."},
+{id:"levator",k:"m",n:"Levator scapulae",r:"shoulder",v:"b",
+ o:"Transverse processes of C1 to C4",i:"Medial border of the scapula, above the root of the spine",
+ a:"Elevates the scapula",nv:"Dorsal scapular nerve",ex:"Shrugs",
+ hook:"Levator = lifter. It lifts the scapula.",touch:null},
+{id:"supraspinatus",k:"m",n:"Supraspinatus",r:"shoulder",v:"b",
+ o:"Supraspinous fossa of the scapula",i:"Greater tubercle of the humerus",
+ a:"Starts abduction of the arm (first 15 degrees)",nv:"Suprascapular nerve",ex:"Scaption ('full can') raise",
+ hook:"Rotator cuff = SITS: Supraspinatus, Infraspinatus, Teres minor, Subscapularis. Supra = above the spine of the scapula.",touch:null},
+{id:"infraspinatus",k:"m",n:"Infraspinatus",r:"shoulder",v:"b",
+ o:"Infraspinous fossa of the scapula",i:"Greater tubercle of the humerus",
+ a:"Laterally rotates the arm",nv:"Suprascapular nerve",ex:"Side-lying or cable external rotation",
+ hook:"Infra = below the spine of the scapula.",touch:null},
+{id:"teresminor",k:"m",n:"Teres minor",r:"shoulder",v:"b",
+ o:"Posterior surface of the scapula near its lateral border",i:"Greater tubercle of the humerus",
+ a:"Laterally rotates the arm",nv:"Axillary nerve",ex:"Side-lying or cable external rotation",
+ hook:"Teres minor is in the cuff, teres major is not: 'minor in, major out'.",touch:null},
+{id:"teresmajor",k:"m",n:"Teres major",r:"shoulder",v:"b",
+ o:"Posterior surface of the inferior angle of the scapula",i:"Medial lip of the intertubercular groove of the humerus",
+ a:"Medially rotates, adducts and extends the arm",nv:"Lower subscapular nerve (some texts add the thoracodorsal nerve)",ex:"Pull-up, rows",
+ hook:"Teres = round. Called 'lat's little helper' because it works with latissimus dorsi.",touch:null},
+{id:"biceps",k:"m",n:"Biceps brachii",r:"arm",v:"f",
+ o:"Short head: coracoid process. Long head: supraglenoid tubercle of the scapula",i:"Radial tuberosity",
+ a:"Flexes the elbow and supinates the forearm (turns the palm up)",nv:"Musculocutaneous nerve",ex:"Dumbbell curl, chin-up",
+ hook:"Bi-ceps = two heads. It bends the elbow and turns the palm up, like lifting a bowl of soup to your mouth.",touch:"Turn your palm up against a table edge and feel your biceps tighten."},
+{id:"brachialis",k:"m",n:"Brachialis",r:"arm",v:"f",
+ o:"Lower half of the front of the humerus",i:"Coronoid process and tuberosity of the ulna",
+ a:"Flexes the elbow in any forearm position",nv:"Musculocutaneous nerve (plus a small radial nerve supply)",ex:"Hammer curl, reverse curl",
+ hook:"Lies under the biceps and does the heavy lifting: the 'workhorse' elbow flexor.",touch:null},
+{id:"brachioradialis",k:"m",n:"Brachioradialis",r:"arm",v:"f",
+ o:"Lateral supracondylar ridge of the humerus",i:"Distal radius, just above the styloid process",
+ a:"Flexes the elbow. It stands out most with the forearm half-turned (thumb up)",nv:"Radial nerve",ex:"Hammer curl",
+ hook:"Brachio (arm) to radius: the name is its map. The 'beer drinker's muscle'.",touch:"Hold a mug thumb-up and lift it. Feel the muscle on the thumb side of your forearm."},
+{id:"fcr",k:"m",n:"Flexor carpi radialis",r:"arm",v:"f",
+ o:"Medial epicondyle of the humerus (common flexor origin)",i:"Bases of the second and third metacarpals",
+ a:"Flexes the wrist and abducts it (bends it to the thumb side)",nv:"Median nerve",ex:"Wrist curl",
+ hook:"Flexor (bends) + carpi (wrist) + radialis (thumb side).",touch:"Make a fist and bend your wrist. Watch the tendon pop up on the thumb side of your inner wrist."},
+{id:"extdig",k:"m",n:"Extensor digitorum",r:"arm",v:"b",
+ o:"Lateral epicondyle of the humerus (common extensor origin)",i:"Extensor hoods of the fingers",
+ a:"Extends the fingers",nv:"Radial nerve (deep branch, also called the posterior interosseous nerve)",ex:"Reverse wrist curl, band finger extensions",
+ hook:"Extensor digitorum = straightener of the digits.",touch:"Spread and lift your fingers. Watch the tendons move on the back of your hand."},
+{id:"triceps",k:"m",n:"Triceps brachii",r:"arm",v:"b",
+ o:"Long head: infraglenoid tubercle of the scapula. Lateral and medial heads: back of the humerus",i:"Olecranon of the ulna",
+ a:"Extends the elbow. Long head also helps extend the arm at the shoulder",nv:"Radial nerve",ex:"Dips, close-grip press, overhead extension",
+ hook:"Tri-ceps = three heads. It straightens the arm.",touch:"Straighten your arm hard and feel the back of your upper arm."},
+{id:"rectusabd",k:"m",n:"Rectus abdominis",r:"trunk",v:"f",
+ o:"Pubic crest and pubic symphysis",i:"Xiphoid process and costal cartilages of ribs 5 to 7",
+ a:"Flexes the trunk and compresses the abdomen",nv:"Thoracoabdominal nerves (T7 to T11) and subcostal nerve",ex:"Crunch, ab rollout",
+ hook:"Rectus = straight. The 'six-pack' runs straight up and down.",touch:"Lie back and lift your head and shoulders slightly. Feel your abs tighten."},
+{id:"extoblique",k:"m",n:"External oblique",r:"trunk",v:"f",
+ o:"Outer surfaces of ribs 5 to 12",i:"Iliac crest, pubic tubercle and linea alba",
+ a:"Rotates the trunk to the opposite side and helps flex it",nv:"Thoracoabdominal nerves (T7 to T11), subcostal nerve and iliohypogastric nerve",ex:"Cable woodchop, side plank",
+ hook:"Fibres run like hands in your front pockets: down and in.",touch:"Put your hands in your front pockets: that is the fibre direction of your external obliques."},
+{id:"erector",k:"m",n:"Erector spinae",r:"trunk",v:"b",
+ o:"A common tendon from the sacrum, back of the iliac crest, and lower thoracic and lumbar vertebrae",i:"Ribs, vertebrae and the base of the skull",
+ a:"Extends the spine (and bends it to the side when one side works)",nv:"Posterior rami of the spinal nerves",ex:"Back extension, Romanian deadlift",
+ hook:"Three columns: 'I Love Spaghetti' = Iliocostalis, Longissimus, Spinalis (outer to inner).",touch:"Stand and lean forward slightly. Feel the two ropes either side of your lower spine."},
+{id:"glutmax",k:"m",n:"Gluteus maximus",r:"hip",v:"b",
+ o:"Back of the ilium, sacrum, coccyx and sacrotuberous ligament",i:"Iliotibial tract and gluteal tuberosity of the femur",
+ a:"Extends and laterally rotates the hip",nv:"Inferior gluteal nerve",ex:"Hip thrust, squat, deadlift",
+ hook:"Maximus = the biggest. The largest muscle of the hip.",touch:"Stand up from a chair with a hand on your buttock. Feel it power you up."},
+{id:"glutmed",k:"m",n:"Gluteus medius",r:"hip",v:"b",
+ o:"Outer surface of the ilium",i:"Greater trochanter of the femur",
+ a:"Abducts and medially rotates the hip, and keeps the pelvis level when you stand on one leg",nv:"Superior gluteal nerve",ex:"Side-lying hip abduction, banded side walk",
+ hook:"Weak medius = the pelvis drops on the other side when you stand on one leg (Trendelenburg sign).",touch:"Stand on one leg with a hand on the side of your hip, just below the crest. Feel it switch on."},
+{id:"tfl",k:"m",n:"Tensor fasciae latae",r:"hip",v:"f",
+ o:"Anterior superior iliac spine (ASIS) and the front of the iliac crest",i:"Iliotibial tract",
+ a:"Abducts and medially rotates the hip",nv:"Superior gluteal nerve",ex:"Side-lying hip abduction",
+ hook:"It tenses the fascia lata, the 'wide band' on the side of the thigh.",touch:null},
+{id:"iliopsoas",k:"m",n:"Iliopsoas",r:"hip",v:"f",
+ o:"Psoas major: lumbar vertebrae. Iliacus: iliac fossa",i:"Lesser trochanter of the femur",
+ a:"Flexes the hip",nv:"Psoas: anterior rami of L1 to L3. Iliacus: femoral nerve",ex:"Hanging knee raise, standing knee drive",
+ hook:"Ilio (ilium) + psoas: two muscles joined into one tendon.",touch:null},
+{id:"sartorius",k:"m",n:"Sartorius",r:"leg",v:"f",
+ o:"Anterior superior iliac spine (ASIS)",i:"Upper medial surface of the tibia (pes anserinus)",
+ a:"Flexes, abducts and laterally rotates the hip, and flexes the knee",nv:"Femoral nerve",ex:"Cross-leg knee raise (hip flexion with outward rotation)",
+ hook:"Sartor = tailor. It puts you in a tailor's cross-legged sitting pose. The longest muscle in the body.",touch:null},
+{id:"rectfem",k:"m",n:"Rectus femoris",r:"leg",v:"f",
+ o:"Anterior inferior iliac spine (AIIS) and the ilium above the acetabulum",i:"Tibial tuberosity, via the patella and patellar ligament",
+ a:"Extends the knee and flexes the hip",nv:"Femoral nerve",ex:"Squat, lunge, leg extension",
+ hook:"The only quad that crosses the hip, so it kicks a ball: flex hip, extend knee.",touch:"Sit, then straighten your knee. Feel the middle of the front of your thigh."},
+{id:"vastlat",k:"m",n:"Vastus lateralis",r:"leg",v:"f",
+ o:"Greater trochanter and lateral lip of the linea aspera of the femur",i:"Tibial tuberosity, via the patella and patellar ligament",
+ a:"Extends the knee",nv:"Femoral nerve",ex:"Squat, leg press",
+ hook:"Vastus = vast. The largest of the quadriceps, on the lateral (outer) side.",touch:"Straighten your leg and feel the outer front of your thigh."},
+{id:"vastmed",k:"m",n:"Vastus medialis",r:"leg",v:"f",
+ o:"Intertrochanteric line and medial lip of the linea aspera of the femur",i:"Tibial tuberosity, via the patella and patellar ligament",
+ a:"Extends the knee and helps keep the patella on track",nv:"Femoral nerve",ex:"Squat, leg extension",
+ hook:"The 'teardrop' bulge above the inner side of the knee.",touch:"Straighten your leg fully and find the teardrop above the inside of your kneecap."},
+{id:"addlong",k:"m",n:"Adductor longus",r:"leg",v:"f",
+ o:"Front of the body of the pubis",i:"Linea aspera of the femur (medial lip)",
+ a:"Adducts the hip",nv:"Obturator nerve",ex:"Cable or machine adduction, Copenhagen plank",
+ hook:"Adduct = add to the body. A groin strain usually involves this muscle.",touch:null},
+{id:"gracilis",k:"m",n:"Gracilis",r:"leg",v:"f",
+ o:"Body and inferior ramus of the pubis",i:"Upper medial surface of the tibia (pes anserinus)",
+ a:"Adducts the hip and flexes the knee",nv:"Obturator nerve",ex:"Machine adduction",
+ hook:"Gracilis = slender. Pes anserinus ('goose's foot') = Say Grace before Tea: Sartorius, Gracilis, semiTendinosus.",touch:null},
+{id:"addmag",k:"m",n:"Adductor magnus",r:"leg",v:"b",
+ o:"Adductor part: inferior pubic ramus and ischial ramus. Hamstring part: ischial tuberosity",i:"Adductor part: linea aspera. Hamstring part: adductor tubercle of the femur",
+ a:"Adducts the hip. Adductor part also flexes it, hamstring part extends it",nv:"Adductor part: obturator nerve. Hamstring part: tibial part of the sciatic nerve",ex:"Sumo squat, Copenhagen plank",
+ hook:"Magnus = great. The biggest adductor, with two nerve supplies.",touch:null},
+{id:"bicfem",k:"m",n:"Biceps femoris",r:"leg",v:"b",
+ o:"Long head: ischial tuberosity. Short head: linea aspera of the femur",i:"Head of the fibula",
+ a:"Flexes the knee. Long head also extends the hip",nv:"Long head: tibial part of the sciatic nerve. Short head: common fibular part",ex:"Romanian deadlift, Nordic curl, leg curl",
+ hook:"The lateral hamstring: biceps femoris goes to the fibula (both on the outside).",touch:"Bend your knee against resistance and feel the tendon on the outer back of your knee."},
+{id:"semiten",k:"m",n:"Semitendinosus",r:"leg",v:"b",
+ o:"Ischial tuberosity",i:"Upper medial surface of the tibia (pes anserinus)",
+ a:"Flexes the knee, extends the hip and medially rotates the leg",nv:"Tibial part of the sciatic nerve",ex:"Romanian deadlift, Nordic curl, leg curl",
+ hook:"Semi-TENDINOSUS has a long TENDON, lying on top of semimembranosus.",touch:null},
+{id:"semimem",k:"m",n:"Semimembranosus",r:"leg",v:"b",
+ o:"Ischial tuberosity",i:"Medial condyle of the tibia",
+ a:"Flexes the knee, extends the hip and medially rotates the leg",nv:"Tibial part of the sciatic nerve",ex:"Romanian deadlift, Nordic curl, leg curl",
+ hook:"Semi-MEMBRANOSUS has a flat, membrane-like tendon. It lies deep to semitendinosus.",touch:null},
+{id:"gastroc",k:"m",n:"Gastrocnemius",r:"leg",v:"b",
+ o:"Lateral head: lateral femoral condyle. Medial head: medial femoral condyle",i:"Calcaneus, via the calcaneal (Achilles) tendon",
+ a:"Plantarflexes the ankle and flexes the knee",nv:"Tibial nerve",ex:"Standing calf raise (knee straight)",
+ hook:"Gastro = belly (as in gastric): the bulging belly of your calf.",touch:"Rise onto your toes and feel your calf harden."},
+{id:"soleus",k:"m",n:"Soleus",r:"leg",v:"b",
+ o:"Soleal line of the tibia and the upper back of the fibula",i:"Calcaneus, via the calcaneal (Achilles) tendon",
+ a:"Plantarflexes the ankle",nv:"Tibial nerve",ex:"Seated calf raise",
+ hook:"Flat and wide, lying under gastrocnemius. Both pull on the Achilles tendon.",touch:null},
+{id:"tibant",k:"m",n:"Tibialis anterior",r:"leg",v:"f",
+ o:"Lateral surface of the tibia",i:"Medial cuneiform and base of the first metatarsal",
+ a:"Dorsiflexes and inverts the foot",nv:"Deep fibular nerve",ex:"Tibialis raise (toes up, back against a wall)",
+ hook:"Lifts your toes so you don't trip. Weak = 'foot drop'.",touch:"Lift your toes off the floor and feel the muscle beside your shin bone."},
+{id:"fiblong",k:"m",n:"Fibularis longus",r:"leg",v:"f",
+ o:"Head and upper lateral surface of the fibula",i:"Base of the first metatarsal and medial cuneiform",
+ a:"Everts and plantarflexes the foot",nv:"Superficial fibular nerve",ex:"Banded foot eversion",
+ hook:"Also called peroneus longus. Its tendon runs under the foot, behind the lateral malleolus.",touch:null}
+];
+
+/* Move Lab: get up, do the movement, then tap the muscles that did the work.
+   p = prime movers (needed for full marks); s = also fair answers (synergists/stabilisers). */
+var MOVES=[
+{id:"squat",n:"Bodyweight squat",how:"Stand up. Do 5 slow squats, as if sitting into a chair.",p:["vastlat","vastmed","rectfem","glutmax"],s:["addmag","erector","bicfem","semiten","semimem"],why:"The quadriceps straighten the knees and gluteus maximus extends the hips as you rise."},
+{id:"pushup",n:"Push-up",how:"Do 5 push-ups (from your knees or against a wall is fine).",p:["pecmajor","triceps","deltoid"],s:["serratus","rectusabd","extoblique"],why:"Pectoralis major and the front deltoid push the arms forward, triceps straightens the elbows, serratus anterior holds the shoulder blades."},
+{id:"calf",n:"Calf raise",how:"Rise up onto your toes 10 times, slowly.",p:["gastroc","soleus"],s:["fiblong"],why:"Gastrocnemius and soleus plantarflex the ankle through the Achilles tendon."},
+{id:"curl",n:"Biceps curl",how:"Hold a bottle of water, palm up, and curl it 8 times.",p:["biceps","brachialis"],s:["brachioradialis"],why:"Brachialis and biceps flex the elbow; biceps also keeps the palm turned up."},
+{id:"hammer",n:"Hammer curl",how:"Hold the bottle thumb-up and curl it 8 times.",p:["brachioradialis","brachialis"],s:["biceps"],why:"Brachialis flexes the elbow in any grip, and with the thumb up you can see and feel brachioradialis working."},
+{id:"shrug",n:"Shoulder shrug",how:"Lift your shoulders up to your ears and lower them, 8 times.",p:["trapezius","levator"],s:[],why:"Upper trapezius and levator scapulae elevate the scapula."},
+{id:"lateral",n:"Lateral arm raise",how:"Raise both arms out to the sides up to shoulder height, 8 times.",p:["deltoid","supraspinatus"],s:["trapezius","serratus"],why:"Supraspinatus starts abduction and the middle deltoid takes over; trapezius and serratus rotate the scapula."},
+{id:"row",n:"Rowing pull",how:"Reach forward, then pull your elbows back hard and squeeze your shoulder blades, 8 times.",p:["rhomboids","trapezius","lats"],s:["deltoid","teresmajor","biceps"],why:"Rhomboids and middle trapezius retract the scapulae, latissimus dorsi pulls the arms back."},
+{id:"bridge",n:"Glute bridge",how:"Lie on your back, knees bent, and lift your hips 8 times.",p:["glutmax"],s:["bicfem","semiten","semimem","erector","addmag"],why:"Gluteus maximus extends the hips, helped by the hamstrings."},
+{id:"knee",n:"Standing knee drive",how:"March on the spot, driving each knee up to hip height, 10 times.",p:["iliopsoas","rectfem"],s:["tfl","sartorius"],why:"Iliopsoas flexes the hip, helped by rectus femoris."},
+{id:"sideleg",n:"Standing side leg raise",how:"Hold a chair and lift one leg straight out to the side, 8 times each side.",p:["glutmed","tfl"],s:[],why:"Gluteus medius and tensor fasciae latae abduct the hip."},
+{id:"crunch",n:"Crunch",how:"Lie on your back and curl your head and shoulders up, 8 times.",p:["rectusabd"],s:["extoblique"],why:"Rectus abdominis flexes the trunk, with the obliques helping."},
+{id:"superman",n:"Superman hold",how:"Lie face down and lift your arms, chest and legs off the floor for 10 seconds.",p:["erector","glutmax"],s:["trapezius","bicfem","semiten","semimem"],why:"Erector spinae extends the spine and gluteus maximus extends the hips."},
+{id:"toes",n:"Toe lift",how:"Sit or stand with heels down and lift your toes up 10 times.",p:["tibant"],s:["extdig"],why:"Tibialis anterior dorsiflexes the ankle."},
+{id:"turn",n:"Head turn",how:"Turn your head slowly to look over your LEFT shoulder. Which muscle on which side did it? Tap it.",p:["scm"],s:["trapezius"],why:"The RIGHT sternocleidomastoid turns your face to the LEFT. Each SCM turns the face to the opposite side."},
+{id:"clench",n:"Jaw clench",how:"Clench your back teeth together firmly 5 times.",p:["masseter"],s:[],why:"Masseter elevates the mandible to close the jaw."}
+];
+
+/* ================= Glimbs body figure =================
+   Original stylised drawing on a 300 x 640 canvas, anatomical position (palms forward).
+   Shapes are drawn on the viewer's left half; m:1 mirrors them to the right half.
+   s:w draws the path as a thick stroke instead of a fill. Midline shapes have m:0. */
+var FIG={
+outline:[
+ {d:"M150,8 C176,8 186,30 186,54 C186,80 172,96 150,96 C128,96 114,80 114,54 C114,30 124,8 150,8 Z",m:0},
+ {d:"M150,90 L134,92 L134,116 C122,124 104,126 92,132 C86,136 85,150 90,160 L104,192 C108,230 116,262 118,292 C112,312 106,328 106,346 L112,370 L150,372 Z",m:1},
+ {d:"M94,130 C80,132 72,146 73,168 L72,250 L63,345 C56,360 55,386 61,408 L68,410 L72,388 L76,412 L82,410 L83,388 L88,404 L92,400 L90,366 L84,345 L96,254 L104,196 Z",m:1},
+ {d:"M108,344 C104,380 108,420 114,470 C114,500 110,520 114,560 L118,600 C112,612 106,622 110,634 L146,634 L144,600 C146,560 146,520 142,490 C144,470 148,420 150,372 L112,370 Z",m:1}
+],
+skel:{
+ f:[
+  {id:"frontal",d:"M119,50 C117,22 133,13 150,13 C167,13 183,22 181,50 C170,44 130,44 119,50 Z",m:0},
+  {id:"temporal",d:"M115,50 L121,52 L123,80 L117,78 C114,70 114,60 115,50 Z",m:1},
+  {id:"zygomatic",d:"M124,66 C130,62 140,64 142,70 C136,74 128,74 124,72 Z",m:1},
+  {id:"nasal",d:"M147,58 L153,58 L156,72 L144,72 Z",m:0},
+  {id:"maxilla",d:"M132,74 L144,74 L150,76 L156,74 L168,74 L164,90 L136,90 Z",m:0},
+  {id:"mandible",d:"M124,80 L130,82 C132,94 140,102 150,102 C160,102 168,94 170,82 L176,80 C176,98 166,112 150,112 C134,112 124,98 124,80 Z",m:0},
+  {id:"hyoid",d:"M142,118 C146,124 154,124 158,118",s:3,m:0},
+  {id:"clavicle",d:"M146,134 C132,129 116,134 100,129",s:5,m:1},
+  {id:"sternum",d:"M142,138 L158,138 L156,154 L155,206 L150,216 L145,206 L144,154 Z",m:0},
+  {id:"ribs",d:"M143,146 C126,141 110,146 104,160 M143,158 C124,153 108,160 104,176 M144,170 C124,166 108,174 106,192 M144,182 C124,178 110,188 108,206 M145,194 C126,191 112,201 111,220 M145,204 C128,203 116,214 114,232 M146,212 C132,214 120,226 118,244 M134,224 C126,230 122,240 121,252",s:3.4,m:1},
+  {id:"humerus",d:"M92,135 C101,133 106,142 100,151 L95,239 C99,246 92,253 84,251 C77,249 78,242 84,238 L89,151 C83,146 85,136 92,135 Z",m:1},
+  {id:"radius",d:"M80,256 C76,290 70,320 66,342",s:5,m:1},
+  {id:"ulna",d:"M92,254 C88,288 84,318 80,344",s:5,m:1},
+  {id:"carpals",d:"M63,346 C66,342 82,342 84,348 C84,356 66,358 63,352 Z",m:1},
+  {id:"metacarpals",d:"M63,360 L62,382 M68,360 L67,384 M73,360 L73,384 M78,360 L79,382 M83,356 L88,374",s:3,m:1},
+  {id:"phalangesH",d:"M62,386 L62,406 M67,388 L69,410 M73,388 L75,410 M79,386 L82,406 M89,378 L91,396",s:3,m:1},
+  {id:"ilium",d:"M146,300 C130,290 110,294 106,312 C104,326 112,336 124,338 L140,330 Z",m:1},
+  {id:"pubis",d:"M140,334 L149,338 L149,352 L134,352 C129,346 132,338 140,334 Z",m:1},
+  {id:"femur",d:"M113,340 C119,333 130,336 127,347 L136,464 C143,469 141,481 130,481 C121,481 120,471 126,466 L118,350 Z",m:1},
+  {id:"patella",d:"M126,478 C126,470 140,470 140,478 C140,488 134,492 133,492 C132,492 126,488 126,478 Z",m:1},
+  {id:"tibia",d:"M128,492 C134,488 144,488 146,494 L141,592 C144,598 140,604 134,602 L133,596 L134,500 Z",m:1},
+  {id:"fibula",d:"M122,496 C120,530 122,570 124,600",s:4,m:1},
+  {id:"tarsals",d:"M124,604 C128,600 142,600 144,606 L144,616 L122,616 Z",m:1},
+  {id:"metatarsals",d:"M118,618 L116,626 M124,618 L123,627 M130,618 L130,627 M136,618 L137,627 M142,618 L144,627",s:3,m:1},
+  {id:"phalangesF",d:"M115,628 L114,633 M122,629 L121,634 M129,629 L129,634 M136,629 L137,634 M144,629 L146,634",s:3,m:1}
+ ],
+ b:[
+  {id:"parietal",d:"M119,48 C117,22 133,13 150,13 C167,13 183,22 181,48 C170,54 130,54 119,48 Z",m:0},
+  {id:"occipital",d:"M120,54 C132,58 168,58 180,54 C180,76 168,90 150,90 C132,90 120,76 120,54 Z",m:0},
+  {id:"temporal",d:"M114,50 L120,52 L120,80 L116,78 C113,70 113,60 114,50 Z",m:1},
+  {id:"cervical",d:"M144,92 h12 v4 h-12 Z M144,98 h12 v4 h-12 Z M144,104 h12 v4 h-12 Z M144,110 h12 v4 h-12 Z M144,116 h12 v4 h-12 Z M144,122 h12 v4 h-12 Z M143,128 h14 v4 h-14 Z",m:0},
+  {id:"thoracic",d:"M143,135 h14 v6 h-14 Z M143,143 h14 v6 h-14 Z M143,151 h14 v6 h-14 Z M143,159 h14 v6 h-14 Z M143,167 h14 v6 h-14 Z M143,175 h14 v6 h-14 Z M143,183 h14 v6 h-14 Z M143,191 h14 v6 h-14 Z M143,199 h14 v6 h-14 Z M142,207 h16 v6 h-16 Z M142,215 h16 v6 h-16 Z M142,223 h16 v7 h-16 Z",m:0},
+  {id:"lumbar",d:"M141,233 h18 v9 h-18 Z M141,245 h18 v9 h-18 Z M140,257 h20 v9 h-20 Z M140,269 h20 v9 h-20 Z M140,281 h20 v9 h-20 Z",m:0},
+  {id:"sacrum",d:"M136,294 L164,294 L157,328 L143,328 Z",m:0},
+  {id:"coccyx",d:"M145,331 L155,331 L150,342 Z",m:0},
+  {id:"scapula",d:"M104,140 L138,146 L128,206 Z M106,152 L136,150",m:1},
+  {id:"ribs",d:"M140,146 C124,142 110,148 104,162 M140,158 C122,154 108,162 104,178 M140,170 C122,167 108,176 106,194 M140,182 C122,180 110,190 108,208 M140,194 C124,193 112,203 111,222 M140,206 C126,206 116,216 114,234 M140,218 C128,220 120,230 118,246 M140,228 C130,232 124,242 122,254",s:3.4,m:1},
+  {id:"humerus",d:"M92,135 C101,133 106,142 100,151 L95,239 C99,246 92,253 84,251 C77,249 78,242 84,238 L89,151 C83,146 85,136 92,135 Z",m:1},
+  {id:"radius",d:"M80,256 C76,290 70,320 66,342",s:5,m:1},
+  {id:"ulna",d:"M92,254 C88,288 84,318 80,344",s:5,m:1},
+  {id:"carpals",d:"M63,346 C66,342 82,342 84,348 C84,356 66,358 63,352 Z",m:1},
+  {id:"metacarpals",d:"M63,360 L62,382 M68,360 L67,384 M73,360 L73,384 M78,360 L79,382 M83,356 L88,374",s:3,m:1},
+  {id:"phalangesH",d:"M62,386 L62,406 M67,388 L69,410 M73,388 L75,410 M79,386 L82,406 M89,378 L91,396",s:3,m:1},
+  {id:"ilium",d:"M134,296 C122,290 108,296 106,312 C104,326 112,336 126,338 L136,326 Z",m:1},
+  {id:"ischium",d:"M124,342 L136,332 L142,346 C142,356 134,362 126,358 C121,354 121,346 124,342 Z",m:1},
+  {id:"femur",d:"M113,340 C119,333 130,336 127,347 L136,464 C143,469 141,481 130,481 C121,481 120,471 126,466 L118,350 Z",m:1},
+  {id:"tibia",d:"M128,492 C134,488 144,488 146,494 L141,592 C144,598 140,604 134,602 L133,596 L134,500 Z",m:1},
+  {id:"fibula",d:"M122,496 C120,530 122,570 124,600",s:4,m:1},
+  {id:"calcaneus",d:"M124,612 C124,604 144,604 144,612 L144,628 C140,634 128,634 124,628 Z",m:1}
+ ]
+},
+musc:{
+ f:[
+  {id:"masseter",d:"M124,76 C130,74 136,80 136,90 L132,104 C126,100 123,90 124,76 Z",m:1},
+  {id:"scm",d:"M125,86 C130,104 138,122 146,136",s:7,m:1},
+  {id:"trapezius",d:"M134,104 L134,120 C124,126 110,128 100,130 C112,122 124,112 134,104 Z",m:1},
+  {id:"deltoid",d:"M100,128 C86,130 74,144 75,168 L88,184 C92,164 98,148 106,136 Z",m:1},
+  {id:"pecmajor",d:"M148,140 L106,138 C99,152 99,172 106,184 C122,192 138,190 148,186 Z",m:1},
+  {id:"serratus",d:"M104,192 L114,196 L110,202 L118,206 L112,212 L120,218 L114,224 L120,230 L110,232 C108,220 106,206 104,192 Z",m:1},
+  {id:"rectusabd",d:"M139,194 L161,194 L159,348 L141,348 Z M140,218 H160 M140,242 H160 M140,268 H160",m:0},
+  {id:"extoblique",d:"M110,232 L122,206 L138,198 L138,326 L120,318 C114,290 112,262 110,232 Z",m:1},
+  {id:"biceps",d:"M88,182 C79,198 79,226 86,244 L94,244 C99,222 100,198 96,180 Z",m:1},
+  {id:"brachialis",d:"M95,216 C99,226 99,238 95,250 L90,250 C93,238 94,226 95,216 Z",m:1},
+  {id:"brachioradialis",d:"M76,226 C70,250 67,290 66,338 L72,338 C74,300 79,264 85,250 Z",m:1},
+  {id:"fcr",d:"M92,256 C89,290 82,320 77,342 L82,342 C89,316 95,288 98,258 Z",m:1},
+  {id:"iliopsoas",d:"M134,322 L146,330 L141,360 L128,352 Z",m:1},
+  {id:"tfl",d:"M107,334 L118,332 L116,374 L108,368 Z",m:1},
+  {id:"sartorius",d:"M112,336 C122,380 132,430 142,482",s:6,m:1},
+  {id:"rectfem",d:"M119,358 C117,392 123,430 128,462 L137,462 C138,430 136,392 131,360 Z",m:1},
+  {id:"vastlat",d:"M108,364 C104,402 109,440 121,470 L126,462 C119,424 115,392 117,360 Z",m:1},
+  {id:"vastmed",d:"M139,420 C147,432 149,456 141,472 L134,466 C135,450 136,436 139,420 Z",m:1},
+  {id:"addlong",d:"M143,354 L150,366 L145,408 L136,398 Z",m:1},
+  {id:"gracilis",d:"M149,372 C149,404 147,444 145,480 L141,478 C143,440 145,404 145,372 Z",m:1},
+  {id:"tibant",d:"M125,496 C123,530 126,568 132,598 L136,596 C131,560 130,530 132,496 Z",m:1},
+  {id:"fiblong",d:"M117,498 C115,530 118,566 122,596 L125,594 C123,560 121,530 123,498 Z",m:1}
+ ],
+ b:[
+  {id:"trapezius",d:"M150,82 L134,112 L98,130 L150,252 L202,130 L166,112 Z",m:0},
+  {id:"levator",d:"M138,100 L124,140",s:5,m:1},
+  {id:"supraspinatus",d:"M106,141 L134,145 L134,151 L108,150 Z",m:1},
+  {id:"rhomboids",d:"M142,140 L134,146 L130,198 L142,206 Z",m:1},
+  {id:"infraspinatus",d:"M107,156 L130,154 L128,188 L112,184 Z",m:1},
+  {id:"teresminor",d:"M101,174 L110,184 L104,192 L98,184 Z",m:1},
+  {id:"teresmajor",d:"M98,195 L112,192 L112,206 L100,206 Z",m:1},
+  {id:"deltoid",d:"M100,128 C86,130 74,144 75,168 L88,184 C92,164 98,148 106,136 Z",m:1},
+  {id:"lats",d:"M102,210 L132,218 L146,240 L148,292 L130,304 C118,272 108,240 102,210 Z",m:1},
+  {id:"erector",d:"M140,236 L148,236 L148,328 L136,328 C136,300 138,266 140,236 Z",m:1},
+  {id:"triceps",d:"M78,150 C72,180 74,220 82,248 L97,248 C100,220 100,182 96,150 Z",m:1},
+  {id:"extdig",d:"M72,258 C68,290 67,320 67,342 L75,342 C77,316 83,286 88,258 Z",m:1},
+  {id:"glutmed",d:"M108,318 C110,304 134,302 140,314 L138,328 L110,334 Z",m:1},
+  {id:"glutmax",d:"M111,334 C104,352 112,374 130,380 C142,380 150,372 150,356 L150,330 L139,330 Z",m:1},
+  {id:"addmag",d:"M143,384 L150,386 L147,440 L139,428 Z",m:1},
+  {id:"bicfem",d:"M113,384 C111,414 116,442 124,470 L130,468 C126,440 124,412 125,384 Z",m:1},
+  {id:"semiten",d:"M127,384 C127,414 130,442 135,472 L141,470 C139,440 137,412 137,384 Z",m:1},
+  {id:"semimem",d:"M139,432 C141,450 143,466 143,480 L147,478 L148,434 Z",m:1},
+  {id:"gastroc",d:"M118,488 C111,512 116,540 128,558 L144,558 C150,540 150,512 144,488 Z",m:1},
+  {id:"soleus",d:"M117,550 C118,572 124,590 131,600 L138,600 C144,590 146,572 146,550 C140,560 124,562 117,550 Z",m:1}
+ ]
+}};
+
+"use strict";
+/* ================= Glimbs: light up every bone and muscle ================= */
+var KEY="glimbs-v1";
+var $=function(s,el){return (el||document).querySelector(s)};
+var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad2(n){return(n<10?"0":"")+n}
+function dkey(d){d=d||new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
+function dayNum(k){var p=k.split("-");return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}
+function addDays(k,n){var p=k.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return dkey(d)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+var BY={};ITEMS.forEach(function(it){BY[it.id]=it});
+var INT=[0,1,2,4,7,14,30];          // days until next review for boxes 0-6
+var KNOWN=2, MASTER=4;              // box thresholds
+/* learning path: alternate bones and muscles, region by region, big landmarks first */
+var PATH=(function(){var out=[],order=["shoulder","arm","trunk","leg","hip","head"];
+  order.forEach(function(r){var b=ITEMS.filter(function(i){return i.r===r&&i.k==="b"}),m=ITEMS.filter(function(i){return i.r===r&&i.k==="m"});
+    var n=Math.max(b.length,m.length);for(var i=0;i<n;i++){if(b[i])out.push(b[i].id);if(m[i])out.push(m[i].id)}});return out})();
+
+/* ================= state ================= */
+function fresh(){return{v:1,updated:0,it:{},xp:0,streak:{cur:0,best:0,last:null},days:{},best:{blitz:0},badges:{},moves:0,touches:0,runs:0,
+  set:{newPer:5,depth:"full",sfx:true,voice:true,coach:true,voiceName:"",vrate:1,haptic:true,music:false,track:"432",style:"lounge"}}}
+function merge(o){var f=fresh();if(!o||typeof o!=="object")return f;for(var k in f){if(o[k]===undefined)continue;
+  if(k==="set"||k==="streak"||k==="best"){for(var j in f[k])if(o[k]&&o[k][j]!==undefined)f[k][j]=o[k][j]}else f[k]=o[k]}return f}
+var S=fresh();
+try{S=merge(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSave()}
+/* cloud copy: each viewer's own record on the claude.ai artifact, so progress follows them across devices */
+var CLOUD={ref:null,timer:null};
+function cloudSave(){if(!CLOUD.ref)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(function(){
+  CLOUD.ref.set({json:JSON.stringify(S),updated:S.updated}).catch(function(){CLOUD.ref=null})},1200)}
+(function(){var c=window.claude;if(!c||typeof c.use!=="function")return;
+  Promise.all([c.use("db"),c.use("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user)return null;
+    return user.id().then(function(id){if(!id)return null;var ref=db.doc("data/users/"+id+"/glimbs");
+      return ref.get().then(function(snap){var d=snap.exists?snap.data():null;
+        if(d&&d.json&&(+d.updated||0)>(S.updated||0)){try{S=merge(JSON.parse(d.json));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!RUN)renderHome()}catch(e){}}
+        CLOUD.ref=ref;if(!d||(S.updated||0)>(+d.updated||0))cloudSave()})})}).catch(function(){})})();
+
+function st(id){return S.it[id]||null}
+function box(id){var s=st(id);return s?s.b:0}
+function today(){return dkey()}
+function dueList(){var t=today();return ITEMS.filter(function(i){var s=st(i.id);return s&&s.b>0&&s.due<=t}).sort(function(a,b){return st(a.id).due<st(b.id).due?-1:1})}
+function unseen(){return PATH.filter(function(id){return !st(id)})}
+function counts(k){var it=ITEMS.filter(function(i){return !k||i.k===k}),kn=0,ms=0,sn=0;it.forEach(function(i){var b=box(i.id);if(st(i.id))sn++;if(b>=KNOWN)kn++;if(b>=MASTER)ms++});return{all:it.length,seen:sn,known:kn,master:ms}}
+function level(){var x=S.xp,l=1,need=150;while(x>=need){x-=need;l++;need=150+l*50}return{l:l,cur:x,need:need}}
+function markDay(){var t=today();if(S.streak.last!==t){var y=addDays(t,-1);S.streak.cur=(S.streak.last===y)?S.streak.cur+1:1;S.streak.last=t;if(S.streak.cur>S.streak.best)S.streak.best=S.streak.cur}S.days[t]=(S.days[t]||0)+1}
+function streakNow(){var t=today(),y=addDays(t,-1);return(S.streak.last===t||S.streak.last===y)?S.streak.cur:0}
+
+/* grading: the first answer of the session for an item is the one that counts */
+function grade(id,ok,isNew){var s=S.it[id]||(S.it[id]={b:0,due:today(),ok:0,bad:0,last:null});var t=today();
+  if(ok){s.ok++;if(isNew||s.b===0){s.b=1}else if(s.due<=t){s.b=Math.min(6,s.b+1)}s.due=addDays(t,INT[s.b])}
+  else{s.bad++;s.b=1;s.due=addDays(t,1)}s.last=t}
+
+/* ================= badges ================= */
+var BADGES=[
+ {id:"first",n:"First glow",t:"Finish your first run",f:function(){return S.runs>=1}},
+ {id:"s3",n:"3-day streak",f:function(){return S.streak.best>=3}},
+ {id:"s7",n:"7-day streak",f:function(){return S.streak.best>=7}},
+ {id:"s30",n:"30-day streak",f:function(){return S.streak.best>=30}},
+ {id:"cuff",n:"Cuff crew",t:"Know supraspinatus, infraspinatus and teres minor",f:function(){return ["supraspinatus","infraspinatus","teresminor"].every(function(i){return box(i)>=KNOWN})}},
+ {id:"quads",n:"Quad squad",t:"Know rectus femoris and both vasti",f:function(){return ["rectfem","vastlat","vastmed"].every(function(i){return box(i)>=KNOWN})}},
+ {id:"hams",n:"Hamstring hero",f:function(){return ["bicfem","semiten","semimem"].every(function(i){return box(i)>=KNOWN})}},
+ {id:"skull",n:"Skull Summit",t:"Know every head bone",f:function(){return ITEMS.filter(function(i){return i.r==="head"&&i.k==="b"}).every(function(i){return box(i.id)>=KNOWN})}},
+ {id:"skel",n:"Full skeleton",t:"Know every bone in Glimbs",f:function(){return ITEMS.filter(function(i){return i.k==="b"}).every(function(i){return box(i.id)>=KNOWN})}},
+ {id:"musc",n:"Muscle map",t:"Know every muscle in Glimbs",f:function(){return ITEMS.filter(function(i){return i.k==="m"}).every(function(i){return box(i.id)>=KNOWN})}},
+ {id:"mover",n:"Mover",t:"Complete 10 Move Lab challenges",f:function(){return S.moves>=10}},
+ {id:"touch",n:"Hands on",t:"Find 20 parts on your own body",f:function(){return S.touches>=20}},
+ {id:"blitz",n:"Lightning",t:"Score 2,000 in Blitz",f:function(){return S.best.blitz>=2000}}
+];
+function checkBadges(){var got=[];BADGES.forEach(function(b){if(!S.badges[b.id]&&b.f()){S.badges[b.id]=today();got.push(b.n)}});if(got.length){toast("Badge unlocked: "+got.join(", "));sfx("fan")}return got}
+
+/* ================= sound, voice, touch ================= */
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==="suspended")AC.resume();ambientSync();return AC}
+/* Background music: three generated, instrumental styles, each in A = 432 Hz or 528 Hz. Off by default. For enjoyment, not a learning aid. */
+var AMB=null;
+function mtof(m,T){return T*Math.pow(2,(m-69)/12)}
+var MUSIC={
+ lounge:{name:"Lounge",bpm:82,lp:2000},
+ classical:{name:"Classical",bpm:70,lp:2600},
+ amapiano:{name:"Amapiano",bpm:112,lp:2400}
+};
+var MUSIC_CHORDS=[[62,65,69,72],[67,71,74,77],[60,64,67,71],[69,73,76,79],[62,65,69,72],[67,71,74,77],[64,67,71,74],[69,73,76,79]];
+var MUSIC_BASS=[38,43,36,45,38,43,40,45];
+function ambientSync(){var want=!!S.set.music&&!!AC&&AC.state!=="closed";
+  if(want&&!AMB){var a=AC,T=S.set.track==="528"?528:432,sty=MUSIC[S.set.style]?S.set.style:"lounge",cfg=MUSIC[sty];
+    var master=a.createGain();master.gain.value=0;
+    var lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cfg.lp;lp.Q.value=.2;
+    var dl=a.createDelay(1);dl.delayTime.value=.36;var fb=a.createGain();fb.gain.value=sty==="classical"?.12:.22;var wet=a.createGain();wet.gain.value=sty==="classical"?.22:.14;
+    lp.connect(master);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);master.connect(a.destination);
+    var nb=a.createBuffer(1,Math.floor(a.sampleRate*.06),a.sampleRate),nd=nb.getChannelData(0);
+    for(var i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,4);
+    var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    var beat=60/cfg.bpm,k=0,nextT=a.currentTime+.15;
+    function voice(f,t,dur,type,vol,dest,att){var o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.012));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05)}
+    function hat(t,vol,freq){var src=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();src.buffer=nb;f.type="bandpass";f.frequency.value=freq||7500;g.gain.value=vol;src.connect(f);f.connect(g);g.connect(master);src.start(t)}
+    function logDrum(t,vol){var o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(70,t+.22);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+.3);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.35)}
+    function chordAt(ch,t,dur,vol,n){for(var q=1;q<=n;q++)voice(mtof(ch[q],T),t+(q-1)*.015,dur,"sine",vol,lp,.02)}
+    function eighth(n,t){var bar=Math.floor(n/8)%8,e=n%8,ch=MUSIC_CHORDS[bar],nextRoot=MUSIC_BASS[(bar+1)%8],off=(e%2)?0.06:0,t2=t+off;
+      if(sty==="lounge"){
+        if(e===0)voice(mtof(MUSIC_BASS[bar],T),t,beat*1.8,"triangle",.07,lp);
+        if(e===0||e===4)chordAt(ch,t,beat*2.5,.018,3);
+        if(e===2||e===6)hat(t,.005);
+        if(rnd()<(e%2?.08:.2)){var nt=ch[Math.floor(rnd()*4)]+12;voice(mtof(nt,T),t2,beat*.9,"sine",.03,lp,.03)}
+      }else if(sty==="classical"){
+        if(e===0){voice(mtof(MUSIC_BASS[bar],T)/2,t,beat*7.5,"sine",.05,lp,.5);chordAt(ch,t,beat*7.5,.012,3)}
+        if(e%2===0){var pat=[0,1,2,3,2,1,0,1],ix=pat[((n>>1)%8)],nt2=ch[ix]+12;voice(mtof(nt2,T),t,beat*.95,"sine",.03,lp,.06)}
+      }else{ /* amapiano */
+        if(e===0||e===3||e===6)logDrum(t,.13);
+        if(e===0||e===3)voice(mtof(MUSIC_BASS[bar]-12,T),t,beat*.8,"sine",.08,lp,.02);
+        if(e===2||e===5)chordAt(ch,t,beat*.8,.02,3);
+        hat(t2,.012,9000);
+        if((e===4||e===7)&&rnd()<.35){var nt3=ch[Math.floor(rnd()*4)]+12;voice(mtof(nt3,T),t2,beat*.5,"triangle",.035,lp)}
+      }}
+    function sched(){while(nextT<a.currentTime+.25){eighth(k,nextT);nextT+=beat/2;k++}}
+    var timer=setInterval(sched,60);sched();
+    AMB={master:master,timer:timer};master.gain.setTargetAtTime(1,a.currentTime,.8)}
+  else if(!want&&AMB){var m=AMB;AMB=null;clearInterval(m.timer);m.master.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(function(){try{m.master.disconnect()}catch(e){}},2000)}}
+function tone(f,t0,d,type,vol){var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;var t=a.currentTime+t0;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(k,n){if(!S.set.sfx)return;var base=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
+  if(k==="ok"){var i=Math.min(7,n||0);tone(base[i],0,.18,"triangle",.16);tone(base[i]*1.5,.07,.22,"sine",.12)}
+  else if(k==="bad"){tone(196,0,.22,"sine",.16);tone(174.6,.08,.26,"sine",.12)}
+  else if(k==="tap"){tone(880,0,.06,"sine",.06)}
+  else if(k==="tick"){tone(1320,0,.05,"square",.04)}
+  else if(k==="go"){tone(660,0,.12,"triangle",.15);tone(990,.12,.25,"triangle",.15)}
+  else if(k==="fan"){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,i*.09,.3,"triangle",.14)})}
+  else if(k==="learn"){tone(440,0,.25,"sine",.08);tone(660,.1,.35,"sine",.08)}}
+function buzz(p){if(S.set.haptic&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+var VCLIPS="01134b64,0,0,4677;018a28a8,0,4677,28ef;01f550ff,0,6f66,3a47;0249b127,0,a9ad,3b37;025e0ceb,0,e4e4,3ef7;026e4103,0,123db,30e7;02e8fdd9,0,154c2,3777;02f53232,0,18c39,2e17;03e928c0,0,1ba50,8db7;046e0a63,1,0,4f5f;04d399d8,1,4f5f,2acf;05291d7c,1,7a2e,3abf;053d75fa,1,b4ed,7287;055ff960,1,12774,37ef;058248a1,1,15f63,351f;060aa9e0,1,19482,3957;06126718,1,1cdd9,39cf;0637b542,1,207a8,32c7;06b9004c,1,23a6f,3c9f;06c00aaf,1,2770e,5de7;073fd629,1,2d4f5,342f;074b0b74,1,30924,2d9f;0750b01a,1,336c3,6477;081750df,2,0,897f;08add905,2,897f,66cf;08c9277e,2,f04e,37ef;093f6eb9,2,1283d,3c27;09785ab9,2,16464,315f;0af5c885,2,195c3,423f;0b3a9568,2,1d802,900f;0d209328,3,0,2f07;0d758c12,3,2f07,3ef7;0d77e4d8,3,6dfe,324f;0d7f8a3a,3,a04d,32c7;0d8641f3,3,d314,7a07;0dea3d3c,3,14d1b,29df;0e278998,3,176fa,5847;0eab5872,3,1cf41,2d27;0f36c47a,3,1fc68,2f07;0f8ed460,3,22b6f,63ff;10964cc0,4,0,3c27;11361496,4,3c27,7fa7;11419a88,4,bbce,47df;120cc6d6,4,103ad,306f;129327e6,4,1341c,522f;129f43e8,4,1864b,306f;13be422a,4,1b6ba,2acf;13c49751,4,1e189,4d07;13c84eaf,4,22e90,6fb7;149662e2,5,0,4fd7;14da722d,5,4fd7,5847;162cc496,5,a81e,30e7;163e6213,5,d905,3b37;16575d94,5,1143c,522f;16bd9481,5,1666b,306f;17267553,5,196da,3a47;1733a195,5,1d121,49bf;17b19ffb,5,21ae0,4d07;18747632,6,0,85bf;188e6d42,6,85bf,2787;1896f9bb,6,ad46,37ef;18a09c56,6,e535,31d7;18a7160f,6,1170c,cfcf;18f9a58f,6,1e6db,3a47;19d3e4a6,6,22122,5fc7;1a201919,6,280e9,603f;1a28e334,6,2e128,70a7;1a6bda30,6,351cf,3abf;1a7e3bd7,6,38c8e,432f;1ab1f501,6,3cfbd,5487;1b2f357c,6,42444,342f;1c037269,7,0,3d8f;1c4fcbdf,7,3d8f,5937;1cb9d5b3,7,96c6,37ef;1ef52f2a,7,ceb5,68af;1f216b95,7,13764,39cf;1f678df6,7,17133,4df7;1fb9a5ae,7,1bf2a,27ff;1fcf40b4,7,1e729,720f;1fdac926,7,25938,59af;2091ee53,8,0,315f;22e1c266,8,315f,4587;22ea408c,8,76e6,27ff;245332ae,9,0,76bf;2457e3e9,9,76bf,31d7;246bf009,9,a896,5577;24c7ab9f,9,fe0d,2a57;25115774,9,12864,621f;2576e059,9,18a83,6fb7;262086fe,9,1fa3a,2f07;2658a8d0,9,22941,4947;26e79d9b,9,27288,2d27;2797f8e8,9,29faf,2c37;27ba3591,9,2cbe6,7827;27daa139,9,3440d,30e7;27f70618,9,374f4,31d7;27ff55d1,9,3a6cb,8ae7;2872d403,a,0,351f;29b1a679,a,351f,3597;29d75988,a,6ab6,2d9f;2a692153,a,9855,3e07;2b17a503,a,d65c,2e8f;2b37737b,a,104eb,621f;2b59e257,a,1670a,49bf;2bd816d4,a,1b0c9,2d9f;2eb965a6,b,0,8e2f;2eed5b6b,b,8e2f,2787;2f2231b1,b,b5b6,7467;3023dfe7,c,0,70a7;30f960b5,c,70a7,6477;310cddca,c,d51e,6f3f;32129d61,c,1445d,4f5f;33d9e31b,c,193bc,39cf;33f5b035,c,1cd8b,7467;3423ec2d,d,0,32c7;34a61154,d,32c7,3957;35a4159f,d,6c1e,2f07;3618b77d,d,9b25,3f6f;363994b0,d,da94,5487;363a9090,d,12f1b,70a7;365e43d6,d,19fc2,37ef;378938e8,d,1d7b1,7917;3809d720,e,0,ca2f;3814d761,e,ca2f,612f;383e1aa2,e,12b5e,5667;384f07b1,e,181c5,3baf;398f298c,e,1bd74,3597;3a75b1a6,e,1f30b,3687;3aaa5d44,e,22992,50c7;3ad5a74d,e,27a59,49bf;3b00567f,e,2c418,32c7;3b29c93a,e,2f6df,9bc7;3b51f52e,e,392a6,3957;3bab8e31,e,3cbfd,3597;3bc9a6ba,e,40194,4497;3c3474a4,f,0,38df;3d063223,f,38df,2697;3d11e5f6,f,5f76,3ef7;3d43444d,f,9e6d,7be7;3e6135c2,f,11a54,bb2f;3f53bb4c,f,1d583,5d6f;3f993aaf,f,232f2,513f;4001b342,10,0,3fe7;4005d165,10,3fe7,3c9f;40269913,10,7c86,3597;4132ee86,10,b21d,60b7;415e2003,10,112d4,3a47;4193dfb4,10,14d1b,32c7;4219ba8b,10,17fe2,32c7;424fe623,10,1b2a9,3777;43a57d1b,10,1ea20,3a47;43bc2ee3,10,22467,2f07;447a8aa2,11,0,2f7f;46b5e1b5,11,2f7f,8457;46d324ac,11,b3d6,3abf;46ee9270,11,ee95,333f;470cbda5,11,121d4,2967;4766c1a8,11,14b3b,27ff;476831e4,11,1733a,41c7;47ea0c25,11,1b501,36ff;487888ae,12,0,5e5f;487fa1ca,12,5e5f,52a7;4880942f,12,b106,45ff;4887bd78,12,f705,3abf;48d7ba79,12,131c4,7827;493d338d,12,1a9eb,6b7f;49dbff8f,12,2156a,540f;49f31ca7,12,26979,306f;4aa77692,12,299e8,2b47;4c1f560d,13,0,30e7;4c6afe54,13,30e7,6837;4ce68af0,13,991e,34a7;4da63706,13,cdc5,360f;4ebf0524,13,103d4,32c7;4ef84690,13,1369b,52a7;4f2b64c3,13,18942,3867;50fd927c,14,0,4947;512fc651,14,4947,2b47;51babb7c,14,748e,5847;52a66e4a,14,ccd5,29df;52dcf3de,14,f6b4,31d7;53981705,14,1288b,32c7;53a359f3,14,15b52,261f;54de997b,15,0,3687;5500e2fd,15,3687,2787;55a210e2,15,5e0e,3867;55eae8c1,15,9675,76bf;561fd8fe,15,10d34,76bf;56437a28,15,183f3,50c7;56b1a5e0,15,1d4ba,6297;57499a07,15,23751,73ef;58367434,16,0,2f7f;58424feb,16,2f7f,2b47;58684786,16,5ac6,7fa7;593d635f,16,da6d,306f;59f79706,16,10adc,7557;5a5332af,16,18033,798f;5b50eaeb,16,1f9c2,28ef;5cbe8bae,17,0,42b7;5d042085,17,42b7,6477;5d64c4ca,17,a72e,3a47;5d96af54,17,e175,306f;5dc946e8,17,111e4,33b7;5df31a6b,17,1459b,2d9f;5e8dfb53,17,1733a,306f;5fa7cb85,17,1a3a9,32c7;605a3d58,18,0,54ff;614c23ec,18,54ff,798f;61ddd45a,18,ce8e,2787;62a3781b,18,f615,306f;62d64feb,18,12684,333f;62fe0759,18,159c3,3e07;63953483,18,197ca,42b7;63d10789,18,1da81,315f;6426a4f0,19,0,5c7f;64915179,19,5c7f,30e7;64cb9333,19,8d66,50c7;65896cbc,19,de2d,82ef;65e41545,19,1611c,5847;65e4fd8a,19,1b963,6387;66bbdeea,19,21cea,4587;672110ed,19,26271,3d17;67ac40ba,19,29f88,6b07;67b488f1,19,30a8f,2e8f;67e0f789,19,3391e,52a7;69c5399a,1a,0,6b07;69f767b4,1a,6b07,5847;6a414bdc,1a,c34e,39cf;6a6f54bc,1a,fd1d,a1df;6adaaacb,1a,19efc,34a7;6bfec663,1a,1d3a3,5fc7;6c7a489e,1b,0,315f;6cab1a99,1b,315f,450f;6cfbf140,1b,766e,315f;6e077e88,1b,a7cd,7be7;6e47fedb,1b,123b4,4ee7;6f08dcbc,1b,1729b,29df;6fbe4032,1b,19c7a,3597;70a72626,1c,0,3c9f;70ed2d32,1c,3c9f,3f6f;70f4c55b,1c,7c0e,4497;71509c54,1c,c0a5,4aaf;7227a2de,1c,10b54,66cf;728660df,1c,17223,4ee7;742dbaf4,1d,0,4857;745a5f2e,1d,4857,360f;747fb744,1d,7e66,720f;74c0da7e,1d,f075,4587;755b9acc,1d,135fc,cb1f;764ca3d1,1d,2011b,4497;76a04c21,1d,245b2,4c8f;770d305c,1d,29241,351f;782fb9b1,1e,0,2d9f;78cf1f84,1e,2d9f,29df;78d40793,1e,577e,4947;79244b4e,1e,a0c5,4a37;792b849b,1e,eafc,3a47;79bcbe6b,1e,12543,5e5f;79fcd807,1e,183a2,29df;7adba223,1e,1ad81,33b7;7b0eb47b,1e,1e138,31d7;7b2f2da0,1e,2130f,41c7;7bc6f1df,1e,254d6,70a7;7bee2dad,1e,2c57d,3c27;7bf803b9,1e,301a4,3687;7c6b5e82,1f,0,3a47;7c82874f,1f,3a47,2d27;7cab1ae2,1f,676e,3597;7cdf2c5c,1f,9d05,7917;7cede7ff,1f,1161c,3c27;7d30413e,1f,15243,31d7;7dcbac0e,1f,1841a,42b7;7e80720a,1f,1c6d1,2f07;7ec5df86,1f,1f5d8,2d27;7fd972c9,1f,222ff,315f;80cad28a,20,0,31d7;80d54337,20,31d7,8e2f;812680d9,20,c006,2877;8166737e,20,e87d,2f07;838ba881,20,11784,6b07;842e0c4a,21,0,3c27;84d19cad,21,3c27,711f;84d22591,21,ad46,9b4f;84d55981,21,14895,612f;852ee0b2,21,1a9c4,3c9f;85f414c6,21,1e663,3f6f;86257c33,21,225d2,3a47;86709016,21,26019,37ef;868df076,21,29808,2c37;86e9b731,21,2c43f,3957;87b926bc,21,2fd96,47df;87c4b3cb,21,34575,29df;88031c3a,22,0,3c9f;8a30225a,22,3c9f,6b07;8c2b639e,23,0,4767;8ec82d52,23,4767,2bbf;8edc9fc2,23,7326,3957;8f90521e,23,ac7d,54ff;8f9f63ef,23,1017c,2e8f;8fcc7760,23,1300b,2a57;90a026a0,24,0,2d27;90eff773,24,2d27,30e7;91e601ec,24,5e0e,2ff7;921f9e11,24,8e05,2f07;92453b89,24,bd0c,2acf;92749085,24,e7db,2787;93b6bb6a,24,10f62,306f;93c13e52,24,13fd1,270f;93ec0b65,24,166e0,2f7f;940eeaf5,25,0,3c27;94ba8786,25,3c27,4c8f;955b609d,25,88b6,6387;959b3f1f,25,ec3d,8ae7;96271400,25,17724,9447;9678643f,25,20b6b,342f;96d8441e,25,23f9a,57cf;96fd787f,25,29769,4c17;9766dec3,25,2e380,3f6f;9805f994,26,0,4497;99bc84ae,26,4497,39cf;9ab85195,26,7e66,6927;9ad588a9,26,e78d,27ff;9b58dab9,26,10f8c,3957;9ba640c9,26,148e3,2697;9d0d1eba,27,0,32c7;9d353236,27,32c7,4d07;9d5b97c9,27,7fce,513f;9d8cea07,27,d10d,270f;9dca7a05,27,f81c,306f;9dd3323b,27,1288b,450f;9f648b8a,27,16d9a,3b37;9f671f1b,27,1a8d1,3c9f;9f9be88e,27,1e570,6e4f;a06f2cef,28,0,3abf;a1601880,28,3abf,28ef;a1f1bd27,28,63ae,879f;a22a437d,28,eb4d,3a47;a2465f6b,28,12594,31d7;a29d8b16,28,1576b,33b7;a322928d,28,18b22,99e7;a4d5f41d,29,0,3e07;a4e505c8,29,3e07,4b9f;a4f9c1bc,29,89a6,4f5f;a7187b9f,29,d905,3d17;a721a80e,29,1161c,76bf;a73ffdce,29,18cdb,2f7f;a78af8ac,29,1bc5a,3b37;a797784b,29,1f791,4947;a979e941,2a,0,5c7f;a99cc47d,2a,5c7f,342f;aa176ddb,2a,90ae,6a17;ac2ff37c,2b,0,3867;acd48228,2b,3867,2d27;ad026214,2b,658e,3baf;ad02c346,2b,a13d,4d7f;ad2aa741,2b,eebc,2ff7;af429131,2b,11eb3,40d7;af5d46af,2b,15f8a,3c9f;b06a453e,2c,0,333f;b0c4029d,2c,333f,66cf;b148dc6b,2c,9a0e,2877;b1b6b473,2c,c285,4677;b1c8c9b2,2c,108fc,32c7;b1ef231a,2c,13bc3,3b37;b284476c,2c,176fa,324f;b29ad0d1,2c,1a949,4aaf;b3c02a9f,2c,1f3f8,306f;b41bf0d7,2d,0,2f07;b4cfcecb,2d,2f07,5847;b4d6c486,2d,874e,2877;b5d4d174,2d,afc5,360f;b6812f5c,2d,e5d4,52a7;b761c98a,2d,1387b,37ef;b7a52e99,2d,1706a,55ef;b80f7cc4,2e,0,2877;b8b6d7d4,2e,2877,34a7;b8bf5189,2e,5d1e,33b7;b8f71465,2e,90d5,8e2f;b9989cdd,2e,11f04,27ff;bab75601,2e,14703,6837;bb0f7ace,2e,1af3a,4497;bba9eae6,2e,1f3d1,342f;bc1991c5,2f,0,2caf;bc332193,2f,2caf,6747;bc3d28b1,2f,93f6,5a27;bc4b0430,2f,ee1d,36ff;bc5f1e50,2f,1251c,4947;bc5fce9e,2f,16e63,48cf;bc878ff4,2f,1b732,36ff;bd1b8f5c,2f,1ee31,3d17;bd245ddc,2f,22b48,33b7;bd727311,2f,25eff,315f;bdb9ea03,2f,2905e,699f;bdf0e74e,2f,2f9fd,36ff;be45072e,2f,330fc,6837;be65a0ef,2f,39933,5c7f;bf285316,2f,3f5b2,324f;c0047de5,30,0,2f7f;c19075fe,30,2f7f,5b8f;c20334e2,30,8b0e,3b37;c241242a,30,c645,6bf7;c2504147,30,1323c,3a47;c288d38d,30,16c83,2ff7;c29918aa,30,19c7a,4b9f;c2e38dc1,30,1e819,58bf;c342d7ae,30,240d8,5fc7;c355b2e4,30,2a09f,29df;c4535aed,31,0,29df;c5d4767a,31,29df,33b7;c6ad2f78,31,5d96,2f7f;c6fd9c6c,31,8d15,3a47;c7a17349,31,c75c,2e8f;c812d73a,32,0,7737;c8d65c51,32,7737,39cf;c932357d,32,b106,bd87;c99a6b14,32,16e8d,2c37;ca1f53e8,32,19ac4,432f;ca378dc4,32,1ddf3,603f;cb43729a,32,23e32,504f;cb8ae750,32,28e81,3597;cc317712,33,0,34a7;cd0c96d2,33,34a7,324f;cd159435,33,66f6,3abf;cd1fbb22,33,a1b5,7fa7;cde25236,33,1215c,810f;ce505923,33,1a26b,2d9f;cffa4f1c,33,1d00a,2acf;d0bc767b,34,0,306f;d1b113eb,34,306f,315f;d1db7827,34,61ce,42b7;d233885e,34,a485,32c7;d28464b8,34,d74c,36ff;d2f70e02,34,10e4b,306f;d325585f,34,13eba,43a7;d430571e,35,0,59af;d48bfd93,35,59af,24b7;d5352a8b,35,7e66,2f7f;d58f7dbc,35,ade5,5fc7;d5ed1a6e,35,10dac,4d07;d5f4051b,35,15ab3,57cf;d6a97199,35,1b282,41c7;d6c0ba1b,35,1f449,32c7;d859f664,36,0,2877;d8a6fae1,36,2877,2ff7;d8c2bee5,36,586e,2e8f;d91315e3,36,86fd,56df;d98f6b86,36,dddc,3baf;d9e3a325,36,1198b,3d17;da0186b7,36,156a2,5a27;da1d1bfe,36,1b0c9,39cf;da4399a4,36,1ea98,3a47;da809756,36,224df,cc87;da9793a2,36,2f166,4947;db5915f5,36,33aad,5b17;de4b4f83,37,0,2b47;de8121b4,37,2b47,6477;df2c009d,37,8fbe,5847;dfaf0538,37,e805,41c7;e01ef026,38,0,4947;e0844b3e,38,4947,42b7;e0d73442,38,8bfe,4d7f;e11ca472,38,d97d,2967;e122e805,38,102e4,3d8f;e128d49d,38,14073,37ef;e1528ccb,38,17862,2ff7;e2106f36,38,1a859,513f;e21c33a2,38,1f998,30e7;e23dd9f7,38,22a7f,3957;e455348b,39,0,3c27;e4f402aa,39,3c27,3777;e5093ac4,39,739e,2787;e54ac438,39,9b25,2d27;e58e09c3,39,c84c,315f;e640c180,39,f9ab,28ef;e6e90ff8,39,1229a,2d9f;e7113a26,39,15039,2877;e7bec37a,39,178b0,2e17;e88a8308,3a,0,49bf;e8a80587,3a,49bf,3867;e8f2dd1d,3a,8226,4a37;e937679c,3a,cc5d,4587;e9377053,3a,111e4,306f;e93e1d95,3a,14253,324f;e96cecea,3a,174a2,4587;e9e418bf,3a,1ba29,2d27;e9f7d2ac,3a,1e750,39cf;ea3f6fc3,3a,2211f,30e7;ea932d14,3a,25206,29df;eaf45fab,3a,27be5,5667;eb64d29a,3a,2d24c,306f;eb734d89,3a,302bb,351f;eb8d9f55,3a,337da,3597;eba6871b,3a,36d71,3a47;ebaa3206,3a,3a7b8,630f;ebe70b8d,3a,40ac7,2f07;ebed945a,3a,439ce,432f;ec32d22c,3b,0,5c07;ec37ed0b,3b,5c07,30e7;ec58be50,3b,8cee,40d7;eda00380,3b,cdc5,4587;edb7eb6e,3b,1134c,4497;ee2fceb3,3b,157e3,699f;eef26301,3b,1c182,89f7;ef6a6f53,3b,24b79,7287;f0870fb2,3c,0,2d27;f1b1a73a,3c,2d27,37ef;f1fe8663,3c,6516,30e7;f388b608,3c,95fd,342f;f3c3ae7a,3c,ca2c,2787;f4555bd1,3d,0,38df;f4986e66,3d,38df,2e8f;f4a07577,3d,676e,4df7;f4a59433,3d,b565,3e07;f4aacfdf,3d,f36c,3597;f53230c0,3d,12903,4a37;f5aedb4b,3d,1733a,2e17;f60cb10f,3d,1a151,4947;f696a1da,3d,1ea98,621f;f6eb4d35,3d,24cb7,2b47;f79a8a25,3d,277fe,a86f;f79c931b,3d,3206d,5847;f7f1c489,3d,378b4,3c27;f7f77c37,3d,3b4db,67bf;f8147a65,3e,0,3baf;f8567883,3e,3baf,58bf;f959f746,3e,946e,6a17;f9898799,3e,fe85,5487;f9c75ab0,3e,1530c,37ef;fb1aed38,3e,18afb,65df;fbd6c4d7,3e,1f0da,41c7;fc75918d,3f,0,30e7;fc788151,3f,30e7,2877;fc8a5469,3f,595e,51b7;fd12fbec,3f,ab15,306f;fd7db2c8,3f,db84,2d27;fd9e83db,3f,108ab,333f;fded3c3a,3f,13bea,3d8f;fe767282,3f,17979,798f;fe8adb01,3f,1f308,64ef;fea57198,3f,257f7,94bf;fefc8427,3f,2ecb6,423f;ffe35ab0,3f,32ef5,3b37";
+/* ================= voice coach =================
+   1. Recorded coach voice (default): every name, question, hook, fact and coaching line is a short MP3 in voice/,
+      made with the Kokoro-82M text-to-speech model (Apache-2.0 licence, voice "af_heart").
+      It plays through one <audio> element, so it works where the browser has no speech engine
+      (for example in-app web views) and sounds the same on every device.
+   2. Device voice (backup, or if picked in Settings): the Web Speech API, best English voice on the device.
+   Speech is unlocked by the first tap; a line blocked before that is replayed on the tap. */
+var VLINES={
+ praise:["Yes!","Nailed it!","Spot on!","Great job!","That's it!","Brilliant!"],
+ fast:"Lightning fast!",roll:"You're on a roll!",miss:"Not quite! Here's the answer:",
+ newb:"New bone! Say it with me:",newm:"New muscle! Say it with me:",
+ findT:["Find the {n}!","Where's the {n}?"],glow:["What's glowing?","Name the glowing part!","Which part is lit up?"],
+ does:"What it does.",done:"Run complete!",tiers:["Amazing work!","Nice going! It's really sticking.","Every miss comes back, so you'll get it next time."],
+ on:"Voice on! Let's go.",test:["Hi! I'm your Glimbs coach.","Let's light up your muscles!","You've got this!"],
+ teams:["Team A, your turn!","Team B, your turn!"],yourturn:"Your turn!"
+};
+var VBASE="voice/";
+/* clips are packed 64 to a set of files (voice/pack-XX.mp3); VCLIPS maps clip -> pack, byte offset, length */
+var VSET={};(typeof VCLIPS==="string"?VCLIPS.split(";"):[]).forEach(function(r){var f=r.split(",");if(f.length===4)VSET[f[0]]={p:parseInt(f[1],16),o:parseInt(f[2],16),l:parseInt(f[3],16)}});
+var VPACK={},VURL={};
+function vPack(p){if(!VPACK[p])VPACK[p]=fetch(VBASE+"pack-"+("0"+p.toString(16)).slice(-2)+".mp3").then(function(r){if(!r.ok)throw new Error("pack "+r.status);return r.arrayBuffer()}).catch(function(e){delete VPACK[p];throw e});return VPACK[p]}
+function vClipURL(h){if(VURL[h])return Promise.resolve(VURL[h]);var c=VSET[h];
+  return vPack(c.p).then(function(buf){var u=URL.createObjectURL(new Blob([buf.slice(c.o,c.o+c.l)],{type:"audio/mpeg"}));VURL[h]=u;return u})}
+function vhash(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return("0000000"+h.toString(16)).slice(-8)}
+function vkey(o){return vhash((o.name?"n|":"l|")+o.t)}
+var VOX={list:[],voice:null,ready:false,unlocked:false,blocked:false,warned:false,heard:false,keep:[],seq:0,last:null,q:[],busy:false};
+var VNOVELTY=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Pipe Organ|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Princess|Grandma|Grandpa|Rocko|Shelley|Eddy|Flo|Reed|Sandy)\b/i;
+var VGOOD=/(Google UK English|Google US English|Samantha|Daniel|Serena|Karen|Moira|Tessa|Kate|Martha|Arthur|Catherine|Libby|Sonia|Ryan|Maisie|Thomas|Aria|Jenny|Guy|Ava|Zoe|Evan|Nathan|Allison|Susan|Natasha|Emma|Brian|Andrew|Clara|Michelle)/i;
+function vScore(v){var n=v.name||"",l=(v.lang||"").replace("_","-"),s=0;
+  if(/natural|neural|premium|enhanced|wavenet|studio|journey/i.test(n))s+=40;
+  if(/Microsoft/i.test(n)&&/Online/i.test(n))s+=12;
+  if(/Microsoft/i.test(n)&&!/Online|Natural/i.test(n))s-=6;
+  if(/espeak|festival|pico/i.test(n))s-=30;
+  if(VGOOD.test(n))s+=15;
+  var nl=(navigator.language||"en-GB").toLowerCase();if(l.toLowerCase()===nl)s+=8;if(/en-GB/i.test(l))s+=4;else if(/en-US/i.test(l))s+=3;else s+=2;
+  if(v["default"])s+=2;if(v.localService)s+=1;return s}
+function vLoad(){if(!window.speechSynthesis)return;var vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+  VOX.list=vs.filter(function(v){return/^en([-_]|$)/i.test(v.lang||"")&&!VNOVELTY.test(v.name||"")}).sort(function(a,b){return vScore(b)-vScore(a)});
+  VOX.voice=null;if(S.set.voiceName)VOX.voice=VOX.list.filter(function(v){return v.name===S.set.voiceName})[0]||null;
+  if(!VOX.voice)VOX.voice=VOX.list[0]||null;VOX.ready=vs.length>0;
+  var sel=document.getElementById("vsel");if(sel)fillVoiceSel(sel)}
+if(window.speechSynthesis){vLoad();try{speechSynthesis.addEventListener("voiceschanged",vLoad)}catch(e){try{speechSynthesis.onvoiceschanged=vLoad}catch(e2){}}
+  (function poll(n){if(VOX.ready||n>24)return;setTimeout(function(){vLoad();poll(n+1)},250)})(0)}
+function recorded(){return !S.set.voiceName}
+/* one audio element for every clip: once a tap has started it, iOS lets it keep playing new clips */
+var VA=null;
+function vAudio(){if(!VA){VA=document.createElement("audio");VA.preload="auto";VA.setAttribute("playsinline","");VA.setAttribute("webkit-playsinline","");
+  VA.addEventListener("playing",function(){VOX.heard=true;VOX.blocked=false});document.body.appendChild(VA)}return VA}
+var VSILENT="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+/* parts: strings (coaching lines) or {t:text,name:true} (a part name, said a little slower) */
+function sayParts(parts){if(!parts||!parts.length)return false;
+  var list=parts.map(function(p){return typeof p==="string"?{t:p}:p}).filter(function(o){return o&&o.t});if(!list.length)return false;
+  VOX.last=list;vHalt();var seq=VOX.seq;VOX.q=list.slice();VOX.heard=false;
+  vNext(seq,true);
+  setTimeout(function(){if(seq===VOX.seq&&!VOX.heard&&!VOX.warned&&S.set.voice){VOX.warned=true;
+    toast("Can't hear the voice? Turn the volume up and check silent mode, then tap Hear it.")}},4000);
+  return true}
+function vNext(seq,first){if(seq!==VOX.seq)return;var o=VOX.q.shift();if(!o){VOX.busy=false;return}VOX.busy=true;
+  var h=vkey(o);
+  if(recorded()&&VSET[h]){var a=vAudio(),done=false;
+    var fin=function(){if(done)return;done=true;a.onended=a.onerror=null;setTimeout(function(){vNext(seq)},o.name?140:90)};
+    var start=function(url){if(seq!==VOX.seq||done)return;
+      a.onended=fin;a.onerror=function(){if(done)return;done=true;a.onended=a.onerror=null;vDevice(o,seq)};
+      a.src=url;try{a.playbackRate=+S.set.vrate||1}catch(e){}
+      var pr;try{pr=a.play()}catch(e){pr=null}
+      if(pr&&pr.catch)pr.catch(function(err){if(seq!==VOX.seq||done)return;done=true;a.onended=a.onerror=null;
+        if(err&&err.name==="NotAllowedError"){VOX.blocked=true;VOX.q.unshift(o);if(!VOX.warned){VOX.warned=true;toast("Tap anywhere to turn the voice on")}}
+        else if(err&&err.name==="AbortError")return;
+        else vDevice(o,seq)})};
+    if(VURL[h])start(VURL[h]);else vClipURL(h).then(start,function(){if(seq!==VOX.seq||done)return;done=true;vDevice(o,seq)});
+    /* look ahead: load the next clip while this one plays */
+    VOX.q.forEach(function(nx){var hn=vkey(nx);if(VSET[hn])vClipURL(hn).catch(function(){})});
+  }else vDevice(o,seq)}
+/* device text-to-speech for one part; moves on when it ends (or is skipped if there is no speech engine) */
+function vDevice(o,seq){var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){vNext(seq);return}
+  if(!VOX.ready)vLoad();
+  var u=new SpeechSynthesisUtterance(o.t),rate=+S.set.vrate||1,moved=false;
+  if(VOX.voice){u.voice=VOX.voice;u.lang=VOX.voice.lang}else u.lang="en-GB";
+  u.rate=Math.max(.5,Math.min(1.6,(o.name?.9:1.04)*rate));u.pitch=o.name?1.04:1.12;u.volume=1;
+  var go=function(){if(!moved){moved=true;vNext(seq)}};
+  u.onstart=function(){VOX.heard=true;VOX.blocked=false};u.onend=go;
+  u.onerror=function(e){if(e&&e.error==="not-allowed"){VOX.blocked=true;if(!VOX.warned){VOX.warned=true;toast("Tap anywhere to turn the voice on")}}go()};
+  VOX.keep.push(u);if(VOX.keep.length>40)VOX.keep.shift();
+  /* Chrome can drop speak() called right after cancel(): wait if something was cancelled */
+  var wait=Date.now()-(VOX.cancelAt||0)<200?200:0;
+  setTimeout(function(){if(seq!==VOX.seq)return;try{ss.speak(u)}catch(e){go()}},wait);
+  setTimeout(function(){if(!moved&&seq===VOX.seq&&!ss.speaking&&!ss.pending)go()},wait+1500+o.t.length*120)}
+function vHalt(){VOX.seq++;VOX.q=[];VOX.busy=false;if(VA){try{VA.pause()}catch(e){}VA.onended=VA.onerror=null}
+  var ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending)){try{ss.cancel()}catch(e){}VOX.cancelAt=Date.now()}}
+function vStop(){vHalt()}
+function say(text){return sayParts(Array.isArray(text)?text:[{t:text,name:true}])}
+function autoSay(text){if(S.set.voice)say(text)}
+function vUnlock(){if(VOX.unlocked)return;VOX.unlocked=true;
+  var a=vAudio();if(!VOX.busy){try{a.src=VSILENT;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  if(window.speechSynthesis&&!recorded()){try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;VOX.keep.push(u);if(!speechSynthesis.speaking)speechSynthesis.speak(u)}catch(e){}}
+  if(VOX.blocked&&VOX.last&&S.set.voice){VOX.blocked=false;var l=VOX.last;setTimeout(function(){sayParts(l)},0)}}
+["touchend","click","keydown"].forEach(function(t){document.addEventListener(t,vUnlock,true)});
+document.addEventListener("visibilitychange",function(){if(document.hidden)vStop()});
+/* what the coach says */
+function nm(it){return{t:it.n,name:true}}
+function findP(it){return{t:pick(VLINES.findT).replace("{n}",it.n),name:true}}
+function coach(){return S.set.voice&&S.set.coach!==false}
+function sayQ(q,manual){var it=BY[q.id],f=FACTQ[q.type],p;
+  if(!manual&&!S.set.voice)return;
+  if(!coach()){if(q.type==="find"||manual)p=[nm(it)];else return}
+  else if(q.type==="find")p=[findP(it)];
+  else if(q.type==="name")p=[pick(VLINES.glow)];
+  else if(q.type==="count")p=[q.text];
+  else if(q.quote)p=[f.rev,q.quote];
+  else p=[nm(it),f.ask];
+  sayParts(p)}
+function sayResult(it,ok,fast,combo){if(!S.set.voice)return;
+  if(!coach()){if(!ok)say(it.n);return}
+  if(ok)sayParts([fast?VLINES.fast:pick(VLINES.praise),combo>=3?VLINES.roll:"",nm(it)]);
+  else sayParts([VLINES.miss,nm(it),it.hook||""])}
+function sayLearn(it,manual){if(!manual&&!S.set.voice)return;
+  if(!coach()&&!manual){say(it.n);return}
+  sayParts([manual?"":(it.k==="b"?VLINES.newb:VLINES.newm),nm(it),it.hook||""])}
+function sayFacts(it){var p=[nm(it)];if(it.k==="m"&&it.a){p.push(VLINES.does);p.push(it.a)}else if(it.fact)p.push(it.fact);sayParts(p)}
+function sayMove(M){sayParts([{t:M.n,name:true},M.how])}
+function sayTeam(name,it){var t=name==="Team A"?VLINES.teams[0]:name==="Team B"?VLINES.teams[1]:name+", your turn!";sayParts([t,findP(it)])}
+
+var tt=null;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2600)}
+function floatAt(el,txt){if(!el)return;var r=el.getBoundingClientRect(),f=document.createElement("div");f.className="float";f.textContent=txt;f.style.left=(r.left+r.width/2-20)+"px";f.style.top=(r.top)+"px";f.style.position="fixed";document.body.appendChild(f);setTimeout(function(){f.remove()},1000)}
+
+/* ================= icons ================= */
+var IC={
+ flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
+ bone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5a2.5 2.5 0 0 0-2.4 3.2L6.7 14.6a2.5 2.5 0 1 0 2.7 2.7l7.9-7.9A2.5 2.5 0 1 0 17 3.5z"/></svg>',
+ muscle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c2-6 6-9 10-9 3 0 4 2 3 4l-2 1c3 0 5 2 5 5-3 3-9 4-16-1z"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+ speak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+ flame:'<svg viewBox="0 0 24 24" fill="#FF9F5A"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="#FFD66B"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2 1 4M6 12l3-4h5l2 4 3 1"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M20 17v4H6.5a2.5 2.5 0 0 1 0-5"/></svg>',
+ hand:'<svg viewBox="0 0 24 24" fill="none" stroke="#7CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5a1.5 1.5 0 0 1 3 0v7M8 13l-1.6-1.6a1.6 1.6 0 0 0-2.3 2.3L8 18c1.5 2 3 3 6 3a5 5 0 0 0 5-5v-4"/></svg>',
+ mouth:'<svg viewBox="0 0 24 24" fill="none" stroke="#FFD66B" stroke-width="2" stroke-linecap="round"><path d="M4 12c3 4 13 4 16 0M4 12c3-2 13-2 16 0"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+/* mascot: Glim, a little glowing skull with a spark */
+var GLIM='<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><defs><radialGradient id="gg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFB84D"/></radialGradient></defs><circle cx="24" cy="24" r="22" fill="#FFB84D" opacity=".18"/><path d="M24 8c8 0 13 5.5 13 13 0 4.5-2 7.5-4.5 9.2V35a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-4.8C13 28.5 11 25.5 11 21c0-7.5 5-13 13-13z" fill="url(#gg)"/><circle cx="19" cy="22" r="3.4" fill="#2A1A00"/><circle cx="29" cy="22" r="3.4" fill="#2A1A00"/><circle cx="20" cy="21" r="1" fill="#fff"/><circle cx="30" cy="21" r="1" fill="#fff"/><path d="M20 30.5c2.5 2 5.5 2 8 0" stroke="#2A1A00" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M38 6l1.2 3 3 1.2-3 1.2L38 14.4l-1.2-3-3-1.2 3-1.2z" fill="#FFE28A"/></svg>';
+
+/* ================= body figure ================= */
+var MIR="matrix(-1 0 0 1 300 0)";
+function figSVG(opts){
+  opts=opts||{};var both=opts.both;
+  var h='<svg class="fig L-'+(opts.layer||"b")+'" viewBox="'+(both?"0 0 600 660":"0 0 300 660")+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Body figure">';
+  h+='<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  ["f","b"].forEach(function(v,vi){
+    h+='<g class="view v-'+v+'" transform="translate('+(vi*300)+',0)">';
+    FIG.outline.forEach(function(o){h+='<path class="ol" d="'+o.d+'"/>';if(o.m)h+='<path class="ol" d="'+o.d+'" transform="'+MIR+'"/>'});
+    h+='<g class="ghostb">';FIG.skel[v].forEach(function(p){h+=shape(p,true)});h+='</g>';
+    h+='<g class="b">';FIG.skel[v].forEach(function(p){h+=part(p,"b",v)});h+='</g>';
+    h+='<g class="m">';FIG.musc[v].forEach(function(p){h+=part(p,"m",v)});h+='</g>';
+    h+='<text class="lbl" x="150" y="654">'+(v==="f"?"FRONT":"BACK")+'</text></g>';
+  });
+  return h+'</svg>';
+}
+function shape(p,plain){var cls=p.s?"vis st":"vis",sw=p.s?' style="stroke-width:'+p.s+'px;fill:none;stroke:rgba(191,230,242,.6)"':'';var a='<path class="'+cls+'" d="'+p.d+'"'+sw+'/>';if(p.m)a+='<path class="'+cls+'" d="'+p.d+'"'+sw+' transform="'+MIR+'"/>';return a}
+function part(p,k,v){var cls=p.s?"vis st":"vis",sw=p.s?' style="stroke-width:'+p.s+'px"':'',hs=p.s?' style="stroke-width:'+(p.s+10)+'px"':'';
+  var a='<g class="part" data-id="'+p.id+'" data-v="'+v+'"><title>'+esc(BY[p.id]?BY[p.id].n:p.id)+'</title>';
+  a+='<path class="'+cls+'" d="'+p.d+'"'+sw+'/><path class="hit" d="'+p.d+'"'+hs+'/>';
+  if(p.m)a+='<path class="'+cls+'" d="'+p.d+'"'+sw+' transform="'+MIR+'"/><path class="hit" d="'+p.d+'"'+hs+' transform="'+MIR+'"/>';
+  return a+'</g>'}
+/* Fig controller around a mounted svg */
+function Fig(host,opts){
+  var self=this;opts=opts||{};this.host=host;this.layer=opts.layer||"b";this.view="f";
+  this.both=wide();host.innerHTML=figSVG({layer:this.layer,both:this.both});this.svg=host.querySelector("svg");
+  this.onTap=null;
+  this.svg.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest(".part");if(!g||!self.onTap)return;self.onTap(g.getAttribute("data-id"),g,e)});
+  if(!this.both)this.setView("f");
+}
+Fig.prototype.setLayer=function(l){this.layer=l;this.svg.setAttribute("class","fig L-"+l+(this.nohit?" nohit":""))};
+Fig.prototype.setView=function(v){this.view=v;if(this.both)return;this.svg.setAttribute("viewBox",(v==="f"?"0":"300")+" 0 300 660")};
+Fig.prototype.flip=function(){this.setView(this.view==="f"?"b":"f")};
+Fig.prototype.hit=function(on){this.nohit=!on;this.setLayer(this.layer)};
+Fig.prototype.parts=function(id){return $$('.part[data-id="'+id+'"]',this.svg)};
+Fig.prototype.mark=function(id,cls){this.parts(id).forEach(function(g){g.classList.add(cls)})};
+Fig.prototype.unmark=function(cls){$$(".part."+cls,this.svg).forEach(function(g){g.classList.remove(cls)})};
+Fig.prototype.clear=function(){var c=["glow","pulse","ok","bad","sel","syn","lv1","lv2","lv3"];$$(".part",this.svg).forEach(function(g){c.forEach(function(k){g.classList.remove(k)})})};
+Fig.prototype.show=function(id){var it=BY[id];if(!it)return;this.setLayer(it.k);if(!this.both&&it.v.indexOf(this.view)<0)this.setView(it.v.charAt(0))};
+Fig.prototype.mastery=function(){var self=this;ITEMS.forEach(function(it){var b=box(it.id);if(!st(it.id))return;self.mark(it.id,b>=MASTER?"lv3":b>=KNOWN?"lv2":"lv1")})};
+function wide(){return matchMedia("(min-width:900px) and (min-aspect-ratio:1/1)").matches}
+
+/* ================= questions ================= */
+function sameKind(it){return ITEMS.filter(function(x){return x.k===it.k&&x.id!==it.id})}
+function distract(it,n){var pool=sameKind(it),near=shuffle(pool.filter(function(x){return x.r===it.r})),far=shuffle(pool.filter(function(x){return x.r!==it.r}));return near.concat(far).slice(0,n)}
+var FACTQ={
+ a:{ask:"What does it do?",rev:"Which muscle does this?",lab:"Action"},
+ o:{ask:"Where does it start (origin)?",rev:"Which muscle starts here?",lab:"Origin"},
+ i:{ask:"Where does it attach (insertion)?",rev:"Which muscle inserts here?",lab:"Insertion"},
+ nv:{ask:"Which nerve supplies it?",lab:"Nerve"},
+ ex:{ask:"Which exercise trains it best?",lab:"Exercise"}
+};
+function makeQ(id,type){var it=BY[id],q={id:id,type:type};
+  if(type==="find"){q.ask="Find it";q.text="Tap the "+it.n;q.speak=it.n}
+  else if(type==="name"){q.ask="Name it";q.text="What is glowing?";q.opts=shuffle([it].concat(distract(it,3))).map(function(x){return{t:x.n,ok:x.id===id}})}
+  else if(type==="count"){q.ask="Count it";q.text="How many "+it.n.toLowerCase().replace(/ \(.*\)/,"")+(it.n.indexOf("(")>0?" "+it.n.match(/\(.*\)/)[0]:"")+" are in the adult body?";
+    var c=[1,2,5,7,8,10,12,14,16,24,26,28].filter(function(n){return n!==it.cnt});q.opts=shuffle([it.cnt].concat(shuffle(c).slice(0,3))).map(function(n){return{t:String(n),ok:n===it.cnt}})}
+  else{ /* fact question about a muscle: forward (name given) or reverse (fact given) */
+    var f=FACTQ[type],others=distract(it,12).filter(function(x){return x[type]&&x[type]!==it[type]});
+    var rev=f.rev&&Math.random()<.4;
+    if(rev){q.ask=f.lab;q.text=f.rev;q.quote=it[type];q.opts=shuffle([it].concat(others.slice(0,3))).map(function(x){return{t:x.n,ok:x.id===id}})}
+    else{q.ask=f.lab;q.text=it.n+": "+f.ask.toLowerCase();var seen={};seen[it[type]]=1;var ds=[];others.forEach(function(x){if(!seen[x[type]]&&ds.length<3){seen[x[type]]=1;ds.push(x[type])}});
+      q.opts=shuffle([it[type]].concat(ds)).map(function(t){return{t:t,ok:t===it[type]}});q.long=true}}
+  return q}
+function reviewType(id){var it=BY[id],b=box(id);
+  if(b<=1)return Math.random()<.5?"find":"name";
+  if(it.k==="b"){if(b>=3&&it.cnt>0&&Math.random()<.35)return"count";return Math.random()<.5?"find":"name"}
+  var deep=S.set.depth==="full"?["a","o","i","nv","ex"]:["a","ex"];
+  if(b===2)return pick(["find","name","a","ex"]);
+  return Math.random()<.25?pick(["find","name"]):pick(deep)}
+
+/* build today's run: due reviews (interleaved across regions) + new parts, each new one taught then checked twice */
+function buildRun(opt){opt=opt||{};var q=[],due=dueList(),fresh_=unseen();
+  if(opt.region){due=due.filter(function(i){return i.r===opt.region});fresh_=fresh_.filter(function(id){return BY[id].r===opt.region})}
+  due=shuffle(due.slice(0,24));
+  var nw=fresh_.slice(0,opt.region?Math.max(4,S.set.newPer):S.set.newPer);
+  if(!due.length&&!nw.length){ /* nothing due: extra practice on the weakest parts */
+    var seen=ITEMS.filter(function(i){return st(i.id)&&(!opt.region||i.r===opt.region)}).sort(function(a,b){return box(a.id)-box(b.id)});due=shuffle(seen.slice(0,10));opt.extra=true}
+  due.forEach(function(i){q.push(makeQ(i.id,reviewType(i.id)))});
+  /* slot each new part in: learn card, then a find check 2-3 steps later, then a name check near the end */
+  var pos=0;nw.forEach(function(id,k){var at=Math.min(q.length,pos);q.splice(at,0,{id:id,type:"learn",isNew:true});
+    var fq=makeQ(id,"find");fq.isNew=true;var at2=Math.min(q.length,at+2+(k%2));q.splice(at2,0,fq);pos=at+3+Math.floor(Math.random()*2)});
+  nw.forEach(function(id){var nq=makeQ(id,"name");nq.isNew=true;nq.second=true;q.push(nq)});
+  return{q:q,extra:!!opt.extra,region:opt.region||null,newIds:nw}}
+
+/* ================= HOME ================= */
+var RUN=null,HOMEFIG=null;
+function vBtn(){return'<button class="icbtn vtog'+(S.set.voice?" on":"")+'" aria-pressed="'+!!S.set.voice+'" aria-label="Voice '+(S.set.voice?"on":"off")+'" title="Voice '+(S.set.voice?"on":"off")+'">'+(S.set.voice?IC.speak:IC.mute)+'</button>'}
+function vToggle(){S.set.voice=!S.set.voice;save();$$(".vtog").forEach(function(b){b.outerHTML=vBtn()});bindVTog();if(S.set.voice)sayParts([VLINES.on]);else{vStop();toast("Voice off")}}
+function bindVTog(){$$(".vtog").forEach(function(b){b.onclick=vToggle})}
+function renderHome(){
+  RUN=null;$("#play").hidden=true;var h=$("#home");h.hidden=false;
+  var due=dueList().length,nw=Math.min(S.set.newPer,unseen().length),lv=level(),cb=counts("b"),cm=counts("m"),sk=streakNow();
+  var mins=Math.max(2,Math.round((due*9+nw*45)/60));
+  var played=S.days[today()];
+  var html='<header class="top"><div class="brand">'+GLIM+'<b>Glimbs</b></div><div class="grow"></div>'+
+   '<span class="chip" title="Day streak">'+IC.flame+'<span class="num">'+sk+'</span></span>'+
+   '<span class="chip" title="Level">'+IC.star+'<span class="num">Lv '+lv.l+'</span></span>'+
+   ''+vBtn()+'<button class="icbtn" id="gear" aria-label="Settings">'+IC.gear+'</button></header>';
+  html+='<div class="scroll"><div class="wrap">';
+  html+='<div class="hero"><div class="card today"><div class="eyebrow">'+(played?"Today's run done. Keep going?":"Today's run")+'</div>'+
+    '<h2>'+(S.runs?(due?"Light up what's fading":"Learn something new"):"Light up your first parts")+'</h2>'+
+    '<p class="muted">'+(S.runs?"Short daily runs beat long cramming sessions. Glimbs brings each part back just before you would forget it.":"Each run teaches a few new bones and muscles, then quizzes you on them while they are fresh. Tap, flip, say it out loud and touch it on your own body.")+'</p>'+
+    '<div class="meta"><span><b class="num">'+due+'</b> to review</span><span><b class="num">'+nw+'</b> new</span><span>about <b class="num">'+mins+'</b> min</span></div>'+
+    '<button class="btn wide" id="go">'+(due||nw?"Start run":"Practise weakest parts")+'</button>'+
+    '<div class="stats"><div class="stat"><b class="num">'+cb.known+'<small class="muted">/'+cb.all+'</small></b><span>Bones known</span></div>'+
+    '<div class="stat"><b class="num">'+cm.known+'<small class="muted">/'+cm.all+'</small></b><span>Muscles known</span></div>'+
+    '<div class="stat"><b class="num">'+(cb.master+cm.master)+'</b><span>Mastered</span></div></div>'+
+    '<div style="margin-top:12px"><div class="row" style="justify-content:space-between;font-size:12px;font-weight:800;color:var(--mute)"><span>Level '+lv.l+'</span><span class="num">'+lv.cur+' / '+lv.need+' XP</span></div><div class="bar" style="margin-top:6px"><i style="width:'+Math.round(lv.cur/lv.need*100)+'%"></i></div></div>'+
+    '</div>';
+  html+='<div class="card mapcard"><div class="eyebrow" style="align-self:flex-start">Your glow map</div><div class="fig" id="homefig"></div>'+
+    '<div class="row" style="margin-top:4px"><button class="btn sm ghost" id="mapB">'+IC.bone+' Bones</button><button class="btn sm ghost" id="mapM">'+IC.muscle+' Muscles</button></div>'+
+    '<div class="legend"><span><i style="background:rgba(255,214,107,.25)"></i>Learning</span><span><i style="background:rgba(255,214,107,.5)"></i>Known</span><span><i style="background:#FFD66B"></i>Mastered</span></div></div></div>';
+  html+='<div class="modes">'+
+   modeTile("blitz","Blitz",IC.bolt,"#FFB84D","60-second reflex race. Best: "+S.best.blitz.toLocaleString())+
+   modeTile("move","Move Lab",IC.run,"#6EE7A8","Get up, do the move, tap the muscles that worked.")+
+   modeTile("explore","Explore",IC.eye,"#7CC8FF","Tap anything to learn it. Search every part.")+
+   modeTile("class","Class mode",IC.board,"#FF8E7A","Two teams on one big screen or whiteboard.")+'</div>';
+  html+='<div class="sect"><h3>Expeditions</h3><span class="muted" style="font-size:13px">Pick a region to focus on</span></div><div class="regions">';
+  Object.keys(REGIONS).forEach(function(r){var R=REGIONS[r],its=ITEMS.filter(function(i){return i.r===r}),kn=its.filter(function(i){return box(i.id)>=KNOWN}).length,p=kn/its.length;
+    html+='<button class="reg" data-reg="'+r+'">'+ring(p,R.c)+'<div><b>'+R.n+'</b><span>'+R.d+' · '+kn+'/'+its.length+' known</span></div></button>'});
+  html+='</div><div class="sect"><h3>Badges</h3><span class="muted num" style="font-size:13px">'+Object.keys(S.badges).length+'/'+BADGES.length+'</span></div><div class="badges">';
+  BADGES.forEach(function(b){html+='<span class="badge'+(S.badges[b.id]?" on":"")+'" title="'+esc(b.t||b.n)+'">'+esc(b.n)+'</span>'});
+  html+='</div><div class="foot"><button class="btn sm ghost" id="how">'+IC.book+' How Glimbs works</button><button class="btn sm ghost" id="srcs">Sources and accuracy</button></div>';
+  html+='<p class="muted" style="font-size:12px;margin-top:14px">Glimbs is a study aid for students and practitioners. It covers '+counts("b").all+' bone groups and '+counts("m").all+' major muscles in simplified wording, checked against TeachMeAnatomy and Kenhub. It is not a substitute for your course texts or clinical training.</p>';
+  html+='</div></div>';
+  h.innerHTML=html;
+  HOMEFIG=new Fig($("#homefig"),{layer:"b"});HOMEFIG.both=true;HOMEFIG.svg.setAttribute("viewBox","0 0 600 660");HOMEFIG.mastery();HOMEFIG.onTap=function(id){openInfo(id)};
+  $("#mapB").onclick=function(){HOMEFIG.setLayer("b")};$("#mapM").onclick=function(){HOMEFIG.setLayer("m")};
+  $("#go").onclick=function(){ac();startRun(buildRun())};
+  $("#gear").onclick=openSettings;$("#how").onclick=openHow;$("#srcs").onclick=openSources;
+  $$(".mode",h).forEach(function(b){b.onclick=function(){ac();var m=b.getAttribute("data-mode");if(m==="blitz")startBlitz();else if(m==="move")openMoves();else if(m==="explore")startExplore();else startClass()}});
+  $$(".reg",h).forEach(function(b){b.onclick=function(){ac();startRun(buildRun({region:b.getAttribute("data-reg")}))}});
+}
+function modeTile(id,n,ic,c,d){return'<button class="mode" data-mode="'+id+'"><span class="ic" style="background:'+c+'22;color:'+c+'">'+ic+'</span><b>'+n+'</b><span>'+esc(d)+'</span></button>'}
+function ring(p,c){var r=18,C=2*Math.PI*r;return'<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="#26324F" stroke-width="5"/><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" fill="#EEF1FA" font-size="11" font-weight="800" font-family="Manrope,sans-serif">'+Math.round(p*100)+'%</text></svg>'}
+
+/* ================= PLAY SHELL ================= */
+var FIGP=null,KEYH=null;
+function shell(title,opts){opts=opts||{};$("#home").hidden=true;var p=$("#play");p.hidden=false;
+  p.innerHTML='<header class="top"><button class="icbtn" id="quit" aria-label="Back to home">'+IC.back+'</button><div class="hud grow">'+(opts.bar?'<div class="bar"><i id="prog" style="width:0%"></i></div>':'<b style="font-family:var(--display);font-size:18px">'+esc(title)+'</b><div class="grow"></div>')+
+   '<span class="'+(opts.timer?"timer num":"combo num")+'" id="hudR"></span></div>'+vBtn()+'</header>'+
+   '<div class="play"><div class="stage"><div class="fig" id="pfig"></div><div class="tools"><button class="icbtn" id="flip" aria-label="Flip front and back" title="Flip (F)">'+IC.flip+'</button>'+
+   (opts.layers?'<button class="icbtn" id="lyB" aria-label="Show bones">'+IC.bone+'</button><button class="icbtn" id="lyM" aria-label="Show muscles">'+IC.muscle+'</button>':'')+'</div></div><div class="panel" id="panel"></div></div>';
+  FIGP=new Fig($("#pfig"),{layer:opts.layer||"b"});
+  var fl=$("#flip");if(FIGP.both)fl.hidden=true;fl.onclick=function(){FIGP.flip();sfx("tap")};
+  if(opts.layers){$("#lyB").onclick=function(){FIGP.setLayer("b")};$("#lyM").onclick=function(){FIGP.setLayer("m")}}
+  $("#quit").onclick=function(){stopTimers();vStop();renderHome()};bindVTog();
+  return FIGP}
+var TIMERS=[];function stopTimers(){TIMERS.forEach(function(t){clearInterval(t);clearTimeout(t)});TIMERS=[];KEYH=null}
+document.addEventListener("keydown",function(e){if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(!$("#play").hidden&&(e.key==="f"||e.key==="F")&&FIGP){FIGP.flip();return}
+  if(e.key==="Escape"){var m=$(".modal");if(m){m.remove();return}}if(KEYH)KEYH(e)});
+window.addEventListener("resize",function(){clearTimeout(window._rz);window._rz=setTimeout(function(){if(RUN&&RUN.redraw)RUN.redraw();else if(!$("#home").hidden)renderHome()},250)});
+
+/* ================= RUN ================= */
+function startRun(plan){stopTimers();
+  if(!plan.q.length){toast("Nothing to review yet");return}
+  RUN={plan:plan,i:0,ok:0,tot:0,combo:0,maxc:0,xp:0,graded:{},missed:{},promoted:0,t0:Date.now()};
+  shell("Run",{bar:true});RUN.redraw=function(){var cur=RUN.cur;shell("Run",{bar:true});showQ(cur,true)};
+  next()}
+function next(){var R=RUN;if(R.i>=R.plan.q.length){finishRun();return}var q=R.plan.q[R.i++];R.cur=q;showQ(q)}
+function prog(){var R=RUN;$("#prog").style.width=Math.round(R.i/R.plan.q.length*100)+"%";$("#hudR").textContent=R.combo>1?"x"+R.combo:""}
+function showQ(q,redraw){prog();var it=BY[q.id],P=$("#panel");FIGP.clear();FIGP.hit(true);P.classList.remove("tall");KEYH=null;
+  if(q.type==="learn"){learnCard(it,P,function(){next()});return}
+  var h='<div class="ask">'+esc(q.ask)+' · <span class="tag '+it.k+'">'+(it.k==="b"?"Bone":"Muscle")+'</span></div><div class="prompt">'+esc(q.text)+'</div>';
+  if(q.quote)h+='<div class="hook">'+esc(q.quote)+'</div>';
+  FIGP.show(q.id);
+  if(q.type==="find"){h+='<p class="sub">'+(FIGP.both?"Front and back are both shown.":(it.v.length>1?"Shown on either side.":"Use the flip button if you need the other side."))+'</p>';
+    if(!FIGP.both&&it.v.length>1)FIGP.setView(pick(it.v.split("")));
+    if(!FIGP.both&&it.v.length===1)FIGP.setView(Math.random()<.5?"f":"b");
+    P.innerHTML=h+'<div class="row" style="margin-top:10px"><button class="btn sm ghost" id="sp">'+IC.speak+' Hear it</button><button class="btn sm ghost" id="skip">Show me</button></div><div id="fbk"></div>';
+    $("#sp").onclick=function(){sayQ(q,true)};if(!redraw)sayQ(q);
+    var t0=Date.now(),done=false;
+    $("#skip").onclick=function(){if(done)return;done=true;answer(q,false,null,t0)};
+    FIGP.onTap=function(id,g){if(done)return;if(id===q.id){done=true;answer(q,true,g,t0)}else{done=true;FIGP.mark(id,"bad");answer(q,false,g,t0,id)}};
+  }else{FIGP.mark(q.id,"glow");FIGP.mark(q.id,"pulse");FIGP.hit(false);
+    if(q.type!=="name"&&q.type!=="count"&&!q.quote){FIGP.unmark("pulse")}
+    h+='<div class="opts'+(q.long?"":" two")+'">';q.opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'"><kbd>'+(k+1)+'</kbd><span>'+esc(o.t)+'</span></button>'});
+    P.innerHTML=h+'</div><div class="row" style="margin-top:8px"><button class="btn sm ghost" id="sp">'+IC.speak+' Hear it</button></div><div id="fbk"></div>';
+    $("#sp").onclick=function(){sayQ(q,true)};if(!redraw)sayQ(q);
+    var t1=Date.now(),done2=false;
+    function choose(k){if(done2)return;done2=true;var o=q.opts[k];$$(".opt",P).forEach(function(b,j){b.classList.add(q.opts[j].ok?"ok":(j===k?"bad":"dim"))});answer(q,o.ok,$$(".opt",P)[k],t1)}
+    $$(".opt",P).forEach(function(b){b.onclick=function(){choose(+b.getAttribute("data-k"))}});
+    KEYH=function(e){var n=+e.key;if(n>=1&&n<=q.opts.length)choose(n-1)};
+  }}
+function answer(q,ok,el,t0,wrongId){var R=RUN,it=BY[q.id],dt=(Date.now()-t0)/1000,first=!R.graded[q.id];
+  R.tot++;FIGP.hit(false);FIGP.unmark("pulse");FIGP.show(q.id);FIGP.mark(q.id,ok?"ok":"glow");
+  var gain=0;
+  if(ok){R.ok++;R.combo++;R.maxc=Math.max(R.maxc,R.combo);gain=10+Math.min(10,R.combo*2)+(dt<3?5:0);sfx("ok",R.combo);buzz(12)}
+  else{R.combo=0;sfx("bad");buzz([30,40,30]);R.missed[q.id]=1}
+  /* spaced repetition: only the first answer per part per run moves its box; new parts move on their last check */
+  if(first&&!q.isNew){grade(q.id,ok,false);R.graded[q.id]=1;if(ok)R.promoted++}
+  if(q.isNew){if(!ok)R.missed[q.id]=1;if(q.second){grade(q.id,!R.missed[q.id],true);R.graded[q.id]=1;if(!R.missed[q.id])R.promoted++}}
+  if(!ok&&!q.requeued){var rq=makeQ(q.id,"find");rq.requeued=true;rq.isNew=false;R.plan.q.splice(Math.min(R.plan.q.length,R.i+3),0,rq);R.graded[q.id]=1}
+  R.xp+=gain;S.xp+=gain;if(gain)floatAt(el||$("#panel .prompt"),"+"+gain);
+  var f=$("#fbk"),fact=it.k==="m"?it.a:it.fact;
+  f.innerHTML='<div class="fb '+(ok?"ok":"bad")+'">'+(ok?(dt<3&&q.type==="find"?"Lightning fast! ":"Yes! ")+"That's the <b>"+esc(it.n)+"</b>.":(wrongId?"That was the "+esc(BY[wrongId]?BY[wrongId].n:"")+". ":"")+"This is the <b>"+esc(it.n)+"</b>. It will come back in a moment.")+
+    '<div class="sub" style="margin-top:6px">'+esc(fact)+'</div>'+(ok?"":'<div class="sub" style="margin-top:6px;color:var(--glow)">'+esc(it.hook)+'</div>')+'</div>'+
+    '<div class="row end" style="margin-top:10px"><button class="btn sm ghost" id="sp3">'+IC.speak+' Hear it</button><button class="btn sm ghost" id="more">More</button><button class="btn sm" id="nx">Next</button></div>';
+  sayResult(it,ok,dt<3&&q.type==="find",R.combo);$("#sp3").onclick=function(){sayFacts(it)};
+  $("#more").onclick=function(){openInfo(q.id)};$("#nx").onclick=function(){next()};$("#nx").focus({preventScroll:true});
+  KEYH=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();next()}};
+  prog();save()}
+
+/* teaching card for a new part: see it, hear it, say it, read the hook, touch it on yourself */
+function learnCard(it,P,cb){P.classList.add("tall");FIGP.show(it.id);FIGP.mark(it.id,"glow");FIGP.hit(false);sfx("learn");
+  var h='<div class="ask">New '+(it.k==="b"?"bone":"muscle")+' · '+esc(REGIONS[it.r].n)+'</div><div class="prompt">'+esc(it.n)+'</div>';
+  h+='<div class="row"><button class="btn sm ghost" id="sp">'+IC.speak+' Hear it</button><button class="btn sm ghost" id="said">'+IC.mouth+' I said it out loud</button></div>';
+  h+='<div class="hook"><b>Hook:</b> '+esc(it.hook)+'</div>';
+  h+=factsHTML(it,true);
+  if(it.touch)h+='<div class="touch">'+IC.hand+'<div><b>Find it on yourself.</b> '+esc(it.touch)+'<div class="row" style="margin-top:8px"><button class="btn sm ghost" id="felt">I found it</button></div></div></div>';
+  h+='<div class="row end" style="margin-top:12px"><button class="btn" id="gotit">Got it</button></div>';
+  P.innerHTML=h;P.scrollTop=0;sayLearn(it);
+  $("#sp").onclick=function(){sayLearn(it,true)};
+  $("#said").onclick=function(){this.disabled=true;this.innerHTML="Nice. Saying it helps it stick.";S.xp+=3;RUN&&(RUN.xp+=3);sfx("ok",2)};
+  var felt=$("#felt");if(felt)felt.onclick=function(){this.disabled=true;this.textContent="+5 hands-on XP";S.touches++;S.xp+=5;RUN&&(RUN.xp+=5);sfx("ok",4);buzz(15)};
+  $("#gotit").onclick=function(){if(!st(it.id)){S.it[it.id]={b:0,due:today(),ok:0,bad:0,last:today()}}save();cb()};
+  KEYH=function(e){if(e.key==="Enter"){e.preventDefault();$("#gotit").click()}}}
+function factsHTML(it,learn){var h='<div class="facts">';
+  if(it.k==="b"){h+='<div><span class="k">What</span><span>'+esc(it.fact)+'</span></div>';if(it.cnt)h+='<div><span class="k">How many</span><span>'+it.cnt+' in the adult body</span></div>'}
+  else{var rows=S.set.depth==="full"||!learn?[["Action",it.a],["Origin",it.o],["Insertion",it.i],["Nerve",it.nv],["Train it",it.ex]]:[["Action",it.a],["Train it",it.ex]];
+    rows.forEach(function(r){h+='<div><span class="k">'+r[0]+'</span><span>'+esc(r[1])+'</span></div>'})}
+  return h+'</div>'}
+function finishRun(){var R=RUN;S.runs++;markDay();var b=checkBadges();save();sfx("fan");
+  if(coach()){var pc=R.tot?Math.round(R.ok/R.tot*100):0;sayParts([VLINES.done,VLINES.tiers[pc>=80?0:pc>=50?1:2]])}
+  var acc=R.tot?Math.round(R.ok/R.tot*100):0,P=$("#panel");FIGP.clear();FIGP.hit(false);FIGP.mastery();FIGP.setLayer(R.plan.newIds.length&&BY[R.plan.newIds[0]].k==="m"?"m":"b");
+  $("#prog").style.width="100%";$("#hudR").textContent="";
+  var nextDue=null;ITEMS.forEach(function(i){var s=st(i.id);if(s&&s.b>0&&s.due>today()&&(!nextDue||s.due<nextDue))nextDue=s.due});
+  P.innerHTML='<div class="res center"><div class="eyebrow">Run complete</div><div class="big num">'+acc+'%</div><p class="sub">'+R.ok+' of '+R.tot+' right · best combo '+R.maxc+' · +'+R.xp+' XP</p>'+
+   '<div class="stats" style="text-align:left"><div class="stat"><b class="num">'+R.plan.newIds.length+'</b><span>New parts</span></div><div class="stat"><b class="num">'+R.promoted+'</b><span>Levelled up</span></div><div class="stat"><b class="num">'+streakNow()+'</b><span>Day streak</span></div></div>'+
+   '<p class="sub" style="margin-top:12px">'+(nextDue?"Next reviews due "+(nextDue===addDays(today(),1)?"tomorrow":nextDue)+". Come back then and they will glow brighter.":"")+'</p>'+
+   (b.length?'<p style="margin-top:8px;color:var(--glow);font-weight:800">Badge: '+esc(b.join(", "))+'</p>':'')+
+   '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" id="home2">Home</button><button class="btn" id="mv2">Try a Move Lab</button></div></div>';
+  $("#home2").onclick=renderHome;$("#mv2").onclick=openMoves;RUN=null}
+
+/* ================= INFO SHEET (tap anything) ================= */
+function openInfo(id){var it=BY[id];if(!it)return;closeModal();var m=document.createElement("div");m.className="modal";
+  m.innerHTML='<div class="sheet" role="dialog" aria-label="'+esc(it.n)+'"><div class="row" style="justify-content:space-between"><span class="tag '+it.k+'">'+(it.k==="b"?"Bone":"Muscle")+' · '+esc(REGIONS[it.r].n)+'</span><button class="icbtn" id="cx" aria-label="Close">'+IC.close+'</button></div>'+
+   '<h2 style="margin-top:10px">'+esc(it.n)+'</h2><div class="row"><button class="btn sm ghost" id="sp2">'+IC.speak+' Hear it</button>'+(st(id)?'<span class="muted" style="font-size:13px">Level '+box(id)+' of 6'+(st(id).b>0?" · next review "+(st(id).due<=today()?"today":st(id).due):"")+'</span>':'<span class="muted" style="font-size:13px">Not learned yet</span>')+'</div>'+
+   '<div class="hook"><b>Hook:</b> '+esc(it.hook)+'</div>'+factsHTML(it,false)+(it.touch?'<div class="touch">'+IC.hand+'<div>'+esc(it.touch)+'</div></div>':'')+'</div>';
+  document.body.appendChild(m);m.onclick=function(e){if(e.target===m)closeModal()};$("#cx").onclick=closeModal;$("#sp2").onclick=function(){sayFacts(it)};autoSay(it.n)}
+function closeModal(){$$(".modal").forEach(function(m){m.remove()})}
+
+/* ================= BLITZ: 60-second reflex race ================= */
+function startBlitz(){stopTimers();var pool=ITEMS.filter(function(i){return st(i.id)});if(pool.length<8)pool=ITEMS.filter(function(i){return i.k==="b"});
+  var B={t:60,score:0,combo:0,n:0,ok:0,cur:null,last:null};RUN={redraw:null};
+  shell("Blitz",{timer:true});var P=$("#panel");
+  P.innerHTML='<div class="center"><div class="eyebrow">Blitz</div><div class="prompt">Find as many as you can in 60 seconds</div><p class="sub">Fast taps score more. Chains build a combo. A wrong tap costs 2 seconds.</p><div class="big num" id="cd" style="margin:14px 0">3</div></div>';
+  FIGP.hit(false);var c=3;sfx("tick");var cd=setInterval(function(){c--;if(c<=0){clearInterval(cd);go()}else{$("#cd").textContent=c;sfx("tick")}},700);TIMERS.push(cd);
+  function go(){sfx("go");var tm=setInterval(function(){B.t-=.1;$("#hudR").textContent=Math.max(0,B.t).toFixed(1);if(B.t<=0){clearInterval(tm);end()}},100);TIMERS.push(tm);ask()}
+  function ask(){var it;do{it=pick(pool)}while(pool.length>1&&it===B.last);B.last=it;B.cur=it;B.t0=Date.now();FIGP.clear();FIGP.hit(true);FIGP.show(it.id);
+    if(!FIGP.both)FIGP.setView(it.v.length>1?pick(it.v.split("")):it.v);
+    P.innerHTML='<div class="row" style="justify-content:space-between"><span class="eyebrow">Score</span><span class="eyebrow">Combo</span></div><div class="row" style="justify-content:space-between"><b class="num" style="font-family:var(--display);font-size:30px">'+B.score.toLocaleString()+'</b><b class="num combo" style="font-size:26px">x'+(1+Math.floor(B.combo/3))+'</b></div><div class="ask" style="margin-top:8px"><span class="tag '+it.k+'">'+(it.k==="b"?"Bone":"Muscle")+'</span></div><div class="prompt" style="font-size:30px">'+esc(it.n)+'</div>'}
+  FIGP.onTap=function(id,g){if(!B.cur||B.t<=0)return;var it=B.cur;B.n++;
+    if(id===it.id){B.ok++;B.combo++;var mult=1+Math.floor(B.combo/3),sp=Math.max(0,Math.round((3-(Date.now()-B.t0)/1000)*30));var pts=(100+sp)*mult;B.score+=pts;FIGP.mark(id,"ok");sfx("ok",B.combo);buzz(10);floatAt(g,"+"+pts);B.cur=null;var t=setTimeout(ask,260);TIMERS.push(t)}
+    else{B.combo=0;B.t-=2;FIGP.mark(id,"bad");FIGP.mark(it.id,"glow");sfx("bad");buzz([25,30,25]);B.cur=null;var t2=setTimeout(ask,650);TIMERS.push(t2)}};
+  function end(){FIGP.hit(false);B.cur=null;var best=B.score>S.best.blitz;if(best)S.best.blitz=B.score;S.xp+=Math.round(B.score/50);markDay();var bd=checkBadges();save();sfx("fan");
+    P.innerHTML='<div class="res center"><div class="eyebrow">'+(best?"New best!":"Time!")+'</div><div class="big num">'+B.score.toLocaleString()+'</div><p class="sub">'+B.ok+' found of '+B.n+' tries · best '+S.best.blitz.toLocaleString()+' · +'+Math.round(B.score/50)+' XP</p>'+
+     (bd.length?'<p style="color:var(--glow);font-weight:800;margin-top:8px">Badge: '+esc(bd.join(", "))+'</p>':'')+'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" id="h3">Home</button><button class="btn" id="again">Go again</button></div></div>';
+    $("#h3").onclick=renderHome;$("#again").onclick=startBlitz}}
+
+/* ================= MOVE LAB: get up, move, then tap the muscles that did it ================= */
+function openMoves(){stopTimers();RUN={redraw:null};shell("Move Lab",{layer:"m"});var P=$("#panel");P.classList.add("tall");FIGP.hit(false);
+  var t=dayNum(today()),daily=MOVES[t%MOVES.length];
+  var h='<div class="eyebrow">Move Lab</div><div class="prompt">Get up and move</div><p class="sub">Do the movement, notice what works, then light up the muscles you think did it. Moving and feeling a muscle gives your memory one more hook.</p>'+
+    '<button class="mv" id="daily" style="margin-top:12px;border-color:rgba(255,214,107,.5)"><span class="eyebrow" style="color:var(--glow)">Today\'s move</span><b>'+esc(daily.n)+'</b><span>'+esc(daily.how)+'</span></button>'+
+    '<div class="ask" style="margin-top:14px">Or pick one</div><div class="mvgrid" style="margin-top:8px">';
+  MOVES.forEach(function(m){if(m!==daily)h+='<button class="mv" data-m="'+m.id+'"><b>'+esc(m.n)+'</b></button>'});
+  P.innerHTML=h+'</div><p class="sub" style="margin-top:12px">Only do what is comfortable for you. Skip any move that hurts.</p>';
+  $("#daily").onclick=function(){runMove(daily)};$$(".mv[data-m]",P).forEach(function(b){b.onclick=function(){runMove(MOVES.filter(function(m){return m.id===b.getAttribute("data-m")})[0])}})}
+function runMove(M){var P=$("#panel");P.classList.add("tall");FIGP.clear();FIGP.setLayer("m");FIGP.hit(false);
+  P.innerHTML='<div class="eyebrow">Move Lab</div><div class="prompt">'+esc(M.n)+'</div><p style="font-size:17px;font-weight:600">'+esc(M.how)+'</p><p class="sub" style="margin-top:8px">Feel which muscles tighten as you move.</p><button class="btn sm ghost" id="spm" style="margin-top:6px">'+IC.speak+' Hear it</button>'+
+   '<div class="big num" id="mt" style="margin:16px 0" hidden>20</div><div class="row" style="margin-top:12px"><button class="btn ghost" id="tmr">Start 20 s timer</button><button class="btn" id="dn">I did it</button></div>';
+  if(S.set.voice)sayMove(M);
+  $("#tmr").onclick=function(){var b=this;b.disabled=true;var n=20,el=$("#mt");el.hidden=false;sfx("go");var iv=setInterval(function(){n--;el.textContent=n;if(n<=3&&n>0)sfx("tick");if(n<=0){clearInterval(iv);sfx("fan");buzz([40,60,40]);el.textContent="Done!"}},1000);TIMERS.push(iv)};
+  $("#spm").onclick=function(){sayMove(M)};
+  $("#dn").onclick=function(){stopTimers();pickMuscles(M)}}
+function pickMuscles(M){var P=$("#panel"),sel={};FIGP.clear();FIGP.setLayer("m");FIGP.hit(true);
+  function draw(){var n=Object.keys(sel).length;P.innerHTML='<div class="eyebrow">Move Lab · '+esc(M.n)+'</div><div class="prompt">Tap the muscles that did the work</div><p class="sub">'+(FIGP.both?"Front and back are both shown.":"Flip to see the back.")+' Tap again to remove one.</p>'+
+    '<div class="list" style="margin-top:8px">'+Object.keys(sel).map(function(id){return'<div class="li"><b>'+esc(BY[id].n)+'</b></div>'}).join("")+'</div>'+
+    '<div class="row end" style="margin-top:12px"><button class="btn" id="chk"'+(n?"":" disabled")+'>Check ('+n+')</button></div>';
+    $("#chk").onclick=check}
+  FIGP.onTap=function(id){if(sel[id]){delete sel[id];FIGP.parts(id).forEach(function(g){g.classList.remove("sel")})}else{sel[id]=1;FIGP.mark(id,"sel")}sfx("tap");buzz(8);draw()};
+  draw();
+  function check(){FIGP.hit(false);FIGP.clear();var found=0,extra=[],miss=[];
+    M.p.forEach(function(id){if(sel[id]){found++;FIGP.mark(id,"ok")}else{miss.push(id);FIGP.mark(id,"glow");FIGP.mark(id,"pulse")}});
+    var synHit=0;M.s.forEach(function(id){FIGP.mark(id,"syn");if(sel[id])synHit++});
+    Object.keys(sel).forEach(function(id){if(M.p.indexOf(id)<0&&M.s.indexOf(id)<0){extra.push(id);FIGP.mark(id,"bad")}});
+    var score=Math.round(found/M.p.length*100),xp=found*8+synHit*4;S.xp+=xp;S.moves++;markDay();
+    /* a prime mover found here counts as a correct review if it was due */
+    M.p.forEach(function(id){var s=st(id);if(s&&s.b>0&&s.due<=today())grade(id,!!sel[id],false)});
+    var bd=checkBadges();save();sfx(score>=50?"fan":"bad");
+    P.innerHTML='<div class="eyebrow">Move Lab · '+esc(M.n)+'</div><div class="big num" style="font-size:52px;margin:6px 0">'+found+'/'+M.p.length+'</div><p class="sub">main muscles found · +'+xp+' XP</p>'+
+     '<div class="fb ok" style="margin-top:10px">'+esc(M.why)+'</div>'+
+     '<div class="facts" style="margin-top:10px"><div><span class="k" style="color:var(--good)">Main</span><span>'+M.p.map(function(id){return esc(BY[id].n)+(sel[id]?" ✓":"")}).join(", ")+'</span></div>'+
+     (M.s.length?'<div><span class="k" style="color:var(--syn)">Helpers</span><span>'+M.s.map(function(id){return esc(BY[id].n)+(sel[id]?" ✓":"")}).join(", ")+'</span></div>':'')+
+     (extra.length?'<div><span class="k" style="color:var(--bad)">Not really</span><span>'+extra.map(function(id){return esc(BY[id].n)}).join(", ")+'</span></div>':'')+'</div>'+
+     (bd.length?'<p style="color:var(--glow);font-weight:800">Badge: '+esc(bd.join(", "))+'</p>':'')+
+     '<div class="row end" style="margin-top:12px"><button class="btn ghost" id="mm">Another move</button><button class="btn" id="hm">Home</button></div>';
+    $("#mm").onclick=openMoves;$("#hm").onclick=renderHome}}
+
+/* ================= EXPLORE ================= */
+function startExplore(){stopTimers();RUN={redraw:startExplore};shell("Explore",{layers:true});var P=$("#panel");P.classList.add("tall");
+  FIGP.onTap=function(id){FIGP.clear();FIGP.mark(id,"glow");openInfo(id);sfx("tap")};
+  function list(f){f=(f||"").toLowerCase();return ITEMS.filter(function(i){return !f||i.n.toLowerCase().indexOf(f)>=0}).map(function(i){return'<button class="li" data-id="'+i.id+'"><span class="tag '+i.k+'">'+(i.k==="b"?"Bone":"Muscle")+'</span><b>'+esc(i.n)+'</b><span class="muted" style="font-size:12px">'+esc(REGIONS[i.r].n)+'</span></button>'}).join("")}
+  P.innerHTML='<div class="eyebrow">Explore</div><div class="prompt">Tap any part to learn it</div><p class="sub">Switch between bones and muscles with the buttons on the figure.</p><input class="search" id="q" placeholder="Search bones and muscles" style="margin-top:10px" aria-label="Search"><div class="list" id="ls">'+list()+'</div>';
+  function bind(){$$("#ls .li").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-id");FIGP.clear();FIGP.show(id);FIGP.mark(id,"glow");openInfo(id)}})}
+  bind();$("#q").oninput=function(){$("#ls").innerHTML=list(this.value);bind()}}
+
+/* ================= CLASS MODE: two teams on one big screen ================= */
+function startClass(){stopTimers();var C={a:0,b:0,turn:"a",n:0,kind:"b",mode:"find",names:{a:"Team A",b:"Team B"},cur:null};RUN={redraw:null};
+  shell("Class mode",{});var P=$("#panel");P.classList.add("tall");FIGP.hit(false);
+  P.innerHTML='<div class="eyebrow">Class mode</div><div class="prompt">Two teams, one body</div><p class="sub">Best on a classroom board or large screen. Teams take turns. In <b>Find it</b> a player taps the named part. In <b>Name it</b> the class shouts the name, then the teacher reveals it and awards the point.</p>'+
+   '<div class="set"><span>Team names</span><span class="row"><input class="search" id="na" value="Team A" style="width:120px;padding:8px"><input class="search" id="nb" value="Team B" style="width:120px;padding:8px"></span></div>'+
+   '<div class="set"><span>Parts</span><select id="ck"><option value="b">Bones</option><option value="m">Muscles</option><option value="x">Both</option></select></div>'+
+   '<div class="set"><span>Game</span><select id="cm"><option value="find">Find it (auto-scored)</option><option value="name">Name it (teacher scores)</option></select></div>'+
+   '<div class="set"><span>Region</span><select id="cr"><option value="">Whole body</option>'+Object.keys(REGIONS).map(function(r){return'<option value="'+r+'">'+REGIONS[r].n+'</option>'}).join("")+'</select></div>'+
+   '<div class="row end" style="margin-top:14px"><button class="btn" id="cs">Start</button></div>';
+  $("#cs").onclick=function(){C.names.a=$("#na").value||"Team A";C.names.b=$("#nb").value||"Team B";C.kind=$("#ck").value;C.mode=$("#cm").value;C.reg=$("#cr").value;
+    C.pool=ITEMS.filter(function(i){return(C.kind==="x"||i.k===C.kind)&&(!C.reg||i.r===C.reg)});if(C.pool.length<2)C.pool=ITEMS.slice();C.bag=shuffle(C.pool.slice());round()};
+  function teams(){return'<div class="teams"><div class="team'+(C.turn==="a"?" on":"")+'"><span>'+esc(C.names.a)+'</span><b class="num">'+C.a+'</b></div><div class="team'+(C.turn==="b"?" on":"")+'"><span>'+esc(C.names.b)+'</span><b class="num">'+C.b+'</b></div></div>'}
+  function round(){if(!C.bag.length)C.bag=shuffle(C.pool.slice());var it=C.bag.pop();C.cur=it;C.n++;FIGP.clear();FIGP.show(it.id);
+    if(!FIGP.both)FIGP.setView(it.v.length>1?pick(it.v.split("")):it.v);
+    if(C.mode==="find"){FIGP.hit(true);P.innerHTML=teams()+'<div class="ask" style="margin-top:14px">'+esc(C.names[C.turn])+', find the</div><div class="prompt" style="font-size:38px">'+esc(it.n)+'</div><div class="row"><button class="btn sm ghost" id="sp">'+IC.speak+' Hear it</button><button class="btn sm ghost" id="pass">Pass</button></div><div id="fbk"></div>';
+      if(S.set.voice)sayTeam(C.names[C.turn],it);$("#sp").onclick=function(){sayTeam(C.names[C.turn],it)};$("#pass").onclick=function(){res(false,null)};
+      FIGP.onTap=function(id,g){if(!C.cur)return;if(id!==it.id)FIGP.mark(id,"bad");res(id===it.id,g)}}
+    else{FIGP.hit(false);FIGP.mark(it.id,"glow");FIGP.mark(it.id,"pulse");
+      P.innerHTML=teams()+'<div class="ask" style="margin-top:14px">'+esc(C.names[C.turn])+', what is glowing?</div><div class="prompt" style="font-size:34px">?</div><div class="row end"><button class="btn" id="rev">Reveal</button></div>';
+      $("#rev").onclick=function(){$(".prompt",P).textContent=it.n;autoSay(it.n);FIGP.unmark("pulse");
+        this.parentNode.innerHTML='<button class="btn ghost" id="no">Missed</button><button class="btn" id="yes">Got it +1</button>';$("#yes").onclick=function(){res(true)};$("#no").onclick=function(){res(false)}}}}
+  function res(ok,g){var it=C.cur;C.cur=null;FIGP.hit(false);FIGP.mark(it.id,ok?"ok":"glow");if(ok){C[C.turn]++;sfx("ok",3);buzz(15);if(g)floatAt(g,"+1")}else sfx("bad");
+    var who=C.names[C.turn];C.turn=C.turn==="a"?"b":"a";
+    P.innerHTML=teams()+'<div class="fb '+(ok?"ok":"bad")+'" style="margin-top:14px">'+(ok?esc(who)+" scores! ":esc(who)+" missed. ")+'That is the <b>'+esc(it.n)+'</b>. <span class="sub">'+esc(it.hook)+'</span></div><div class="row end sticky-next"><button class="btn ghost" id="cend">Finish</button><button class="btn" id="cn">Next: '+esc(C.names[C.turn])+' &rarr;</button></div>';
+    P.scrollTop=P.scrollHeight;var nb=$("#cn");if(nb)nb.focus({preventScroll:true});
+    $("#cn").onclick=round;$("#cend").onclick=function(){var w=C.a===C.b?"It's a draw!":(C.a>C.b?C.names.a:C.names.b)+" win!";P.innerHTML=teams()+'<div class="big" style="font-size:44px;margin-top:18px">'+esc(w)+'</div><div class="row end" style="margin-top:16px"><button class="btn ghost" id="ch">Home</button><button class="btn" id="cr2">New game</button></div>';sfx("fan");$("#ch").onclick=renderHome;$("#cr2").onclick=startClass};
+    KEYH=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();round()}}}}
+
+/* ================= SETTINGS / HOW / SOURCES ================= */
+function sheet(html){closeModal();var m=document.createElement("div");m.className="modal";m.innerHTML='<div class="sheet" role="dialog">'+html+'</div>';document.body.appendChild(m);m.onclick=function(e){if(e.target===m)closeModal()};var x=$("#cx",m);if(x)x.onclick=closeModal;return m}
+function openSettings(){var m=sheet('<div class="row" style="justify-content:space-between"><h2>Settings</h2><button class="icbtn" id="cx" aria-label="Close">'+IC.close+'</button></div>'+
+  '<div class="set"><div><b>New parts per run</b><div class="sub">More new parts means longer runs</div></div><select id="np"><option>3</option><option>5</option><option>8</option><option>12</option></select></div>'+
+  '<div class="set"><div><b>Muscle detail</b><div class="sub">Full adds origin, insertion and nerve</div></div><select id="dp"><option value="full">Full (students and practitioners)</option><option value="core">Core (action and exercise)</option></select></div>'+
+  sw("sfx","Sound effects")+sw("music","Background music","Instrumental and off by default. It is for enjoyment, not a learning aid.")+
+  '<div class="set"><div><b>Music style</b><div class="sub">Lounge, classical-inspired or amapiano-inspired</div></div><select id="ms"><option value="lounge">Airport lounge (chilled)</option><option value="classical">Classical lounge</option><option value="amapiano">Amapiano</option></select></div>'+
+  '<div class="set"><div><b>Music tuning</b><div class="sub">Pick the track. Both are for comfort only.</div></div><select id="tk"><option value="432">Glow Swing, 432 Hz</option><option value="528">Glow Swing, 528 Hz</option></select></div>'+sw("voice","Voice","Reads names, questions and facts aloud with your device's voice")+
+  '<div class="set"><div><b>Voice style</b><div class="sub">Coach cheers you on and reads questions. Names only is quieter.</div></div><select id="vco"><option value="1">Coach</option><option value="0">Names only</option></select></div>'+
+  '<div class="set"><div><b>Speaker</b><div class="sub">The recorded coach works on every device. Device voices are a backup.</div></div><select id="vsel" style="max-width:52%"></select></div>'+
+  '<div class="set"><div><b>Speed</b></div><select id="vrt"><option value="0.85">Slower</option><option value="1">Normal</option><option value="1.15">Faster</option></select></div>'+
+  '<div class="set"><div><b>Test the voice</b><div class="sub">Can\'t hear it? Turn the volume up and check silent mode.</div></div><button class="btn sm ghost" id="vtest">'+IC.speak+' Test</button></div>'+sw("haptic","Vibration","On phones that support it")+
+  '<div class="set"><div><b>Reset progress</b><div class="sub">Clears everything on this device</div></div><button class="btn sm ghost" id="rs">Reset</button></div>');
+  $("#np",m).value=String(S.set.newPer);$("#dp",m).value=S.set.depth;$("#tk",m).value=S.set.track||"432";$("#ms",m).value=S.set.style||"lounge";
+  $("#ms",m).onchange=function(){S.set.style=this.value;save();if(AMB){ambientSync();ambientSync();ac()}};
+  $("#tk",m).onchange=function(){S.set.track=this.value;save();if(AMB){ambientSync();ambientSync();ac()}};
+  $("#vco",m).value=S.set.coach===false?"0":"1";$("#vrt",m).value=String(S.set.vrate||1);if(!$("#vrt",m).value)$("#vrt",m).value="1";fillVoiceSel($("#vsel",m));
+  $("#vco",m).onchange=function(){S.set.coach=this.value==="1";save()};
+  $("#vrt",m).onchange=function(){S.set.vrate=+this.value;save();vTest()};
+  $("#vsel",m).onchange=function(){S.set.voiceName=this.value;save();vLoad();vTest()};
+  $("#vtest",m).onclick=vTest;
+  $("#np",m).onchange=function(){S.set.newPer=+this.value;save()};$("#dp",m).onchange=function(){S.set.depth=this.value;save()};
+  $$(".sw",m).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-k");S.set[k]=!S.set[k];b.classList.toggle("on",S.set[k]);b.setAttribute("aria-checked",S.set[k]);save();if(k==="music"){ac();ambientSync()}if(k==="voice"){$$(".vtog").forEach(function(x){x.outerHTML=vBtn()});bindVTog();if(S.set[k])vTest();else vStop()}}});
+  var rs=$("#rs",m);rs.onclick=function(){if(rs.dataset.c){S=fresh();save();closeModal();renderHome();toast("Progress reset")}else{rs.dataset.c=1;rs.textContent="Tap again to confirm"}};
+  m.addEventListener("click",function(e){if(e.target===m)renderHome()})}
+function fillVoiceSel(sel){var h='<option value="">Glimbs coach (recorded, works everywhere)</option>';
+  VOX.list.forEach(function(v){h+='<option value="'+esc(v.name)+'">Device: '+esc(v.name.replace(/ - .*/,""))+' ('+esc(v.lang)+')</option>'});
+  sel.innerHTML=h;sel.value=S.set.voiceName||"";if(sel.value!==(S.set.voiceName||""))sel.value=""}
+function vTest(){sayParts([VLINES.test[0],VLINES.test[1],VLINES.test[2]])}
+function sw(k,n,d){return'<div class="set"><div><b>'+n+'</b>'+(d?'<div class="sub">'+d+'</div>':'')+'</div><button class="sw'+(S.set[k]?" on":"")+'" data-k="'+k+'" role="switch" aria-checked="'+S.set[k]+'" aria-label="'+n+'"></button></div>'}
+function openHow(){sheet('<div class="row" style="justify-content:space-between"><h2>How Glimbs works</h2><button class="icbtn" id="cx" aria-label="Close">'+IC.close+'</button></div>'+
+ '<p>Glimbs uses study methods with strong research behind them. It does not promise any particular result: how much you remember depends on how often you play and what you already know.</p>'+
+ '<h3>1. You recall, not just reread</h3><p>Almost every step asks you to find or name a part before showing the answer. Practising recall like this (the "testing effect") has been shown to beat rereading for long-term memory.</p>'+
+ '<h3>2. Reviews are spaced out</h3><p>Each part has a level from 1 to 6. Get it right and it comes back after 1, 2, 4, 7, 14, then 30 days. Miss it and it drops back to level 1 and comes back again in the same run.</p>'+
+ '<h3>3. Topics are mixed</h3><p>Reviews mix regions, bones and muscles, so you learn to tell similar parts apart.</p>'+
+ '<h3>4. Words plus pictures, voice and movement</h3><p>Every name is tied to a glowing place on the body. You can hear each name, say it out loud, find it on your own body and do movements in Move Lab. Research on saying words aloud and acting things out shows both help memory compared with silent reading. This is not about "learning styles", which research does not support: these methods help everyone.</p>'+
+ '<h3>5. Memory hooks</h3><p>Many names describe the part (biceps = two heads, sartorius = tailor). Each card gives a short hook to link the name to its meaning.</p>'+
+ '<h3>Levels</h3><ul><li><b>Learning</b>: seen, level 1</li><li><b>Known</b>: level 2 or more</li><li><b>Mastered</b>: level 4 or more (a week or longer between reviews)</li></ul>'+
+ '<h3>Keyboard</h3><p>1 to 4 choose an answer, Enter goes on, F flips the body.</p>')}
+function openSources(){sheet('<div class="row" style="justify-content:space-between"><h2>Sources and accuracy</h2><button class="icbtn" id="cx" aria-label="Close">'+IC.close+'</button></div>'+
+ '<p>Glimbs was built from TeachMeAnatomy, Kenhub and OpenStax. Origins, insertions, actions, nerves and bone counts were cross-checked where both sites cover them. Wording is simplified for learning, and where sources differ Glimbs uses the broader wording. Some details are still being confirmed and are listed in the project sources file. Always follow your course texts for exams.</p>'+
+ '<h3>Anatomy</h3><ul><li>TeachMeAnatomy (teachmeanatomy.info): muscle, bone and region pages</li><li>Kenhub (kenhub.com): muscle articles and lower limb muscle chart</li><li>OpenStax, Anatomy and Physiology 2e, chapter 7 (skeleton and thoracic cage)</li><li>Wikipedia, List of bones of the human skeleton (counts cross-check)</li></ul>'+
+ '<h3>Learning science</h3><ul><li>Roediger and Karpicke (2006), Psychological Science 17(3): testing beat restudying on tests 2 days and 1 week later.</li><li>Karpicke and Roediger (2008), Science 319: retrieval practice and long-term retention (the abstract was not retrieved in our check, so confirm before citing numbers).</li><li>Cepeda et al. (2006), Psychological Bulletin 132: review of 317 experiments on spacing.</li><li>Dunlosky et al. (2013), Psychological Science in the Public Interest 14(1): practice testing and distributed practice rated high utility.</li><li>Dobson, Perez and Linderholm (2017), Anatomical Sciences Education 10(4): spaced retrieval gave the best recall of muscle anatomy a week later.</li><li>MacLeod et al. (2010), Journal of Experimental Psychology: Learning, Memory, and Cognition 36(3): words read aloud were remembered better than words read silently.</li><li>Roberts, MacLeod and Fernandes (2022), Psychological Bulletin 148: acting out phrases improves memory compared with reading them.</li><li>Pashler et al. (2008), Psychological Science in the Public Interest 9(3): no adequate evidence for matching teaching to "learning styles".</li></ul>')}
+
+/* ================= boot ================= */
+renderHome();
+
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+<script>/* offline kit: caches the whole game on this phone after the first visit */
+(function(){try{var l=location,ok=(l.protocol==='https:'||l.hostname==='localhost'||l.hostname==='127.0.0.1')&&!/(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(l.hostname);
+if(!ok||!('serviceWorker' in navigator))return;var first=!navigator.serviceWorker.controller;
+navigator.serviceWorker.register('sw.js').then(function(r){if(!first||1===0)return;var w=r.installing||r.waiting;if(!w){return}
+w.addEventListener('statechange',function(){if(w.state!=='activated')return;try{if(localStorage.getItem('offline-ready-glimbs'))return;localStorage.setItem('offline-ready-glimbs','1')}catch(e){}
+var d=document.createElement('div');d.textContent='✓ Saved on this phone: plays offline now';d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;background:rgba(10,14,20,.92);color:#fff;font:600 14px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .5s';
+document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},3600);setTimeout(function(){d.remove()},4300)})}).catch(function(){})}catch(e){}})();
+</script>
+</body></html>
