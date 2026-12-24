@@ -3938,4 +3938,78 @@ try{var hosted=/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeuserconte
 })();
 </script>
 
+<script>/* share kit: a Share button on each game's opening screen. Email, any app, or copy the link.
+   Addresses typed here go straight to the sender's own email app. They are never stored or sent to this site. */
+(function () {
+  var URL_ = "https://arenaproducts7.github.io/play/daily-lab/", NAME = "Daily Lab", HOOK = "One new challenge every day. Keep the streak alive.", SPOTS = [["#homeScroll h1", "after"]];
+  var SUBJ = "Come and play " + NAME;
+  var BODY = "Hi,\r\n\r\nI thought you might like " + NAME + ". " + HOOK + "\r\n\r\nPlay it here: " + URL_ +
+    "\r\n\r\nIt's free and opens in your web browser. There's no app or account needed. After you've opened it once, it also works offline.\r\n";
+  var ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  var mobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  var open = null;
+
+  function mailto(to) {
+    return "mailto:" + to.map(function (t) { return encodeURIComponent(t).replace(/%40/g, "@"); }).join(",") +
+      "?subject=" + encodeURIComponent(SUBJ) + "&body=" + encodeURIComponent(BODY);
+  }
+  function gmail(to) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to.join(",")) + "&su=" + encodeURIComponent(SUBJ) + "&body=" + encodeURIComponent(BODY);
+  }
+  function show() {
+    if (open) return;
+    var back = document.activeElement, host = document.createElement("div");
+    host.className = "gsh-host"; host.style.cssText = "position:fixed;inset:0;z-index:2147483646;touch-action:auto";
+    // keep taps and typing here from reaching the game behind
+    ["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "touchmove", "click"].forEach(function (ev) { host.addEventListener(ev, function (e) { if (ev === "keydown" && e.key === "Escape") close(); e.stopPropagation(); }); });
+    var r = host.attachShadow({ mode: "open" });
+    r.innerHTML = '<style>*{box-sizing:border-box}.bg{position:absolute;inset:0;background:rgba(4,6,12,.66)}' +
+      '.sh{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;max-height:100%;overflow:auto;background:#161b2c;color:#f3f5ff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));-webkit-user-select:text;user-select:text}' +
+      '@media(min-width:560px){.sh{bottom:auto;top:50%;transform:translateY(-50%);border-radius:22px}}' +
+      '.hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}h2{margin:0;flex:1;font-size:21px;line-height:1.2}' +
+      '.x{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}' +
+      'label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}input{width:100%;font:inherit;color:inherit;background:#0c101d;border:1px solid #56608a;border-radius:12px;padding:12px 14px}' +
+      'button.b{display:block;width:100%;min-height:48px;margin-top:10px;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:12px;border:1px solid #56608a;background:transparent;color:inherit;cursor:pointer;padding:12px}' +
+      'button.p{background:#f3f5ff;color:#10142a;border-color:#f3f5ff}.x:focus-visible,.b:focus-visible,input:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}' +
+      '.m{min-height:22px;margin:8px 0 0;font-size:15px;color:#ffd7a0;overflow-wrap:anywhere}.n{margin:12px 0 0;font-size:14px;color:#b4bcdc}hr{border:0;border-top:1px solid #303957;margin:18px 0 8px}</style>' +
+      '<div class="bg"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="t"><div class="hd"><h2 id="t"></h2><button class="x" type="button" aria-label="Close">&#10005;</button></div>' +
+      '<form novalidate><label for="e">Their email address</label><input id="e" type="text" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="name@example.com">' +
+      '<button class="b p" type="submit">Write the email</button>' + (mobile ? "" : '<button class="b" type="button" id="g">Write it in Gmail</button>') + '</form><p class="m" role="status"></p><hr>' +
+      (navigator.share ? '<button class="b" type="button" id="s">Share with another app</button>' : "") + '<button class="b" type="button" id="c">Copy the link</button>' +
+      '<p class="n">Your email opens with the link already in it. You press send. They can play in any browser, and offline once they’ve opened it.</p></div>';
+    function q(s) { return r.querySelector(s); }
+    function msg(t) { q(".m").textContent = t; }
+    function addrs() {
+      var list = q("#e").value.split(/[\s,;]+/).filter(Boolean);
+      var ok = list.length && list.every(function (t) { return /^[^@?&]+@[^@?&]+\.[^@?&.]+$/.test(t); });
+      if (!ok) { msg(list.length ? "Check the email address and try again." : "Type an email address first."); q("#e").focus(); return null; }
+      return list;
+    }
+    q("#t").textContent = "Share " + NAME;
+    q("form").onsubmit = function (e) { e.preventDefault(); var t = addrs(); if (!t) return; msg("Opening your email app. If nothing opens, copy the link instead."); var a = document.createElement("a"); a.href = mailto(t); a.click(); };
+    if (q("#g")) q("#g").onclick = function () { var t = addrs(); if (t) { msg("Opening Gmail."); window.open(gmail(t), "_blank", "noopener"); } };
+    if (q("#s")) q("#s").onclick = function () { navigator.share({ title: NAME, text: "Come and play " + NAME + ". " + HOOK, url: URL_ }).catch(function (e) { if (e.name !== "AbortError") msg("Sharing didn’t open. Copy the link instead."); }); };
+    q("#c").onclick = function () { var no = function () { msg("Copy this link: " + URL_); }; if (navigator.clipboard) navigator.clipboard.writeText(URL_).then(function () { msg("Link copied."); }, no); else no(); };
+    q(".bg").onclick = q(".x").onclick = close;
+    function close() { if (!open) return; open = null; host.remove(); if (back && back.focus) back.focus(); }
+    open = host; document.body.appendChild(host); q(".x").focus();
+  }
+  function place() {
+    SPOTS.forEach(function (s) {
+      var at = document.querySelector(s[0]); if (!at) return;
+      var box = s[1] === "after" || s[1] === "before" ? at.parentNode : at;
+      if (box.querySelector(":scope > .gsh")) return;
+      var b = document.createElement("button"), mid = getComputedStyle(at).textAlign === "center";
+      b.type = "button"; b.className = "gsh"; b.setAttribute("aria-label", "Share " + NAME); b.innerHTML = ICON + "<span>Share</span>";
+      b.style.cssText = "all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;position:relative;z-index:2;pointer-events:auto;flex:none;" +
+        (s[1] === "append" ? "margin:0 0 0 auto" : mid ? "margin:8px auto;align-self:center" : "margin:8px 0;align-self:flex-start");
+      b.onfocus = function () { if (b.matches(":focus-visible")) b.style.outline = "3px solid #8fb4ff"; }; b.onblur = function () { b.style.outline = "none"; };
+      ["pointerdown", "mousedown", "touchstart", "pointerup", "mouseup", "touchend", "keydown", "keyup"].forEach(function (ev) { b.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
+      b.onclick = function (e) { e.stopPropagation(); show(); };
+      if (s[1] === "after") at.insertAdjacentElement("afterend", b); else if (s[1] === "before") box.insertBefore(b, at); else at.appendChild(b);
+    });
+  }
+  place(); setInterval(place, 400); // some games redraw their menu, so put the button back when they do
+})();
+</script>
 </body></html>
