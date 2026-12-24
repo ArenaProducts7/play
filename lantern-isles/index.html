@@ -135,7 +135,7 @@ a{color:var(--gold2)}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lagoon),var(--leaf));border-radius:10px;transition:width .35s}
 .combo{font-weight:900;font-size:15px;color:var(--gold2);min-width:56px;text-align:right}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));position:relative;min-height:0}
-.qcard{width:100%;border-radius:28px;background:linear-gradient(180deg,#FFFDF6,#FFF1D6);color:#25305F;padding:16px 16px 14px;text-align:center;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.qcard{cursor:pointer;width:100%;border-radius:28px;background:linear-gradient(180deg,#FFFDF6,#FFF1D6);color:#25305F;padding:16px 16px 14px;text-align:center;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.18)}
 .qtag{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7A6A9E;display:flex;align-items:center;justify-content:center;gap:6px;min-height:18px}
 .q{font-family:var(--display);font-weight:800;font-size:clamp(54px,17vw,84px);line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q .op{color:var(--coral);margin:0 .12em}
@@ -237,7 +237,7 @@ a{color:var(--gold2)}
 .seg{display:inline-flex;background:var(--deep);border-radius:12px;padding:3px;gap:3px}
 .seg button{padding:7px 12px;border-radius:9px;font-weight:900;font-size:14px;color:var(--mute)}
 .seg button.on{background:var(--gold);color:var(--gold-ink)}
-input[type=text]{font:inherit;font-weight:800;color:var(--fg);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;user-select:text;-webkit-user-select:text}
+input[type=text],input[type=email]{font:inherit;font-weight:800;color:var(--fg);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;user-select:text;-webkit-user-select:text}
 .hold{position:relative;overflow:hidden}
 .hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35)}
 .toast{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--fg);color:#26305E;font-weight:900;padding:10px 16px;border-radius:16px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:rise .3s;max-width:calc(100% - 32px);text-align:center}
@@ -347,7 +347,7 @@ function keyOf(n) { var d = new Date(n * 864e5); return d.getUTCFullYear() + "-"
 /* ---------- state ---------- */
 function fresh() {
   return { v: 1, updated: 0, setup: false, name: "", open: [], cold: [], f: {}, stars: 0, days: {}, streak: { cur: 0, best: 0, last: null },
-    freezes: 0, rests: [], stickers: {}, chestDay: null, catchBest: 0, raceBest: 0, newPerDay: 3, sound: true, timer: true, total: { q: 0, ok: 0, sec: 0, voy: 0 } };
+    freezes: 0, rests: [], stickers: {}, chestDay: null, catchBest: 0, raceBest: 0, newPerDay: 3, sound: true, voice: true, timer: true, total: { q: 0, ok: 0, sec: 0, voy: 0 } };
 }
 function merge(o) {
   var f = fresh(); if (!o || typeof o !== "object") return f;
@@ -489,6 +489,35 @@ function dots(a, b) {
   return h + "</div>";
 }
 
+/* ---------- voice: reads each question and answer aloud with the device's built-in speech ---------- */
+var VOX = { ok: false, v: null };
+try { VOX.ok = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; } catch (e) {}
+function pickVoice() {
+  if (!VOX.ok) return; var vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
+  var gb = vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); }), en = vs.filter(function (v) { return /^en/i.test(v.lang); });
+  var fav = ["Google UK English Female", "Serena", "Kate", "Martha", "Libby", "Sonia", "Stephanie", "Google UK English Male", "Daniel", "Samantha"];
+  for (var i = 0; i < fav.length; i++) { var m = (gb.concat(en)).filter(function (v) { return v.name.indexOf(fav[i]) >= 0; })[0]; if (m) { VOX.v = m; return; } }
+  VOX.v = gb.filter(function (v) { return v.localService; })[0] || gb[0] || en[0] || null;
+}
+if (VOX.ok) { pickVoice(); try { speechSynthesis.addEventListener("voiceschanged", pickVoice); } catch (e) {} }
+function voiceOn() { return VOX.ok && S.voice !== false; }
+function speak(t, flush) {
+  if (!voiceOn() || !t) return;
+  try {
+    if (flush) speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t); u.lang = VOX.v ? VOX.v.lang : "en-GB"; if (VOX.v) u.voice = VOX.v; u.rate = .95; u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function hush() { if (VOX.ok) try { speechSynthesis.cancel(); } catch (e) {} }
+function sayQ(a, b, flush) { speak(a + " times " + b + "?", flush); }
+function sayFact(a, b, pre) { speak((pre || "") + a + " times " + b + " is " + a * b + ".", true); }
+function voiceBtn(id) { return VOX.ok ? '<button class="icbtn" id="' + id + '" aria-label="' + (voiceOn() ? "Turn reading aloud off" : "Turn reading aloud on") + '">' + (voiceOn() ? ICON.voice : ICON.novoice) + "</button>" : ""; }
+function bindVoice(id, again) {
+  var b = $("#" + id); if (!b) return;
+  b.onclick = function () { S.voice = !voiceOn(); save(); if (!S.voice) hush(); b.innerHTML = voiceOn() ? ICON.voice : ICON.novoice; b.setAttribute("aria-label", voiceOn() ? "Turn reading aloud off" : "Turn reading aloud on"); if (S.voice && again) again(); };
+}
+
 /* ---------- sound ---------- */
 var AC = null;
 function ac() { if (!S.sound) return null; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; }
@@ -533,6 +562,8 @@ var ICON = {
   mute: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   book: '<svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z" fill="#C98BFF" stroke="#7E4CC8" stroke-width="1.2" stroke-linejoin="round"/></svg>',
   parent: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="#4FD6C4"/><circle cx="16.5" cy="10" r="2.4" fill="#FFC94A"/><path d="M3.5 19c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5zM13.5 19c.3-2.5 1.5-4 3-4s2.9 1.5 3.2 4z" fill="#4FD6C4"/></svg>',
+  voice: '<svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke="#16204A" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  novoice: '<svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   comet: '<svg viewBox="0 0 40 40" width="30" height="30"><path d="M6 34L24 16" stroke="#FFE59A" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M4 26L20 14M14 36L26 20" stroke="#FFC94A" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><circle cx="27" cy="13" r="9" fill="#FFC94A"/><circle cx="24.5" cy="10.5" r="3" fill="#fff" opacity=".8"/></svg>',
   wave: '<svg viewBox="0 0 40 40" width="30" height="30"><path d="M3 24c5 0 5-5 10-5s5 5 10 5 5-5 10-5 4 3 4 3" fill="none" stroke="#4FD6C4" stroke-width="3.5" stroke-linecap="round"/><path d="M3 32c5 0 5-5 10-5s5 5 10 5 5-5 10-5 4 3 4 3" fill="none" stroke="#9FF0E4" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M20 4v10M15 9l5 5 5-5" stroke="#FFE59A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
@@ -579,7 +610,7 @@ function go(v, arg) {
   stopLoops();
   if (v === "home") renderHome(); else if (v === "onboard") renderOnboard(); else if (v === "play") startVoyage(arg); else if (v === "catch") startCatch(); else if (v === "race") startRace(); else if (v === "duel") startDuel(arg); else if (v === "quiz") startQuiz();
 }
-function stopLoops() { if (DUEL) { DUEL.over = true; clearTimeout(DUEL.to); clearInterval(DUEL.iv); } if (QUIZ && QUIZ.iv) clearInterval(QUIZ.iv); if (CATCH && CATCH.raf) cancelAnimationFrame(CATCH.raf); if (CATCH) CATCH.over = true; if (RACE && RACE.timer) clearInterval(RACE.timer); if (RUN && RUN.tick) clearInterval(RUN.tick); }
+function stopLoops() { hush(); if (DUEL) { DUEL.over = true; clearTimeout(DUEL.to); clearInterval(DUEL.iv); } if (QUIZ && QUIZ.iv) clearInterval(QUIZ.iv); if (CATCH && CATCH.raf) cancelAnimationFrame(CATCH.raf); if (CATCH) CATCH.over = true; if (RACE && RACE.timer) clearInterval(RACE.timer); if (RUN && RUN.tick) clearInterval(RUN.tick); }
 
 /* ---------- onboarding ---------- */
 var ONB = { id: null, back: null };
@@ -644,7 +675,7 @@ function renderHome() {
   root.innerHTML = '<div class="screen">' +
     '<div class="top"><button class="avatar" id="who" aria-label="Change player, now ' + esc(kidName()) + '" style="background:' + (me() ? me().col : COLORS[0]) + '">' + esc(kidName().charAt(0).toUpperCase()) + '</button><div class="logo"><b>Lantern <i>Isles</i></b></div><div class="grow"></div>' +
     '<span class="chip num" title="Day streak">' + ICON.flame + liveStreak() + '</span><span class="chip num" title="Stars">' + ICON.star + S.stars + "</span>" +
-    '<button class="icbtn" id="snd" aria-label="' + (S.sound ? "Turn sound off" : "Turn sound on") + '">' + (S.sound ? ICON.sound : ICON.mute) + "</button></div>" +
+    voiceBtn("hvox") + '<button class="icbtn" id="snd" aria-label="' + (S.sound ? "Turn sound off" : "Turn sound on") + '">' + (S.sound ? ICON.sound : ICON.mute) + "</button></div>" +
     '<div class="scroll">' +
     '<div class="hero"><div class="pipwrap">' + pipSVG(st) + '</div><div style="min-width:0"><div class="bubble">' + pipLine() + '</div><div class="pipname">Pip the ' + s.n + (nx ? " · " + (nx.at - S.stars) + " stars to " + nx.n : " · fully grown!") + '</div><div class="pipbar"><i style="width:' + pct + '%"></i></div></div></div>' +
     '<button class="cta' + (done ? " done" : "") + '" id="voy"><div><b>' + (done ? "Bonus voyage" : "Today’s voyage") + '</b><span>' + voyLabel(due, nnew, done) + '</span></div><span class="go">' + ICON.go + "</span></button>" +
@@ -659,6 +690,7 @@ function renderHome() {
     '<p class="foot">Lanterns glow brighter each time you remember them on a new day.<br>Tap an island to see its lanterns.</p>' +
     "</div></div>";
   drawStars();
+  bindVoice("hvox", function () { speak("I will read the questions out loud.", true); });
   $("#snd").onclick = function () { S.sound = !S.sound; save(); SFX.tap(); renderHome(); };
   $("#voy").onclick = function () { SFX.tap(); go("play", { kind: done ? "bonus" : "daily" }); };
   $("#g-catch").onclick = function () { if (!canCatch) { toast("Light 6 lanterns in a voyage to unlock Comet Catch."); return; } SFX.tap(); go("catch"); };
@@ -751,13 +783,14 @@ function startVoyage(opt) {
   var items = buildVoyage(opt || { kind: "daily" });
   if (!items.length) { toast("Every lantern is safe for now. Come back tomorrow!"); go("home"); return; }
   RUN = { kind: opt.kind, t: opt.t, items: items, i: 0, input: "", start: 0, q: 0, ok: 0, fast: 0, stars: 0, combo: 0, best: 0, retries: {}, newLit: [], missed: {}, t0: Date.now(), stage: "ask", tick: null, wrong: false };
-  root.innerHTML = '<div class="screen" id="play"><div class="playtop"><button class="icbtn" id="quit" aria-label="Stop voyage">' + ICON.x + '</button><div class="prog"><i id="pg"></i></div><div class="combo num" id="cb"></div></div>' +
+  root.innerHTML = '<div class="screen" id="play"><div class="playtop"><button class="icbtn" id="quit" aria-label="Stop voyage">' + ICON.x + '</button><div class="prog"><i id="pg"></i></div><div class="combo num" id="cb"></div>' + voiceBtn("vox") + '</div>' +
     '<div class="stage" id="stage"></div><div class="pad" id="pad">' +
     [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button data-k="' + d + '">' + d + "</button>"; }).join("") +
     '<button data-k="del" class="k-del" aria-label="Delete">' + ICON.del + '</button><button data-k="0">0</button><button data-k="go" class="k-go" aria-label="Check answer">' + ICON.ok + "</button></div></div>";
   drawStars();
   $("#quit").onclick = function () { quitSheet(); };
   bindPad($("#pad"), padKey);
+  bindVoice("vox", function () { var it = cur(); if (it) { if (it.mode === "learn") sayFact(it.a, it.b); else sayQ(it.a, it.b, true); } });
   showItem();
 }
 function quitSheet() {
@@ -790,6 +823,7 @@ function showItem() {
       '<div class="tip">' + tip(it.a, it.b) + "</div>" + (it.a !== it.b ? '<div class="flip">And ' + it.b + " × " + it.a + " = " + p + " too. Two lanterns for one!</div>" : "") +
       '<button class="btn" id="got">Got it!</button></div>';
     say("New fact. " + it.a + " times " + it.b + " equals " + p);
+    speak("New lantern! " + it.a + " times " + it.b + " is " + p + "." + (it.a !== it.b ? " And " + it.b + " times " + it.a + " is " + p + " too." : ""), true);
     $("#got").onclick = function () { SFX.tap(); RUN.i++; showItem(); };
     return;
   }
@@ -799,6 +833,8 @@ function showItem() {
     '<div class="q num" aria-label="' + it.a + " times " + it.b + '">' + it.a + '<span class="op">×</span>' + it.b + '</div><div class="ans num" id="ans">?</div>' +
     (it.mode === "cold" ? '<div style="margin-top:10px"><button class="btn ghost sm" id="show" style="color:var(--fg)">Show me</button></div>' : "") + '</div><div class="fb" id="fb"></div><div id="helpbox"></div>';
   say(it.a + " times " + it.b);
+  sayQ(it.a, it.b, false);
+  $(".qcard").onclick = function (e) { if (!e.target.closest("button")) sayQ(it.a, it.b, true); };
   if (it.mode === "cold") $("#show").onclick = function () { SFX.tap(); grade(it, false, 0, true); teach(it, true); };
   RUN.start = performance.now();
   if (RUN.tick) clearInterval(RUN.tick);
@@ -819,7 +855,7 @@ function padKey(k) {
 function submit() {
   var it = cur(), val = +RUN.input, right = val === it.a * it.b, ms = performance.now() - RUN.start, a = $("#ans");
   if (RUN.wrong) { // copying the right answer after a miss
-    if (right) { a.className = "ans num ok"; SFX.ok(); RUN.stage = "wait"; setTimeout(next, 550); }
+    if (right) { a.className = "ans num ok"; SFX.ok(); sayFact(it.a, it.b, "Yes! "); RUN.stage = "wait"; setTimeout(next, voiceOn() ? 1400 : 550); }
     else { a.className = "ans num bad"; SFX.bad(); RUN.input = ""; setTimeout(function () { if (a) { a.textContent = "?"; a.className = "ans num"; } }, 400); }
     return;
   }
@@ -836,8 +872,9 @@ function submit() {
     var msgs = fast ? ["Lightning fast!", "Zoom!", "Super speedy!", "Whoosh!"] : ms <= FLUENT_MS ? ["Lantern lit!", "Brilliant!", "Yes!", "Spot on!"] : ["Correct! Next time try to be a little quicker.", "Right! Keep practising for speed."];
     $("#fb").textContent = msgs[rnd(msgs.length)] + "  +" + earn;
     say("Correct. " + $("#fb").textContent);
+    sayFact(it.a, it.b);
     $("#cb").textContent = RUN.combo >= 3 ? "🔥 " + RUN.combo : "";
-    RUN.stage = "wait"; setTimeout(next, fast ? 520 : 700);
+    RUN.stage = "wait"; setTimeout(next, voiceOn() ? 1300 : fast ? 520 : 700);
   } else {
     RUN.combo = 0; $("#cb").textContent = "";
     grade(it, false, ms);
@@ -854,6 +891,7 @@ function teach(it, shown) {
   var sh = $("#show"); if (sh) sh.parentNode.remove();
   $("#fb").textContent = shown ? "Here’s how it works. Type " + p + " to light it." : "Nearly! " + it.a + " × " + it.b + " = " + p + ". Type " + p + " to light it.";
   say($("#fb").textContent);
+  sayFact(it.a, it.b, shown ? "" : "Nearly! ");
   $("#helpbox").innerHTML = '<div class="help"><div class="big num">' + it.a + " × " + it.b + " = " + p + "</div>" + dots(it.a, it.b) + '<div class="tip">' + tip(it.a, it.b) + "</div></div>";
   // ask it again a little later in this voyage
   var r = RUN.retries[it.k] || 0;
@@ -956,11 +994,12 @@ function distractors(a, b) {
 function startCatch() {
   var pool = metList(); if (pool.length < 6) { go("home"); return; }
   CATCH = { pool: pool, score: 0, lives: 3, combo: 0, speed: 70, n: 0, comets: [], over: false, raf: 0, last: 0, q: null, wrongs: {} };
-  root.innerHTML = '<div class="screen" id="cg"><div class="playtop"><button class="icbtn" id="cquit" aria-label="Stop game">' + ICON.x + '</button><div class="lives" id="lv"></div><div class="grow"></div><span class="chip num" id="csc">0</span></div>' +
+  root.innerHTML = '<div class="screen" id="cg"><div class="playtop"><button class="icbtn" id="cquit" aria-label="Stop game">' + ICON.x + '</button><div class="lives" id="lv"></div><div class="grow"></div>' + voiceBtn("cvox") + '<span class="chip num" id="csc">0</span></div>' +
     '<div class="cq"><div class="eyebrow">Catch the answer</div><div class="q num" id="cqq"></div></div><div class="arena" id="arena"><div class="seaedge"></div></div></div>';
   drawStars();
   $("#cquit").onclick = function () { endCatch(); };
   $("#arena").addEventListener("pointerdown", function (e) { var c = e.target.closest(".comet"); if (c) tapComet(+c.dataset.i); });
+  bindVoice("cvox", function () { sayQ(CATCH.q.a, CATCH.q.b, true); });
   lives(); newCometQ();
   CATCH.last = performance.now(); CATCH.raf = requestAnimationFrame(catchLoop);
 }
@@ -975,6 +1014,7 @@ function newCometQ() {
   C.q = { k: k, a: p[0], b: p[1], ans: p[0] * p[1] };
   $("#cqq").innerHTML = p[0] + '<span class="op">×</span>' + p[1];
   say(p[0] + " times " + p[1]);
+  sayQ(p[0], p[1], false);
   var vals = shuffle([C.q.ans].concat(distractors(p[0], p[1]))), W = ar.clientWidth, lanes = 4, lw = W / lanes;
   C.comets = vals.map(function (v, j) {
     var el = document.createElement("button"); el.className = "comet c" + (j + 1); el.textContent = v; el.dataset.i = j; el.setAttribute("aria-label", "Answer " + v);
@@ -1003,6 +1043,7 @@ function tapComet(i) {
     c.dead = true; c.el.style.setProperty("--t", c.el.style.transform); c.el.classList.add("hit"); SFX.pop(); var del = c.el; setTimeout(function () { del.remove(); }, 400);
     C.combo++; C.score += 10 + Math.min(C.combo, 10) * 2; C.speed = Math.min(190, C.speed + 5);
     $("#csc").textContent = C.score;
+    speak(String(C.q.ans) + "!", true);
     setTimeout(newCometQ, 160);
   } else { c.dead = true; c.el.classList.add("miss"); loseLife("wrong"); }
 }
@@ -1010,6 +1051,7 @@ function loseLife(why) {
   var C = CATCH; C.combo = 0; C.lives--; SFX.bad(); lives();
   C.wrongs[C.q.k] = 1;
   toast(C.q.a + " × " + C.q.b + " = " + C.q.ans, 1400);
+  sayFact(C.q.a, C.q.b);
   if (C.lives <= 0) { setTimeout(endCatch, 500); C.over = true; return; }
   C.speed = Math.max(55, C.speed - 15);
   newCometQ();
@@ -1042,19 +1084,21 @@ function startRace() {
   var src = met.length >= 15 ? met : pool, qs = [];
   while (qs.length < 25) { var bag = shuffle(src.slice()); for (var i = 0; i < bag.length && qs.length < 25; i++) qs.push(bag[i]); }
   RACE = { qs: qs.map(function (k) { var p = fparts(k); if (Math.random() < .5) p.reverse(); return { k: k, a: p[0], b: p[1] }; }), i: 0, input: "", ok: 0, miss: [], t: 0, timer: null, over: false, lock: false };
-  root.innerHTML = '<div class="screen"><div class="playtop"><button class="icbtn" id="rquit" aria-label="Stop race">' + ICON.x + '</button><div class="prog"><i id="rt" style="width:100%;background:linear-gradient(90deg,var(--lagoon),#9FF0E4)"></i></div><div class="combo num" id="rc">1/25</div></div>' +
+  root.innerHTML = '<div class="screen"><div class="playtop"><button class="icbtn" id="rquit" aria-label="Stop race">' + ICON.x + '</button><div class="prog"><i id="rt" style="width:100%;background:linear-gradient(90deg,var(--lagoon),#9FF0E4)"></i></div><div class="combo num" id="rc">1/25</div>' + voiceBtn("rvox") + '</div>' +
     '<div class="stage"><div class="qcard"><div class="qtag">Tide Race</div><div class="q num" id="rq"></div><div class="ans num" id="ra">?</div></div><div class="fb" id="rfb"></div></div>' +
     '<div class="pad" id="rpad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button data-k="' + d + '">' + d + "</button>"; }).join("") +
     '<button data-k="del" class="k-del" aria-label="Delete">' + ICON.del + '</button><button data-k="0">0</button><button data-k="go" class="k-go" aria-label="Submit answer">' + ICON.ok + "</button></div></div>";
   drawStars();
   $("#rquit").onclick = function () { RACE.over = true; clearInterval(RACE.timer); go("home"); };
   bindPad($("#rpad"), raceKey);
+  bindVoice("rvox", function () { var q = RACE.qs[RACE.i]; if (q) sayQ(q.a, q.b, true); });
   raceShow();
 }
 function raceShow() {
   var q = RACE.qs[RACE.i]; RACE.input = ""; RACE.lock = false;
   $("#rq").innerHTML = q.a + '<span class="op">×</span>' + q.b; $("#ra").textContent = "?"; $("#ra").className = "ans num"; $("#rc").textContent = (RACE.i + 1) + "/25"; $("#rfb").textContent = "";
   say(q.a + " times " + q.b);
+  sayQ(q.a, q.b, false);
   RACE.t = performance.now(); clearInterval(RACE.timer);
   RACE.timer = setInterval(function () {
     var e = (performance.now() - RACE.t) / 6000, bar = $("#rt"); if (bar) bar.style.width = Math.max(0, 100 - e * 100) + "%";
@@ -1069,9 +1113,9 @@ function raceKey(k) {
 function raceSubmit() {
   if (RACE.lock) return; RACE.lock = true; clearInterval(RACE.timer);
   var q = RACE.qs[RACE.i], right = RACE.input !== "" && +RACE.input === q.a * q.b;
-  if (right) { RACE.ok++; $("#ra").className = "ans num ok"; SFX.ok(); }
-  else { RACE.miss.push(q); $("#ra").className = "ans num bad"; $("#ra").textContent = RACE.input || "–"; $("#rfb").textContent = q.a + " × " + q.b + " = " + q.a * q.b; SFX.bad(); }
-  setTimeout(function () { if (RACE.over) return; RACE.i++; if (RACE.i >= 25) endRace(); else raceShow(); }, right ? 450 : 1300);
+  if (right) { RACE.ok++; $("#ra").className = "ans num ok"; SFX.ok(); speak(String(q.a * q.b) + "!", true); }
+  else { RACE.miss.push(q); $("#ra").className = "ans num bad"; $("#ra").textContent = RACE.input || "–"; $("#rfb").textContent = q.a + " × " + q.b + " = " + q.a * q.b; SFX.bad(); sayFact(q.a, q.b); }
+  setTimeout(function () { if (RACE.over) return; RACE.i++; if (RACE.i >= 25) endRace(); else raceShow(); }, right ? (voiceOn() ? 700 : 450) : (voiceOn() ? 2100 : 1300));
 }
 function endRace() {
   RACE.over = true; var sc = RACE.ok, best = sc > S.raceBest; if (best) S.raceBest = sc;
@@ -1099,6 +1143,14 @@ function parentGate() {
       b.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !t) down(e); }); b.addEventListener("keyup", function () { up(); t = null; });
     });
 }
+/* Invite by email: only on the public web copy (it carries a canonical link). The address goes straight to
+   the grown-up's own email app and is never stored, sent anywhere else or put in the game's link. */
+function shareUrl() { var l = document.querySelector('link[rel="canonical"]'); return l && /^https:/.test(l.href) ? l.href : ""; }
+function inviteMail(to) {
+  return "mailto:" + encodeURIComponent(to).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("Come and play Lantern Isles") + "&body=" + encodeURIComponent(
+    "Hi,\r\n\r\nI thought you might like Lantern Isles, a times tables adventure game for kids and families.\r\n\r\nPlay it here: " + shareUrl() +
+    "\r\n\r\nIt's free and opens in your web browser. There's no app or account needed. After the first visit it also works offline.\r\n");
+}
 function avgMs(from, to) { var q = 0, ms = 0; for (var n = from; n <= to; n++) { var d = S.days[keyOf(n)]; if (d) { q += d.ok; ms += d.ms; } } return q ? ms / q : null; }
 function parentSheet() {
   var T = today(), grid = "<div></div>";
@@ -1116,10 +1168,12 @@ function parentSheet() {
     "<div><b>" + speed + "</b><span>average correct answer, 7 days. " + trend + "</span></div><div><b>" + acc + "</b><span>answers right, all time. Best streak " + S.streak.best + (S.streak.best === 1 ? " day" : " days") + "</span></div></div>" +
     '<div class="card"><h3>The 12 × 12 grid</h3><div class="grid12">' + grid + "</div>" + LEGEND + '<small>“Off by heart” means answered correctly within 6 seconds after a gap of at least a week, on top of earlier spaced reviews. Each fact shows twice, because 7 × 8 and 8 × 7 are the same lantern.</small></div>' +
     (tricky.length ? '<div class="card"><h3>Trickiest facts so far</h3><p class="num">' + tricky.map(function (k) { var p = fparts(k); return p[0] + " × " + p[1] + " = " + p[0] * p[1]; }).join(" · ") + "</p><small>These come back more often until they stick. Practising them aloud in the car or at bedtime helps too.</small></div>" : "") +
+    (shareUrl() ? '<form class="card" id="invite" novalidate><h3>Invite someone by email</h3><label for="inv" style="font-weight:800;font-size:15px">Their email address</label><input type="email" id="inv" autocomplete="off" autocapitalize="none" placeholder="name@example.com"><button class="btn wide" type="submit">Write the invite</button><button class="btn ghost sm" type="button" id="invcopy">Copy the link instead</button><small>This opens your own email app with the link ready to send. The game doesn’t keep the address.</small></form>' : "") +
     '<div class="card"><h3>Settings</h3>' +
     '<label class="setrow" for="pn">Name<input type="text" id="pn" maxlength="16" value="' + esc(S.name) + '" style="max-width:180px"></label>' +
     '<div class="setrow">New facts per day<span class="seg" id="npd">' + [2, 3, 5, 8].map(function (v) { return '<button data-v="' + v + '" class="' + (S.newPerDay === v ? "on" : "") + '">' + v + "</button>"; }).join("") + "</span></div>" +
     '<div class="setrow">Show the 6-second ring<span class="seg" id="tmr"><button data-v="1" class="' + (S.timer ? "on" : "") + '">On</button><button data-v="0" class="' + (!S.timer ? "on" : "") + '">Off</button></span></div>' +
+    (VOX.ok ? '<div class="setrow">Read questions and answers aloud<span class="seg" id="vox2"><button data-v="1" class="' + (voiceOn() ? "on" : "") + '">On</button><button data-v="0" class="' + (!voiceOn() ? "on" : "") + '">Off</button></span></div>' : "") +
     '<div class="setrow">Sound<span class="seg" id="snd2"><button data-v="1" class="' + (S.sound ? "on" : "") + '">On</button><button data-v="0" class="' + (!S.sound ? "on" : "") + '">Off</button></span></div>' +
     '<div class="setrow">Islands open<span class="muted num">' + S.open.length + "/12</span></div>" + (S.open.length < 12 ? '<button class="btn ghost sm" id="openall">Open every island now</button>' : "") +
     '<button class="btn ghost sm" id="reset" style="color:var(--coral)">Start again from scratch</button><div id="resetc" hidden class="row"><span style="flex:1;font-weight:800;font-size:14px">Delete ' + esc(kidName()) + '’s progress, stars and stickers?</span><button class="btn danger sm" id="resety">Delete</button></div></div>' +
@@ -1134,8 +1188,20 @@ function parentSheet() {
     function (w, close) {
       w.querySelector("#pn").onchange = function () { S.name = this.value.trim().slice(0, 16); save(); };
       function seg(id, fn) { var el = w.querySelector(id); el.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; fn(b.dataset.v); Array.prototype.forEach.call(el.children, function (c) { c.classList.toggle("on", c === b); }); save(); }; }
-      seg("#npd", function (v) { S.newPerDay = +v; }); seg("#tmr", function (v) { S.timer = v === "1"; }); seg("#snd2", function (v) { S.sound = v === "1"; });
+      seg("#npd", function (v) { S.newPerDay = +v; }); seg("#tmr", function (v) { S.timer = v === "1"; }); seg("#snd2", function (v) { S.sound = v === "1"; }); if (w.querySelector("#vox2")) seg("#vox2", function (v) { S.voice = v === "1"; if (!S.voice) hush(); else speak("Hello! I will read the questions out loud.", true); });
       var oa = w.querySelector("#openall"); if (oa) oa.onclick = function () { ORDER.forEach(function (t) { if (!isOpen(t)) S.open.push(t); }); save(); close(); renderHome(); toast("Every island is open."); };
+      var inv = w.querySelector("#invite");
+      if (inv) {
+        inv.onsubmit = function (e) {
+          e.preventDefault(); var f = w.querySelector("#inv"), to = f.value.trim();
+          if (!/^[^\s@,;?&]+@[^\s@,;?&]+\.[^\s@,;?&]+$/.test(to)) { toast("Check the email address and try again."); f.focus(); return; }
+          var a = document.createElement("a"); a.href = inviteMail(to); a.click(); f.value = "";
+        };
+        w.querySelector("#invcopy").onclick = function () {
+          var u = shareUrl(), no = function () { toast(u, 6000); };
+          if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Link copied."); }, no); else no();
+        };
+      }
       w.querySelector("#reset").onclick = function () { w.querySelector("#resetc").hidden = false; };
       w.querySelector("#resety").onclick = function () { var nm = S.name; S = fresh(); S.name = nm; ONB.id = FAM.cur; close(); go("onboard"); };
       w.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) renderHome(); });
@@ -1274,7 +1340,8 @@ function startDuel(ids) {
     return '<div class="half' + (i === 1 ? " flip" : "") + '" id="h' + i + '"><div class="hrow">' + avatar(p, 30) + '<b>' + esc(p.name) + '</b><div class="grow"></div><div class="pips" id="pp' + i + '"></div></div>' +
       '<div class="dq num" id="dq' + i + '"></div><div class="opts" id="op' + i + '"></div><div class="wait" id="wt' + i + '"><i></i></div></div>';
   }
-  root.innerHTML = '<div class="screen duel">' + half(1) + '<div class="dmid"><button class="icbtn" id="dquit" aria-label="Stop duel">' + ICON.x + '</button><span class="eyebrow" style="color:var(--fg)">First to 10</span></div>' + half(0) + "</div>";
+  root.innerHTML = '<div class="screen duel">' + half(1) + '<div class="dmid"><button class="icbtn" id="dquit" aria-label="Stop duel">' + ICON.x + '</button><span class="eyebrow" style="color:var(--fg)">First to 10</span>' + voiceBtn("dvox") + '</div>' + half(0) + "</div>";
+  bindVoice("dvox", function () { if (DUEL.q) sayQ(DUEL.q.a, DUEL.q.b, true); });
   $("#dquit").onclick = function () { DUEL.over = true; clearTimeout(DUEL.to); clearInterval(DUEL.iv); go("home"); };
   [0, 1].forEach(function (i) { $("#op" + i).addEventListener("pointerdown", function (e) { var b = e.target.closest("button"); if (b) { e.preventDefault(); duelTap(i, +b.dataset.v, b); } }); });
   duelRound();
@@ -1298,6 +1365,7 @@ function duelRound() {
     var pip = ""; for (var j = 0; j < 10; j++) pip += '<i class="' + (j < DUEL.sc[i] ? "on" : "") + '"></i>'; $("#pp" + i).innerHTML = pip;
     DUEL.ready[i] = t0 + duelDelay(i);
   });
+  sayQ(p[0], p[1], false);
   clearInterval(DUEL.iv);
   DUEL.iv = setInterval(function () {
     var now = performance.now();
@@ -1320,6 +1388,7 @@ function duelTap(i, v, btn) {
 }
 function duelReveal(winner) {
   DUEL.done = true; clearInterval(DUEL.iv);
+  sayFact(DUEL.q.a, DUEL.q.b, winner >= 0 ? DUEL.p[winner].name + " scores! " : "");
   [0, 1].forEach(function (i) {
     Array.prototype.forEach.call($("#op" + i).children, function (b) { b.disabled = true; if (+b.dataset.v === DUEL.q.ans) b.classList.add("ok"); });
     $("#wt" + i).style.visibility = "hidden";
@@ -1327,7 +1396,7 @@ function duelReveal(winner) {
     var h = $("#h" + i); h.classList.remove("won"); if (winner === i) { void h.offsetWidth; h.classList.add("won"); }
   });
   if (DUEL.sc[0] >= 10 || DUEL.sc[1] >= 10) { DUEL.to = setTimeout(endDuel, 900); return; }
-  DUEL.to = setTimeout(duelRound, winner >= 0 ? 1000 : 1700);
+  DUEL.to = setTimeout(duelRound, voiceOn() ? 2300 : winner >= 0 ? 1000 : 1700);
 }
 function endDuel() {
   var w = DUEL.sc[0] >= 10 ? 0 : 1, W = DUEL.p[w], L = DUEL.p[1 - w];
@@ -1373,7 +1442,7 @@ function quizShow() {
   var t0 = performance.now(); clearInterval(Q.iv);
   Q.iv = setInterval(function () { var e = (performance.now() - t0) / 5000, z = $("#zt"); if (z) z.style.width = Math.max(0, 100 - e * 100) + "%"; if (e >= 1) clearInterval(Q.iv); }, 50);
   $("#zrev").onclick = function () {
-    clearInterval(Q.iv); SFX.tap(); this.hidden = true; var j = $("#zj"); j.hidden = false;
+    clearInterval(Q.iv); SFX.tap(); sayFact(p[0], p[1]); this.hidden = true; var j = $("#zj"); j.hidden = false;
     j.innerHTML = '<div class="help"><div class="big num">' + p[0] + " × " + p[1] + " = " + p[0] * p[1] + "</div></div>" +
       '<div class="row" style="width:100%"><button class="btn danger" id="zno" style="flex:1">Not quite</button><button class="btn" id="zyes" style="flex:1;background:linear-gradient(180deg,#A8F3D1,var(--leaf));color:#0F4A1C;box-shadow:0 5px 0 #3F9E4F">Got it!</button></div>';
     $("#zyes").onclick = function () { Q.sc++; SFX.ok(); Q.i++; quizShow(); };
