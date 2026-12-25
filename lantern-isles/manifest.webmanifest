@@ -1,7 +1,7 @@
 {
  "name": "Lantern Maths",
  "short_name": "Lantern Maths",
- "description": "Kids 5+: times tables. Light up all 78 lanterns by learning your times tables.",
+ "description": "Ages 5 to adult: times tables. Get quick at your times tables, from 2 × 2 to long division.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=lantern-isles",
  "scope": "./",
