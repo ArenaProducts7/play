@@ -1,7 +1,7 @@
 {
- "name": "Focus Reps",
- "short_name": "Focus Reps",
- "description": "Focus Reps: a six-minute daily attention workout from Ironvale Athletic Club. Four adaptive drills, streaks and original 432 Hz music.",
+ "name": "Focus Gym",
+ "short_name": "Focus Gym",
+ "description": "Adults: 6-minute focus workout. Six minutes a day. Can you hold your focus?",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=focus-reps",
  "scope": "./",

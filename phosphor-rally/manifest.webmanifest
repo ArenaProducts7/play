@@ -1,7 +1,7 @@
 {
- "name": "Phosphor Rally",
- "short_name": "Phosphor Rally",
- "description": "Phosphor Rally: a glowing side-view retro tennis game. Climb the CPU ladder, play a friend on one device, or play online.",
+ "name": "Neon Tennis",
+ "short_name": "Neon Tennis",
+ "description": "1 or 2 players: tennis. Retro tennis that glows. Time it, aim it, win it.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=phosphor-rally",
  "scope": "./",

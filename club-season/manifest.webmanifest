@@ -1,7 +1,7 @@
 {
- "name": "Club Season",
- "short_name": "Club Season",
- "description": "Club Season: a six-week squad game for Ironvale Athletic Club members. Check in, claim the town, keep your promises.",
+ "name": "Gym Squads",
+ "short_name": "Gym Squads",
+ "description": "Gym members: six-week team game. Six weeks. One squad. Claim the town.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=club-season",
  "scope": "./",

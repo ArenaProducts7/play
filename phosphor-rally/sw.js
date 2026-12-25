@@ -1,7 +1,7 @@
-/* Phosphor Rally offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
+/* Neon Tennis offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
    Built by offline-games/tools/build.py; VERSION changes whenever any file changes. */
-var VERSION = 'phosphor-rally-3315a033c4';
-var FILES = ["./", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon.svg", "./index.html", "./manifest.webmanifest"];
+var VERSION = 'phosphor-rally-754ef9924b';
+var FILES = ["./", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });

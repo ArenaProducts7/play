@@ -1,7 +1,7 @@
 {
- "name": "Daily Lab",
- "short_name": "Daily Lab",
- "description": "Daily Lab: one new reaction or memory challenge a day from Ironvale Athletic Club. Keep your streak and challenge your friends.",
+ "name": "Daily Dare",
+ "short_name": "Daily Dare",
+ "description": "Gym members: one challenge a day. One new challenge every day. Keep your streak alive.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=daily-lab",
  "scope": "./",

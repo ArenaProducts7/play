@@ -1,7 +1,7 @@
-/* Lantern Isles offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
+/* Lantern Maths offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
    Built by offline-games/tools/build.py; VERSION changes whenever any file changes. */
-var VERSION = 'lantern-isles-ac17e259e8';
-var FILES = ["./", "./apple-touch-icon.png", "./fonts/503e7ed21f0e.woff2", "./fonts/9abf3bd28dd2.woff2", "./fonts/f5fe334e558d.woff2", "./fonts/ff573f5680f2.woff2", "./fonts/fonts.css", "./icon-192.png", "./icon-512.png", "./icon.svg", "./index.html", "./manifest.webmanifest"];
+var VERSION = 'lantern-isles-dc29cc824d';
+var FILES = ["./", "./apple-touch-icon.png", "./fonts/503e7ed21f0e.woff2", "./fonts/9abf3bd28dd2.woff2", "./fonts/f5fe334e558d.woff2", "./fonts/ff573f5680f2.woff2", "./fonts/fonts.css", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });

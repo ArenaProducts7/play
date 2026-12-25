@@ -1,7 +1,7 @@
 {
- "name": "Sound Man",
- "short_name": "Sound Man",
- "description": "Sound Man: String Up. Load the truck on the way in, let the crew string up, then win the clash on the way home. From World Reggae Link.",
+ "name": "Reggae Crew",
+ "short_name": "Reggae Crew",
+ "description": "Strategy fans: run a sound system. Pack the van, set up the speakers and win the clash.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=sound-man",
  "scope": "./",

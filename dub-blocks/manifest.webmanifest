@@ -1,7 +1,7 @@
 {
- "name": "Dub Blocks",
- "short_name": "Dub Blocks",
- "description": "Dub Blocks: One tap. How high can you stack the sound?",
+ "name": "Speaker Stack",
+ "short_name": "Speaker Stack",
+ "description": "Everyone: one-tap stacking. One tap. How high can you stack the speakers?",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=dub-blocks",
  "scope": "./",

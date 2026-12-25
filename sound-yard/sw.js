@@ -1,6 +1,6 @@
-/* Sound Yard offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
+/* Reggae Match offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
    Built by offline-games/tools/build.py; VERSION changes whenever any file changes. */
-var VERSION = 'sound-yard-6dd126688c';
+var VERSION = 'sound-yard-be07086c80';
 var FILES = ["./", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));

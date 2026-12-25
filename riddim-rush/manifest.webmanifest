@@ -1,7 +1,7 @@
 {
- "name": "Riddim Rush",
- "short_name": "Riddim Rush",
- "description": "Riddim Rush: a one-thumb reggae runner from World Reggae Link. Swipe lanes, collect vinyl, steer through the right riddim gate.",
+ "name": "Reggae Run",
+ "short_name": "Reggae Run",
+ "description": "Everyone: swipe and dodge. Swipe the lanes and grab the records.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=riddim-rush",
  "scope": "./",

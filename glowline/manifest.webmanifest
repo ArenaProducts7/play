@@ -1,7 +1,7 @@
 {
- "name": "Glowline",
- "short_name": "Glowline",
- "description": "Glowline: top-view paddle tennis with glowing paddles. Angle it, curve it, smash it. Climb the CPU ladder, play a friend on one device, or play online.",
+ "name": "Glow Paddle",
+ "short_name": "Glow Paddle",
+ "description": "1 or 2 players: fast paddle game. Angle it. Curve it. Smash it.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=glowline",
  "scope": "./",

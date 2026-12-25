@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A links page for a game studio, like a Linktree. It lists 13 browser games with a Play button and a Download button for each, and saves each game as one file that opens with no internet. Bright yellow page with a purple handheld console whose screen is a grid of game icons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Bowlby+One&display=swap" rel="stylesheet">
-<meta name="description" content="13 free browser games. Play now, or download them and play with no internet."><meta property="og:type" content="website"><meta property="og:title" content="Arena Agency Games"><meta property="og:description" content="13 free browser games. Play now, or download them and play with no internet.">
+<meta name="description" content="13 free games. Play now, or put them on your phone and play with no internet."><meta property="og:type" content="website"><meta property="og:title" content="Arena Agency Games"><meta property="og:description" content="13 free games. Play now, or put them on your phone and play with no internet.">
 <meta property="og:url" content="https://arenaproducts7.github.io/play/"><meta property="og:image" content="https://arenaproducts7.github.io/play/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffc928">
 <style>
@@ -34,8 +34,9 @@ ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:
 li{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-content:start;scroll-margin-top:16px}
 li img{border-radius:18px}li p{font-size:15px;line-height:1.4;margin-top:3px}
 .b{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-.b a,.b button{flex:1;min-height:46px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--btn);font:800 15px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:4px 6px;text-align:center;white-space:nowrap}
-.b small{font-size:13px;font-weight:600}.b button,.b .dl{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 6px;align-items:baseline}.b a:not(.dl){background:var(--btn);color:var(--on)}.b button,.b .dl{background:none;color:inherit}.b button:disabled{opacity:.65;cursor:progress}
+.b a{flex:1;min-height:46px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--btn);font:800 15px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:4px 6px;text-align:center;white-space:nowrap}
+.b a{background:var(--btn);color:var(--on)}.b .ol{background:none;color:inherit}h3 span{font-weight:600;font-size:16px;display:block;margin-top:2px}
+.b2{grid-column:1/-1;text-align:center}.b2 a,.b2 button{display:inline-block;min-height:44px;padding:11px 8px;border:0;background:none;color:inherit;font:600 15px/1.45 "Albert Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.b2 button:disabled{opacity:.65;cursor:progress}
 .m{grid-column:1/-1;font-size:14px;line-height:1.4}.m:empty{display:none}.m a{color:inherit;font-weight:600}
 .warn{background:var(--hot);color:#24104a;border-radius:14px;padding:12px 16px;font-weight:600;margin-top:10px;max-width:none}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
@@ -43,48 +44,52 @@ footer{padding-block:38px 56px}footer h2{margin-top:0}footer dl{display:grid;gri
 dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:760px){header,ul,footer dl{grid-template-columns:minmax(0,1fr)}.con{padding:16px 16px 78px;border-radius:30px}.pad,.ab{top:auto;bottom:16px;transform:none}.pad{left:32px}.ab{right:32px}}
 </style></head><body>
-<header><div><h1>Arena Agency Games</h1><p>All 13 games in one place. Play one now, or download it and play with no internet.</p><p><a class="wa" href="https://wa.me/?text=Play%20our%20games%20here%3A%20https%3A%2F%2Farenaproducts7.github.io%2Fplay%2F" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
+<header><div><h1>Arena Agency Games</h1><p>13 free games. Play one now, or put it on your phone and play with no internet.</p><p><a class="wa" href="https://wa.me/?text=Play%20our%20games%20here%3A%20https%3A%2F%2Farenaproducts7.github.io%2Fplay%2F" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
 <nav class="con" aria-label="Jump to a game"><i class="pad"></i><div class="scr" id="scr"></div><i class="ab"></i></nav></header>
 <main id="list"></main>
 <div id="play" role="dialog" aria-label="Game" hidden><div><button type="button" id="back">Back to games</button><b id="pt"></b></div></div>
-<footer><h2>Good to know</h2><dl>
-<div><dt>Playing</dt><dd class="app">Play opens the game right here. Use Back to games to come back to this page.</dd><dd class="web">Play opens the game in your browser. After the first visit it also plays without internet. To keep it on your phone, open the browser's Share or menu button and choose Add to Home Screen.</dd></div>
-<div><dt>Downloading</dt><dd>Each download is one file. Open it in a web browser and the game runs without internet. This works best on a computer. It hasn't been tested on a real phone.</dd></div>
-<div><dt>Scores</dt><dd>Your progress is saved in the browser you play in. A downloaded game keeps its own progress.</dd></div>
-<div><dt>What needs internet</dt><dd>Online two-player (Phosphor Rally, Glowline) and radio (the reggae games) need a connection. <span class="app">They are blocked when you play on this page, so use the download or the public website.</span></dd></div>
+<footer><h2>How to keep a game</h2><dl>
+<div><dt>Android phone</dt><dd>Tap Install, then tap Install again when the phone asks. If you only see steps, follow them: menu, Add to Home screen, Install.</dd></div>
+<div><dt>iPhone or iPad</dt><dd>Tap Install in Safari and follow the steps it shows: Share, Add to Home Screen, Add. Then open the new icon once while you're online.</dd></div>
+<div><dt>Computer</dt><dd>Download the file, then double-click it. It opens in your web browser and plays with no internet.</dd></div>
+<div><dt>The file won't play on my phone?</dt><dd>Phones often open a downloaded game as a preview, which can't run games. Use Install instead.</dd></div>
+<div><dt>Send one game to someone</dt><dd>Open the game and tap Share. They get a link to that game only. They don't need an account.</dd></div>
+<div><dt>Scores</dt><dd>Your progress stays where you play. On an iPhone, the installed game and Safari keep separate scores.</dd></div>
+<div><dt>What needs internet</dt><dd>Online two-player (Neon Tennis, Glow Paddle) and radio (the reggae games). <span class="app">They are blocked when you play on this page, so use the public website.</span></dd></div>
 <div class="app"><dt>Public website</dt><dd><a href="https://arenaproducts7.github.io/play/" target="_blank" rel="noopener">arenaproducts7.github.io/play</a> has the same games. Anyone can open it, with no Claude account.</dd></div>
-<div class="app"><dt>If a download doesn't start</dt><dd>The same files are <a href="https://github.com/ArenaProducts7/play/tree/main/downloads" target="_blank" rel="noopener">on GitHub</a>. Open a file there and choose Download raw file.</dd></div>
 </dl></footer>
 <script>
 {
-// [file name, title, what you do, download size]
+// [folder, name, who it's for, download file name, what you do, download size]. Names come from offline-games/tools/names.py; build.py checks they match.
 const groups = [
- ["Fitness clubs", "Demos branded for Ironvale Athletic Club, a made-up gym.", [
-  ["focus-reps","Focus Reps","A short daily attention workout with four drills that adapt to you.","0.2 MB"],
-  ["reflex-lab","Reflex Lab","120 levels of reaction and memory challenges.","0.4 MB"],
-  ["daily-lab","Daily Lab","One new reaction or memory challenge a day. Keep your streak going.","0.3 MB"],
-  ["club-season","Club Season","A six-week squad game. Check in and claim the town.","0.2 MB"]]],
  ["Learning", "", [
-  ["lantern-isles","Lantern Isles","Times tables for kids: 78 lanterns across 12 islands, then division and word problems.","0.3 MB"],
-  ["glimbs","Glimbs","Learn the bones and muscles on a glowing body you can tap.","2.8 MB"]]],
+  ["lantern-isles","Lantern Maths","Kids 5+: times tables","Lantern Maths - times tables for kids","Light lanterns across 12 islands, then move on to division and word problems.","0.3 MB"],
+  ["glimbs","Body Quiz","Students: bones and muscles","Body Quiz - bones and muscles","Tap a glowing body and name each part.","2.8 MB"]]],
  ["Arcade", "", [
-  ["phosphor-rally","Phosphor Rally","Side-view retro tennis against the computer or a friend.","0.1 MB"],
-  ["glowline","Glowline","Top-view paddle tennis. Angle it, curve it, smash it.","0.1 MB"],
-  ["reflex-lab-gamer","Reflex Lab Gamer Edition","Reaction, aim and memory training for gamers, with keyboard controls.","0.3 MB"]]],
+  ["phosphor-rally","Neon Tennis","1 or 2 players: tennis","Neon Tennis - 1 or 2 players","Retro tennis against the computer or a friend.","0.1 MB"],
+  ["glowline","Glow Paddle","1 or 2 players: fast paddle game","Glow Paddle - 1 or 2 players","Angle it, curve it, smash it.","0.1 MB"],
+  ["reflex-lab-gamer","Gamer Reflex","Gamers: speed, aim and memory","Gamer Reflex - speed and aim","Warm up before you play. Works with a keyboard too.","0.3 MB"]]],
+ ["Fitness clubs", "Demos branded for Ironvale Athletic Club, a made-up gym.", [
+  ["focus-reps","Focus Gym","Adults: 6-minute focus workout","Focus Gym - 6-minute focus workout","Four short drills that adapt to you.","0.2 MB"],
+  ["reflex-lab","Reflex Test","Gym members: speed and memory","Reflex Test - speed and memory","120 quick levels. How fast are you?","0.4 MB"],
+  ["daily-lab","Daily Dare","Gym members: one challenge a day","Daily Dare - one challenge a day","A new one every day. Keep your streak going.","0.3 MB"],
+  ["club-season","Gym Squads","Gym members: six-week team game","Gym Squads - six-week team game","Check in, back your squad and claim the town.","0.2 MB"]]],
  ["Reggae", "!Photo and radio rights for these four games are not cleared yet.", [
-  ["dub-blocks","Dub Blocks","One tap to stack the speakers. How high can you go?","0.1 MB"],
-  ["sound-yard","Sound Yard","Match three, win 15 story levels and build the yard dance.","0.2 MB"],
-  ["riddim-rush","Riddim Rush","Swipe the lanes, grab the vinyl and pick the right riddim.","0.2 MB"],
-  ["sound-man","Sound Man: String Up","Pack the van, string up and win the clash.","0.1 MB"]]]
+  ["dub-blocks","Speaker Stack","Everyone: one-tap stacking","Speaker Stack - one-tap stacking","Tap to stack the speakers. How high can you go?","0.1 MB"],
+  ["sound-yard","Reggae Match","Puzzle fans: match three","Reggae Match - match-three puzzle","Win 15 story levels and build the yard dance.","0.3 MB"],
+  ["riddim-rush","Reggae Run","Everyone: swipe and dodge","Reggae Run - swipe and dodge","Switch lanes and grab the vinyl.","0.2 MB"],
+  ["sound-man","Reggae Crew","Strategy fans: run a sound system","Reggae Crew - run a sound system","Pack the van, set up and win the clash.","0.1 MB"]]]
 ];
+const SITE = "https://arenaproducts7.github.io/play/";
 const WEB = document.documentElement.dataset.site === "web";   // true on the public website
 const file = f => (WEB ? "downloads/" : "games/") + f + "-offline.html";
-const play = f => !WEB ? "#play-" + f : f === "reflex-lab-gamer" ? file(f) : f + "/";
+const play = f => WEB ? f + "/" : "#play-" + f;
 const all = groups.flatMap(g => g[2]);
 document.getElementById("scr").innerHTML = all.map(([f,t]) => `<a href="#${f}" title="${t}"><img src="img/${f}.webp" alt="${t}" width="288" height="288"></a>`).join("");
-document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<section><h2>${name}</h2>${note ? note[0]==="!" ? `<p class="warn">${note.slice(1)}</p>` : `<p>${note}</p>` : ""}<ul>${games.map(([f,t,d,mb]) =>
- `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t}</h3><p>${d}</p></div>
- <div class="b"><a href="${play(f)}" aria-label="Play ${t}">Play</a>${WEB ? `<a class="dl" href="${file(f)}" download aria-label="Download ${t}, ${mb}">Download <small>${mb}</small></a>` : `<button type="button" data-f="${f}" aria-label="Download ${t}, ${mb}">Download <small>${mb}</small></button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
+document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<section><h2>${name}</h2>${note ? note[0]==="!" ? `<p class="warn">${note.slice(1)}</p>` : `<p>${note}</p>` : ""}<ul>${games.map(([f,t,who,fn,d,mb]) =>
+ `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div>
+ <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
+ <div class="b2">${WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
 
 // Play: the game opens over the page; #play-name in the address opens it directly
 const view = document.getElementById("play");
@@ -125,8 +130,8 @@ document.getElementById("list").addEventListener("click", async e => {
     const dl = await Promise.race([saver, wait(15000)]);
     if (!dl) { say(box, "Downloads aren't available in this view. Open this page in a browser on claude.ai.", f); return; }
     say(box, "Confirm the download when Claude asks.");
-    await dl.save({filename: `${f}-offline.html`, data: new Blob(parts, {type: "text/html"})});
-    say(box, "Downloaded. Open the file in your web browser to play.");
+    await dl.save({filename: `${b.dataset.n}.html`, data: new Blob(parts, {type: "text/html"})});
+    say(box, "Downloaded. Open it on a computer. On a phone, use Install.");
   } catch (err) {
     if (err?.code === "declined") say(box, "Download cancelled.");
     else if (err?.code === "rate_limited") say(box, "Another download is still open. Finish it, then try again.");

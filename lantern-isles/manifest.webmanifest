@@ -1,7 +1,7 @@
 {
- "name": "Lantern Isles",
- "short_name": "Lantern Isles",
- "description": "Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands, then go on to division, word problems and bigger sums.",
+ "name": "Lantern Maths",
+ "short_name": "Lantern Maths",
+ "description": "Kids 5+: times tables. Light up all 78 lanterns by learning your times tables.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=lantern-isles",
  "scope": "./",

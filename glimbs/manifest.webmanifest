@@ -1,7 +1,7 @@
 {
- "name": "Glimbs",
- "short_name": "Glimbs",
- "description": "Glimbs: light up every bone and muscle. A daily anatomy game with spaced repetition, a tappable glowing body, move-and-name challenges and a classroom mode.",
+ "name": "Body Quiz",
+ "short_name": "Body Quiz",
+ "description": "Students: bones and muscles. Tap the body and name every bone and muscle in the game.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=glimbs",
  "scope": "./",

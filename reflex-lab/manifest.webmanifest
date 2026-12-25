@@ -1,7 +1,7 @@
 {
- "name": "Reflex Lab",
- "short_name": "Reflex Lab",
- "description": "Reflex Lab: 120 levels of reaction and memory challenges from Ironvale Athletic Club, with original music.",
+ "name": "Reflex Test",
+ "short_name": "Reflex Test",
+ "description": "Gym members: speed and memory. How fast are you, really?",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=reflex-lab",
  "scope": "./",
