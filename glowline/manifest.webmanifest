@@ -28,5 +28,12 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait"
+ "orientation": "portrait",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/glowline/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/glowline/"
+  }
+ ]
 }

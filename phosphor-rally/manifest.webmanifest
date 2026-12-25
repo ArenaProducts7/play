@@ -28,5 +28,12 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "landscape"
+ "orientation": "landscape",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/phosphor-rally/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/phosphor-rally/"
+  }
+ ]
 }

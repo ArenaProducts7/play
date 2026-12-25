@@ -74,7 +74,7 @@ dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;over
 <div class="app"><dt>Public website</dt><dd><a href="https://arenaproducts7.github.io/play/" target="_blank" rel="noopener">arenaproducts7.github.io/play</a> has the same games. Anyone can open it, with no Claude account.</dd></div>
 </dl>
 <p class="web" style="margin-top:26px"><a href="dashboard.html">Arena Agency Dashboard</a> (owner login)</p>
-<details id="files" hidden><summary>Download the game files for a computer</summary><p>These open by double-clicking on a computer. On a phone, use Install.</p><div id="fl"></div></details></footer>
+</footer>
 <script>
 {
 // [folder, name, who it's for, download file name, what you do, download size]. Names come from offline-games/tools/names.py; build.py checks they match.
@@ -109,13 +109,13 @@ document.getElementById("scr").innerHTML = all.map(([f,t]) => `<a href="${play(f
 document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<section><h2>${name}</h2>${note ? `<p>${note}</p>` : ""}<ul>${games.map(([f,t,who,fn,d,mb]) =>
  `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div>
  <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
- <div class="b2">${PHONE ? `<button type="button" data-s="${f}" data-n="${t}" aria-label="Send ${t} to a friend">Send to a friend</button>` : WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
+ <div class="b2">${PHONE ? `<a href="${file(f)}" download="${fn}.html" data-d aria-label="Download ${t} as a file, ${mb}">Download (${mb})</a><button type="button" data-s="${f}" data-n="${t}" aria-label="Send ${t} to a friend">Send to a friend</button>` : WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
 
 document.getElementById("first").href = play("lantern-isles");
 if (PHONE) {
-  document.getElementById("files").hidden = false;
-  document.getElementById("fl").innerHTML = all.map(([f,t,,fn,,mb]) => `<a href="${file(f)}" download="${fn}.html">${t} (${mb})</a>`).join("");
   document.getElementById("list").addEventListener("click", async e => {
+    const d = e.target.closest("a[data-d]");
+    if (d) d.closest("li").querySelector(".m").textContent = /Android/.test(UA) ? "Saving to your phone. To play it, open it from your Files app and choose Chrome. If you only see a preview, tap Install instead." : "Saving to Files. iPhones and iPads can only preview game files, so tap Install to play.";
     const b = e.target.closest("button[data-s]"); if (!b) return;
     const url = SITE + b.dataset.s + "/" + (inv ? "?i=" + inv[1] : ""), text = `Play ${b.dataset.n} with me:`;
     try { if (navigator.share) await navigator.share({title: b.dataset.n, text, url}); else location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url); }
