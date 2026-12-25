@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-site="web"><head><meta charset="utf-8">
+<html lang="en" data-site="web"><head><meta charset="utf-8"><script data-gate-boot>(function () {
+var B = "", R = document.documentElement, g = {}, G;
+try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
+G = window.__gate = { base: B, locked: false,
+lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
+open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
+var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
+if (!g.in && g.need !== false) G.lock();
+["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (ev) {
+addEventListener(ev, function (e) { if (G.locked && !(e.target && e.target.id === "arena-gate")) e.stopImmediatePropagation(); }, true); });
+function add(src, ok, no) { var s = document.createElement("script"); s.src = B + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }
+function miss() { if (!g.need) { G.open(); return; } late(); }   // no internet and a password is needed: say so
+function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
+d.textContent = "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
+add("board-config.js", function () { add("gate.js", null, miss); }, miss);
+})();</script>
 <title>Arena Agency Games</title>
 <meta name="claude:search" content="A links page for a game studio, like a Linktree. It lists 13 browser games with a Play button and a Download button for each, and saves each game as one file that opens with no internet. Bright yellow page with a purple handheld console whose screen is a grid of game icons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -58,6 +73,7 @@ dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;over
 <div><dt>What needs internet</dt><dd>Online two-player (Neon Tennis, Glow Paddle) and radio (the reggae games). <span class="app">They are blocked when you play on this page, so use the public website.</span></dd></div>
 <div class="app"><dt>Public website</dt><dd><a href="https://arenaproducts7.github.io/play/" target="_blank" rel="noopener">arenaproducts7.github.io/play</a> has the same games. Anyone can open it, with no Claude account.</dd></div>
 </dl>
+<p class="web" style="margin-top:26px"><a href="dashboard.html">Arena Agency Dashboard</a> (owner login)</p>
 <details id="files" hidden><summary>Download the game files for a computer</summary><p>These open by double-clicking on a computer. On a phone, use Install.</p><div id="fl"></div></details></footer>
 <script>
 {

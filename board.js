@@ -1,12 +1,12 @@
 /* Leaderboard for every game. Loaded by a small loader in each page (offline-games/tools/build.py).
    Nothing is sent or saved until a player joins. Joining saves on this device: the nickname, the player's secret and which games it is used for.
-   Sent to the database: nickname, invite code from the link, and best score. Never the name typed inside a game, never an age. */
+   Sent to the database: nickname, invite code from the link, best score, and this device's random ID and type (see gate.js). Never the name typed inside a game, never an age. */
 (function () {
   "use strict";
   var SLUG = window.__board && window.__board.slug, C = window.BOARD_CONFIG || {}, KEY = "arena-board-v1";
   function service(k) { try { return JSON.parse(atob(k.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role !== "anon"; } catch (e) { return true; } }
   var ready = /^https?:\/\/[^\/]+$/.test(String(C.url || "").replace(/\/+$/, "")) && C.key && C.owner && C.contact;
-  if (!SLUG || !ready || /^sb_secret_/.test(C.key) || (/^eyJ/.test(C.key) && service(C.key))) return;
+  if (!SLUG || !ready || !window.ArenaGate || /^sb_secret_/.test(C.key) || (/^eyJ/.test(C.key) && service(C.key))) return;
   var API = C.url.replace(/\/+$/, "") + "/rest/v1/rpc/";
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -43,6 +43,7 @@
   function forget(id) { var d = load(); delete d.ids[id]; for (var k in d.use) if (d.use[k] === id) delete d.use[k]; for (k in d.sent) if (k.indexOf(id) === 0) delete d.sent[k]; store(d); }
   function sit(id) { var d = load(); d.use[seat()] = id; store(d); }
 
+  function dev(body, make) { body.p_device = ArenaGate.token(make); if (make) body.p_kind = ArenaGate.kind(); return body; }   // a nickname belongs to one device
   function call(fn, body, keep) {
     var h = { "Content-Type": "application/json", apikey: C.key };
     return fetch(API + fn, { method: "POST", headers: h, body: JSON.stringify(body || {}), keepalive: !!keep, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
@@ -55,16 +56,16 @@
     var k = m.id + "|" + SLUG; if ((load().sent[k] || 0) >= n) return Promise.resolve();
     if (!force && Date.now() - lastTry < 20000) return Promise.resolve();
     busy = true; lastTry = Date.now();
-    return call("gb_score", { p_id: m.id, p_secret: m.s, p_game: SLUG, p_score: n }, true).then(function (best) { var d = load(); if (d.ids[m.id]) { d.sent[k] = Math.max(n, +best || 0); store(d); } }, function (e) { if (e.message === "unknown_player") forget(m.id); })
+    return call("gb_score", dev({ p_id: m.id, p_secret: m.s, p_game: SLUG, p_score: n }, true), true).then(function (best) { var d = load(); if (d.ids[m.id]) { d.sent[k] = Math.max(n, +best || 0); store(d); } }, function (e) { if (e.message === "unknown_player") forget(m.id); if (e.message === "signed_out") ArenaGate.ask(); })
       .then(function () { busy = false; });
   }
   setInterval(push, 5000); addEventListener("online", function () { push(true); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) push(true); });
 
   /* ---- the sheet ---- */
-  var SAY = { taken: "Someone already has that nickname. Try another.", not_allowed: "That nickname isn’t allowed. Try another.", bad_nickname: "Use 3 to 16 letters, numbers or spaces.", too_many_numbers: "Use 3 numbers at most.",
-    made_up_only: "This game only uses the ready-made nicknames.", busy: "Lots of people are joining right now. Try again in an hour.", unknown_player: "That nickname has been deleted.", offline: "Can’t reach the leaderboard. Check your internet and try again.", storage: "This browser isn’t letting the game save. Turn off private browsing, then try again." };
-  function why(e) { return SAY[e.message] || SAY.offline; }
+  var SAY = { taken: "Someone already has that nickname on another device. Try another.", not_allowed: "That nickname isn’t allowed. Try another.", bad_nickname: "Use 3 to 16 letters, numbers or spaces.", too_many_numbers: "Use 3 numbers at most.",
+    made_up_only: "This game only uses the ready-made nicknames.", busy: "Lots of people are joining right now. Try again in an hour.", unknown_player: "That nickname has been deleted.", other_device: "That nickname belongs to another device.", signed_out: "Type the password to carry on.", offline: "Can’t reach the leaderboard. Check your internet and try again.", storage: "This browser isn’t letting the game save. Turn off private browsing, then try again." };
+  function why(e) { if (e.message === "signed_out") { if (open) open.close(); ArenaGate.ask(); } return SAY[e.message] || SAY.offline; }
   var open = null, S = {};
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
@@ -113,7 +114,7 @@
     }
     add(b, add(el("p", "n"), link("For parents: how this works", "../parents.html")));
     b.lastChild.style.margin = "14px 0 0";
-    push(true).then(function () { return call("gb_board", { p_game: SLUG, p_id: m ? m.id : null }); }).then(function (d) {
+    push(true).then(function () { return call("gb_board", dev({ p_game: SLUG, p_id: m ? m.id : null })); }).then(function (d) {
       if (!on(o) || !list.isConnected) return; list.textContent = "";
       if (m && !me()) { board(); o.msg(SAY.unknown_player); return; }
       if (!d.top.length) { add(list, para(m ? "No scores yet. Play a round and yours will be first." : "No scores yet. Join and yours could be first.")); return; }
@@ -144,7 +145,7 @@
   function grownup() {
     var b = open.view("Ask a grown-up"), y = el("input"), c = el("input"), l1 = el("label", "", "Grown-up: the year you were born"), l2 = el("label", "ck");
     y.type = "text"; y.inputMode = "numeric"; y.maxLength = 4; y.autocomplete = "off"; y.id = "y"; l1.htmlFor = "y"; c.type = "checkbox";
-    add(b, para("A parent or guardian needs to say yes before a child under 13 joins."), facts(["Other players see a made-up nickname and a score. Nothing else.", "We save the nickname, best scores, the invite code from the link, and the days they joined and last played.", "There’s no chat, no adverts and no messages.", "You can delete it all from this screen at any time."]),
+    add(b, para("A parent or guardian needs to say yes before a child under 13 joins."), facts(["Other players see a made-up nickname and a score. Nothing else.", "We save the nickname, best scores, the invite code from the link, and the days they joined and last played.", "We also save a random ID for this device and its type, like iPhone, so nobody else can use the nickname.", "There’s no chat, no adverts and no messages.", "You can delete it all from this screen at any time."]),
       add(el("p"), link("Read the full note for parents", "../parents.html")), l1, y, add(l2, c, el("span", "", "I’m this child’s parent or guardian, and I agree to them joining.")),
       btn("Continue", "p", function () {
         var n = new Date().getFullYear() - (+y.value || 0);
@@ -169,12 +170,12 @@
       var n = input ? input.value.trim() : chosen; if (!n) { o.msg(input ? "Type a nickname or tap one." : "Tap the nickname you like."); return; }
       if (!store(load())) { o.msg(SAY.storage); return; }   // without a saved secret the player could never delete their score
       go.disabled = true; o.msg("Joining…");
-      call("gb_join", { p_nick: n, p_code: code.value || null, p_game: SLUG }).then(function (r) {
+      call("gb_join", dev({ p_nick: n, p_code: code.value || null, p_game: SLUG }, true)).then(function (r) {
         var d = load(); d.ids[r.id] = { s: r.secret, n: r.nickname, m: r.made_up, c: r.code }; d.use[seat()] = r.id; store(d); lastTry = 0; if (on(o)) board(); else push(true);
       }, function (e) { if (!on(o)) return; go.disabled = false; if (e.message === "taken" && !input) names(); o.msg(why(e)); });
     });
     add(b, grid, btn("Show me different ones", "", names), lc, code, go);
-    if (!S.child) add(b, para("By joining you agree to your nickname and best scores showing on the leaderboard. We also save your invite code and the days you joined and last played. You can delete it all at any time.", "n"));
+    if (!S.child) add(b, para("By joining you agree to your nickname and best scores showing on the leaderboard. We also save your invite code, the days you joined and last played, and a random ID for this device and its type, so nobody else can use your nickname. You can delete it all at any time.", "n"));
     if (!S.child) b.lastChild.style.margin = "12px 0 0";
     names();
   }
