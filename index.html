@@ -55,6 +55,7 @@ dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;over
 <div><dt>The file won't play on my phone?</dt><dd>Phones often open a downloaded game as a preview, which can't run games. Use Install instead.</dd></div>
 <div><dt>Send one game to someone</dt><dd>Open the game and tap Share. They get a link to that game only. They don't need an account.</dd></div>
 <div><dt>Scores</dt><dd>Your progress stays where you play. On an iPhone, the installed game and Safari keep separate scores.</dd></div>
+<div class="web" id="lbn" hidden><dt>Leaderboards</dt><dd>Open a game and tap Scores to join with a nickname. It's optional. <a href="parents.html">For parents: what it saves and how to delete it</a>.</dd></div>
 <div><dt>What needs internet</dt><dd>Online two-player (Neon Tennis, Glow Paddle) and radio (the reggae games). <span class="app">They are blocked when you play on this page, so use the public website.</span></dd></div>
 <div class="app"><dt>Public website</dt><dd><a href="https://arenaproducts7.github.io/play/" target="_blank" rel="noopener">arenaproducts7.github.io/play</a> has the same games. Anyone can open it, with no Claude account.</dd></div>
 </dl></footer>
@@ -83,13 +84,16 @@ const groups = [
 const SITE = "https://arenaproducts7.github.io/play/";
 const WEB = document.documentElement.dataset.site === "web";   // true on the public website
 const file = f => (WEB ? "downloads/" : "games/") + f + "-offline.html";
-const play = f => WEB ? f + "/" : "#play-" + f;
+const inv = WEB && /[?&]i=([A-Za-z0-9]{4,12})(?=&|$)/.exec(location.search);   // invite code from a share link: pass it on to the game
+const play = f => WEB ? f + "/" + (inv ? "?i=" + inv[1] : "") : "#play-" + f;
 const all = groups.flatMap(g => g[2]);
 document.getElementById("scr").innerHTML = all.map(([f,t]) => `<a href="#${f}" title="${t}"><img src="img/${f}.webp" alt="${t}" width="288" height="288"></a>`).join("");
 document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<section><h2>${name}</h2>${note ? note[0]==="!" ? `<p class="warn">${note.slice(1)}</p>` : `<p>${note}</p>` : ""}<ul>${games.map(([f,t,who,fn,d,mb]) =>
  `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div>
- <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
+ <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
  <div class="b2">${WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
+
+if (WEB) { const c = document.createElement("script"); c.src = "board-config.js"; c.onload = () => { const b = window.BOARD_CONFIG || {}; document.getElementById("lbn").hidden = !(b.url && b.key && b.owner && b.contact); }; document.head.append(c); }
 
 // Play: the game opens over the page; #play-name in the address opens it directly
 const view = document.getElementById("play");
