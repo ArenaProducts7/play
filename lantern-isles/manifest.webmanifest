@@ -1,7 +1,7 @@
 {
  "name": "Lantern Isles",
  "short_name": "Lantern Isles",
- "description": "Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with five-minute daily voyages, spaced review and quick-fire games.",
+ "description": "Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with hints, tests and games that adapt to you.",
  "id": "./",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=lantern-isles",
  "scope": "./",

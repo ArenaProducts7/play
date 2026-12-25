@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lantern Isles: Light up all 78 lanterns. Master your times tables!">
-<meta property="og:description" content="Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with five-minute daily voyages, spaced review and quick-fire games. Free to play. Works offline after one visit.">
+<meta property="og:description" content="Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with hints, tests and games that adapt to you. Free to play. Works offline after one visit.">
 <meta property="og:url" content="https://arenaproducts7.github.io/play/lantern-isles/">
 <meta property="og:image" content="https://arenaproducts7.github.io/play/lantern-isles/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -11,7 +11,7 @@
 <meta property="og:image:alt" content="Lantern Isles game artwork">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lantern Isles: Light up all 78 lanterns. Master your times tables!">
-<meta name="twitter:description" content="Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with five-minute daily voyages, spaced review and quick-fire games.">
+<meta name="twitter:description" content="Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with hints, tests and games that adapt to you.">
 <meta name="twitter:image" content="https://arenaproducts7.github.io/play/lantern-isles/share.jpg">
 <link rel="canonical" href="https://arenaproducts7.github.io/play/lantern-isles/">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -25,9 +25,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 
 <title>Lantern Isles</title>
+<meta name="claude:search" content="Lantern Isles is a times tables game for any age. Players answer multiplication questions up to 12 x 12 to light lanterns across twelve islands, get hints when they are stuck, take Lighthouse Tests and build their own island. Night-sea look with a glowing companion called Pip, calm piano music, and family duels. A maths practice, multiplication quiz and fact fluency trainer.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#16204A">
-<meta name="description" content="Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with five-minute daily voyages, spaced review and quick-fire games.">
+<meta name="description" content="Lantern Isles: a times tables adventure for kids. Light 78 lanterns across 12 islands with hints, tests and games that adapt to you.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: one-screen phone app. Home = scrolling column (Pip + today's voyage, games, island map). Play = full-height question card over a chunky keypad. One deliberate twilight-sea look: deep indigo water, warm lantern golds, coral and lagoon accents. */
@@ -297,9 +298,72 @@ input[type=text],input[type=email]{font:inherit;font-weight:800;color:var(--fg);
 .crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:40px}
 .ztime{height:10px;border-radius:8px;background:#EADFF8;overflow:hidden;margin:8px 0}
 .ztime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--gold))}
+/* ===== release 1 ===== */
+.left{text-align:left;width:100%}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ages button{height:72px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 5px 0 var(--deep);font-family:var(--display);font-weight:800;font-size:22px}
+.ages button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.cta.big{padding:22px 20px}.cta.big b{font-size:32px}
+.seas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--deep)}
+.seas button{padding:9px 4px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.seas b{font-family:var(--display);font-size:18px;line-height:1.1}.seas span{font-size:12px;font-weight:700;color:var(--mute);text-align:center;line-height:1.2}
+.seas button.on{background:var(--panel2);box-shadow:inset 0 0 0 2px var(--lagoon)}
+.goalc{display:flex;flex-direction:column;gap:8px;padding:0 4px;font-weight:800;font-size:15px}
+.lampbar{flex:1;display:flex;gap:5px;align-items:center;min-width:0}
+.lampbar i{flex:1;max-width:22px;aspect-ratio:1;border-radius:50%;background:var(--l0);transition:background .3s,box-shadow .3s}
+.lampbar i.on{background:var(--gold);box-shadow:0 0 9px rgba(255,201,74,.75)}
+.lampbar i.work{background:var(--lagoon);box-shadow:0 0 9px rgba(79,214,196,.7)}
+.lampbar i.try{background:var(--berry)}
+.lampbar i.now{box-shadow:inset 0 0 0 2.5px var(--gold2)}
+.fly{position:absolute;z-index:15;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);transition:transform .45s cubic-bezier(.3,.1,.3,1),opacity .45s;pointer-events:none}
+.fly.work{background:var(--lagoon);box-shadow:0 0 18px var(--lagoon)}
+#play .combo{min-width:0;font-size:13px}#play .combo:empty{display:none}
+#play .stage{overflow-y:auto;justify-content:safe center}
+.stage.compact .q{font-size:46px;margin:0}.stage.compact .ans{font-size:36px}.stage.compact .qcard{padding:8px 12px 10px}.stage.compact .qtag{display:none}
+.stage.compact .fb{font-size:15px}
+.hintline{color:var(--gold2)}
+.pad.opts4{grid-template-columns:1fr 1fr}.pad .k-opt{height:84px;font-size:40px}.pad button[disabled]{opacity:.3}
+.learn .f.sm{font-size:40px}
+.sayit{font-family:var(--display);font-weight:800;font-size:19px;color:#1B7F72}
+.lnk{font-weight:800;font-size:14px;color:#6C5AA6;text-decoration:underline;padding:8px}
+.boats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.boat{background:#D8E6FF;border-radius:10px 10px 26px 26px;padding:9px 8px 12px;min-height:58px;display:grid;place-items:center;border:2px solid #9DB8EE}
+.cargo{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:100%;max-width:84px}.cargo i{aspect-ratio:1;border-radius:50%;background:#B4C8F0}
+.boat.on{background:#FFF0C2;border-color:#F4B32A}.boat.on .cargo i{background:#F08A24}
+.nline{display:flex;width:100%;border-top:3px solid #9DB8EE;font-family:var(--display);font-weight:800;font-size:18px;min-height:30px}.nline span{flex:1;text-align:right;border-right:3px solid #9DB8EE;padding:3px 5px 0 0;height:28px}.nline span.on{border-color:#F08A24}
+.count{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:#C44A22}
+input[type=range]{width:100%;height:36px;accent-color:#E0572F}
+.parts{display:flex;gap:10px;font-family:var(--display);font-weight:800;font-size:20px}.parts .g{color:#8A5A00}.parts .c{color:#C03E1E}
+.lh{text-align:left;border-color:var(--gold)}
+.lh p{color:var(--fg)}
+.wlist{display:flex;flex-direction:column;gap:6px}.wlist div{display:flex;justify-content:space-between;gap:10px;font-size:16px}.wlist span{color:var(--mute);font-weight:700}
+#chestbox{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pick3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.pick3 button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px;border-radius:18px;background:var(--panel2);border:2px solid var(--line);font-weight:800;font-size:14px}.pick3 span{font-size:44px;line-height:1.1}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tgrid button{height:56px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:24px}
+.bigtotal{text-align:center}.bigtotal b{display:block;font-family:var(--display);font-size:60px;line-height:1;color:var(--gold2)}.bigtotal span{font-weight:800;color:var(--mute)}
+.kmap button{aspect-ratio:1;border-radius:4px;min-width:0}
+.k-new{background:var(--l0)!important}.k-growing{background:#6F8BE8!important}.k-tricky{background:var(--coral)!important}.k-strong{background:var(--gold)!important}
+.recs{display:flex;flex-direction:column}.recs div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-weight:700;font-size:15px}.recs div:first-child{border-top:0}
+.seg{flex-wrap:wrap}
+.land{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:22px 20px;border-radius:46% 54% 50% 50%/34% 36% 40% 38%;background:radial-gradient(ellipse at 50% 45%,#7CC776 0 52%,#F3DDA0 66%);box-shadow:0 0 0 10px rgba(79,214,196,.28)}
+.land button{aspect-ratio:1;font-size:clamp(24px,8vw,36px);line-height:1;display:grid;place-items:center;border-radius:12px;min-width:0}.land.placing button{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.shop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.shop button{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:14px;background:var(--panel);border:2px solid var(--line);min-width:0}.shop span{font-size:28px;line-height:1.15}.shop small{font-weight:800;font-size:12px}.shop button[disabled]{opacity:.4}.shop button.on{border-color:var(--gold)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.badges div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 6px;border-radius:18px;background:var(--panel);border:1px solid var(--line);opacity:.45;filter:grayscale(1)}.badges div.on{opacity:1;filter:none;border-color:var(--gold)}.badges span{font-size:34px;line-height:1}.badges small{font-weight:800;font-size:12px}
+.lhs{position:absolute;top:5px;right:5px}
+select{font:inherit;font-weight:800;color:var(--fg);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.half.pipside{pointer-events:none;opacity:.85}
+/* the grown-up look: same game, calmer */
+#app[data-look=clean]{background:#141B36;--panel:#1E2747;--panel2:#273257;--line:#364270;--r:16px}
+#app[data-look=clean] #stars-bg{opacity:.12}
+#app[data-look=clean] .hidec{display:none}
+#app[data-look=clean] .hero .pipwrap{width:52px;height:56px}
+#app[data-look=clean] .qcard,#app[data-look=clean] .learn{background:#F6F7FB;box-shadow:none;border-radius:18px}
+#app[data-look=quest]{background:radial-gradient(120% 60% at 50% 0%,#4A2B6E 0%,#22204F 50%,#100F2C 100%);--panel:#2C2A62;--panel2:#3A3780;--line:#504C9C}
+#app[data-look=cosy]{background:radial-gradient(120% 60% at 50% 0%,#2C5C9A 0%,#1B3A70 55%,#132850 100%);--panel:#2A4C86;--panel2:#34599A;--line:#4A70B4}
+#app[data-look=cosy] .pad button{font-size:34px}
 @media (max-width:400px){.top .logo{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-@media (max-height:640px){.q{font-size:52px}.qcard{padding:10px 12px}.pad button{height:48px}.pad{gap:8px}}
+@media (max-height:640px){.stage.compact .help{padding:8px 10px;gap:5px}.stage.compact .dots{gap:2px}.stage.compact .dots i{width:7px;height:7px}.stage.compact .help .tip{font-size:14px;line-height:1.25}.stage.compact .q{font-size:36px}.stage.compact .ans{font-size:28px}.q{font-size:52px}.qcard{padding:10px 12px}.pad button{height:48px}.pad{gap:8px}}
 </style>
 </head><body>
 <div id="app">
@@ -347,7 +411,8 @@ function keyOf(n) { var d = new Date(n * 864e5); return d.getUTCFullYear() + "-"
 /* ---------- state ---------- */
 function fresh() {
   return { v: 1, updated: 0, setup: false, name: "", open: [], cold: [], f: {}, stars: 0, days: {}, streak: { cur: 0, best: 0, last: null },
-    freezes: 0, rests: [], stickers: {}, chestDay: null, catchBest: 0, raceBest: 0, newPerDay: 3, sound: true, voice: true, timer: true, total: { q: 0, ok: 0, sec: 0, voy: 0 } };
+    freezes: 0, rests: [], stickers: {}, chestDay: null, catchBest: 0, raceBest: 0, newPerDay: 3, sound: true, voice: true, timer: true, music: true, mstyle: "both", mus: { on: [0, 0], off: [0, 0] },
+    age: null, look: null, sea: "choppy", tests: {}, snap: {}, build: {}, bag: {}, spent: 0, goal: null, goalsDone: 0, pipWins: 0, stormy: 0, rec: { combo: 0, day: 0, perfect: 0, worked: 0 }, total: { q: 0, ok: 0, sec: 0, voy: 0 } };
 }
 function merge(o) {
   var f = fresh(); if (!o || typeof o !== "object") return f;
@@ -505,11 +570,11 @@ function speak(t, flush) {
   if (!voiceOn() || !t) return;
   try {
     if (flush) speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(t); u.lang = VOX.v ? VOX.v.lang : "en-GB"; if (VOX.v) u.voice = VOX.v; u.rate = .95; u.pitch = 1.1;
+    var u = new SpeechSynthesisUtterance(t); u.lang = VOX.v ? VOX.v.lang : "en-GB"; if (VOX.v) u.voice = VOX.v; u.rate = .95; u.pitch = 1.1; u.onstart = function () { MUS.duck(true); }; u.onend = u.onerror = function () { MUS.duck(false); };
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-function hush() { if (VOX.ok) try { speechSynthesis.cancel(); } catch (e) {} }
+function hush() { MUS.duck(false); if (VOX.ok) try { speechSynthesis.cancel(); } catch (e) {} }
 function sayQ(a, b, flush) { speak(a + " times " + b + "?", flush); }
 function sayFact(a, b, pre) { speak((pre || "") + a + " times " + b + " is " + a * b + ".", true); }
 function voiceBtn(id) { return VOX.ok ? '<button class="icbtn" id="' + id + '" aria-label="' + (voiceOn() ? "Turn reading aloud off" : "Turn reading aloud on") + '">' + (voiceOn() ? ICON.voice : ICON.novoice) + "</button>" : ""; }
@@ -606,108 +671,13 @@ function confetti() {
 /* ================= screens ================= */
 var VIEW = "home";
 function go(v, arg) {
-  VIEW = v; PLAYING = v === "play" || v === "catch" || v === "race" || v === "duel" || v === "quiz";
-  stopLoops();
-  if (v === "home") renderHome(); else if (v === "onboard") renderOnboard(); else if (v === "play") startVoyage(arg); else if (v === "catch") startCatch(); else if (v === "race") startRace(); else if (v === "duel") startDuel(arg); else if (v === "quiz") startQuiz();
+  Array.prototype.forEach.call(document.querySelectorAll(".confetti,.fly"), function (c) { c.remove(); });
+  VIEW = v; PLAYING = v === "play" || v === "test" || v === "check" || v === "catch" || v === "race" || v === "duel" || v === "quiz";
+  stopLoops(v);
+  if (v === "home") renderHome(); else if (v === "onboard") renderOnboard(); else if (v === "play") startSail(arg); else if (v === "test") startTest(arg); else if (v === "check") startCheck(arg); else if (v === "catch") startCatch(); else if (v === "race") startRace(); else if (v === "duel") startDuel(arg); else if (v === "quiz") startQuiz();
 }
-function stopLoops() { hush(); if (DUEL) { DUEL.over = true; clearTimeout(DUEL.to); clearInterval(DUEL.iv); } if (QUIZ && QUIZ.iv) clearInterval(QUIZ.iv); if (CATCH && CATCH.raf) cancelAnimationFrame(CATCH.raf); if (CATCH) CATCH.over = true; if (RACE && RACE.timer) clearInterval(RACE.timer); if (RUN && RUN.tick) clearInterval(RUN.tick); }
+function stopLoops(v0) { hush(); if (DUEL) { DUEL.over = true; clearTimeout(DUEL.pt); clearTimeout(DUEL.to); clearInterval(DUEL.iv); } if (QUIZ && QUIZ.iv) clearInterval(QUIZ.iv); if (CATCH && CATCH.raf) cancelAnimationFrame(CATCH.raf); if (CATCH) CATCH.over = true; if (RACE && RACE.timer) clearInterval(RACE.timer); ASK = null; clearInterval(ask.iv); if (v0 === "race" || v0 === "catch" || v0 === "duel" || v0 === "quiz") MUS.scene("play"); }
 
-/* ---------- onboarding ---------- */
-var ONB = { id: null, back: null };
-function renderOnboard() {
-  var pick = 0, adding = !!ONB.back;
-  var opts = [
-    { b: "Just starting", s: "Begin with the 2, 10 and 1 times tables.", open: [2, 10, 1], cold: [1], n: 3 },
-    { b: "I know some", s: "Open the 1, 2, 3, 4, 5 and 10 times tables. Pip will check what you already know.", open: [2, 10, 1, 5, 3, 4], cold: [2, 10, 1, 5], n: 5 },
-    { b: "Ready for all of them", s: "Open every island up to 12 × 12. Pip checks what you know and teaches the rest.", open: ORDER.slice(), cold: ORDER.slice(), n: 8 },
-    { b: "I’m a grown-up", s: "Every island open, quick checks only. Play your own voyages, then take on the kids in a Duel.", open: ORDER.slice(), cold: ORDER.slice(), n: 8, grown: true }
-  ];
-  if (!adding && !FAM.players.length) opts.pop();
-  root.innerHTML = '<div class="screen"><div class="scroll" style="justify-content:center">' +
-    '<div class="center" style="display:flex;flex-direction:column;gap:12px;align-items:center"><div style="width:130px;height:140px">' + pipSVG(0) + '</div>' +
-    '<div class="eyebrow">Lantern Isles</div><h1 style="font-size:36px;text-align:center">' + (adding ? "A new explorer joins the crew!" : "Hi! I’m Pip, a lantern spirit.") + '</h1>' +
-    '<p class="muted" style="text-align:center;font-weight:700;max-width:34ch">There are 12 islands and 78 times tables lanterns. Every answer you know lights one up. Will you help me light them all?</p></div>' +
-    '<label class="eyebrow" for="nm">What’s your name?</label><input type="text" id="nm" maxlength="16" placeholder="Type your name" autocomplete="off" value="' + esc(S.name) + '">' +
-    '<div class="eyebrow">Where shall we start?</div><div class="choice" id="opts">' + opts.map(function (o, i) { return '<button data-i="' + i + '" class="' + (i === pick ? "on" : "") + '"><b>' + o.b + '</b><span>' + o.s + "</span></button>"; }).join("") + "</div>" +
-    '<button class="btn wide" id="start">Set sail</button>' + (adding ? '<button class="btn ghost wide" id="cancel">Cancel</button>' : "") + '<p class="foot">A grown-up can change this later in the Grown-ups area.</p></div></div>';
-  if (adding) $("#cancel").onclick = function () { switchTo(ONB.back); ONB.back = null; ONB.id = null; };
-  $("#opts").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; pick = +b.dataset.i; SFX.tap(); Array.prototype.forEach.call(this.children, function (c, i) { c.classList.toggle("on", i === pick); }); };
-  $("#start").onclick = function () {
-    var o = opts[pick]; S.name = ($("#nm").value || "").trim().slice(0, 16) || ("Player " + (FAM.players.length + 1)); S.open = o.open.slice(); S.cold = o.cold.slice(); S.newPerDay = o.n; S.setup = true;
-    var id = ONB.id;
-    if (!id || !player(id)) { id = newId(); FAM.players.push({ id: id, name: S.name, col: COLORS[FAM.players.length % COLORS.length], grown: !!o.grown }); }
-    else { player(id).name = S.name; player(id).grown = !!o.grown; }
-    FAM.cur = id; FAM.data[id] = S; ONB.id = null; ONB.back = null;
-    save(); SFX.chest(); go("home");
-  };
-}
-
-/* ---------- home ---------- */
-function pipLine() {
-  var due = dueList().length, n = kidName(), st = liveStreak();
-  if (!playedToday()) {
-    if (!metList().length) return "Let’s light your very first lanterns, " + esc(n) + "!";
-    if (due) return due + " lantern" + (due > 1 ? "s are" : " is") + " flickering. Let’s go and light " + (due > 1 ? "them" : "it") + ", " + esc(n) + "!";
-    return "New lanterns are waiting. Ready for today’s voyage, " + esc(n) + "?";
-  }
-  if (st >= 3) return "That’s a " + st + "-day streak! Come back tomorrow for another treasure chest.";
-  return "Great sailing today! Try Comet Catch, or come back tomorrow for a new chest.";
-}
-function renderHome() {
-  if (!S.setup) { renderOnboard(); return; }
-  var T = today(), st = stage(), s = STAGES[st], nx = STAGES[st + 1];
-  var pct = nx ? Math.round((S.stars - s.at) / (nx.at - s.at) * 100) : 100;
-  var due = dueList().length, nnew = Math.min(newPool().length, S.newPerDay), done = playedToday();
-  // week strip (Mon-Sun)
-  var dow = (new Date().getDay() + 6) % 7, wk = "", count = 0;
-  for (var i = 0; i < 7; i++) {
-    var n = T - dow + i, k = keyOf(n), on = S.days[k] && S.days[k].v, rest = S.rests.indexOf(n) >= 0; if (on) count++;
-    wk += '<div class="d' + (on ? " on" : rest ? " rest" : "") + (n === T ? " today" : "") + '"><i>' + (on ? '<svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#4A2E00" stroke-width="4" stroke-linecap="round"/></svg>' : rest ? "❄" : "") + "</i>" + "MTWTFSS"[i] + "</div>";
-  }
-  var met = metList().length;
-  var map = ORDER.slice().sort(function (x, y) { return x - y; }).map(function (t) {
-    var open = isOpen(t), lamps = "", flick = false;
-    for (var m = 1; m <= 12; m++) { var k2 = fk(t, m), bx = box(k2); lamps += '<i class="lv' + bx + '"></i>'; if (bx >= 1 && S.f[k2].due <= T) flick = true; }
-    return '<button class="isle' + (open ? "" : " closed") + '" data-t="' + t + '" aria-label="' + t + ' times table, ' + ISLANDS[t].n + (open ? "" : ", not discovered yet") + '">' + (flick && open ? '<span class="flick" title="Needs a visit"></span>' : "") + (open ? "" : '<span class="lock">?</span>') +
-      '<div class="tn" style="color:' + (open ? ISLANDS[t].c : "") + '"><small>×</small>' + t + '</div><div class="nm">' + ISLANDS[t].n + '</div><div class="lamps">' + lamps + "</div></button>";
-  }).join("");
-  var canCatch = met >= 6, canRace = met >= 10;
-  root.innerHTML = '<div class="screen">' +
-    '<div class="top"><button class="avatar" id="who" aria-label="Change player, now ' + esc(kidName()) + '" style="background:' + (me() ? me().col : COLORS[0]) + '">' + esc(kidName().charAt(0).toUpperCase()) + '</button><div class="logo"><b>Lantern <i>Isles</i></b></div><div class="grow"></div>' +
-    '<span class="chip num" title="Day streak">' + ICON.flame + liveStreak() + '</span><span class="chip num" title="Stars">' + ICON.star + S.stars + "</span>" +
-    voiceBtn("hvox") + '<button class="icbtn" id="snd" aria-label="' + (S.sound ? "Turn sound off" : "Turn sound on") + '">' + (S.sound ? ICON.sound : ICON.mute) + "</button></div>" +
-    '<div class="scroll">' +
-    '<div class="hero"><div class="pipwrap">' + pipSVG(st) + '</div><div style="min-width:0"><div class="bubble">' + pipLine() + '</div><div class="pipname">Pip the ' + s.n + (nx ? " · " + (nx.at - S.stars) + " stars to " + nx.n : " · fully grown!") + '</div><div class="pipbar"><i style="width:' + pct + '%"></i></div></div></div>' +
-    '<button class="cta' + (done ? " done" : "") + '" id="voy"><div><b>' + (done ? "Bonus voyage" : "Today’s voyage") + '</b><span>' + voyLabel(due, nnew, done) + '</span></div><span class="go">' + ICON.go + "</span></button>" +
-    '<div class="week">' + wk + '<div class="goal num">' + Math.min(count, 5) + "/5<br>this week</div></div>" +
-    '<div class="games">' +
-    '<button class="game' + (canCatch ? "" : " locked") + '" id="g-catch"><span class="gi" style="background:rgba(255,201,74,.15)">' + ICON.comet + '</span><b>Comet Catch</b><span>' + (canCatch ? "Tap the right answer before it splashes!" : "Light 6 lanterns to unlock.") + '</span><em class="num">' + (S.catchBest ? "Best " + S.catchBest : canCatch ? "New!" : met + "/6") + "</em></button>" +
-    '<button class="game' + (canRace ? "" : " locked") + '" id="g-race"><span class="gi" style="background:rgba(79,214,196,.15)">' + ICON.wave + '</span><b>Tide Race</b><span>' + (canRace ? "25 questions, 6 seconds each." : "Light 10 lanterns to unlock.") + '</span><em class="num">' + (S.raceBest ? "Best " + S.raceBest + "/25" : canRace ? "New!" : met + "/10") + "</em></button></div>" +
-    familyCard() +
-    '<div class="sec-h"><h2>Your islands</h2><span class="num">' + met + ' of 78 lit · ' + heartCount() + ' off by heart</span></div>' +
-    '<div class="map" id="map">' + map + "</div>" +
-    '<div class="links"><button class="lbtn" id="l-stk">' + ICON.book + ' Sticker book <span class="muted num" style="margin-left:auto">' + Object.keys(S.stickers).length + "/" + STICKERS.length + '</span></button><button class="lbtn" id="l-par">' + ICON.parent + " Grown-ups</button></div>" +
-    '<p class="foot">Lanterns glow brighter each time you remember them on a new day.<br>Tap an island to see its lanterns.</p>' +
-    "</div></div>";
-  drawStars();
-  bindVoice("hvox", function () { speak("I will read the questions out loud.", true); });
-  $("#snd").onclick = function () { S.sound = !S.sound; save(); SFX.tap(); renderHome(); };
-  $("#voy").onclick = function () { SFX.tap(); go("play", { kind: done ? "bonus" : "daily" }); };
-  $("#g-catch").onclick = function () { if (!canCatch) { toast("Light 6 lanterns in a voyage to unlock Comet Catch."); return; } SFX.tap(); go("catch"); };
-  $("#g-race").onclick = function () { if (!canRace) { toast("Light 10 lanterns in voyages to unlock Tide Race."); return; } SFX.tap(); raceIntro(); };
-  $("#map").onclick = function (e) { var b = e.target.closest(".isle"); if (b) { SFX.tap(); islandSheet(+b.dataset.t); } };
-  $("#l-stk").onclick = function () { SFX.tap(); stickerSheet(); };
-  $("#l-par").onclick = function () { SFX.tap(); parentGate(); };
-  $("#who").onclick = function () { SFX.tap(); playerSheet(); };
-  bindFamily();
-}
-function voyLabel(due, nnew, done) {
-  if (done) return "Extra practice: you’ve already done today’s voyage.";
-  var p = [];
-  if (due) p.push(due + " to remember");
-  if (nnew) p.push(nnew + " new");
-  return (p.length ? p.join(" · ") : "Practice round") + " · about 5 minutes";
-}
 
 /* ---------- sheets ---------- */
 function sheet(html, onReady) {
@@ -722,265 +692,21 @@ function sheet(html, onReady) {
 }
 var LEGEND = '<div class="legend"><span><i class="lv0"></i>Not met yet</span><span><i class="lv1"></i>New spark</span><span><i class="lv3"></i>Glowing</span><span><i class="lv5"></i>Off by heart</span></div>';
 function islandSheet(t) {
-  var open = isOpen(t), T = today(), h = "";
+  var open = isOpen(t), h = "", x = lh(t);
   for (var m = 1; m <= 12; m++) { var k = fk(t, m); h += '<div class="fact num"><i class="lv' + box(k) + '"></i>' + t + " × " + m + (box(k) ? " = " + t * m : "") + "</div>"; }
   var lit = 0; for (m = 1; m <= 12; m++) if (box(fk(t, m)) >= 1) lit++;
-  var canPractise = open && lit >= 3;
-  sheet('<div class="row"><div><div class="eyebrow">The ' + t + ' times table</div><h2 style="color:' + ISLANDS[t].c + '">' + ISLANDS[t].n + '</h2></div><div class="grow"></div><button class="icbtn" data-close aria-label="Close">' + ICON.x + "</button></div>" +
-    (open ? '<p class="muted" style="font-weight:700">' + lit + " of 12 lanterns lit. Each lantern here is shared with another island: learn 3 × " + t + " and " + t + " × 3 lights up too.</p>" : '<p class="muted" style="font-weight:700">Not discovered yet. Keep lighting lanterns on your open islands and this one will appear on the map.</p>') +
-    '<div class="facts">' + h + "</div>" + LEGEND +
-    (canPractise ? '<button class="btn wide" id="pr">Practise the ' + t + ' times table</button>' : open ? '<p class="foot">Light 3 lanterns here in your voyages to practise this island on its own.</p>' : ""),
-    function (w, close) { var b = w.querySelector("#pr"); if (b) b.onclick = function () { close(); go("play", { kind: "island", t: t }); }; });
+  sheet('<div class="row"><div><div class="eyebrow">The ' + t + ' times table</div><h2 style="color:' + ISLANDS[t].c + '">' + ISLANDS[t].n + '</h2></div><div class="grow"></div>' + lightSVG(x.br, 58) + closeBtn() + "</div>" +
+    '<p class="muted" style="font-weight:700">' + (open ? lit + " of 12 lanterns lit." + (x.br ? " Lighthouse brightness " + x.br + " of 4." + (x.br < 4 ? lhDue(t) ? " Ready for its next test!" : " Next test in " + (x.next - today()) + (x.next - today() === 1 ? " day." : " days.") : "") : "") : "Not open yet. Pass the lighthouse on your newest island to reach it, or jump in now.") + "</p>" +
+    '<button class="btn wide" id="pr">' + (open ? "Practise the " + t + "s" : "Start the " + t + "s now") + "</button>" + (open ? '<button class="btn ghost wide" id="lt">Take the Lighthouse Test</button>' : "") +
+    '<div class="facts">' + h + "</div>" + LEGEND,
+    function (w, close) { w.querySelector("#pr").onclick = function () { close(); go("play", { kind: "island", t: t }); }; var l = w.querySelector("#lt"); if (l) l.onclick = function () { close(); testIntro(t); }; });
 }
 function stickerSheet() {
   var h = STICKERS.map(function (s, i) { return S.stickers[i] ? '<div class="stk" title="Collected">' + s + "</div>" : '<div class="stk no">?</div>'; }).join("");
   sheet('<div class="row"><div><div class="eyebrow">Treasure from your chests</div><h2>Sticker book</h2></div><div class="grow"></div><button class="icbtn" data-close aria-label="Close">' + ICON.x + "</button></div>" +
-    '<p class="muted" style="font-weight:700">Finish your daily voyage to open a treasure chest. ' + Object.keys(S.stickers).length + " of " + STICKERS.length + " found.</p>" + '<div class="stickers">' + h + "</div>");
+    '<p class="muted" style="font-weight:700">Stickers from your first voyages. New treasure goes on your island. ' + Object.keys(S.stickers).length + " of " + STICKERS.length + " found.</p>" + '<div class="stickers">' + h + "</div>");
 }
 
-/* ================= voyage engine ================= */
-var RUN = null;
-function buildVoyage(opt) {
-  var T = today(), items = [], seenK = {};
-  function add(k, mode) { seenK[k] = 1; items.push({ k: k, mode: mode }); }
-  if (opt.kind === "island") {
-    var t = opt.t, met = [], unseen = [];
-    for (var m = 1; m <= 12; m++) { var k = fk(t, m); if (box(k) >= 1) met.push(k); else unseen.push(k); }
-    shuffle(met).slice(0, 10).forEach(function (k) { add(k, "review"); });
-    return weave(items, unseen.slice(0, 2).map(function (k) { return { k: k, mode: coldMode(k) }; }));
-  }
-  var due = dueList().slice(0, 14);
-  var n = opt.kind === "bonus" ? Math.min(2, S.newPerDay) : S.newPerDay, acc = recentAcc();
-  if (due.length > 12 || (acc != null && acc < .7)) n = Math.max(1, n - 2);
-  else if (due.length < 6 && (acc == null || acc >= .9)) n = n + 2;
-  shuffle(due).forEach(function (k) { add(k, "review"); });
-  var pool = newPool().slice(0, n);
-  // fill short sessions with the least-secure lanterns that aren't due yet
-  if (items.length + pool.length < 10) {
-    var extra = metList().filter(function (k) { return !seenK[k]; }).sort(function (p, q) { return (box(p) - box(q)) || (S.f[p].due - S.f[q].due); });
-    extra.slice(0, 10 - items.length - pool.length).forEach(function (k) { add(k, "review"); });
-    shuffle(items);
-  }
-  return weave(items, pool.map(function (k) { return { k: k, mode: coldMode(k) }; }));
-}
-/* facts on islands the child said they know start with a quick check instead of a teaching card; 1x facts always do */
-function coldMode(k) { var p = fparts(k); if (p[0] === 1) return "cold"; return p.filter(isOpen).every(function (t) { return S.cold.indexOf(t) >= 0; }) ? "cold" : "learn"; }
-/* interleave new facts among reviews; each taught fact is asked straight after its card and again a few questions later */
-function weave(rev, news) {
-  var out = rev.slice();
-  news.forEach(function (nw, i) {
-    var pos = Math.min(out.length, Math.round((i + .5) * out.length / Math.max(1, news.length)) - 0);
-    pos = Math.max(0, Math.min(out.length, pos - (i === 0 ? 0 : 1)));
-    if (nw.mode === "learn") {
-      out.splice(pos, 0, { k: nw.k, mode: "learn" }, { k: nw.k, mode: "first" });
-      out.splice(Math.min(out.length, pos + 5), 0, { k: nw.k, mode: "again" });
-    } else out.splice(pos, 0, { k: nw.k, mode: "cold" });
-  });
-  out.forEach(function (it) { var p = fparts(it.k); if (Math.random() < .5) p.reverse(); it.a = p[0]; it.b = p[1]; });
-  return out;
-}
-function startVoyage(opt) {
-  var items = buildVoyage(opt || { kind: "daily" });
-  if (!items.length) { toast("Every lantern is safe for now. Come back tomorrow!"); go("home"); return; }
-  RUN = { kind: opt.kind, t: opt.t, items: items, i: 0, input: "", start: 0, q: 0, ok: 0, fast: 0, stars: 0, combo: 0, best: 0, retries: {}, newLit: [], missed: {}, t0: Date.now(), stage: "ask", tick: null, wrong: false };
-  root.innerHTML = '<div class="screen" id="play"><div class="playtop"><button class="icbtn" id="quit" aria-label="Stop voyage">' + ICON.x + '</button><div class="prog"><i id="pg"></i></div><div class="combo num" id="cb"></div>' + voiceBtn("vox") + '</div>' +
-    '<div class="stage" id="stage"></div><div class="pad" id="pad">' +
-    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button data-k="' + d + '">' + d + "</button>"; }).join("") +
-    '<button data-k="del" class="k-del" aria-label="Delete">' + ICON.del + '</button><button data-k="0">0</button><button data-k="go" class="k-go" aria-label="Check answer">' + ICON.ok + "</button></div></div>";
-  drawStars();
-  $("#quit").onclick = function () { quitSheet(); };
-  bindPad($("#pad"), padKey);
-  bindVoice("vox", function () { var it = cur(); if (it) { if (it.mode === "learn") sayFact(it.a, it.b); else sayQ(it.a, it.b, true); } });
-  showItem();
-}
-function quitSheet() {
-  sheet('<h2>Stop the voyage?</h2><p class="muted" style="font-weight:700">Lanterns you’ve already answered are saved. Today’s chest needs a finished voyage.</p><div class="row"><button class="btn ghost" data-close style="flex:1">Keep going</button><button class="btn danger" id="qq" style="flex:1">Stop</button></div>',
-    function (w, close) { w.querySelector("#qq").onclick = function () { close(); finishDay(false); go("home"); }; });
-}
-function bindPad(pad, fn) {
-  pad.addEventListener("pointerdown", function (e) { var b = e.target.closest("button"); if (!b) return; e.preventDefault(); b.classList.add("press"); setTimeout(function () { b.classList.remove("press"); }, 90); fn(b.dataset.k); });
-}
-document.addEventListener("keydown", function (e) {
-  if (document.querySelector(".sheet-wrap")) return;
-  var k = e.key;
-  if (VIEW === "play" && RUN) {
-    if (RUN.stage === "learn" && (k === "Enter" || k === " ")) { e.preventDefault(); var b = $("#got"); if (b) b.click(); return; }
-    if (/^[0-9]$/.test(k)) padKey(k); else if (k === "Backspace") padKey("del"); else if (k === "Enter") padKey("go");
-  } else if (VIEW === "race" && RACE && !RACE.over) {
-    if (/^[0-9]$/.test(k)) raceKey(k); else if (k === "Backspace") raceKey("del"); else if (k === "Enter") raceKey("go");
-  }
-});
-function cur() { return RUN.items[RUN.i]; }
-function showItem() {
-  var it = cur(); if (!it) { endVoyage(); return; }
-  $("#pg").style.width = Math.round(RUN.i / RUN.items.length * 100) + "%";
-  RUN.input = ""; RUN.wrong = false;
-  var st = $("#stage"), pad = $("#pad");
-  if (it.mode === "learn") {
-    RUN.stage = "learn"; pad.style.visibility = "hidden";
-    var p = it.a * it.b;
-    st.innerHTML = '<div class="learn"><span class="new">' + ICON.star.replace("<svg", '<svg width="16" height="16"') + ' New lantern</span><div class="f num">' + it.a + " × " + it.b + " = <b>" + p + "</b></div>" + dots(it.a, it.b) +
-      '<div class="tip">' + tip(it.a, it.b) + "</div>" + (it.a !== it.b ? '<div class="flip">And ' + it.b + " × " + it.a + " = " + p + " too. Two lanterns for one!</div>" : "") +
-      '<button class="btn" id="got">Got it!</button></div>';
-    say("New fact. " + it.a + " times " + it.b + " equals " + p);
-    speak("New lantern! " + it.a + " times " + it.b + " is " + p + "." + (it.a !== it.b ? " And " + it.b + " times " + it.a + " is " + p + " too." : ""), true);
-    $("#got").onclick = function () { SFX.tap(); RUN.i++; showItem(); };
-    return;
-  }
-  RUN.stage = "ask"; pad.style.visibility = "";
-  var tag = it.mode === "cold" ? "Quick check: do you know this one?" : it.mode === "first" ? "Your turn!" : it.mode === "again" ? "Remember this one?" : it.mode === "retry" ? "Try this one again" : (box(it.k) >= 5 ? "Off-by-heart check" : "Light this lantern");
-  st.innerHTML = '<div class="qcard"><div class="qtag">' + tag + '</div>' + (S.timer ? '<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="#EADFF8"/><circle id="rg" cx="20" cy="20" r="16" stroke="#FFC94A" stroke-linecap="round" transform="rotate(-90 20 20)" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg>' : "") +
-    '<div class="q num" aria-label="' + it.a + " times " + it.b + '">' + it.a + '<span class="op">×</span>' + it.b + '</div><div class="ans num" id="ans">?</div>' +
-    (it.mode === "cold" ? '<div style="margin-top:10px"><button class="btn ghost sm" id="show" style="color:var(--fg)">Show me</button></div>' : "") + '</div><div class="fb" id="fb"></div><div id="helpbox"></div>';
-  say(it.a + " times " + it.b);
-  sayQ(it.a, it.b, false);
-  $(".qcard").onclick = function (e) { if (!e.target.closest("button")) sayQ(it.a, it.b, true); };
-  if (it.mode === "cold") $("#show").onclick = function () { SFX.tap(); grade(it, false, 0, true); teach(it, true); };
-  RUN.start = performance.now();
-  if (RUN.tick) clearInterval(RUN.tick);
-  if (S.timer) RUN.tick = setInterval(function () {
-    var rg = $("#rg"); if (!rg || RUN.stage !== "ask" || RUN.wrong) return;
-    var e = (performance.now() - RUN.start) / FLUENT_MS; if (e >= 1) { rg.style.opacity = 0; return; }
-    rg.setAttribute("stroke-dashoffset", (100.5 * e).toFixed(1)); rg.setAttribute("stroke", e < .5 ? "#FFC94A" : "#4FD6C4");
-  }, 60);
-}
-function padKey(k) {
-  if (!RUN || RUN.stage !== "ask") return;
-  SFX.tap();
-  if (k === "del") RUN.input = RUN.input.slice(0, -1);
-  else if (k === "go") { if (RUN.input) submit(); return; }
-  else if (RUN.input.length < 3) RUN.input += k;
-  var a = $("#ans"); if (a) { a.textContent = RUN.input || "?"; a.className = "ans num"; }
-}
-function submit() {
-  var it = cur(), val = +RUN.input, right = val === it.a * it.b, ms = performance.now() - RUN.start, a = $("#ans");
-  if (RUN.wrong) { // copying the right answer after a miss
-    if (right) { a.className = "ans num ok"; SFX.ok(); sayFact(it.a, it.b, "Yes! "); RUN.stage = "wait"; setTimeout(next, voiceOn() ? 1400 : 550); }
-    else { a.className = "ans num bad"; SFX.bad(); RUN.input = ""; setTimeout(function () { if (a) { a.textContent = "?"; a.className = "ans num"; } }, 400); }
-    return;
-  }
-  RUN.q++;
-  if (right) {
-    RUN.ok++; RUN.combo++; RUN.best = Math.max(RUN.best, RUN.combo);
-    var fast = ms <= LIGHTNING_MS, earn = 2 + (fast ? 1 : 0) + (RUN.combo % 5 === 0 ? 3 : 0);
-    if (fast) RUN.fast++;
-    RUN.stars += earn; addStars(earn);
-    var wasNew = box(it.k) === 0;
-    grade(it, true, ms);
-    if (wasNew && box(it.k) >= 1 && RUN.newLit.indexOf(it.k) < 0) RUN.newLit.push(it.k);
-    a.className = "ans num ok"; (fast ? SFX.fast : SFX.ok)();
-    var msgs = fast ? ["Lightning fast!", "Zoom!", "Super speedy!", "Whoosh!"] : ms <= FLUENT_MS ? ["Lantern lit!", "Brilliant!", "Yes!", "Spot on!"] : ["Correct! Next time try to be a little quicker.", "Right! Keep practising for speed."];
-    $("#fb").textContent = msgs[rnd(msgs.length)] + "  +" + earn;
-    say("Correct. " + $("#fb").textContent);
-    sayFact(it.a, it.b);
-    $("#cb").textContent = RUN.combo >= 3 ? "🔥 " + RUN.combo : "";
-    RUN.stage = "wait"; setTimeout(next, voiceOn() ? 1300 : fast ? 520 : 700);
-  } else {
-    RUN.combo = 0; $("#cb").textContent = "";
-    grade(it, false, ms);
-    RUN.missed[it.k] = 1;
-    a.className = "ans num bad"; SFX.bad();
-    teach(it, false);
-  }
-  save();
-}
-function teach(it, shown) {
-  RUN.wrong = true; RUN.stage = "ask"; RUN.input = "";
-  var p = it.a * it.b, a = $("#ans");
-  setTimeout(function () { if (a) { a.textContent = "?"; a.className = "ans num"; } }, shown ? 0 : 420);
-  var sh = $("#show"); if (sh) sh.parentNode.remove();
-  $("#fb").textContent = shown ? "Here’s how it works. Type " + p + " to light it." : "Nearly! " + it.a + " × " + it.b + " = " + p + ". Type " + p + " to light it.";
-  say($("#fb").textContent);
-  sayFact(it.a, it.b, shown ? "" : "Nearly! ");
-  $("#helpbox").innerHTML = '<div class="help"><div class="big num">' + it.a + " × " + it.b + " = " + p + "</div>" + dots(it.a, it.b) + '<div class="tip">' + tip(it.a, it.b) + "</div></div>";
-  // ask it again a little later in this voyage
-  var r = RUN.retries[it.k] || 0;
-  if (r < 2) { RUN.retries[it.k] = r + 1; var at = Math.min(RUN.items.length, RUN.i + 3 + rnd(2)); RUN.items.splice(at, 0, { k: it.k, mode: "retry", a: it.b, b: it.a }); }
-}
-function next() { RUN.i++; showItem(); }
-/* first answer of the day grades a lantern; later answers that day are practice */
-function grade(it, right, ms, skipped) {
-  var x = F(it.k), T = today();
-  x.seen++; if (right) x.ok++; else x.bad++;
-  if (right && ms) { x.ms.push(Math.round(ms)); if (x.ms.length > 6) x.ms.shift(); }
-  var d = S.days[dayKey()] || (S.days[dayKey()] = { v: 0, q: 0, ok: 0, ms: 0, sec: 0 });
-  if (!skipped) { d.q++; if (right) { d.ok++; d.ms += Math.min(ms, 20000); } S.total.q++; if (right) S.total.ok++; }
-  if (it.mode === "learn") return;
-  if (x.b === 0) {
-    if (it.mode === "cold" && right && ms <= 4000) { x.b = 3; x.due = T + INTERVAL[3]; }
-    else { x.b = 1; x.due = right ? T + 1 : T; }
-    x.g = T; return;
-  }
-  if (x.g === T) { if (!right && x.due > T + 1) x.due = T + 1; return; }
-  x.g = T;
-  var wasDue = x.due <= T;
-  if (right && ms <= FLUENT_MS) { if (wasDue) { x.b = Math.min(6, x.b + 1); x.due = T + INTERVAL[x.b]; } }
-  else if (right) { x.due = T + 1; }
-  else { x.b = x.b <= 3 ? 1 : x.b - 2; x.due = T + 1; }
-}
-function unlockCheck() {
-  var nextT = ORDER.filter(function (t) { return !isOpen(t); })[0]; if (!nextT) return null;
-  var pool = FACTS.filter(factOpen), good = pool.filter(function (k) { return box(k) >= 2; }).length;
-  if (pool.length && good / pool.length >= .8) { S.open.push(nextT); return nextT; }
-  return null;
-}
-function finishDay(complete) {
-  var d = S.days[dayKey()] || (S.days[dayKey()] = { v: 0, q: 0, ok: 0, ms: 0, sec: 0 });
-  var sec = Math.round((Date.now() - (RUN ? RUN.t0 : Date.now())) / 1000); d.sec += Math.min(sec, 1800); S.total.sec += Math.min(sec, 1800);
-  save();
-}
-function streakUpdate() {
-  var T = today(), s = S.streak, gained = null;
-  if (s.last === T) return null;
-  if (s.last == null) s.cur = 1;
-  else {
-    var gap = T - s.last - 1;
-    if (gap <= 0) s.cur++;
-    else if (gap <= S.freezes) { S.freezes -= gap; for (var i = 1; i <= gap; i++) S.rests.push(s.last + i); s.cur++; gained = "rest"; }
-    else s.cur = 1;
-  }
-  s.last = T; s.best = Math.max(s.best, s.cur);
-  if (s.cur % 7 === 0 && S.freezes < 2) { S.freezes++; gained = "freeze"; }
-  return gained;
-}
-function endVoyage() {
-  clearInterval(RUN.tick);
-  var daily = RUN.kind === "daily", d = S.days[dayKey()] || (S.days[dayKey()] = { v: 0, q: 0, ok: 0, ms: 0, sec: 0 });
-  var first = !d.v; var bonus = 10; RUN.stars += bonus; addStars(bonus);
-  var streakNote = null;
-  if (daily || RUN.kind === "bonus") { d.v++; S.total.voy++; if (first) streakNote = streakUpdate(); }
-  var island = unlockCheck();
-  var famNote = markFam([FAM.cur]);
-  finishDay(true);
-  var chest = first && S.chestDay !== dayKey() && (daily || RUN.kind === "bonus");
-  PLAYING = false; VIEW = "results";
-  var missed = Object.keys(RUN.missed);
-  root.innerHTML = '<div class="screen"><div class="scroll" style="align-items:center;text-align:center">' +
-    '<div style="width:110px;height:118px">' + pipSVG(stage(), "wow") + '</div><div class="eyebrow">' + (RUN.kind === "island" ? "Island practice" : "Voyage") + ' complete</div><h1 style="font-size:38px">' + ["Brilliant sailing!", "What a voyage!", "Lanterns blazing!", "Super work!"][rnd(4)] + "</h1>" +
-    '<div class="res-stats num"><div><b>' + RUN.ok + "/" + RUN.q + '</b><span>right answers</span></div><div><b>' + RUN.fast + '</b><span>lightning fast</span></div><div><b>+' + RUN.stars + '</b><span>stars</span></div></div>' +
-    (RUN.newLit.length ? '<div class="card" style="width:100%;text-align:left"><h3>New lanterns lit</h3><div class="pills num">' + RUN.newLit.map(function (k) { var p = fparts(k); return "<span>" + p[0] + " × " + p[1] + " = " + p[0] * p[1] + "</span>"; }).join("") + "</div></div>" : "") +
-    (missed.length ? '<div class="card" style="width:100%;text-align:left"><h3>Pip will bring these back soon</h3><div class="pills num">' + missed.map(function (k) { var p = fparts(k); return "<span>" + p[0] + " × " + p[1] + " = " + p[0] * p[1] + "</span>"; }).join("") + '</div><small>Tricky ones come round again tomorrow, so they stick.</small></div>' : "") +
-    (island ? '<div class="card" style="width:100%;border-color:' + ISLANDS[island].c + '"><h3 style="color:' + ISLANDS[island].c + '">New island discovered: ' + ISLANDS[island].n + "!</h3><p>The " + island + " times table is now on your map.</p></div>" : "") +
-    (famNote ? '<div class="card" style="width:100%"><h3>👨‍👩‍👧 Family streak: ' + FAM.fstreak.cur + (FAM.fstreak.cur === 1 ? " day" : " days") + "!</h3><p>" + famNote + "</p></div>" : "") +
-    (streakNote === "freeze" ? '<div class="card" style="width:100%"><h3>❄ You earned a rest-day token!</h3><p>A 7-day streak! If you miss a day, a token keeps your streak safe. You can hold 2.</p></div>' : streakNote === "rest" ? '<div class="card" style="width:100%"><h3>❄ Your rest-day token saved your streak!</h3></div>' : "") +
-    (chest ? '<div id="chestbox" style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="chest" id="chest" aria-label="Open treasure chest">' + chestSVG(false) + '</button><b style="font-family:var(--display);font-size:20px">Tap to open today’s chest!</b></div>' : '<p class="muted" style="font-weight:700">' + (playedToday() ? "Come back tomorrow for a new treasure chest." : "") + "</p>") +
-    '<button class="btn wide" id="home"' + (chest ? " hidden" : "") + '>Back to the islands</button></div></div>';
-  drawStars();
-  if (RUN.ok) confetti();
-  if (island) { SFX.island(); }
-  $("#home").onclick = function () { SFX.tap(); go("home"); };
-  if (chest) $("#chest").onclick = function () {
-    S.chestDay = dayKey();
-    var have = Object.keys(S.stickers).map(Number), left = STICKERS.map(function (_, i) { return i; }).filter(function (i) { return have.indexOf(i) < 0; });
-    var em, label;
-    if (left.length) { var pick = left[rnd(left.length)]; S.stickers[pick] = 1; addStars(15); em = STICKERS[pick]; label = "New sticker! +15 stars"; }
-    else { addStars(30); em = "🌟"; label = "Sticker book full! +30 stars"; }
-    save(); SFX.chest(); confetti();
-    $("#chestbox").innerHTML = '<div style="position:relative;width:150px;height:130px">' + chestSVG(true) + '<div class="sticker-big" style="position:absolute;left:0;right:0;top:-10px">' + em + '</div></div><b style="font-family:var(--display);font-size:22px">' + label + '</b><small class="muted">Find it in your sticker book.</small>';
-    $("#home").hidden = false;
-  };
-  save();
-}
 
 /* ================= Comet Catch (reflex game) ================= */
 var CATCH = null;
@@ -1060,11 +786,11 @@ function endCatch() {
   var C = CATCH; if (!C) return; C.over = true; cancelAnimationFrame(C.raf);
   var best = C.score > S.catchBest; if (best) S.catchBest = C.score;
   var earn = Math.round(C.score / 20); addStars(earn); markFam([FAM.cur]);
-  Object.keys(C.wrongs).forEach(function (k) { var x = F(k); if (x.due > today() + 1) x.due = today() + 1; });
+  Object.keys(C.wrongs).forEach(function (k) { noteFact(k, false); var x = F(k); if (x.due > today() + 1) x.due = today() + 1; });
   save(); PLAYING = false; VIEW = "results";
   root.innerHTML = '<div class="screen"><div class="scroll" style="align-items:center;text-align:center;justify-content:center">' + '<div style="width:110px;height:118px">' + pipSVG(stage(), best ? "wow" : "") + "</div>" +
     '<div class="eyebrow">Comet Catch</div><h1 style="font-size:40px" class="num">' + C.score + " points</h1>" + (best && C.score ? '<p style="font-weight:900;color:var(--gold2)">New best score!</p>' : '<p class="muted num" style="font-weight:800">Best: ' + S.catchBest + "</p>") +
-    '<p class="muted" style="font-weight:700">+' + earn + " stars." + (Object.keys(C.wrongs).length ? " Pip will bring the ones you missed into tomorrow’s voyage." : "") + "</p>" +
+    '<p class="muted" style="font-weight:700">+' + earn + " stars." + (Object.keys(C.wrongs).length ? " Pip will bring back the ones you missed." : "") + "</p>" +
     '<div class="row" style="width:100%"><button class="btn ghost" id="h" style="flex:1">Islands</button><button class="btn" id="again" style="flex:1">Play again</button></div></div></div>';
   drawStars(); if (best && C.score) confetti();
   $("#h").onclick = function () { go("home"); }; $("#again").onclick = function () { go("catch"); };
@@ -1120,12 +846,12 @@ function raceSubmit() {
 function endRace() {
   RACE.over = true; var sc = RACE.ok, best = sc > S.raceBest; if (best) S.raceBest = sc;
   var earn = sc + (sc === 25 ? 25 : 0); addStars(earn); markFam([FAM.cur]);
-  RACE.miss.forEach(function (q) { var x = F(q.k), T = today(); if (x.b >= 1 && x.g !== T) { x.b = x.b <= 3 ? 1 : x.b - 2; x.g = T; } if (x.b >= 1) x.due = Math.min(x.due, T + 1); });
+  RACE.miss.forEach(function (q) { noteFact(q.k, false); var x = F(q.k), T = today(); if (x.b >= 1 && x.g !== T) { x.b = x.b <= 3 ? 1 : x.b - 2; x.g = T; } if (x.b >= 1) x.due = Math.min(x.due, T + 1); });
   save(); PLAYING = false; VIEW = "results";
   var uniq = {}; RACE.miss.forEach(function (q) { uniq[q.k] = 1; });
   root.innerHTML = '<div class="screen"><div class="scroll" style="align-items:center;text-align:center">' + '<div style="width:110px;height:118px">' + pipSVG(stage(), sc >= 20 ? "wow" : "") + "</div>" +
     '<div class="eyebrow">Tide Race</div><h1 style="font-size:44px" class="num">' + sc + " / 25</h1>" + (best ? '<p style="font-weight:900;color:var(--gold2)">New personal best!</p>' : '<p class="muted num" style="font-weight:800">Personal best: ' + S.raceBest + "/25</p>") +
-    (RACE.miss.length ? '<div class="card" style="width:100%;text-align:left"><h3>Ones to practise</h3><p class="num">' + Object.keys(uniq).map(function (k) { var p = fparts(k); return p[0] + " × " + p[1] + " = " + p[0] * p[1]; }).join(" · ") + '</p><small>These join tomorrow’s voyage.</small></div>' : '<div class="card" style="width:100%"><h3>Full marks!</h3><p>Every answer inside 6 seconds. Amazing!</p></div>') +
+    (RACE.miss.length ? '<div class="card" style="width:100%;text-align:left"><h3>Ones to practise</h3><p class="num">' + Object.keys(uniq).map(function (k) { var p = fparts(k); return p[0] + " × " + p[1] + " = " + p[0] * p[1]; }).join(" · ") + '</p><small>These come back in your next rounds.</small></div>' : '<div class="card" style="width:100%"><h3>Full marks!</h3><p>Every answer inside 6 seconds. Amazing!</p></div>') +
     '<p class="muted" style="font-weight:700">+' + earn + ' stars</p><div class="row" style="width:100%"><button class="btn ghost" id="h" style="flex:1">Islands</button><button class="btn" id="again" style="flex:1">Race again</button></div></div></div>';
   drawStars(); if (best || sc === 25) confetti();
   $("#h").onclick = function () { go("home"); }; $("#again").onclick = function () { go("race"); };
@@ -1165,29 +891,34 @@ function parentSheet() {
   sheet('<div class="row"><div><div class="eyebrow">Grown-ups</div><h2>' + esc(kidName()) + "’s progress</h2></div><div class=\"grow\"></div><button class=\"icbtn\" data-close aria-label=\"Close\">" + ICON.x + "</button></div>" +
     '<div class="stat-list num"><div><b>' + heartCount() + '<small style="font-size:15px;color:var(--mute)">/78</small></b><span>facts off by heart</span></div><div><b>' + metList().length + '<small style="font-size:15px;color:var(--mute)">/78</small></b><span>facts met</span></div>' +
     "<div><b>" + days7 + '<small style="font-size:15px;color:var(--mute)">/7</small></b><span>days played this week</span></div><div><b>' + Math.round(wk / 60) + ' min</b><span>practice this week</span></div>' +
-    "<div><b>" + speed + "</b><span>average correct answer, 7 days. " + trend + "</span></div><div><b>" + acc + "</b><span>answers right, all time. Best streak " + S.streak.best + (S.streak.best === 1 ? " day" : " days") + "</span></div></div>" +
-    '<div class="card"><h3>The 12 × 12 grid</h3><div class="grid12">' + grid + "</div>" + LEGEND + '<small>“Off by heart” means answered correctly within 6 seconds after a gap of at least a week, on top of earlier spaced reviews. Each fact shows twice, because 7 × 8 and 8 × 7 are the same lantern.</small></div>' +
+    "<div><b>" + speed + "</b><span>average correct answer, 7 days. " + trend + "</span></div><div><b>" + acc + "</b><span>answers right, all time. </span></div></div>" +
+    '<div class="card"><h3>The 12 × 12 grid</h3><div class="grid12">' + grid + "</div>" + LEGEND + '<small>“Off by heart” means answered correctly and quickly (within 6 seconds, or 10 for under 8s) after a gap of at least a week, on top of earlier spaced reviews. Each fact shows twice, because 7 × 8 and 8 × 7 are the same lantern.</small></div>' +
     (tricky.length ? '<div class="card"><h3>Trickiest facts so far</h3><p class="num">' + tricky.map(function (k) { var p = fparts(k); return p[0] + " × " + p[1] + " = " + p[0] * p[1]; }).join(" · ") + "</p><small>These come back more often until they stick. Practising them aloud in the car or at bedtime helps too.</small></div>" : "") +
     (shareUrl() ? '<form class="card" id="invite" novalidate><h3>Invite someone by email</h3><label for="inv" style="font-weight:800;font-size:15px">Their email address</label><input type="email" id="inv" autocomplete="off" autocapitalize="none" placeholder="name@example.com"><button class="btn wide" type="submit">Write the invite</button><button class="btn ghost sm" type="button" id="invcopy">Copy the link instead</button><small>This opens your own email app with the link ready to send. The game doesn’t keep the address.</small></form>' : "") +
     '<div class="card"><h3>Settings</h3>' +
     '<label class="setrow" for="pn">Name<input type="text" id="pn" maxlength="16" value="' + esc(S.name) + '" style="max-width:180px"></label>' +
-    '<div class="setrow">New facts per day<span class="seg" id="npd">' + [2, 3, 5, 8].map(function (v) { return '<button data-v="' + v + '" class="' + (S.newPerDay === v ? "on" : "") + '">' + v + "</button>"; }).join("") + "</span></div>" +
-    '<div class="setrow">Show the 6-second ring<span class="seg" id="tmr"><button data-v="1" class="' + (S.timer ? "on" : "") + '">On</button><button data-v="0" class="' + (!S.timer ? "on" : "") + '">Off</button></span></div>' +
+    '<div class="setrow">New facts at once<span class="seg" id="npd">' + [[2, 2], [3, 3], [5, 4], [8, 6]].map(function (v) { return '<button data-v="' + v[0] + '" class="' + (S.newPerDay === v[0] ? "on" : "") + '">' + v[1] + "</button>"; }).join("") + "</span></div>" +
+    '<div class="setrow">Show the quick-answer ring<span class="seg" id="tmr"><button data-v="1" class="' + (S.timer ? "on" : "") + '">On</button><button data-v="0" class="' + (!S.timer ? "on" : "") + '">Off</button></span></div>' +
     (VOX.ok ? '<div class="setrow">Read questions and answers aloud<span class="seg" id="vox2"><button data-v="1" class="' + (voiceOn() ? "on" : "") + '">On</button><button data-v="0" class="' + (!voiceOn() ? "on" : "") + '">Off</button></span></div>' : "") +
     '<div class="setrow">Sound<span class="seg" id="snd2"><button data-v="1" class="' + (S.sound ? "on" : "") + '">On</button><button data-v="0" class="' + (!S.sound ? "on" : "") + '">Off</button></span></div>' +
+    '<div class="setrow">Music<span class="seg" id="mus2"><button data-v="1" class="' + (musicOn() ? "on" : "") + '">On</button><button data-v="0" class="' + (!musicOn() ? "on" : "") + '">Off</button></span></div>' +
+    (hasTracks() ? '<div class="setrow">Music style<span class="seg" id="mst">' + [["both", "Both"], ["bach", "Bach"], ["528", "528 Hz"]].map(function (v) { return '<button data-v="' + v[0] + '" class="' + (mstyle() === v[0] ? "on" : "") + '">' + v[1] + "</button>"; }).join("") + "</span></div>" : "") +
+    '<small>' + (hasTracks() ? "Bach is played on a real piano by Kimiko Ishizaka (public domain recordings). " : "") + "The 528 Hz style is original calm piano, tuned so the note C is 528 Hz. Music is here to enjoy: research hasn’t shown that it makes children smarter. It goes quiet for new facts and tests.</small><small>" + musCompare() + "</small>" +
+    '<label class="setrow" for="pag">Age<select id="pag">' + AGES.map(function (a) { return '<option value="' + a.id + '"' + (S.age === a.id ? " selected" : "") + ">" + a.n + "</option>"; }).join("") + "</select></label>" +
     '<div class="setrow">Islands open<span class="muted num">' + S.open.length + "/12</span></div>" + (S.open.length < 12 ? '<button class="btn ghost sm" id="openall">Open every island now</button>' : "") +
     '<button class="btn ghost sm" id="reset" style="color:var(--coral)">Start again from scratch</button><div id="resetc" hidden class="row"><span style="flex:1;font-weight:800;font-size:14px">Delete ' + esc(kidName()) + '’s progress, stars and stickers?</span><button class="btn danger sm" id="resety">Delete</button></div></div>' +
     '<div class="card"><h3>How Lantern Isles helps</h3><ul>' +
-    "<li><b>Recall, not re-reading.</b> Children type each answer from memory. Repeatedly retrieving an answer strengthens memory more than looking at it again. In Karpicke &amp; Roediger’s 2008 study, students who kept testing themselves recalled about 80% of word pairs a week later, against 33–36% for students who stopped testing (<a href=\"https://www.purdue.edu/uns/x/2008a/080214KarpickeTest.html\" target=\"_blank\" rel=\"noopener\">Purdue University</a>, <a href=\"https://source.washu.edu/2008/02/practicing-information-retrieval-is-key-to-memory-retention-study-finds/\" target=\"_blank\" rel=\"noopener\">Washington University</a>).</li>" +
+    "<li><b>Recall, not re-reading.</b> Children answer from memory. After a miss they get a hint, not the answer, so they can work it out. Repeatedly retrieving an answer strengthens memory more than looking at it again. In Karpicke &amp; Roediger’s 2008 study, students who kept testing themselves recalled about 80% of word pairs a week later, against 33–36% for students who stopped testing (<a href=\"https://www.purdue.edu/uns/x/2008a/080214KarpickeTest.html\" target=\"_blank\" rel=\"noopener\">Purdue University</a>, <a href=\"https://source.washu.edu/2008/02/practicing-information-retrieval-is-key-to-memory-retention-study-finds/\" target=\"_blank\" rel=\"noopener\">Washington University</a>).</li>" +
     "<li><b>Spaced over days.</b> Each fact comes back after 1, 2, 4, 7, 14 and 30 days, moving further apart as it sticks. A 2006 review of 317 experiments found spaced practice beats cramming, and longer gaps suit longer-term memory (<a href=\"https://pubmed.ncbi.nlm.nih.gov/16719566/\" target=\"_blank\" rel=\"noopener\">Cepeda et al., Psychological Bulletin</a>).</li>" +
-    "<li><b>Mixed up, not in blocks.</b> Voyages shuffle facts from different tables. In maths practice, shuffled problems led to much better results on a test a week later than blocked practice (<a href=\"https://digitalcommons.usf.edu/psy_facpub/1767/\" target=\"_blank\" rel=\"noopener\">Rohrer &amp; Taylor 2007, Instructional Science</a>).</li>" +
+    "<li><b>Mixed up, not in blocks.</b> Rounds shuffle facts from different tables. In maths practice, shuffled problems led to much better results on a test a week later than blocked practice (<a href=\"https://digitalcommons.usf.edu/psy_facpub/1767/\" target=\"_blank\" rel=\"noopener\">Rohrer &amp; Taylor 2007, Instructional Science</a>).</li>" +
     "<li><b>Little and often.</b> A review of ten study techniques rated practice testing and spaced practice the two most useful, and highlighting and re-reading among the least (<a href=\"https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html\" target=\"_blank\" rel=\"noopener\">Dunlosky et al. 2013</a>).</li>" +
-    "<li><b>Adapts to your child.</b> New facts arrive a few at a time. If answers get shaky, fewer new facts appear until the old ones are secure. Mistakes are shown with a picture and a strategy, then asked again a few questions later.</li>" +
+    "<li><b>Adapts to your child.</b> The game aims for about 8 right in every 10. Quick, correct answers bring harder questions. Two misses in a row bring an easier one they know, and new facts pause if things stay hard. Missed facts come back after about 3, 8 and 20 questions, then on later days.</li><li><b>Hints before answers.</b> Praise is about what they did, because in Mueller &amp; Dweck’s 1998 studies children praised for effort were more willing to pick problems they would learn from (<a href=\"https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf\" target=\"_blank\" rel=\"noopener\">paper</a>).</li>" +
     "<li><b>Why it matters.</b> The Education Endowment Foundation advises that pupils should be able to recall their times tables quickly (<a href=\"https://educationendowmentfoundation.org.uk/news/eef-publishes-guidance-to-help-teachers-boost-maths/\" target=\"_blank\" rel=\"noopener\">EEF</a>). In England, Year 4 pupils take the on-screen Multiplication Tables Check each June: 25 questions up to 12 × 12, with 6 seconds for each and no pass mark (<a href=\"https://assets.publishing.service.gov.uk/media/6724ae64c053e87b6a0a81e4/Information_for_parents_multiplication_tables_check.pdf\" target=\"_blank\" rel=\"noopener\">Standards and Testing Agency</a>, <a href=\"https://educationhub.blog.gov.uk/2022/11/what-is-the-multiplication-tables-check-and-why-is-it-important/\" target=\"_blank\" rel=\"noopener\">DfE</a>).</li>" +
     "</ul><small>These studies tested the methods, not this game. Lantern Isles uses them, and we make no promise of particular results. Progress is saved on this device" + (CLOUD.ref ? " and to your Claude account" : "") + ".</small></div>",
     function (w, close) {
       w.querySelector("#pn").onchange = function () { S.name = this.value.trim().slice(0, 16); save(); };
       function seg(id, fn) { var el = w.querySelector(id); el.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; fn(b.dataset.v); Array.prototype.forEach.call(el.children, function (c) { c.classList.toggle("on", c === b); }); save(); }; }
+      seg("#mus2", function (v) { setMusic(v === "1"); }); if (w.querySelector("#mst")) seg("#mst", function (v) { S.mstyle = v; MUS.stop(); MUS.start(); }); w.querySelector("#pag").onchange = function () { setAge(this.value); save(); applyLook(); };
       seg("#npd", function (v) { S.newPerDay = +v; }); seg("#tmr", function (v) { S.timer = v === "1"; }); seg("#snd2", function (v) { S.sound = v === "1"; }); if (w.querySelector("#vox2")) seg("#vox2", function (v) { S.voice = v === "1"; if (!S.voice) hush(); else speak("Hello! I will read the questions out loud.", true); });
       var oa = w.querySelector("#openall"); if (oa) oa.onclick = function () { ORDER.forEach(function (t) { if (!isOpen(t)) S.open.push(t); }); save(); close(); renderHome(); toast("Every island is open."); };
       var inv = w.querySelector("#invite");
@@ -1203,7 +934,7 @@ function parentSheet() {
         };
       }
       w.querySelector("#reset").onclick = function () { w.querySelector("#resetc").hidden = false; };
-      w.querySelector("#resety").onclick = function () { var nm = S.name; S = fresh(); S.name = nm; ONB.id = FAM.cur; close(); go("onboard"); };
+      w.querySelector("#resety").onclick = function () { var nm = S.name; S = fresh(); SAIL = null; S.name = nm; ONB.id = FAM.cur; close(); go("onboard"); };
       w.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) renderHome(); });
     });
 }
@@ -1263,8 +994,8 @@ function bindFamily() {
   var q = $("#f-quiz"); if (q) q.onclick = function () { SFX.tap(); quizSetup(); };
   var b = $("#f-board"); if (b) b.onclick = function () { SFX.tap(); boardSheet(); };
 }
-function addPlayer() { save(); ONB.back = FAM.cur; ONB.id = null; S = fresh(); go("onboard"); }
-function switchTo(id) { if (!FAM.data[id]) return; save(); FAM.cur = id; S = FAM.data[id]; save(); go("home"); }
+function addPlayer() { save(); ONB.back = FAM.cur; ONB.id = null; S = fresh(); FAM.cur = null; SAIL = null; go("onboard"); }
+function switchTo(id) { if (!FAM.data[id]) return; save(); FAM.cur = id; S = FAM.data[id]; SAIL = null; save(); go("home"); }
 function avatar(p, size) { return '<span class="av" style="background:' + p.col + ';width:' + (size || 36) + "px;height:" + (size || 36) + "px;font-size:" + Math.round((size || 36) * .48) + 'px">' + esc(p.name.charAt(0).toUpperCase()) + "</span>"; }
 function playerSheet() {
   var h = FAM.players.map(function (p) {
@@ -1325,6 +1056,7 @@ function duelSetup() {
   });
 }
 function duelPool(ids) {
+  if (ids[1] === "pip") return FACTS.filter(function (k) { return S.f[k] && S.f[k].b >= 1 && fparts(k)[0] > 1; });
   var pool = {}, kidsIn = ids.map(player).filter(function (p) { return !p.grown; });
   kidsIn.forEach(function (p) { var s = FAM.data[p.id]; for (var k in s.f) if (s.f[k].b >= 1 && fparts(k)[0] > 1) pool[k] = 1; });
   var arr = Object.keys(pool);
@@ -1333,16 +1065,16 @@ function duelPool(ids) {
   return Object.keys(pool);
 }
 function startDuel(ids) {
-  var A = player(ids[0]), B = player(ids[1]); if (!A || !B) { go("home"); return; }
-  DUEL = { ids: ids, p: [A, B], sc: [0, 0], pool: duelPool(ids), q: null, lock: [false, false], ready: [0, 0], over: false, to: 0, iv: 0, last: null, rounds: 0 };
+  var pip = ids[1] === "pip", A = player(ids[0]), B = pip ? { id: "pip", name: "Pip", col: "#FFC94A" } : player(ids[1]); if (!A || !B) { go("home"); return; }
+  DUEL = { ids: ids, p: [A, B], sc: [0, 0], pool: duelPool(ids), pip: pip, q: null, lock: [false, false], ready: [0, 0], over: false, to: 0, iv: 0, last: null, rounds: 0 };
   function half(i) {
     var p = DUEL.p[i];
-    return '<div class="half' + (i === 1 ? " flip" : "") + '" id="h' + i + '"><div class="hrow">' + avatar(p, 30) + '<b>' + esc(p.name) + '</b><div class="grow"></div><div class="pips" id="pp' + i + '"></div></div>' +
+    return '<div class="half' + (i === 1 && !pip ? " flip" : i === 1 ? " pipside" : "") + '" id="h' + i + '"><div class="hrow">' + avatar(p, 30) + '<b>' + esc(p.name) + '</b><div class="grow"></div><div class="pips" id="pp' + i + '"></div></div>' +
       '<div class="dq num" id="dq' + i + '"></div><div class="opts" id="op' + i + '"></div><div class="wait" id="wt' + i + '"><i></i></div></div>';
   }
   root.innerHTML = '<div class="screen duel">' + half(1) + '<div class="dmid"><button class="icbtn" id="dquit" aria-label="Stop duel">' + ICON.x + '</button><span class="eyebrow" style="color:var(--fg)">First to 10</span>' + voiceBtn("dvox") + '</div>' + half(0) + "</div>";
   bindVoice("dvox", function () { if (DUEL.q) sayQ(DUEL.q.a, DUEL.q.b, true); });
-  $("#dquit").onclick = function () { DUEL.over = true; clearTimeout(DUEL.to); clearInterval(DUEL.iv); go("home"); };
+  $("#dquit").onclick = function () { DUEL.over = true; clearTimeout(DUEL.pt); clearTimeout(DUEL.to); clearInterval(DUEL.iv); go("home"); };
   [0, 1].forEach(function (i) { $("#op" + i).addEventListener("pointerdown", function (e) { var b = e.target.closest("button"); if (b) { e.preventDefault(); duelTap(i, +b.dataset.v, b); } }); });
   duelRound();
 }
@@ -1366,6 +1098,10 @@ function duelRound() {
     DUEL.ready[i] = t0 + duelDelay(i);
   });
   sayQ(p[0], p[1], false);
+  if (DUEL.pip) { // Pip answers at about this player's own usual pace, and eases off when ahead
+    var au = weekSum(today() - 13, today()).s || 5, w = Math.max(1.4, au * (.85 + Math.random() * .8) + Math.max(0, DUEL.sc[1] - DUEL.sc[0]) * .7) * 1000, rd = DUEL.rounds;
+    clearTimeout(DUEL.pt); DUEL.pt = setTimeout(function () { if (!DUEL || DUEL.over || DUEL.done || DUEL.rounds !== rd || !DUEL.pip) return; DUEL.sc[1]++; duelReveal(1); }, w);
+  }
   clearInterval(DUEL.iv);
   DUEL.iv = setInterval(function () {
     var now = performance.now();
@@ -1383,7 +1119,7 @@ function duelTap(i, v, btn) {
   else {
     btn.classList.add("bad"); SFX.bad(); DUEL.lock[i] = true;
     Array.prototype.forEach.call($("#op" + i).children, function (b) { b.disabled = true; });
-    if (DUEL.lock[0] && DUEL.lock[1]) duelReveal(-1);
+    if ((DUEL.lock[0] && DUEL.lock[1]) || DUEL.pip) duelReveal(-1);
   }
 }
 function duelReveal(winner) {
@@ -1400,7 +1136,12 @@ function duelReveal(winner) {
 }
 function endDuel() {
   var w = DUEL.sc[0] >= 10 ? 0 : 1, W = DUEL.p[w], L = DUEL.p[1 - w];
-  DUEL.over = true;
+  DUEL.over = true; clearTimeout(DUEL.pt);
+  if (DUEL.pip) {
+    if (w === 0) S.pipWins++; var got = w === 0 ? 20 : 10; addStars(got); markFam([FAM.cur]); save(); PLAYING = false; VIEW = "results"; MUS.scene("map");
+    root.innerHTML = '<div class="screen"><div class="scroll" style="align-items:center;text-align:center;justify-content:center"><div style="width:120px;height:130px">' + pipSVG(stage(), "wow") + '</div><h1 style="font-size:38px">' + (w === 0 ? "You beat Pip!" : "So close! Pip got there first") + '</h1><p class="num" style="font-family:var(--display);font-size:30px;font-weight:800">' + DUEL.sc[0] + " – " + DUEL.sc[1] + '</p><p class="muted" style="font-weight:700">+' + got + ' stars. Pip plays at about your usual speed, so beating Pip means beating yourself.</p><div class="row" style="width:100%"><button class="btn ghost" id="h" style="flex:1">Islands</button><button class="btn" id="again" style="flex:1">Race again</button></div></div></div>';
+    drawStars(); if (w === 0) confetti(); $("#h").onclick = function () { go("home"); }; $("#again").onclick = function () { go("duel", [FAM.cur, "pip"]); }; return;
+  }
   FAM.duels[W.id] = (FAM.duels[W.id] || 0) + 1;
   addStarsTo(FAM.data[W.id], 20); addStarsTo(FAM.data[L.id], 10);
   var note = markFam(DUEL.ids); save(); PLAYING = false; VIEW = "results";
@@ -1459,6 +1200,773 @@ function endQuiz() {
     '<div class="row" style="width:100%"><button class="btn ghost" id="h" style="flex:1">Islands</button><button class="btn" id="again" style="flex:1">Quiz again</button></div></div></div>';
   drawStars(); confetti();
   $("#h").onclick = function () { go("home"); }; $("#again").onclick = function () { quizSetup(); };
+}
+
+/* ================= Music: calm piano, for enjoyment (no learning claims) =================
+   MUSIC_TRACKS: recorded pieces in music/ (written by build.py from music/tracks.json; empty = none on this copy).
+   The 528 Hz style is original music made live on the device, tuned so that the note C is 528 Hz (A = 444 Hz). */
+var MUSIC_TRACKS = /*@TRACKS@*/[];
+var C528 = 528 / Math.pow(2, 3 / 12);
+var MUS = { ctx: null, out: null, sceneName: "map", ducks: 0, el: null, gen: null, order: [], playing: null, bad: false };
+var MLEVEL = { map: .8, play: .34, quiet: 0 };
+function musicOn() { return S.music !== false; }
+function hasTracks() { return MUSIC_TRACKS.length > 0 && !MUS.bad; }
+function mstyle() { return hasTracks() ? (S.mstyle || "both") : "528"; }
+MUS.start = function () { // needs a tap first, as phones block sound before one
+  if (!musicOn() || document.hidden) return;
+  try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { return; }
+  if (!MUS.out) { MUS.out = AC.createGain(); MUS.out.gain.value = 0; var c = AC.createDynamicsCompressor(); c.threshold.value = -14; MUS.out.connect(c); c.connect(AC.destination); }
+  MUS.level(); if (!MUS.playing && MLEVEL[MUS.sceneName] > 0) MUS.next();
+};
+MUS.level = function () {
+  if (!MUS.out) return; var v = musicOn() && !document.hidden ? MLEVEL[MUS.sceneName] * (MUS.ducks > 0 ? .3 : 1) : 0, t = AC.currentTime;
+  MUS.out.gain.cancelScheduledValues(t); MUS.out.gain.setTargetAtTime(v, t, v < MUS.out.gain.value ? .18 : .7);
+  clearTimeout(MUS.pt); // pause fully when silent, carry on from the same place later
+  if (MLEVEL[MUS.sceneName] === 0 || !musicOn() || document.hidden) MUS.pt = setTimeout(MUS.pause, 1200); else MUS.resume();
+};
+MUS.pause = function () { if (MUS.el && !MUS.el.paused) MUS.el.pause(); if (MUS.gen) MUS.gen.hold = true; };
+MUS.resume = function () { if (MUS.playing === "rec" && MUS.el && MUS.el.paused) { var p = MUS.el.play(); if (p) p.catch(function () {}); } if (MUS.gen && MUS.gen.hold) { MUS.gen.hold = false; MUS.gen.t = AC.currentTime + .3; } };
+MUS.scene = function (n) { MUS.sceneName = n; if (AC && MUS.out) MUS.start(); };
+MUS.duck = function (on) { MUS.ducks = on ? 1 : 0; if (MUS.out && MUS.playing) MUS.level(); };
+MUS.stop = function () { if (MUS.el) { MUS.el.pause(); } if (MUS.gen) { clearInterval(MUS.gen.iv); MUS.gen = null; } MUS.playing = null; };
+MUS.next = function () {
+  var st = mstyle(), rec = st === "bach" || (st === "both" && MUS.lastKind !== "rec"); MUS.stop();
+  if (rec && hasTracks()) MUS.record(); else MUS.piano();
+};
+MUS.record = function () {
+  if (!MUS.order.length) { MUS.order = shuffle(MUSIC_TRACKS.slice()); if (MUS.order.length > 1 && MUS.order[0].f === MUS.lastF) MUS.order.push(MUS.order.shift()); }
+  var tr = MUS.order.shift(); MUS.lastF = tr.f; MUS.lastKind = "rec"; MUS.playing = "rec";
+  if (!MUS.el) {
+    MUS.el = new Audio(); MUS.el.preload = "auto"; var src = AC.createMediaElementSource(MUS.el); src.connect(MUS.out);
+    MUS.el.onended = function () { setTimeout(function () { if (MUS.playing === "rec") MUS.next(); }, 1500); };
+    MUS.el.onerror = function () { MUS.fail = (MUS.fail || 0) + 1; if (MUS.fail >= 2) MUS.bad = true; if (MUS.playing === "rec") { MUS.stop(); MUS.piano(); } };
+    MUS.el.onplaying = function () { MUS.fail = 0; };
+  }
+  MUS.el.src = "music/" + tr.f; var p = MUS.el.play(); if (p) p.catch(function () {});
+};
+/* ---- original piano: each piece picks its own key, chords, pattern, speed and tune, then moves on ---- */
+var CHORDS = { I: [0, 4, 7], ii: [2, 5, 9], iii: [4, 7, 11], IV: [5, 9, 12], V: [7, 11, 14], vi: [9, 12, 16], I6: [4, 7, 12], V6: [-1, 2, 7], IV6: [9, 12, 17] };
+var PROGS = ["I V6 vi iii IV I6 ii V", "I vi IV V I vi ii V", "I IV I6 V vi IV ii V", "vi IV I V6 vi ii V I", "I iii vi IV I6 ii V I", "IV I6 ii vi IV I V V", "I V vi iii IV I IV V", "I6 IV ii V iii vi ii V", "I ii I6 IV vi ii V I", "vi iii IV I ii I6 V V6"].map(function (s) { return s.split(" "); });
+var PATS = [[0, 1, 2, 3, 2, 1, 2, 1], [0, 2, 1, 2, 3, 2, 1, 2], [0, 1, 2, 1, 3, 1, 2, 1], [0, -1, 1, 2, 3, -1, 2, 1], [0, 1, 2, 3, 4, 3, 2, 1], [0, -1, 2, -1, 1, -1, 3, -1], [0, 2, 3, 2, 1, 2, 3, 2], [0, 1, 3, 2, 4, 2, 3, 1]];
+MUS.piano = function (ctx, out) {
+  var a = ctx || AC, dest = a.createGain(), g = { t: a.currentTime + .4, hold: false }; dest.gain.value = .9; dest.connect(out || MUS.out);
+  if (!MUS.room || ctx) { // a soft room made from fading noise
+    var len = Math.floor(a.sampleRate * 2.4), ir = a.createBuffer(2, len, a.sampleRate); for (var c = 0; c < 2; c++) { var dd = ir.getChannelData(c), lp = 0; for (var i = 0; i < len; i++) { lp += .25 * ((Math.random() * 2 - 1) - lp); dd[i] = lp * Math.pow(1 - i / len, 3); } } MUS.room = ir;
+  }
+  var cv = a.createConvolver(), wet = a.createGain(); cv.buffer = MUS.room; wet.gain.value = .32; cv.connect(wet); wet.connect(dest);
+  if (!ctx) { MUS.gen = g; MUS.playing = "gen"; MUS.lastKind = "gen"; }
+  function hz(m) { return C528 * Math.pow(2, (m - 69) / 12); }
+  function note(m, t, vol, dur) {
+    var f = hz(m), sum = a.createGain(), flt = a.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.setValueAtTime(Math.min(5200, f * 6), t); flt.frequency.exponentialRampToValueAtTime(Math.max(300, f * 2), t + dur * .7);
+    sum.gain.setValueAtTime(.0001, t); sum.gain.exponentialRampToValueAtTime(vol, t + .009); sum.gain.exponentialRampToValueAtTime(vol * .35, t + dur * .25); sum.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    [[1, 1], [2.001, .32], [3.003, .12], [4.01, .05]].forEach(function (h) { if (f * h[0] > 9000) return; var o = a.createOscillator(), v = a.createGain(); o.frequency.value = f * h[0]; v.gain.value = h[1]; o.connect(v); v.connect(flt); o.start(t); o.stop(t + dur + .05); });
+    flt.connect(sum); sum.connect(dest); sum.connect(cv);
+  }
+  function compose() {
+    var P; do { P = { key: pick([-5, -3, 0, 2, 5, 7]), pr: rnd(PROGS.length), pt: rnd(PATS.length), bpm: 54 + rnd(16) }; P.id = P.key + "/" + P.pr + "/" + P.pt; } while (MUS.lastPiece === P.id); MUS.lastPiece = P.id;
+    var A = tune(P.pr), B = tune((P.pr + 3) % PROGS.length), pt2 = (P.pt + 3) % PATS.length; P.bars = [];
+    [[P.pr, A, P.pt, 0], [P.pr, A, P.pt, 1], [(P.pr + 3) % PROGS.length, B, pt2, 1], [P.pr, A, P.pt, 1]].forEach(function (s, si) { PROGS[s[0]].forEach(function (ch, i) { P.bars.push({ ch: CHORDS[ch], pat: PATS[s[2]], mel: s[3] ? s[1][i] : null, v: si === 0 ? .8 : 1 }); }); });
+    return P;
+  }
+  /* a gentle tune: mostly steps between nearby scale notes, landing on a chord note at the start of each bar */
+  function tune(pr) {
+    var SC = [0, 2, 4, 7, 9], pos = 2 + rnd(3), rh = pick([[0, 4], [0, 3], [0, 6], [0, 2, 4]]);
+    return PROGS[pr].map(function (ch, i) {
+      var chord = CHORDS[ch].map(function (n) { return ((n % 12) + 12) % 12; });
+      return (i % 4 === 3 ? [0] : rh).map(function (e, j) {
+        pos = Math.max(0, Math.min(9, pos + pick([-1, -1, 0, 1, 1]))); var n = SC[pos % 5] + 12 * Math.floor(pos / 5);
+        if (j === 0) { var best = null; chord.forEach(function (c) { [0, 12].forEach(function (o) { if (best === null || Math.abs(c + o - n) < Math.abs(best - n)) best = c + o; }); }); n = best; }
+        return [e, n];
+      });
+    });
+  }
+  var P = compose(), bar = 0;
+  function playBar(t) {
+    var B = P.bars[bar], e = 60 / P.bpm / 2, base = 48 + P.key, ch = B.ch, voices = [ch[0] - 12 + (ch[0] < 0 ? 12 : 0), ch[0], ch[1], ch[2], ch[0] + 12];
+    note(base + voices[0], t, .085 * B.v, e * 9);
+    B.pat.forEach(function (x, i) { if (x > 0) note(base + 12 + voices[x], t + i * e + Math.random() * .012, (.042 + Math.random() * .012) * B.v, e * 5); });
+    if (B.mel) B.mel.forEach(function (m) { note(base + 24 + m[1], t + m[0] * e + .01, .078, e * 6); });
+    var len = e * 8 * (bar >= P.bars.length - 2 ? 1.12 : 1); bar++;
+    if (bar >= P.bars.length) { [0, 7, 12, 16].forEach(function (n, i) { note(base + n, t + len + i * .09, .06, 5); }); len += 7; bar = 0; P = null; }
+    return len;
+  }
+  function tick() {
+    if (g.hold) return; if (g.t < a.currentTime) g.t = a.currentTime + .1;
+    while (g.t < a.currentTime + 1.6) { if (!P) { if (!ctx && mstyle() === "both") { clearInterval(g.iv); if (MUS.gen === g) MUS.gen = null; setTimeout(function () { if (MUS.playing === "gen" && !MUS.gen) MUS.next(); }, 1200); return; } P = compose(); } g.t += playBar(g.t); }
+  }
+  if (ctx) { g.t = .1; while (g.t < ctx.length / ctx.sampleRate - 6) { if (!P) P = compose(); g.t += playBar(g.t); } return; } // offline render, used by the tests
+  g.iv = setInterval(tick, 250); tick();
+};
+document.addEventListener("pointerdown", function () { if (musicOn() && (!MUS.out || !MUS.playing || (AC && AC.state === "suspended"))) MUS.start(); }, true);
+document.addEventListener("keydown", function () { if (musicOn() && (!MUS.out || !MUS.playing)) MUS.start(); }, true);
+document.addEventListener("visibilitychange", function () { if (MUS.out) { MUS.level(); if (document.hidden) { MUS.pause(); hush(); } } });
+var NOTE1 = '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="16.5" cy="16" r="2.8" fill="currentColor"/>', NOTE0 = NOTE1 + '<path d="M4 4l16 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; NOTE1 += "</svg>";
+function musicBtn(id) { return '<button class="icbtn" id="' + id + '" aria-label="' + (musicOn() ? "Turn music off" : "Turn music on") + '">' + (musicOn() ? NOTE1 : NOTE0) + "</button>"; }
+function setMusic(on) { S.music = on; save(); if (on) MUS.start(); else MUS.level(); }
+function bindMusic(id) { var b = $("#" + id); if (b) b.onclick = function () { setMusic(!musicOn()); b.innerHTML = musicOn() ? NOTE1 : NOTE0; b.setAttribute("aria-label", musicOn() ? "Turn music off" : "Turn music on"); }; }
+/* right first time, with music on and off, for the grown-ups page */
+function musTrack(right) { var m = musicOn() ? S.mus.on : S.mus.off; m[0]++; if (right) m[1]++; }
+function musCompare() { var a = S.mus.on, b = S.mus.off; if (a[0] < 100 || b[0] < 100) return "After 100 questions with music and 100 without, you’ll see how " + esc(kidName()) + " does with each. So far: " + Math.min(a[0], 100) + " with, " + Math.min(b[0], 100) + " without."; return "Right first time: " + Math.round(a[1] / a[0] * 100) + "% with music, " + Math.round(b[1] / b[0] * 100) + "% without. A small gap can be chance, so go with what feels best."; }
+/* ================= Release 1: ages, quick check, Keep Sailing, hints, tests, progress, rewards ================= */
+
+/* ---------- ages and looks ---------- */
+var AGES = [
+  { id: "5", n: "5 or under", look: "cosy", lvl: 0 }, { id: "6", n: "6 or 7", look: "cosy", lvl: 0 }, { id: "8", n: "8 or 9", look: "explorer", lvl: 2 },
+  { id: "10", n: "10 to 13", look: "quest", lvl: 3 }, { id: "14", n: "14 to 17", look: "clean", lvl: 4 }, { id: "18", n: "Grown-up", look: "clean", lvl: 4 }
+];
+var LOOKS = { cosy: "Cosy", explorer: "Explorer", quest: "Quest", clean: "Clean" };
+function ageOf(id) { return AGES.filter(function (a) { return a.id === id; })[0] || AGES[2]; }
+function look() { return LOOKS[S.look] ? S.look : "explorer"; }
+function applyLook() { document.getElementById("app").dataset.look = S.setup ? look() : "explorer"; }
+function choiceMode() { return S.age === "5"; }
+/* "quick" for this player: 6 seconds from age 8, 10 seconds for younger children */
+function fluentMs() { return S.age === "5" || S.age === "6" ? 10000 : FLUENT_MS; }
+function setAge(id) { var a = ageOf(id); S.age = a.id; S.look = a.look; if (me()) me().grown = a.id === "18"; }
+
+/* ---------- how hard each fact is ---------- */
+var WEIGHT = { 1: 0, 10: 1, 2: 1, 5: 2, 11: 3, 3: 4, 4: 4, 9: 5, 8: 6, 6: 6, 12: 7, 7: 7 };
+function hard(k) { var p = fparts(k), x = WEIGHT[p[0]], y = WEIGHT[p[1]]; return Math.min(x, y) * 2 + Math.max(x, y); }
+function pick(a) { return a[rnd(a.length)]; }
+function show(k) { var p = fparts(k); return p[0] + " × " + p[1]; }
+function showEq(k) { var p = fparts(k); return show(k) + " = " + p[0] * p[1]; }
+
+/* ---------- strong, growing, tricky, beaten ---------- */
+function isTricky(k) { var x = S.f[k]; if (!x) return false; return x.tr === undefined ? x.bad > 0 && x.b < 4 : !!x.tr; }
+function trickyList() { return FACTS.filter(isTricky).sort(function (p, q) { return S.f[q].bad - S.f[p].bad; }); }
+function beatenList() { return FACTS.filter(function (k) { return S.f[k] && S.f[k].bt; }); }
+function isStrong(k) { return box(k) >= 3 && !isTricky(k); }
+function strongCount() { return FACTS.filter(isStrong).length; }
+function kind(k) { return !box(k) && !isTricky(k) ? "new" : isTricky(k) ? "tricky" : isStrong(k) ? "strong" : "growing"; }
+/* note a day's result for the tricky list: a miss puts a fact on it; right on 3 different days moves it to the Beaten shelf */
+function noteFact(k, right) {
+  var x = F(k), T = today();
+  if (!right) { x.tr = 1; x.rd = 0; x.rl = null; x.lw = T; x.h = 0; x.bt = 0; return null; }
+  if (!isTricky(k)) return null;
+  x.tr = 1; if (x.lw === T || x.rl === T) return null;
+  x.rl = T; x.rd = (x.rd || 0) + 1;
+  if (x.rd >= 3) { x.tr = 0; x.bt = T; bumpGoal("beat"); return "beaten"; }
+  return null;
+}
+
+/* first answer of the day moves a lantern between boxes; later answers that day are practice */
+function grade(it, right, ms, helped) {
+  var x = F(it.k), T = today(), lim = fluentMs();
+  x.seen++; if (right) x.ok++; else x.bad++;
+  if (right && !helped) { var m = Math.round(ms); if (!x.m0) x.m0 = m; x.ms.push(m); if (x.ms.length > 6) x.ms.shift(); }
+  var d = dayRec(S, dayKey()); d.q++; S.total.q++;
+  if (right) { d.ok++; d.ms += Math.min(ms, 20000); S.total.ok++; }
+  var slow = helped || ms > lim;
+  if (x.b === 0) {
+    if (it.mode === "cold" && right && !helped && ms <= Math.max(4000, lim - 2000)) { x.b = 3; x.due = T + INTERVAL[3]; }
+    else { x.b = 1; x.due = right ? T + 1 : T; }
+    x.g = T; return;
+  }
+  if (x.g === T) { if (!right && x.due > T + 1) x.due = T + 1; return; }
+  x.g = T;
+  if (right && !slow) { if (x.due <= T) { x.b = Math.min(6, x.b + 1); x.due = T + INTERVAL[x.b]; } }
+  else if (right) x.due = T + 1;
+  else { x.b = x.b <= 3 ? 1 : x.b - 2; x.due = T + 1; }
+}
+function streakUpdate() {
+  var T = today(), s = S.streak; if (s.last === T) return;
+  if (s.last == null) s.cur = 1;
+  else { var gap = T - s.last - 1; if (gap <= 0) s.cur++; else if (gap <= S.freezes) { S.freezes -= gap; s.cur++; } else s.cur = 1; }
+  s.last = T; s.best = Math.max(s.best, s.cur); if (s.cur % 7 === 0 && S.freezes < 2) S.freezes++;
+}
+function daysSailed() { var n = 0; for (var k in S.days) if (S.days[k].q) n++; return n; }
+function coldMode(k) { var p = fparts(k); if (p[0] === 1) return "cold"; return p.filter(isOpen).every(function (t) { return S.cold.indexOf(t) >= 0; }) ? "cold" : "learn"; }
+
+/* ---------- hints: a fact they can reach, never the answer ---------- */
+function hintFor(a, b) {
+  if (a === 1 || b === 1) return { t: "This is just one lot of " + Math.max(a, b) + ". How many is that?", u: "1s" };
+  var pref = [10, 2, 5, 11, 4, 9, 3, 8, 6, 12, 7], f = 0, n = 0;
+  for (var i = 0; i < pref.length; i++) if (a === pref[i] || b === pref[i]) { f = pref[i]; n = a === f ? b : a; break; }
+  switch (f) {
+    case 10: return { t: "Count in tens, " + n + " times: 10, 20, 30 …", u: "10s" };
+    case 2: return { t: "Times 2 is doubling. What is " + n + " + " + n + "?", u: "doubles" };
+    case 5: return { t: n + " × 10 = " + n * 10 + ". Times 5 is half of that.", u: "10s" };
+    case 11: return { t: n + " × 10 = " + n * 10 + ". Now add one more " + n + ".", u: "10s" };
+    case 4: return { t: "Double " + n + " is " + n * 2 + ". Now double it again.", u: "doubles" };
+    case 9: return { t: n + " × 10 = " + n * 10 + ". Now take away one " + n + ".", u: "10s" };
+    case 3: return { t: "Double " + n + " is " + n * 2 + ". Now add one more " + n + ".", u: "doubles" };
+    case 8: return { t: n + " × 4 = " + n * 4 + ". Now double it.", u: "4s" };
+    case 6: return { t: n + " × 5 = " + n * 5 + ". Now add one more " + n + ".", u: "5s" };
+    case 12: return { t: n + " × 10 = " + n * 10 + " and " + n + " × 2 = " + n * 2 + ". Put them together.", u: "10s" };
+    default: return { t: n + " × 5 = " + n * 5 + " and " + n + " × 2 = " + n * 2 + ". Put them together.", u: "5s" };
+  }
+}
+/* what probably happened, worked out from the answer they gave */
+function spot(a, b, v) {
+  var p = a * b, s = String(p);
+  if (v === p) return "";
+  if (v === a + b) return v + " is " + a + " plus " + b + ". We need " + a + " lots of " + b + ".";
+  var pairs = [[a, b], [b, a]];
+  for (var i = 0; i < 2; i++) {
+    var m = pairs[i][0], n = pairs[i][1];
+    if (n > 1 && v === m * (n - 1)) return "Close! " + v + " is " + m + " × " + (n - 1) + ". You need one more " + m + ".";
+    if (v === m * (n + 1)) return "Close! " + v + " is " + m + " × " + (n + 1) + ". That is one " + m + " too many.";
+  }
+  if (s.length === 2 && s[0] !== s[1] && String(v) === s[1] + s[0]) return "Right digits! Now check which way round they go.";
+  if (Math.abs(v - p) <= 3) return "So close! You are only " + Math.abs(v - p) + " away.";
+  return "";
+}
+
+/* ---------- praise: about what the player did, and always true ---------- */
+function praise(it, ms, before, worked, hint) {
+  var L = look(), x = F(it.k);
+  if (worked) return pick(L === "clean" ? ["Worked it out from your " + hint.u + "."] : ["You worked that out!", "You used your " + hint.u + " to work that out!", "You kept going and cracked it."]);
+  if (before.lw != null && before.tr && before.okSince === 0) return L === "cosy" ? "That one was tricky before. You did it!" : "That beat you before. Not today.";
+  if (before.gap >= 2) return "You remembered that after " + before.gap + " days!";
+  if (before.avg && ms < before.avg - 800 && ms < 15000) return ((before.avg - ms) / 1000).toFixed(1) + " seconds faster than your usual!";
+  if (RUN && RUN.combo > 0 && RUN.combo % 5 === 0) return RUN.combo + " in a row!";
+  if (L === "clean") return "Correct.";
+  if (ms <= LIGHTNING_MS) return pick(["Lightning fast!", "You knew that one!", "Straight from memory!"]);
+  return pick(L === "cosy" ? ["Lantern lit!", "You did it!", "Yes! That's it!"] : ["Lantern lit!", "Spot on!", "Yes, you've got it!", "Good thinking!"]);
+}
+
+/* ================= the question screen (shared by sailing, tests and the quick check) ================= */
+var ASK = null;
+function playScreen(o) {
+  root.innerHTML = '<div class="screen" id="play"><div class="playtop"><button class="icbtn" id="quit" aria-label="Stop">' + ICON.x + '</button><div class="lampbar" id="lb" role="img" aria-label="Round progress"></div><div class="combo num" id="cb"></div>' + musicBtn("pmus") + voiceBtn("vox") + "</div>" +
+    '<div class="stage" id="stage"></div><div class="pad" id="pad"></div></div>';
+  drawStars(); $("#quit").onclick = o.quit; bindMusic("pmus");
+  bindVoice("vox", function () { if (ASK) sayQ(ASK.a, ASK.b, true); });
+  $("#pad").addEventListener("pointerdown", function (e) { var b = e.target.closest("button"); if (!b || b.disabled) return; e.preventDefault(); b.classList.add("press"); setTimeout(function () { b.classList.remove("press"); }, 90); padKey(b.dataset.k); });
+  $("#pad").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && e.detail === 0) padKey(b.dataset.k); });
+}
+function lampBar(states, total) {
+  var h = ""; for (var i = 0; i < total; i++) h += '<i class="' + (states[i] || (i === states.length ? "now" : "")) + '"></i>';
+  var el = $("#lb"); if (el) { el.innerHTML = h; el.setAttribute("aria-label", states.length + " of " + total + " done"); }
+}
+function padHTML(a, b) {
+  if (choiceMode()) return shuffle([a * b].concat(distractors(a, b))).map(function (v) { return '<button class="k-opt num" data-k="=' + v + '">' + v + "</button>"; }).join("");
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button data-k="' + d + '">' + d + "</button>"; }).join("") +
+    '<button data-k="del" class="k-del" aria-label="Delete">' + ICON.del + '</button><button data-k="0">0</button><button data-k="go" class="k-go" aria-label="Check answer">' + ICON.ok + "</button>";
+}
+/* o: a, b, tag, timer, help (label), onHelp, on(value, ms) */
+function ask(o) {
+  ASK = { a: o.a, b: o.b, on: o.on, input: "", live: true, t: performance.now() };
+  var pad = $("#pad"), st = $("#stage"); pad.style.display = ""; pad.classList.toggle("opts4", choiceMode()); pad.innerHTML = padHTML(o.a, o.b);
+  st.className = "stage";
+  st.innerHTML = '<div class="qcard"><div class="qtag">' + o.tag + "</div>" + (o.timer ? '<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="#EADFF8"/><circle id="rg" cx="20" cy="20" r="16" stroke="#FFC94A" stroke-linecap="round" transform="rotate(-90 20 20)" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg>' : "") +
+    '<div class="q num">' + o.a + '<span class="op">×</span>' + o.b + "</div>" + '<div class="ans num" id="ans">?</div></div><div class="fb" id="fb" aria-live="off"></div><div id="helpbox"></div>' +
+    (o.help ? '<button class="btn ghost sm" id="hlp">' + o.help + "</button>" : "");
+  say(o.a + " times " + o.b); sayQ(o.a, o.b, !!o.flush);
+  $(".qcard").onclick = function () { sayQ(o.a, o.b, true); };
+  if (o.help) $("#hlp").onclick = function () { if (ASK && ASK.live) { SFX.tap(); o.onHelp(); } };
+  clearInterval(ask.iv);
+  if (o.timer) ask.iv = setInterval(function () {
+    var rg = $("#rg"); if (!rg || !ASK || !ASK.live) { clearInterval(ask.iv); return; }
+    var e = (performance.now() - ASK.t) / fluentMs(); if (e >= 1) { rg.style.opacity = 0; clearInterval(ask.iv); return; }
+    rg.setAttribute("stroke-dashoffset", (100.5 * e).toFixed(1));
+  }, 80);
+}
+function padKey(k) {
+  if (!ASK || !ASK.live || !k) return;
+  if (k[0] === "=") { ASK.input = k.slice(1); drawAns(); send(); return; }
+  if (k === "del") { SFX.tap(); ASK.input = ASK.input.slice(0, -1); }
+  else if (k === "go") { if (ASK.input) send(); return; }
+  else { SFX.tap(); if (ASK.input.length < 3) ASK.input += k; }
+  drawAns();
+}
+function drawAns(cls) { var a = $("#ans"); if (a) { a.textContent = ASK.input || "?"; a.className = "ans num" + (cls ? " " + cls : ""); } }
+function send() { var v = +ASK.input, ms = performance.now() - ASK.t; ASK.live = false; ASK.on(v, ms); }
+/* let them have another go at the same question */
+function again() { setTimeout(function () { if (!ASK) return; ASK.input = ""; ASK.live = true; ASK.t = performance.now(); drawAns(); if (choiceMode()) { var bs = $("#pad").children; for (var i = 0; i < bs.length; i++) if (+bs[i].dataset.k.slice(1) === ASK.badV) bs[i].disabled = true; } }, 420); }
+document.addEventListener("keydown", function (e) {
+  if (document.querySelector(".sheet-wrap")) return; var k = e.key;
+  if (VIEW === "race" && RACE && !RACE.over) { if (/^[0-9]$/.test(k)) raceKey(k); else if (k === "Backspace") raceKey("del"); else if (k === "Enter") raceKey("go"); return; }
+  if (VIEW !== "play" && VIEW !== "test" && VIEW !== "check") return;
+  if (ASK && ASK.live && !choiceMode()) {
+    if (/^[0-9]$/.test(k)) padKey(k); else if (k === "Backspace") { e.preventDefault(); padKey("del"); } else if (k === "Enter") { e.preventDefault(); padKey("go"); }
+  } else if (k === "Enter" && !(document.activeElement && document.activeElement.tagName === "BUTTON")) { var b = $("[data-main]"); if (b && !b.disabled) b.click(); }
+});
+function bindPad(pad, fn) {
+  pad.addEventListener("pointerdown", function (e) { var b = e.target.closest("button"); if (!b) return; e.preventDefault(); b.classList.add("press"); setTimeout(function () { b.classList.remove("press"); }, 90); fn(b.dataset.k); });
+}
+
+/* ================= first visit: age, then a quick check ================= */
+var ONB = { id: null, back: null };
+function renderOnboard() {
+  applyLook(); var adding = !!ONB.back;
+  root.innerHTML = '<div class="screen"><div class="scroll" style="justify-content:center"><div class="center" style="display:flex;flex-direction:column;gap:12px;align-items:center"><div style="width:120px;height:130px">' + pipSVG(0) + "</div>" +
+    '<div class="eyebrow">Lantern Isles</div><h1 style="font-size:36px;text-align:center">' + (adding ? "A new explorer! How old are you?" : "Hi, I’m Pip! How old are you?") + "</h1></div>" +
+    '<div class="ages" id="ages">' + AGES.map(function (a) { return '<button data-a="' + a.id + '">' + a.n + "</button>"; }).join("") + "</div>" +
+    (adding ? '<button class="btn ghost wide" id="cancel">Cancel</button>' : "") + '<p class="foot">Your age only picks the first question. Your answers do the rest.</p></div></div>';
+  drawStars();
+  if (adding) $("#cancel").onclick = function () { var b = ONB.back; ONB.back = null; ONB.id = null; S = FAM.data[b]; FAM.cur = b; go("home"); };
+  $("#ages").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; SFX.tap(); var a = ageOf(b.dataset.a); S.age = a.id; S.look = a.look; go("check", { first: true }); };
+}
+/* levels from easiest to hardest: which tables, and which partners make a fair question */
+var LV = [
+  { t: [2], o: [1, 2, 3, 4, 5, 10] }, { t: [10, 5], o: [2, 3, 4, 5, 6, 7, 8] }, { t: [3, 4], o: [3, 4, 6, 7, 8, 9] },
+  { t: [8, 11], o: [3, 4, 6, 8, 9, 11] }, { t: [9, 6], o: [4, 6, 7, 8, 9] }, { t: [7, 12], o: [6, 7, 8, 9, 12] }
+];
+function lvFacts(l) { var out = {}; LV[l].t.forEach(function (t) { LV[l].o.forEach(function (o) { out[fk(t, o)] = 1; }); }); return Object.keys(out); }
+var CHK = null;
+function startCheck(opt) {
+  CHK = { first: !!(opt && opt.first), i: 0, n: 10, l: ageOf(S.age).lvl, used: {}, r: [0, 0, 0, 0, 0, 0], m: [0, 0, 0, 0, 0, 0], got: [], lamps: [] };
+  MUS.scene("quiet"); playScreen({ quit: function () { if (CHK.first && ONB.back) { S = FAM.data[ONB.back]; FAM.cur = ONB.back; ONB.back = null; go("home"); } else go(S.setup ? "home" : "onboard"); } });
+  checkNext();
+}
+function checkNext() {
+  var C = CHK; lampBar(C.lamps, C.n); if (C.i >= C.n) { endCheck(); return; }
+  var l = C.i === C.n - 1 ? Math.max(0, C.l - 2) : C.l; // finish on one they are likely to know
+  var pool = lvFacts(l).filter(function (k) { return !C.used[k]; }); if (!pool.length) pool = lvFacts(l);
+  var k = pick(pool), p = fparts(k); if (Math.random() < .5) p.reverse(); C.used[k] = 1;
+  ask({ a: p[0], b: p[1], tag: C.i ? "Finding your level" : "Let’s see what you know", help: "I don’t know this one yet", onHelp: function () { ASK.live = false; checkDone(k, l, false, 0, true); }, on: function (v, ms) { checkDone(k, l, v === p[0] * p[1], ms); } });
+}
+function checkDone(k, l, right, ms, pass) {
+  var C = CHK, last = C.i === C.n - 1; C.i++; C.lamps.push(right ? "on" : "try");
+  if (right) { C.r[l]++; C.got.push({ k: k, ms: ms }); SFX.ok(); drawAns("ok"); if (!last) C.l = Math.min(5, C.l + (ms <= 3500 && C.i <= 4 ? 2 : ms <= fluentMs() ? 1 : 0)); }
+  else { C.m[l]++; if (!last) C.l = Math.max(0, C.l - 1); SFX.tap(); }
+  $("#fb").textContent = right ? pick(["Yes!", "Got it!", "That’s right!"]) : pass ? "No problem. That’s one to learn." : "Thanks! That’s one for us to learn.";
+  // three misses at the easiest level is enough to know where to begin
+  if (C.m[0] >= 3 && !C.r[0]) C.i = C.n;
+  setTimeout(function () { if (VIEW === "check") checkNext(); }, right ? 650 : 950);
+}
+function placeOf(C) { for (var l = 5; l >= 0; l--) if (C.r[l] > 0 && C.r[l] >= C.m[l]) return l; return -1; }
+function endCheck() {
+  var C = CHK, pl = placeOf(C), known = [], T = today(); ASK = null;
+  for (var l = 0; l <= pl; l++) known = known.concat(LV[l].t); if (pl >= 0) known.push(1);
+  var next = pl < 5 ? LV[pl + 1].t[0] : null, open = known.concat(next && known.indexOf(next) < 0 ? [next] : []);
+  open.forEach(function (t) { if (!isOpen(t)) S.open.push(t); }); known.forEach(function (t) { if (S.cold.indexOf(t) < 0) S.cold.push(t); });
+  C.got.forEach(function (g) { var x = F(g.k); if (x.b === 0) { var q = g.ms <= Math.max(4000, fluentMs() - 2000); x.b = q ? 3 : 1; x.due = T + (q ? INTERVAL[3] : 1); x.g = T; x.seen++; x.ok++; x.ms.push(Math.round(g.ms)); x.m0 = Math.round(g.ms); } });
+  var d = dayRec(S, dayKey()); d.q += C.lamps.length; d.ok += C.got.length; C.got.forEach(function (g) { d.ms += Math.min(g.ms, 20000); }); S.total.q += C.lamps.length; S.total.ok += C.got.length;
+  var learn = next || 12; PLAYING = false; VIEW = "results";
+  if (C.first) {
+    S.setup = true; S.newPerDay = S.age === "5" ? 2 : S.age === "6" ? 3 : S.age === "8" ? 5 : 8; S.name = S.name || (S.age === "18" ? "Grown-up" : "Explorer");
+    var id = ONB.id; if (!id || !player(id)) { id = newId(); FAM.players.push({ id: id, name: S.name, col: COLORS[FAM.players.length % COLORS.length], grown: S.age === "18" }); } else player(id).grown = S.age === "18";
+    FAM.cur = id; FAM.data[id] = S; ONB.id = null; ONB.back = null;
+  }
+  save(); applyLook(); MUS.scene("map");
+  root.innerHTML = '<div class="screen"><div class="scroll" style="align-items:center;text-align:center;justify-content:center"><div style="width:120px;height:130px">' + pipSVG(0, "wow") + "</div>" +
+    '<h1 style="font-size:34px">' + (C.got.length ? "You already know " + (known.length > 1 ? "a lot!" : "some!") : "Great, a fresh start!") + "</h1>" +
+    '<p style="font-weight:800;max-width:32ch">' + (pl < 0 ? "We’ll build your 2 times table together, one step at a time." : pl >= 5 ? "Every island is open. We’ll check each table and sharpen the slow ones." : "Your next adventure is the " + learn + " times table, on " + ISLANDS[learn].n + ".") + "</p>" +
+    (S.age === "5" ? '<p class="muted" style="font-weight:700">Play this one with a grown-up. Pip reads everything out loud.</p>' : "") +
+    (C.first ? '<div style="width:100%;text-align:left"><label class="eyebrow" for="nm">Your first name or nickname (you can skip this)</label><input type="text" id="nm" maxlength="16" autocomplete="off" style="margin-top:6px"></div>' : "") +
+    '<button class="btn wide" id="go1" data-main>Start playing</button></div></div>';
+  drawStars(); if (C.got.length) confetti();
+  $("#go1").onclick = function () { SFX.chest(); var f = $("#nm"); if (f && f.value.trim()) { S.name = f.value.trim().slice(0, 16); if (me()) me().name = S.name; } save(); go("play", { kind: "sail" }); };
+}
+
+/* ================= Keep Sailing: endless rounds of 10 that adapt after every answer ================= */
+var SEAS = { calm: { n: "Calm", s: "Easier, to warm up", x: 1, nw: .16, hi: 0 }, choppy: { n: "Choppy", s: "Just right", x: 1.5, nw: .32, hi: .1 }, stormy: { n: "Stormy", s: "Harder, more stars", x: 2, nw: .45, hi: .45 } };
+var STEPS = [3, 8, 20]; // a new or missed fact comes back after about this many questions
+var SAIL = null, RUN = null;
+function pace() { return S.newPerDay <= 2 ? 2 : S.newPerDay <= 3 ? 3 : S.newPerDay <= 5 ? 4 : 6; } // how many facts can be "in training" at once
+function sea() { return SEAS[S.sea] || SEAS.choppy; }
+function startSail(opt) {
+  opt = opt || { kind: "sail" };
+  if (!SAIL || SAIL.pid !== FAM.cur || SAIL.day !== today()) SAIL = { pid: FAM.cur, day: today(), n: 0, rounds: 0, recent: [], plan: [], last: [], miss: 0, hot: 0, ease: 0, near: null, brk: Date.now() };
+  var keys = null;
+  if (opt.kind === "island") { if (!isOpen(opt.t)) S.open.push(opt.t); keys = {}; for (var m = 1; m <= 12; m++) keys[fk(opt.t, m)] = 1; }
+  if (opt.keys) { keys = {}; opt.keys.forEach(function (k) { keys[k] = 1; }); }
+  RUN = { opt: opt, keys: keys, len: 10, lamps: [], right: [], worked: [], watch: [], beaten: [], newLit: [], stars: 0, combo: 0, best: 0, q: 0, ok: 0, t0: Date.now(), it: null };
+  MUS.scene("play"); playScreen({ quit: quitRound }); nextItem();
+}
+function quitRound() { ASK && (ASK.live = false); finishTime(); save(); go("home"); }
+function finishTime() { if (!RUN || RUN.timed) return; RUN.timed = 1; var sec = Math.min(1800, Math.round((Date.now() - RUN.t0) / 1000)); dayRec(S, dayKey()).sec += sec; S.total.sec += sec; }
+function planOf(k) { return SAIL.plan.filter(function (e) { return e.k === k; })[0]; }
+function mood() {
+  var r = SAIL.recent.slice(-10), ok = r.filter(Boolean).length;
+  if (r.length >= 6 && ok / r.length < .5) return "rebuild";
+  if (SAIL.ease > 0) return "ease";
+  return SAIL.hot >= 5 || S.sea === "stormy" ? "hot" : "ok";
+}
+function chooseNext() {
+  var inn = function (k) { return !RUN.keys || RUN.keys[k]; }, fresh1 = function (k) { return SAIL.last.indexOf(k) < 0; }, m = mood(), T = today();
+  var met = FACTS.filter(function (k) { return box(k) >= 1 && (inn(k)); }), small = met.length < 5;
+  var usable = met.filter(function (k) { return small ? SAIL.last[SAIL.last.length - 1] !== k : fresh1(k); });
+  function secure() {
+    var all = metList().filter(fresh1).filter(function (k) { return !planOf(k) && !isTricky(k); }), near = SAIL.near ? fparts(SAIL.near) : [];
+    var c = all.filter(function (k) { return RUN.keys ? inn(k) : true; }); if (!c.length) c = all;
+    c.sort(function (p, q) { var a = fparts(p), b = fparts(q), ra = near.indexOf(a[0]) >= 0 || near.indexOf(a[1]) >= 0, rb = near.indexOf(b[0]) >= 0 || near.indexOf(b[1]) >= 0; return (rb - ra) || (box(q) - box(p)) || (hard(p) - hard(q)); });
+    return c.length ? { k: pick(c.slice(0, 5)), mode: "review" } : null;
+  }
+  // last question of a round: one they are likely to get right
+  if (RUN.lamps.length === RUN.len - 1) { var w = secure(); if (w) return w; }
+  if (m === "ease") { SAIL.ease--; var e1 = secure(); if (e1) { e1.tag = "You know this one"; return e1; } }
+  var dueP = SAIL.plan.filter(function (e) { return e.at <= SAIL.n && inn(e.k) && SAIL.last[SAIL.last.length - 1] !== e.k; }).sort(function (x, y) { return x.at - y.at; })[0];
+  if (dueP) return { k: dueP.k, mode: m === "rebuild" && dueP.missed && dueP.step === 0 ? "learn" : "again" };
+  var due = dueList().filter(function (k) { return inn(k) && fresh1(k) && !planOf(k); });
+  var tricky = usable.filter(function (k) { return isTricky(k) && !planOf(k) && S.f[k].rl !== T; });
+  var training = SAIL.plan.filter(function (e) { return e.step < 2; }).length;
+  function brandNew() {
+    if (m === "rebuild" || training >= pace()) return null;
+    var pool = FACTS.filter(function (k) { return box(k) === 0 && inn(k) && (RUN.keys || factOpen(k)) && fresh1(k); }); if (!pool.length) return null;
+    var learn = pool.filter(function (k) { return coldMode(k) === "learn"; }), cold = pool.filter(function (k) { return coldMode(k) === "cold"; });
+    var useCold = cold.length && (!learn.length || Math.random() < .5);
+    if (useCold) { cold.sort(function (p, q) { return hard(q) - hard(p); }); return { k: pick(cold.slice(0, 4)), mode: "cold" }; }
+    var rank = function (k) { var p = fparts(k), best = 99; p.forEach(function (t) { if (isOpen(t)) best = Math.min(best, ORDER.indexOf(t)); }); return best * 100 + (m === "hot" ? -1 : 1) * hard(k); };
+    learn.sort(function (p, q) { return rank(p) - rank(q); });
+    return { k: learn[0], mode: "learn" };
+  }
+  function weak() { var c = usable.filter(function (k) { return !planOf(k); }); if (m === "hot" || Math.random() < sea().hi) c.sort(function (p, q) { return hard(q) - hard(p); }); else c.sort(function (p, q) { return box(p) - box(q) || Math.random() - .5; }); return c.length ? { k: pick(c.slice(0, 6)), mode: "review" } : null; }
+  var r = Math.random(), pNew = m === "hot" ? Math.max(.5, sea().nw) : sea().nw, res = null;
+  if (r < pNew) res = brandNew();
+  if (!res && due.length && Math.random() < .7) res = { k: due[0], mode: "review" };
+  if (!res && tricky.length) res = { k: pick(tricky.slice(0, 4)), mode: "review" };
+  if (!res && due.length) res = { k: due[0], mode: "review" };
+  if (!res && Math.random() < .5) res = weak();
+  return res || brandNew() || weak() || soonest() || secure() || { k: pick(RUN.keys ? Object.keys(RUN.keys) : FACTS.filter(factOpen)), mode: "review" };
+  function soonest() { var c = SAIL.plan.filter(function (e) { return inn(e.k) && SAIL.last[SAIL.last.length - 1] !== e.k; }).sort(function (x, y) { return x.at - y.at; })[0]; return c ? { k: c.k, mode: "again" } : null; }
+}
+function nextItem() {
+  if (VIEW !== "play") return;
+  lampBar(RUN.lamps, RUN.len);
+  if (RUN.lamps.length >= RUN.len) { endRound(); return; }
+  var it = chooseNext(), p = fparts(it.k); if (Math.random() < .5) p.reverse(); it.a = p[0]; it.b = p[1]; RUN.it = it;
+  if (it.mode === "learn") learnCard(it, function () { it.mode = "first"; askItem(it); }); else askItem(it);
+}
+function askItem(it) {
+  MUS.scene("play"); it.tries = 0; it.hint = null;
+  var x = S.f[it.k], quick = S.timer && x && x.b >= 3 && mood() !== "rebuild" && mood() !== "ease" && it.mode === "review" && !choiceMode();
+  var tag = it.tag || (it.mode === "cold" ? "Do you know this one?" : it.mode === "first" ? "Your turn!" : it.mode === "again" ? "Remember this one?" : isTricky(it.k) ? "A tricky one. You can do it" : box(it.k) >= 5 ? "Off by heart?" : "Light this lantern");
+  ask({ a: it.a, b: it.b, tag: tag, timer: quick, help: "Help me work it out", onHelp: function () { it.helped = true; giveHint(it, null); }, on: function (v, ms) { answer(it, v, ms); } });
+}
+function giveHint(it, v) {
+  it.hint = hintFor(it.a, it.b); var s = v == null ? "" : spot(it.a, it.b, v);
+  var st = $("#stage"); st.classList.add("compact"); var h = $("#hlp"); if (h) h.remove();
+  $("#helpbox").innerHTML = '<div class="help">' + (s ? '<div class="tip">' + s + "</div>" : "") + dots(it.a, it.b) + '<div class="tip hintline">' + it.hint.t + "</div></div>";
+  $("#helpbox").style.width = "100%"; $("#fb").textContent = v == null ? "Try it this way" : "Not yet. You said " + v + ". Try it this way";
+  say($("#fb").textContent + ". " + s + " " + it.hint.t); speak((s ? s + " " : "") + it.hint.t.replace(/×/g, "times").replace(/=/g, "is"), true);
+}
+function answer(it, v, ms) {
+  var p = it.a * it.b, right = v === p, x0 = S.f[it.k], first = !it.graded;
+  var before = { lw: x0 ? x0.lw : null, tr: isTricky(it.k), okSince: x0 ? (x0.rd || 0) : 0, gap: x0 && x0.g ? today() - x0.g : 0, avg: x0 && x0.ms.length >= 3 ? x0.ms.reduce(function (a, b) { return a + b; }, 0) / x0.ms.length : 0 };
+  if (first) {
+    it.graded = true; var was = box(it.k); RUN.q++; grade(it, right, ms, it.helped);
+    if (noteFact(it.k, right) === "beaten") RUN.beaten.push(it.k);
+    if (was === 0 && box(it.k) >= 1 && right) { RUN.newLit.push(it.k); bumpGoal("new"); }
+    musTrack(right); SAIL.recent.push(right ? 1 : 0); if (SAIL.recent.length > 20) SAIL.recent.shift();
+    schedule(it, right);
+    if (right) { RUN.ok++; SAIL.miss = 0; SAIL.hot = ms <= fluentMs() && !it.helped ? SAIL.hot + 1 : 0; } else { SAIL.miss++; SAIL.hot = 0; SAIL.near = it.k; if (SAIL.miss >= 2) { SAIL.ease = 2; SAIL.miss = 0; } }
+  }
+  if (right) {
+    drawAns("ok"); var worked = !first || it.helped, copied = it.tries >= 2;
+    if (first && !it.helped) { RUN.combo++; RUN.best = Math.max(RUN.best, RUN.combo); S.rec.combo = Math.max(S.rec.combo, RUN.combo); if (RUN.combo === 6) bumpGoal("combo"); } else RUN.combo = first ? RUN.combo : 0;
+    var fast = first && !it.helped && ms <= LIGHTNING_MS, earn = copied ? 1 : Math.round(2 * sea().x) + (worked ? 1 : 0) + (before.tr ? 1 : 0);
+    RUN.stars += earn; addStars(earn); if (worked && !copied) { RUN.worked.push(it.k); S.rec.worked++; bumpGoal("work"); }
+    if (first) RUN.right.push(it.k); bumpGoal("right");
+    var msg = copied ? "That’s it. " + p + ". We’ll see this one again soon." : praise(it, ms, before, worked, it.hint || {});
+    $("#fb").textContent = msg + "  +" + earn; say(msg); (fast ? SFX.fast : SFX.ok)(); lampFly(worked);
+    $("#cb").textContent = RUN.combo >= 3 ? RUN.combo + " in a row" : "";
+    RUN.lamps.push(first && !it.helped ? "on" : "work"); lampBar(RUN.lamps, RUN.len);
+    sayFact(it.a, it.b, worked && !copied ? "You worked it out! " : "");
+    done1(it); save(); setTimeout(nextItem, voiceOn() ? (worked ? 1900 : 1350) : worked ? 1200 : 750);
+    return;
+  }
+  ASK.badV = v; RUN.combo = 0; $("#cb").textContent = ""; it.tries++; drawAns("bad"); SFX.bad();
+  if (it.tries === 1) { it.said = v; RUN.watch.push({ k: it.k, a: it.a, b: it.b, v: v }); giveHint(it, v); save(); again(); return; }
+  // second miss: show it, and let them type it in
+  it.tries = 2; var h = $("#hlp"); if (h) h.remove(); $("#stage").classList.add("compact");
+  $("#fb").textContent = "You said " + v + ". It’s " + p + ". Type " + p + " to light it.";
+  $("#helpbox").style.width = "100%";
+  $("#helpbox").innerHTML = '<div class="help"><div class="big num">' + it.a + " × " + it.b + " = " + p + "</div>" + dots(it.a, it.b) + '<div class="tip">' + tip(it.a, it.b) + "</div></div>";
+  say($("#fb").textContent); sayFact(it.a, it.b, ""); save(); again();
+}
+function schedule(it, right) {
+  var e = planOf(it.k);
+  if (!right) { if (!e) { e = { k: it.k }; SAIL.plan.push(e); } e.step = 0; e.at = SAIL.n + 1 + STEPS[0]; e.missed = true; return; }
+  if (it.mode === "first" || (it.mode === "cold" && box(it.k) < 3)) { if (!e) SAIL.plan.push({ k: it.k, step: 0, at: SAIL.n + 1 + STEPS[0] }); return; }
+  if (!e) return;
+  if (it.helped) { e.at = SAIL.n + 1 + STEPS[0]; return; }
+  e.step++; e.missed = false;
+  if (e.step >= STEPS.length) { SAIL.plan.splice(SAIL.plan.indexOf(e), 1); F(it.k).h = 1; } else e.at = SAIL.n + 1 + STEPS[e.step];
+}
+function done1(it) { SAIL.n++; SAIL.last.push(it.k); if (SAIL.last.length > 3) SAIL.last.shift(); }
+function lampFly(teal) {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var a = $("#ans"), l = $("#lb .now") || $("#lb"), app = document.getElementById("app"); if (!a || !l) return;
+  var A = a.getBoundingClientRect(), B = l.getBoundingClientRect(), P = app.getBoundingClientRect(), s = document.createElement("i"); s.className = "fly" + (teal ? " work" : "");
+  s.style.left = A.left + A.width / 2 - P.left + "px"; s.style.top = A.top - P.top + "px"; app.appendChild(s);
+  requestAnimationFrame(function () { s.style.transform = "translate(" + (B.left + B.width / 2 - A.left - A.width / 2) + "px," + (B.top - A.top) + "px) scale(.4)"; s.style.opacity = ".5"; });
+  setTimeout(function () { s.remove(); }, 520);
+}
+
+/* ---------- meeting a new fact: do it, see it, hear it ---------- */
+function learnCard(it, cb) {
+  ASK = null; MUS.scene("quiet"); var st = $("#stage"), a = it.a, b = it.b, s = Math.min(a, b), l = Math.max(a, b), p = a * b;
+  $("#pad").style.display = "none"; st.className = "stage"; $("#cb").textContent = "";
+  function see() {
+    st.innerHTML = '<div class="learn"><span class="new">New lantern</span><div class="f num">' + a + " × " + b + " = <b>" + p + "</b></div>" + dots(a, b) + '<div class="tip">' + tip(a, b) + "</div>" +
+      (a !== b ? '<div class="flip">And ' + b + " × " + a + " = " + p + " too. Two for one!</div>" : "") + '<div class="sayit">' + (look() === "clean" ? "Say it once to yourself" : "Now say it out loud!") + '</div><button class="btn" id="got" data-main>I’m ready</button>' + (look() === "clean" && s > 1 ? '<button class="lnk" id="bld">Build it with dots</button>' : "") + "</div>";
+    say("New fact. " + a + " times " + b + " equals " + p); speak(a + " times " + b + " is " + p + ".", true);
+    $("#got").onclick = function () { SFX.tap(); cb(); }; var bl = $("#bld"); if (bl) bl.onclick = build;
+  }
+  function build() { if (s <= 6) boats(); else split(); }
+  function boats() {
+    var n = 0, bs = ""; for (var i = 0; i < s; i++) { var dd = ""; for (var j = 0; j < l; j++) dd += "<i></i>"; bs += '<button class="boat" aria-label="Boat ' + (i + 1) + ', load ' + l + ' lanterns"><span class="cargo">' + dd + "</span></button>"; }
+    st.innerHTML = '<div class="learn"><span class="new">Build it</span><div class="f num sm">' + a + " × " + b + '</div><div class="tip">' + s + " boats, " + l + ' lanterns in each. Tap every boat.</div><div class="boats">' + bs + '</div><div class="nline" id="nl"></div><div class="count num" id="ct">0</div><button class="lnk" id="skip">Skip building</button></div>';
+    speak(s + " boats. " + l + " lanterns in each. Tap every boat.", true);
+    function line() { var h = ""; for (var i = 1; i <= s; i++) h += '<span class="' + (i <= n ? "on" : "") + '">' + (i <= n ? i * l : "") + "</span>"; $("#nl").innerHTML = h; } line();
+    $("#skip").onclick = see;
+    $(".boats").onclick = function (e) { var q = e.target.closest(".boat"); if (!q || q.disabled) return; q.disabled = true; q.classList.add("on"); n++; $("#ct").textContent = n * l; line(); tone(440 + n * 70, .16, "triangle", .13); speak(String(n * l), true); if (n === s) setTimeout(function () { if (VIEW === "play") see(); }, 900); };
+  }
+  function split() {
+    var tg = s >= 11 ? 10 : 5, sz = Math.max(6, Math.min(13, Math.floor(210 / l) - 3)), done = false;
+    st.innerHTML = '<div class="learn"><span class="new">Split it</span><div class="f num sm">' + a + " × " + b + '</div><div class="tip">Slide to make a group of ' + tg + " rows. Big sums get easy when you split them.</div>" + '<div class="dots" id="sd" style="--ds:' + sz + "px;grid-template-columns:repeat(" + l + "," + sz + 'px)"></div><input type="range" id="sr" min="1" max="' + (s - 1) + '" value="1" aria-label="Rows in the first group"><div class="parts num" id="pt"></div><button class="btn" id="join" data-main disabled>Put them together</button><button class="lnk" id="skip">Skip building</button></div>';
+    speak("Slide to make a group of " + tg + " rows.", true);
+    function draw() {
+      var v = +$("#sr").value, h = ""; for (var r = 0; r < s; r++) for (var c = 0; c < l; c++) h += "<i" + (r >= v ? ' class="alt"' : "") + "></i>"; $("#sd").innerHTML = h;
+      done = v === tg; $("#join").disabled = !done; $("#pt").innerHTML = '<span class="g">' + v + " × " + l + (done ? " = " + v * l : "") + '</span><span class="c">' + (s - v) + " × " + l + (done ? " = " + (s - v) * l : "") + "</span>";
+    }
+    draw(); $("#sr").oninput = function () { draw(); if (done) SFX.ok(); }; $("#join").onclick = function () { SFX.tap(); see(); }; $("#skip").onclick = see;
+  }
+  if (s === 1 || look() === "clean") see(); else build();
+}
+
+/* ---------- end of a round ---------- */
+function eqPills(ks) { return '<div class="pills num">' + ks.map(function (k) { return "<span>" + showEq(k) + "</span>"; }).join("") + "</div>"; }
+function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+function endRound() {
+  finishTime(); ASK = null; SAIL.rounds++; var d = dayRec(S, dayKey()), first = !d.v; d.v++; S.total.voy++; if (first) streakUpdate();
+  S.rec.day = Math.max(S.rec.day, d.ok); if (RUN.ok === RUN.q && RUN.q >= 10) S.rec.perfect++;
+  if (S.sea === "stormy") { S.stormy = 1; bumpGoal("storm"); }
+  S.snap[today()] = strongCount(); var sk = Object.keys(S.snap).map(Number).sort(function (a, b) { return a - b; }); while (sk.length > 60) delete S.snap[sk.shift()];
+  var fam = markFam([FAM.cur]), L = look(), chest = L !== "clean" && (S.total.voy === 1 || (S.total.voy - 1) % 3 === 0);
+  var isle = null; if (RUN.opt.kind === "sail" && !newPool().length && nextIsland() && islandsSettled()) { isle = nextIsland(); S.open.push(isle); }
+  var ready = lighthouseReady(), stretch = Date.now() - SAIL.brk > 20 * 60000; if (stretch) SAIL.brk = Date.now();
+  var far = howFar(RUN.right), watch = []; RUN.watch.forEach(function (w) { if (!watch.some(function (y) { return y.k === w.k; })) watch.push(w); });
+  save(); PLAYING = false; VIEW = "results"; MUS.scene("map");
+  var focus = RUN.opt.kind !== "sail";
+  root.innerHTML = '<div class="screen"><div class="scroll" style="text-align:center"><div style="width:100px;height:108px;margin:0 auto">' + pipSVG(stage(), "wow") + "</div>" +
+    '<h1 style="font-size:36px">' + (RUN.ok === RUN.q ? "Every one right!" : RUN.worked.length ? "You worked it out!" : "Round complete!") + "</h1>" +
+    '<div class="res-stats num"><div><b>' + RUN.ok + "/" + RUN.q + "</b><span>right first time</span></div><div><b>" + uniq(RUN.worked).length + "</b><span>worked out</span></div><div><b>+" + RUN.stars + "</b><span>stars</span></div></div>" +
+    '<button class="btn wide" id="more" data-main>' + (focus ? "Another round" : "Keep sailing") + "</button>" +
+    (stretch ? '<div class="card left"><h3>Time for a stretch?</h3><p>You’ve been sailing for a while. Everything is saved, so you can stop here or carry on.</p></div>' : "") +
+    (isle ? '<div class="card left" style="border-color:' + ISLANDS[isle].c + '"><h3 style="color:' + ISLANDS[isle].c + '">New island: ' + ISLANDS[isle].n + "!</h3><p>You know your open islands well, so the " + isle + " times table is ready for you.</p></div>" : "") +
+    (ready ? '<button class="card left lh" id="lh" data-t="' + ready + '"><h3>🗼 The ' + ready + "s lighthouse is ready</h3><p>" + (nextIsland() && newestIsland() === ready ? "Pass its 10-question test and a new island appears." : "Take its 10-question test when you like.") + "</p></button>" : "") +
+    (chest ? '<div id="chestbox"><button class="chest" id="chest" aria-label="Open treasure chest">' + chestSVG(false) + '</button><b style="font-family:var(--display);font-size:20px">Tap to open your treasure</b></div>' : "") +
+    (far ? '<div class="card left"><h3>Look how far you’ve come</h3><p>' + far + "</p></div>" : "") +
+    (RUN.beaten.length ? '<div class="card left"><h3>Beaten! These used to be tricky</h3>' + eqPills(RUN.beaten) + "</div>" : "") +
+    (watch.length ? '<div class="card left"><h3>Watch out for these</h3><div class="wlist num">' + watch.map(function (w) { return "<div><b>" + w.a + " × " + w.b + " = " + w.a * w.b + "</b><span>You said " + w.v + "</span></div>"; }).join("") + '</div><button class="btn ghost sm" id="fix">Practise these now</button></div>' : "") +
+    (RUN.right.length ? '<div class="card left"><h3>You got these right</h3>' + eqPills(uniq(RUN.right)) + "</div>" : "") +
+    (fam ? '<div class="card left"><h3>Family streak: ' + FAM.fstreak.cur + (FAM.fstreak.cur === 1 ? " day" : " days") + "</h3><p>" + fam + "</p></div>" : "") +
+    '<button class="btn ghost wide" id="home">Back to the islands</button></div></div>';
+  drawStars(); if (RUN.ok === RUN.q || RUN.beaten.length) confetti();
+  var opt = RUN.opt;
+  $("#more").onclick = function () { SFX.tap(); go("play", opt); }; $("#home").onclick = function () { SFX.tap(); go("home"); };
+  if ($("#fix")) $("#fix").onclick = function () { SFX.tap(); go("play", { kind: "keys", keys: watch.map(function (w) { return w.k; }) }); };
+  if ($("#lh")) $("#lh").onclick = function () { SFX.tap(); testIntro(+this.dataset.t); };
+  if (chest) $("#chest").onclick = openChest;
+}
+/* a true comparison from the player's own answers, or nothing */
+function howFar(ks) {
+  var best = null; uniq(ks).forEach(function (k) { var x = S.f[k]; if (!x || !x.m0 || x.ms.length < 3) return; var n = x.ms[x.ms.length - 1], g = x.m0 - n; if (g > 1500 && x.m0 < 60000 && (!best || g > best.g)) best = { k: k, g: g, a: x.m0, n: n }; });
+  if (best) return show(best.k) + " took you " + (best.a / 1000).toFixed(1) + " seconds the first time. Today it took " + (best.n / 1000).toFixed(1) + ".";
+  var T = today(), old = null; Object.keys(S.snap).forEach(function (n) { if (+n <= T - 7 && (old === null || +n > old)) old = +n; });
+  if (old !== null && strongCount() > S.snap[old]) return "Last week you had " + S.snap[old] + " strong facts. Now you have " + strongCount() + ".";
+  return "";
+}
+
+/* ================= Lighthouse Tests ================= */
+var RETEST = [1, 7, 30];
+function lh(t) { return S.tests[t] || { br: 0, best: 0, last: null, next: null, n: 0 }; }
+function newestIsland() { var o = ORDER.filter(isOpen); return o[o.length - 1]; }
+function nextIsland() { return ORDER.filter(function (t) { return !isOpen(t); })[0] || null; }
+/* nobody waits behind a test: when nothing new is left and 8 in 10 open facts have stuck, the next island opens by itself */
+function islandsSettled() { var o = FACTS.filter(factOpen); return o.filter(function (k) { return box(k) >= 2; }).length >= o.length * .8; }
+function allLit(t) { for (var m = 1; m <= 12; m++) if (!box(fk(t, m))) return false; return true; }
+function lhDue(t) { var x = lh(t); return x.next != null && x.next <= today(); }
+/* a test worth suggesting: a retest that is due, or a fully lit island never passed */
+function lighthouseReady() { return ORDER.filter(function (t) { return isOpen(t) && lhDue(t); })[0] || ORDER.filter(function (t) { return isOpen(t) && t !== 1 && !lh(t).br && allLit(t) && lh(t).last !== today(); })[0] || null; }
+function testIntro(t) {
+  var x = lh(t); sheet('<div class="row"><div><div class="eyebrow">' + ISLANDS[t].n + "</div><h2>The " + t + "s Lighthouse Test</h2></div><div class=\"grow\"></div>" + closeBtn() + "</div>" +
+    '<p style="font-weight:700">10 questions, no hints and no timer. Get 8 or more to light it' + (nextIsland() && newestIsland() === t ? ", and a new island will appear" : "") + ".</p>" + (x.n ? '<p class="muted num" style="font-weight:800">Your best so far: ' + x.best + "/10</p>" : "") + '<button class="btn wide" id="tgo">Start the test</button>',
+    function (w, close) { w.querySelector("#tgo").onclick = function () { close(); go("test", t); }; });
+}
+var TEST = null;
+function startTest(t) {
+  var ks = []; for (var m = 1; m <= 12; m++) if (m > 1) ks.push(fk(t, m)); ks = shuffle(uniq(ks)).slice(0, 10); while (ks.length < 10) ks.push(fk(t, 2 + rnd(11)));
+  TEST = { t: t, ks: ks, i: 0, ok: 0, lamps: [], miss: [], t0: Date.now() }; MUS.scene("quiet"); playScreen({ quit: function () { go("home"); } }); testNext();
+}
+function testNext() {
+  if (VIEW !== "test") return; lampBar(TEST.lamps, 10); if (TEST.i >= 10) { endTest(); return; }
+  var k = TEST.ks[TEST.i], p = fparts(k); if (Math.random() < .5) p.reverse();
+  ask({ a: p[0], b: p[1], tag: "Question " + (TEST.i + 1) + " of 10", help: "Skip", onHelp: function () { ASK.live = false; testDone(k, p, null, 0); }, on: function (v, ms) { testDone(k, p, v, ms); } });
+}
+function testDone(k, p, v, ms) {
+  var right = v === p[0] * p[1]; grade({ k: k, mode: "cold" }, right, ms || 9e4, false); noteFact(k, right); TEST.i++; TEST.lamps.push(right ? "on" : "try");
+  if (right) { TEST.ok++; drawAns("ok"); SFX.ok(); } else { TEST.miss.push({ k: k, a: p[0], b: p[1], v: v }); SFX.tap(); }
+  $("#fb").textContent = right ? "" : "Saved. We’ll look at it after."; save(); setTimeout(testNext, right ? 500 : 800);
+}
+function endTest() {
+  var t = TEST.t, T = today(), x = S.tests[t] || (S.tests[t] = { br: 0, best: 0, last: null, next: null, n: 0 }), prev = x.n ? x.score : null, pass = TEST.ok >= 8, due = x.next == null || x.next <= T, isle = null, sec = Math.round((Date.now() - TEST.t0) / 1000);
+  x.n++; x.score = TEST.ok; x.best = Math.max(x.best, TEST.ok);
+  if (pass && due && x.last !== T) { x.br = Math.min(4, x.br + 1); x.next = T + RETEST[Math.min(2, x.br - 1)]; } else if (pass && !x.br) { x.br = 1; x.next = T + 1; } else if (!pass) x.next = T + 1;
+  x.last = T; dayRec(S, dayKey()).sec += Math.min(900, sec);
+  if (pass && newestIsland() === t && nextIsland()) { isle = nextIsland(); S.open.push(isle); }
+  var earn = TEST.ok + (pass ? 15 : 0); addStars(earn); if (pass) bumpGoal("light"); markFam([FAM.cur]); save();
+  ASK = null; PLAYING = false; VIEW = "results"; MUS.scene("map");
+  root.innerHTML = '<div class="screen"><div class="scroll" style="text-align:center">' + lightSVG(x.br, 130) + '<div class="eyebrow">The ' + t + 's lighthouse</div><h1 class="num" style="font-size:46px">' + TEST.ok + " / 10</h1>" +
+    '<p style="font-weight:800">' + (pass ? "Your lighthouse is shining!" : "Not lit yet, and now we know exactly what to practise.") + (prev != null ? (TEST.ok > prev ? " That’s " + (TEST.ok - prev) + " better than last time." : TEST.ok === prev ? " Same as last time." : "") : "") + "</p>" +
+    (isle ? '<div class="card" style="border-color:' + ISLANDS[isle].c + '"><h3 style="color:' + ISLANDS[isle].c + '">New island: ' + ISLANDS[isle].n + "!</h3><p>The " + isle + " times table is open.</p></div>" : "") +
+    (TEST.miss.length ? '<div class="card left"><h3>Work on these</h3><div class="wlist num">' + TEST.miss.map(function (w) { return "<div><b>" + w.a + " × " + w.b + " = " + w.a * w.b + "</b><span>" + (w.v == null ? "Skipped" : "You said " + w.v) + "</span></div>"; }).join("") + "</div></div>" : "") +
+    '<p class="muted num" style="font-weight:800">+' + earn + " stars. " + (x.br >= 4 && pass ? "This lighthouse is fully bright." : "Test it again " + (x.next - T <= 1 ? "tomorrow" : "in " + (x.next - T) + " days") + " to make it brighter.") + "</p>" +
+    '<button class="btn wide" id="m1" data-main>' + (TEST.miss.length ? "Practise these now" : "Keep sailing") + '</button><button class="btn ghost wide" id="m2">Try the test again</button><button class="btn ghost wide" id="home">Back to the islands</button></div></div>';
+  drawStars(); if (pass) { confetti(); SFX.island(); }
+  var ks = uniq(TEST.miss.map(function (w) { return w.k; }));
+  $("#m1").onclick = function () { go("play", ks.length ? { kind: "keys", keys: ks } : { kind: "sail" }); }; $("#m2").onclick = function () { go("test", t); }; $("#home").onclick = function () { go("home"); };
+}
+function lightSVG(br, h) {
+  var beam = br ? '<path d="M50 26 L-10 ' + (4 - br * 2) + " L-10 " + (48 + br * 3) + ' Z M50 26 L110 ' + (4 - br * 2) + " L110 " + (48 + br * 3) + ' Z" fill="#FFE59A" opacity="' + (.14 + br * .12) + '"/>' : "";
+  return '<svg viewBox="0 0 100 110" height="' + h + '" style="display:block;margin:0 auto" role="img" aria-label="Lighthouse, brightness ' + br + ' of 4">' + beam + '<ellipse cx="50" cy="102" rx="34" ry="7" fill="#3E8F5C"/><path d="M41 38 H59 L64 100 H36 Z" fill="#FFF8EC"/><path d="M40 52 H60 L61.2 66 H38.8 Z M37.6 80 H62.4 L63.6 94 H36.4 Z" fill="#FF7E6B"/><rect x="38" y="33" width="24" height="6" rx="2" fill="#2D3F80"/><rect x="42" y="19" width="16" height="14" rx="2" fill="' + (br ? "#FFE59A" : "#33427C") + '"/><path d="M39 19 L50 9 L61 19 Z" fill="#FF7E6B"/></svg>';
+}
+function closeBtn() { return '<button class="icbtn" data-close aria-label="Close">' + ICON.x + "</button>"; }
+
+/* ================= pick what to work on ================= */
+function pickSheet() {
+  var tr = trickyList(), nw = metList().filter(function (k) { return box(k) <= 2; });
+  sheet('<div class="row"><h2>What do you want to get better at?</h2><div class="grow"></div>' + closeBtn() + "</div>" +
+    '<div class="choice one"><button id="p-sur"><b>Surprise me</b><span>Pip picks the most useful practice</span></button>' + (tr.length ? '<button id="p-tr"><b>My tricky ones</b><span>' + tr.length + (tr.length === 1 ? " fact" : " facts") + " to beat: " + tr.slice(0, 3).map(show).join(", ") + (tr.length > 3 ? " …" : "") + "</span></button>" : "") +
+    (nw.length >= 4 ? '<button id="p-nw"><b>My newest ones</b><span>Make them stick</span></button>' : "") + '</div><div class="eyebrow">Or a times table</div><div class="tgrid num" id="p-t">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (t) { return '<button data-t="' + t + '" style="color:' + ISLANDS[t].c + '">' + t + "s</button>"; }).join("") + "</div>",
+    function (w, close) {
+      function run(o) { SFX.tap(); close(); go("play", o); }
+      w.querySelector("#p-sur").onclick = function () { run({ kind: "sail" }); };
+      var a = w.querySelector("#p-tr"); if (a) a.onclick = function () { run({ kind: "keys", keys: tr }); };
+      var n = w.querySelector("#p-nw"); if (n) n.onclick = function () { run({ kind: "keys", keys: nw }); };
+      w.querySelector("#p-t").onclick = function (e) { var b = e.target.closest("button"); if (b) run({ kind: "island", t: +b.dataset.t }); };
+    });
+}
+
+/* ================= my progress ================= */
+function weekSum(from, to) { var q = 0, ok = 0, ms = 0; for (var n = from; n <= to; n++) { var d = S.days[keyOf(n)]; if (d) { q += d.q; ok += d.ok; ms += d.ms; } } return { q: q, ok: ok, s: ok ? ms / ok / 1000 : null }; }
+function progressSheet() {
+  var T = today(), w1 = weekSum(T - 6, T), w0 = weekSum(T - 13, T - 7), g = "<div></div>", r, c, n = { strong: 0, growing: 0, tricky: 0, "new": 0 };
+  FACTS.forEach(function (k) { n[kind(k)]++; }); for (c = 1; c <= 12; c++) g += "<div>" + c + "</div>";
+  for (r = 1; r <= 12; r++) { g += "<div>" + r + "</div>"; for (c = 1; c <= 12; c++) { var k = fk(r, c); g += '<button class="c k-' + kind(k) + '" data-k="' + k + '" aria-label="' + r + " times " + c + ", " + (kind(k) === "new" ? "not met yet" : kind(k)) + '"></button>'; } }
+  var tr = trickyList(), bt = beatenList();
+  sheet('<div class="row"><h2>My progress</h2><div class="grow"></div>' + closeBtn() + "</div>" +
+    '<div class="bigtotal"><b class="num">' + S.total.ok.toLocaleString("en-GB") + '</b><span>right answers so far</span></div>' +
+    '<div class="stat-list num"><div><b>' + n.strong + '<small style="font-size:15px;color:var(--mute)">/78</small></b><span>strong facts</span></div><div><b>' + daysSailed() + "</b><span>days played</span></div><div><b>" + w1.ok + "</b><span>right this week" + (w0.ok ? ", " + w0.ok + " the week before" : "") + "</span></div><div><b>" + (w1.s ? w1.s.toFixed(1) + "s" : "–") + "</b><span>a usual right answer" + (w0.s ? ", " + w0.s.toFixed(1) + "s the week before" : "") + "</span></div></div>" +
+    '<div class="card"><h3>My map</h3><div class="grid12 kmap" id="km">' + g + '</div><div class="legend"><span><i class="k-strong"></i>Strong ' + n.strong + '</span><span><i class="k-growing"></i>Growing ' + n.growing + '</span><span><i class="k-tricky"></i>Tricky ' + n.tricky + '</span><span><i class="k-new"></i>Not met ' + n["new"] + '</span></div><p id="kinfo" class="num" style="font-weight:800">Tap a square to see it.</p></div>' +
+    (tr.length ? '<div class="card"><h3>Tricky for now</h3>' + eqPills(tr.slice(0, 12)) + '<small>Get one right on 3 different days and it moves to the Beaten shelf.</small><button class="btn sm" id="k-tr">Beat these now</button></div>' : "") +
+    (bt.length ? '<div class="card"><h3>Beaten shelf</h3>' + eqPills(bt) + "</div>" : "") +
+    '<div class="card"><h3>My records</h3>' + recordsHTML() + '</div><div class="card"><h3>My game</h3><div class="setrow">Style<span class="seg" id="lk">' + Object.keys(LOOKS).map(function (l) { return '<button data-v="' + l + '" class="' + (look() === l ? "on" : "") + '">' + LOOKS[l] + "</button>"; }).join("") + '</span></div><button class="btn ghost sm" id="rechk">Check my level again</button></div>',
+    function (w, close) {
+      w.querySelector("#km").onclick = function (e) { var b = e.target.closest("[data-k]"); if (!b) return; var k = b.dataset.k, x = S.f[k], kd = kind(k); w.querySelector("#kinfo").textContent = kd === "new" ? show(k) + ": you’ll meet this one soon." : showEq(k) + ": " + kd + ", right " + x.ok + " of " + x.seen + " times."; };
+      var t = w.querySelector("#k-tr"); if (t) t.onclick = function () { close(); go("play", { kind: "keys", keys: tr }); };
+      w.querySelector("#lk").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; S.look = b.dataset.v; save(); applyLook(); Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); };
+      w.querySelector("#rechk").onclick = function () { close(); go("check", {}); };
+      w.addEventListener("click", function (e) { if ((e.target === w || e.target.closest("[data-close]")) && VIEW === "home") renderHome(); });
+    });
+}
+function recordsHTML() {
+  var fast = null; FACTS.forEach(function (k) { var x = S.f[k]; if (x) x.ms.forEach(function (m) { if (fast === null || m < fast) fast = m; }); });
+  return '<div class="recs num"><div><span>Most in a row</span><b>' + S.rec.combo + "</b></div><div><span>Most right in a day</span><b>" + S.rec.day + "</b></div><div><span>Perfect rounds</span><b>" + S.rec.perfect + "</b></div><div><span>Worked out with a hint</span><b>" + S.rec.worked + "</b></div><div><span>Fastest answer</span><b>" + (fast ? (fast / 1000).toFixed(1) + "s" : "–") + "</b></div></div>";
+}
+
+/* ================= goals: always one small thing to aim for ================= */
+var GOALS = {
+  right: { n: 20, t: "Light 20 lanterns" }, work: { n: 2, t: "Work out 2 with a hint" }, combo: { n: 1, t: "Get 6 in a row" }, "new": { n: 3, t: "Learn 3 new facts" },
+  storm: { n: 1, t: "Finish a Stormy round" }, beat: { n: 1, t: "Move a fact to the Beaten shelf" }, light: { n: 1, t: "Light a lighthouse" }
+};
+var GORDER = ["right", "new", "combo", "work", "light", "storm", "beat"];
+function goalOk(id) { return id === "new" ? newPool().length >= 3 : id === "beat" ? trickyList().some(function (k) { return (S.f[k].rd || 0) >= 2; }) : id === "light" ? !!lighthouseReady() : id === "storm" ? metList().length >= 10 : true; }
+function goal() { if (!S.goal || !GOALS[S.goal.id]) S.goal = { id: "right", n: 0, i: 0 }; return S.goal; }
+function bumpGoal(id) {
+  var g = goal(); if (g.id !== id) return; g.n++; if (g.n < GOALS[id].n) return;
+  addStars(20); S.goalsDone = (S.goalsDone || 0) + 1; toast("Goal done: " + GOALS[id].t + ". +20 stars");
+  var i = g.i; do { i = (i + 1) % GORDER.length; } while (!goalOk(GORDER[i])); S.goal = { id: GORDER[i], n: 0, i: i };
+}
+
+/* ================= treasure and island building ================= */
+var ITEMS = [["🌴", "Palm tree", 20], ["🌺", "Flower", 20], ["🐚", "Shell", 20], ["🪨", "Rock", 20], ["🌵", "Cactus", 25], ["🍄", "Mushroom", 25], ["⛺", "Tent", 40], ["🐢", "Turtle", 40], ["🦀", "Crab", 40], ["🐧", "Penguin", 50], ["🦩", "Flamingo", 50], ["🦜", "Parrot", 50], ["🐙", "Octopus", 60], ["🐬", "Dolphin", 60], ["🦭", "Seal", 60], ["⛵", "Sailing boat", 75], ["🛶", "Canoe", 75], ["🏠", "House", 90], ["🌈", "Rainbow", 100], ["🎡", "Big wheel", 150], ["🚤", "Speedboat", 120], ["🐳", "Whale", 120], ["🌋", "Volcano", 150], ["🏰", "Castle", 200], ["🚀", "Rocket", 200], ["🐉", "Dragon", 250], ["🦄", "Unicorn", 250], ["🛸", "Flying saucer", 250]];
+function balance() { return Math.max(0, S.stars - (S.spent || 0)); }
+function openChest() {
+  var n = ITEMS.length, a = [rnd(10), 10 + rnd(8), 18 + rnd(n - 18)], box1 = $("#chestbox"); SFX.chest();
+  box1.innerHTML = '<b style="font-family:var(--display);font-size:22px">Choose one to keep</b><div class="pick3">' + shuffle(a).map(function (i) { return '<button data-i="' + i + '"><span>' + ITEMS[i][0] + "</span>" + ITEMS[i][1] + "</button>"; }).join("") + "</div>";
+  box1.querySelector(".pick3").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; var i = +b.dataset.i; S.bag[i] = (S.bag[i] || 0) + 1; save(); SFX.ok(); confetti(); box1.innerHTML = '<div style="font-size:64px;line-height:1">' + ITEMS[i][0] + '</div><b style="font-family:var(--display);font-size:20px">' + ITEMS[i][1] + ' is yours</b><button class="btn ghost sm" id="plc">Put it on my island</button>'; $("#plc").onclick = function () { islandBuild(); }; };
+}
+function islandBuild() {
+  var page = 0, held = null, ref = null;
+  function pages() { var m = 0; for (var k in S.build) m = Math.max(m, +k.split(":")[0]); var full = 0; for (k in S.build) if (+k.split(":")[0] === m) full++; return m + (full >= 24 ? 2 : 1); }
+  function body() {
+    var cells = ""; for (var i = 0; i < 24; i++) { var it = S.build[page + ":" + i]; cells += '<button data-c="' + i + '" aria-label="' + (it === undefined ? "Empty spot" : ITEMS[it][1]) + '">' + (it === undefined ? "" : ITEMS[it][0]) + "</button>"; }
+    var P = pages();
+    return '<div class="row"><h2>My island</h2><div class="grow"></div><span class="chip num">' + ICON.star + balance() + "</span>" + closeBtn() + "</div>" +
+      '<div class="land' + (held !== null ? " placing" : "") + '" id="land">' + cells + "</div>" + (P > 1 ? '<div class="row" style="justify-content:center">' + Array.apply(null, Array(P)).map(function (_, i) { return '<button class="btn ghost sm" data-p="' + i + '"' + (i === page ? " disabled" : "") + ">Beach " + (i + 1) + "</button>"; }).join("") + "</div>" : "") +
+      '<p style="font-weight:800" aria-live="polite">' + (held !== null ? "Tap a spot for your " + ITEMS[held][1].toLowerCase() + "." : "Pick something below, then tap a spot. Tap a placed item to pick it up.") + "</p>" +
+      '<div class="shop" id="shop">' + ITEMS.map(function (x, i) { var own = S.bag[i] || 0, can = own || balance() >= x[2]; return '<button data-i="' + i + '" class="' + (held === i ? "on" : "") + '"' + (can ? "" : " disabled") + ' aria-label="' + x[1] + (own ? ", you have " + own : ", " + x[2] + " stars") + '"><span>' + x[0] + '</span><small class="num">' + (own ? "Have " + own : "★ " + x[2]) + "</small></button>"; }).join("") + "</div>";
+  }
+  sheet(body(), function (w) {
+    ref = w.querySelector(".sheet"); function redraw() { var y = ref.scrollTop; ref.innerHTML = body(); ref.scrollTop = y; }
+    w.addEventListener("click", function (e) {
+      if (e.target === w || e.target.closest("[data-close]")) { if (VIEW === "home") renderHome(); return; }
+      var s = e.target.closest("#shop button"), c = e.target.closest("#land button"), p = e.target.closest("[data-p]");
+      if (s) { held = held === +s.dataset.i ? null : +s.dataset.i; SFX.tap(); redraw(); }
+      else if (p) { page = +p.dataset.p; redraw(); }
+      else if (c) {
+        var key = page + ":" + c.dataset.c, old = S.build[key];
+        if (held !== null) {
+          if (!S.bag[held]) { if (balance() < ITEMS[held][2]) return; S.spent = (S.spent || 0) + ITEMS[held][2]; S.bag[held] = 1; }
+          S.bag[held]--; S.build[key] = held; if (old !== undefined) S.bag[old] = (S.bag[old] || 0) + 1; if (!S.bag[held]) held = null; SFX.pop();
+        } else if (old !== undefined) { delete S.build[key]; S.bag[old] = (S.bag[old] || 0) + 1; held = old; SFX.tap(); }
+        save(); redraw();
+      }
+    });
+  });
+}
+var BADGES = [
+  ["🧭", "First voyage", function () { return S.total.voy >= 1; }], ["🏮", "50 right answers", function () { return S.total.ok >= 50; }], ["🔥", "10 in a row", function () { return S.rec.combo >= 10; }], ["🧩", "Worked out 10", function () { return S.rec.worked >= 10; }],
+  ["🗼", "First lighthouse", function () { return lights(1) >= 1; }], ["⛈️", "Stormy sailor", function () { return !!S.stormy; }], ["🥊", "Beat a tricky one", function () { return beatenList().length >= 1; }], ["💯", "Perfect round", function () { return S.rec.perfect >= 1; }],
+  ["🏮", "500 right answers", function () { return S.total.ok >= 500; }], ["🌊", "25 rounds", function () { return S.total.voy >= 25; }], ["🥊", "Beat 10 tricky ones", function () { return beatenList().length >= 10; }], ["🗼", "6 lighthouses", function () { return lights(1) >= 6; }],
+  ["🧠", "39 strong facts", function () { return strongCount() >= 39; }], ["🏮", "2,000 right answers", function () { return S.total.ok >= 2000; }], ["🌟", "A fully bright lighthouse", function () { return lights(4) >= 1; }], ["👑", "All 78 strong", function () { return strongCount() >= 78; }]
+];
+function lights(br) { var n = 0; for (var t in S.tests) if (S.tests[t].br >= br) n++; return n; }
+function badgeCount() { return BADGES.filter(function (b) { return b[2](); }).length; }
+function badgeSheet() {
+  sheet('<div class="row"><h2>Explorer badges</h2><div class="grow"></div>' + closeBtn() + '</div><div class="badges">' + BADGES.map(function (b) { var on = b[2](); return '<div class="' + (on ? "on" : "") + '"><span>' + b[0] + "</span><small>" + b[1] + "</small></div>"; }).join("") + "</div>" +
+    (Object.keys(S.stickers).length ? '<button class="btn ghost wide" id="stb">Open my sticker book</button>' : ""), function (w, close) { var s = w.querySelector("#stb"); if (s) s.onclick = function () { close(); stickerSheet(); }; });
+}
+
+/* ================= home ================= */
+function pipLine() {
+  var n = esc(kidName()), L = look(), tr = trickyList(), due = dueList().length, l = lighthouseReady();
+  if (!S.total.voy) return "Ready, " + n + "? Let’s light some lanterns!";
+  if (l) return "The " + l + "s lighthouse is ready for you.";
+  if (due) return due + (due === 1 ? " fact is" : " facts are") + " ready for a memory check.";
+  if (tr.length) return "Shall we beat " + show(tr[0]) + " today?";
+  return L === "clean" ? strongCount() + " of 78 facts are strong." : "Pick a harder sea if you want a challenge!";
+}
+function renderHome() {
+  if (!S.setup) { renderOnboard(); return; }
+  applyLook(); MUS.scene("map"); var T = today(), st = stage(), s = STAGES[st], nx = STAGES[st + 1], L = look(), met = metList().length, g = goal(), G = GOALS[g.id];
+  var pct = nx ? Math.round((S.stars - s.at) / (nx.at - s.at) * 100) : 100;
+  var map = ORDER.slice().sort(function (x, y) { return x - y; }).map(function (t) {
+    var open = isOpen(t), lamps = "", x = lh(t); for (var m = 1; m <= 12; m++) lamps += '<i class="lv' + box(fk(t, m)) + '"></i>';
+    return '<button class="isle' + (open ? "" : " closed") + '" data-t="' + t + '" aria-label="' + t + " times table, " + ISLANDS[t].n + (open ? "" : ", not opened yet") + '">' + (x.br ? '<span class="lhs" title="Lighthouse lit">' + lightSVG(x.br, 26) + "</span>" : "") + '<div class="tn" style="color:' + (open ? ISLANDS[t].c : "") + '"><small>×</small>' + t + '</div><div class="nm">' + ISLANDS[t].n + '</div><div class="lamps">' + lamps + "</div></button>";
+  }).join("");
+  var games = [];
+  if (met >= 6) games.push('<button class="game" id="g-catch"><span class="gi" style="background:rgba(255,201,74,.15)">' + ICON.comet + "</span><b>Comet Catch</b><span>Tap the right answer before it splashes</span><em class=\"num\">" + (S.catchBest ? "Best " + S.catchBest : "New") + "</em></button>");
+  if (met >= 8) games.push('<button class="game" id="g-pip"><span class="gi" style="width:42px;height:46px">' + pipSVG(st) + '</span><b>Race Pip</b><span>First to 10 right answers</span><em class="num">' + (S.pipWins ? S.pipWins + (S.pipWins === 1 ? " win" : " wins") : "New") + "</em></button>");
+  if (met >= 10 && !choiceMode()) games.push('<button class="game" id="g-race"><span class="gi" style="background:rgba(79,214,196,.15)">' + ICON.wave + "</span><b>Tide Race</b><span>25 questions, 6 seconds each</span><em class=\"num\">" + (S.raceBest ? "Best " + S.raceBest + "/25" : "New") + "</em></button>");
+  root.innerHTML = '<div class="screen"><div class="top"><button class="avatar" id="who" aria-label="Change player, now ' + esc(kidName()) + '" style="background:' + (me() ? me().col : COLORS[0]) + '">' + esc(kidName().charAt(0).toUpperCase()) + '</button><div class="logo"><b>Lantern <i>Isles</i></b></div><div class="grow"></div><span class="chip num" title="Stars">' + ICON.star + S.stars + "</span>" + musicBtn("hmus") + voiceBtn("hvox") +
+    '<button class="icbtn" id="snd" aria-label="' + (S.sound ? "Turn sound effects off" : "Turn sound effects on") + '">' + (S.sound ? ICON.sound : ICON.mute) + '</button></div><div class="scroll">' +
+    '<div class="hero"><div class="pipwrap">' + pipSVG(st) + '</div><div style="min-width:0"><div class="bubble">' + pipLine() + '</div><div class="pipname hidec">Pip the ' + s.n + (nx ? " · " + (nx.at - S.stars) + " stars to " + nx.n : " · fully grown!") + '</div><div class="pipbar hidec"><i style="width:' + pct + '%"></i></div></div></div>' +
+    '<button class="cta big" id="voy"><div><b>' + (S.total.voy ? "Keep sailing" : "Play") + '</b><span>10 questions, then as many more as you like</span></div><span class="go">' + ICON.go + "</span></button>" +
+    '<div class="seas" id="seas" role="group" aria-label="How hard?">' + Object.keys(SEAS).map(function (k) { return '<button data-v="' + k + '" aria-pressed="' + (S.sea === k) + '" class="' + (S.sea === k ? "on" : "") + '"><b>' + SEAS[k].n + "</b><span>" + SEAS[k].s + "</span></button>"; }).join("") + "</div>" +
+    '<button class="lbtn" id="pk" style="width:100%"><span style="font-size:20px">🎯</span>What do you want to get better at?</button>' +
+    '<div class="goalc"><div class="row" style="justify-content:space-between"><b>Goal: ' + G.t + '</b><span class="num muted">' + Math.min(g.n, G.n) + "/" + G.n + '</span></div><div class="qbar"><i style="width:' + g.n / G.n * 100 + '%"></i></div></div>' +
+    '<div class="links"><button class="lbtn" id="l-prog"><span style="font-size:20px">📈</span>My progress</button>' + (L === "clean" ? "" : '<button class="lbtn" id="l-isl"><span style="font-size:20px">🏝️</span>My island</button>') + (L === "explorer" || L === "quest" ? '<button class="lbtn" id="l-bdg"><span style="font-size:20px">🏅</span>Badges <span class="muted num" style="margin-left:auto">' + badgeCount() + "/" + BADGES.length + "</span></button>" : L === "cosy" && Object.keys(S.stickers).length ? '<button class="lbtn" id="l-stk">' + ICON.book + "Sticker book</button>" : "") + '<button class="lbtn" id="l-par">' + ICON.parent + (S.age === "14" || S.age === "18" ? "Settings" : "Grown-ups") + "</button></div>" +
+    (games.length ? '<div class="games">' + games.join("") + "</div>" : "") +
+    '<div class="sec-h"><h2>Your islands</h2><span class="num">' + strongCount() + ' of 78 strong</span></div><div class="map" id="map">' + map + "</div>" + familyCard() + "</div></div>";
+  drawStars(); bindMusic("hmus"); bindVoice("hvox", function () { speak("I will read the questions out loud.", true); });
+  $("#snd").onclick = function () { S.sound = !S.sound; save(); SFX.tap(); renderHome(); };
+  $("#voy").onclick = function () { SFX.tap(); go("play", { kind: "sail" }); };
+  $("#seas").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; S.sea = b.dataset.v; save(); SFX.tap(); Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", c === b); }); };
+  $("#pk").onclick = function () { SFX.tap(); pickSheet(); }; $("#l-prog").onclick = function () { SFX.tap(); progressSheet(); };
+  [["#l-isl", islandBuild], ["#l-bdg", badgeSheet], ["#l-stk", stickerSheet], ["#l-par", function () { S.age === "18" || S.age === "14" ? parentSheet() : parentGate(); }], ["#g-catch", function () { go("catch"); }], ["#g-race", raceIntro], ["#g-pip", function () { go("duel", [FAM.cur, "pip"]); }]].forEach(function (x) { var b = $(x[0]); if (b) b.onclick = function () { SFX.tap(); x[1](); }; });
+  $("#map").onclick = function (e) { var b = e.target.closest(".isle"); if (b) { SFX.tap(); islandSheet(+b.dataset.t); } };
+  $("#who").onclick = function () { SFX.tap(); playerSheet(); }; bindFamily();
+  if (!S.age) askAge();
+}
+/* players from the first version: ask their age once, keep everything they earned */
+function askAge() {
+  if (document.querySelector(".sheet-wrap")) return;
+  sheet("<h2>Lantern Isles has grown! How old are you?</h2><p class=\"muted\" style=\"font-weight:700\">Your stars, stickers and lanterns are all still here.</p>" + '<div class="ages" id="ag2">' + AGES.map(function (a) { return '<button data-a="' + a.id + '">' + a.n + "</button>"; }).join("") + "</div>", function (w, close) { w.querySelector("#ag2").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; setAge(b.dataset.a); save(); close(); renderHome(); }; });
 }
 
 /* ---------- boot ---------- */
