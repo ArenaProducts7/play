@@ -58,7 +58,7 @@
     var k = m.id + "|" + SLUG; if ((load().sent[k] || 0) >= n) return Promise.resolve();
     if (!force && Date.now() - lastTry < 20000) return Promise.resolve();
     busy = true; lastTry = Date.now();
-    return call("gb_score", dev({ p_id: m.id, p_secret: m.s, p_game: SLUG, p_score: n }, true), true).then(function (best) { var d = load(); if (d.ids[m.id]) { d.sent[k] = Math.max(n, +best || 0); store(d); } }, function (e) { if (e.message === "unknown_player") forget(m.id); if (e.message === "signed_out") ArenaGate.ask(); })
+    return call("gb_score", dev({ p_id: m.id, p_secret: m.s, p_game: SLUG, p_score: n }, true), true).then(function (best) { var d = load(); if (d.ids[m.id]) { d.sent[k] = Math.max(n, +best || 0); store(d); } }, function (e) { if (e.message === "unknown_player") forget(m.id); if (e.message === "signed_out" || e.message === "game_locked") ArenaGate.ask(); })
       .then(function () { busy = false; });
   }
   setInterval(push, 5000); addEventListener("online", function () { push(true); });
@@ -66,8 +66,8 @@
 
   /* ---- the sheet ---- */
   var SAY = { taken: "Someone already has that nickname on another device. Try another.", not_allowed: "That nickname isn’t allowed. Try another.", bad_nickname: "Use 3 to 16 letters, numbers or spaces.", too_many_numbers: "Use 3 numbers at most.",
-    made_up_only: "This game only uses the ready-made nicknames.", busy: "Lots of people are joining right now. Try again in an hour.", unknown_player: "That nickname has been deleted.", other_device: "That nickname belongs to another device.", signed_out: "Type the password to carry on.", offline: "Can’t reach the leaderboard. Check your internet and try again.", storage: "This browser isn’t letting the game save. Turn off private browsing, then try again." };
-  function why(e) { if (e.message === "signed_out") { if (open) open.close(); ArenaGate.ask(); } return SAY[e.message] || SAY.offline; }
+    made_up_only: "This game only uses the ready-made nicknames.", busy: "Lots of people are joining right now. Try again in an hour.", unknown_player: "That nickname has been deleted.", other_device: "That nickname belongs to another device.", signed_out: "Type the password to carry on.", game_locked: "This game is locked right now.", offline: "Can’t reach the leaderboard. Check your internet and try again.", storage: "This browser isn’t letting the game save. Turn off private browsing, then try again." };
+  function why(e) { if (e.message === "signed_out" || e.message === "game_locked") { if (open) open.close(); ArenaGate.ask(); } return SAY[e.message] || SAY.offline; }
   var open = null, S = {};
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
@@ -147,7 +147,7 @@
   function grownup() {
     var b = open.view("Ask a grown-up"), y = el("input"), c = el("input"), l1 = el("label", "", "Grown-up: the year you were born"), l2 = el("label", "ck");
     y.type = "text"; y.inputMode = "numeric"; y.maxLength = 4; y.autocomplete = "off"; y.id = "y"; l1.htmlFor = "y"; c.type = "checkbox";
-    add(b, para("A parent or guardian needs to say yes before a child under 13 joins."), facts(["Other players see a made-up nickname and a score. Nothing else.", "We save the nickname, best scores, the invite code from the link, and the days they joined and last played.", "We also save a random ID for this device and its type, like iPhone, so nobody else can use the nickname.", "There’s no chat, no adverts and no messages.", "You can delete it all from this screen at any time."]),
+    add(b, para("A parent or guardian needs to say yes before a child under 13 joins."), facts(["Other players see a made-up nickname and a score. Nothing else.", "We save the nickname, best scores, the invite code from the link, and the days they joined and last played.", "We also save a random ID for this device and its type, like iPhone, so nobody else can use the nickname, and which games it opens, when and for how long. That history is deleted after 30 days.", "There’s no chat, no adverts and no messages.", "You can delete it all from this screen at any time."]),
       add(el("p"), link("Read the full note for parents", "../parents.html")), l1, y, add(l2, c, el("span", "", "I’m this child’s parent or guardian, and I agree to them joining.")),
       btn("Continue", "p", function () {
         var n = new Date().getFullYear() - (+y.value || 0);

@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script data-gate-boot>(function () {
-var B = "../", R = document.documentElement, g = {}, G;
+var B = "../", R = document.documentElement, g = {}, G, S = B ? location.pathname.replace(/[^\/]*$/, "").split("/").slice(-2)[0] : "", siteOk, was;   // S: the game, which is the name of its folder
 try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
-G = window.__gate = { base: B, locked: false,
+siteOk = g.in || g.need === false; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
+G = window.__gate = { base: B, game: S, locked: false, errs: [],
 lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
 open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
 var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
-if (!g.in && g.need !== false) G.lock();
+if (!siteOk || S && was !== "open" && was !== "in") G.lock();
+if (siteOk && !was) setTimeout(function () { if (G.locked && !document.getElementById("arena-gate")) G.open(); }, 4000);
+function fault(m) { m = String(m || "").slice(0, 160); if (!m || G.errs.indexOf(m) >= 0 || G.errs.length > 9 || /ResizeObserver loop|Failed to fetch|Load failed|NetworkError/.test(m)) return; G.errs.push(m); if (G.fault) G.fault(m); }
+function ours(u) { return !u || u.replace(/^blob:/, "").indexOf(location.origin) === 0; }
+addEventListener("error", function (e) {
+var t = e.target, u = t && t !== window && (t.currentSrc || t.src || t.href);
+if (e.message) { if (ours(e.filename) && e.message !== "Script error.") fault(e.message + " (line " + (e.lineno || 0) + ")"); }
+else if (u && ours(u) && !/^(data|blob):/.test(u) && navigator.onLine) fault("Didn’t load: " + u.split(/[?#]/)[0].split("/").slice(-2).join("/"));
+}, true);
+addEventListener("unhandledrejection", function (e) { var r = e.reason || {}; if (!/^(AbortError|NotAllowedError|NotSupportedError)$/.test(r.name) && r.message !== "offline") fault(r.message || r); });
 ["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (ev) {
 addEventListener(ev, function (e) { if (G.locked && !(e.target && e.target.id === "arena-gate")) e.stopImmediatePropagation(); }, true); });
 function add(src, ok, no) { var s = document.createElement("script"); s.src = B + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }
-function miss() { if (!g.need) { G.open(); return; } late(); }   // no internet and a password is needed: say so
+function miss() { if ((siteOk || !g.need) && was !== "password" && was !== "closed") { G.open(); return; } late(); }   // no internet and a password is needed: say so
 function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
-d.textContent = "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
+d.textContent = was === "closed" ? "This game was closed last time. Connect to the internet to see if it’s open again." : "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
 add("board-config.js", function () { add("gate.js", null, miss); }, miss);
 })();</script>
 <title>Hollaloo</title>
