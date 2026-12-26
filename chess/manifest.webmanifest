@@ -1,0 +1,38 @@
+{
+ "name": "Ras Chess",
+ "short_name": "Ras Chess",
+ "description": "1 or 2 players: chess and draughts. Pick your empire and lead its army, on your own or against a friend anywhere.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=chess",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#5A1410",
+ "theme_color": "#5A1410",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/chess/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/chess/"
+  }
+ ]
+}

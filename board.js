@@ -17,6 +17,7 @@
   function lantern() { var f = js("lantern-isles-family-v1"); return { id: f.cur || "", s: (f.data && f.data[f.cur]) || {} }; }
   // each game's score, read from the progress it already saves on this device: [name, what the number is, how to read it]
   var GAMES = {
+    "chess": ["Ras Chess", "Crowns", function () { return js("arena-chess-v1").crowns; }],
     "reggae-tycoon": ["Reggae Tycoon", "Best Daily Tour", function () { return js("rt-daily").best; }],
     "domino-yard": ["Domino Yard", "Hands won", function () { return js("domino-yard-v1").handsWon; }],
     "lantern-isles": ["Count with Shyla", "Stars", function () { return lantern().s.stars; }],
