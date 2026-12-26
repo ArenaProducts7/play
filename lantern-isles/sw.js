@@ -1,9 +1,9 @@
 /* lantern-isles offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'lantern-isles-b2984258a3';
-var FILE_VERSION = 'd59152fa10';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "5036cf3f5be7", "./fonts/503e7ed21f0e.woff2": "6e1c95801841", "./fonts/9abf3bd28dd2.woff2": "f9bdea41991c", "./fonts/f5fe334e558d.woff2": "8705b676ec79", "./fonts/ff573f5680f2.woff2": "7c80e80552d9", "./fonts/fonts.css": "bcc99f45dc35", "./icon-192.png": "4a636a73dc09", "./icon-512.png": "e2ebb4bd8481", "./index.html": "dfa51a80d1c0", "./manifest.webmanifest": "155a202a66db"};
+var VERSION = 'lantern-isles-2551ae92ec';
+var FILE_VERSION = '9d2f72bb4d';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "5036cf3f5be7", "./fonts/503e7ed21f0e.woff2": "6e1c95801841", "./fonts/9abf3bd28dd2.woff2": "f9bdea41991c", "./fonts/f5fe334e558d.woff2": "8705b676ec79", "./fonts/ff573f5680f2.woff2": "7c80e80552d9", "./fonts/fonts.css": "bcc99f45dc35", "./icon-192.png": "4a636a73dc09", "./icon-512.png": "e2ebb4bd8481", "./index.html": "bc03ef6312fa", "./manifest.webmanifest": "155a202a66db"};
 var EXTRA = {"./music/goldberg-01.mp3": "2d2fb84e7325", "./music/goldberg-03.mp3": "113d07fcbc00", "./music/goldberg-04.mp3": "98e8a4247689", "./music/goldberg-07.mp3": "e3121a101d43", "./music/goldberg-08.mp3": "1aa8b787be1d", "./music/goldberg-10.mp3": "d2084a3557bd", "./music/goldberg-12.mp3": "628916de0976", "./music/goldberg-13.mp3": "b1f2ce447275", "./music/goldberg-14.mp3": "2fcbc4388b8d", "./music/goldberg-16.mp3": "ea6646becfdd", "./music/goldberg-19.mp3": "f5f1a87662ce", "./music/goldberg-20.mp3": "6e7d2e960e7d", "./music/goldberg-22.mp3": "0f9fde681f0a", "./music/goldberg-25.mp3": "ceb515f75201", "./music/goldberg-30.mp3": "e8a6947a9f04", "./music/goldberg-31.mp3": "b5c33cffab2c", "./music/tracks.json": "19f1aa103c6a"};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
