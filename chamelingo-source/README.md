@@ -7,14 +7,14 @@ The live app is `../chamelingo/` (https://arenaproducts7.github.io/play/chamelin
 | Path | What it is |
 |---|---|
 | `src/master.txt` | The English list: `id|English|picture`, grouped in units. The order matters. |
-| `src/<code>.txt` | One language each, same line order as `master.txt`: `words|how to say it`. `src/check.py` checks them. |
+| `src/<code>.txt` | One language each, same line order as `master.txt`: `words|how to say it`. `tests/spell.js` checks the result. |
 | `langs.py` | Language table: names, codes, regions, tips, voices |
 | `w2/vars.txt`, `w2/countries.txt` | Country versions; countries with their money and city languages |
 | `build.py` | Makes `data.js`, `lang/*.json`, `pics.webp` and the sound files |
 | `gen*.py`, `redo.py`, `spk.json` | Make the voices and record which speaker each language uses |
 | `lic.txt`, `credits.json` | Voice licences, and the credits the app shows |
 | `eng/` | Source of the on-device Listen, Photo and translate engine |
-| `site/index.html` | The page before `public.py` adds the share tags and the password script |
+| `index.source.html` | The page before `public.py` adds the share tags and the password script |
 | `tests/` | Browser tests (Playwright) |
 
 `app.js`, `more.js`, `app.css`, `skins.*`, `sw.js`, the fonts and all sounds have no other source: edit the ones in `../chamelingo/`.
@@ -24,7 +24,7 @@ The live app is `../chamelingo/` (https://arenaproducts7.github.io/play/chamelin
 The scripts expect to live in `/root/app`, with the site in `/root/app/site` and this repo at `/home/user/play`.
 
 1. Copy this folder to `/root/app`, and the test files from `tests/` to `/root/app` too.
-2. Copy `../chamelingo/` to `/root/app/site`, then put `site/index.html` from this folder over it.
+2. Copy `../chamelingo/` to `/root/app/site`, then copy `index.source.html` over `/root/app/site/index.html`.
 3. In `/root/app/site/more.js`, change `ENGINE = false` to `ENGINE = true`. `public.py noengine` turns it off again.
 4. For the engine: `cd eng && npm install && node build.mjs`. This writes `engine.js` and the wasm files into the site.
 
