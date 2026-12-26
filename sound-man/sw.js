@@ -1,6 +1,6 @@
 /* Reggae Crew offline cache. Everything the game needs is saved on install, so it plays with no signal after one visit.
    Built by offline-games/tools/build.py; VERSION changes whenever any file changes. */
-var VERSION = 'sound-man-4e1b9174df';
+var VERSION = 'sound-man-8405969456';
 var FILES = ["./", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
