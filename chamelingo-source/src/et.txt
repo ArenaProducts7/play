@@ -1,0 +1,248 @@
+tere|
+nägemist|
+palun|
+aitäh|
+jah|
+ei|
+vabandust|
+Kuidas läheb?|
+Minu nimi on Sam|
+Meeldiv tutvuda|
+vesi|
+kohv|
+tee|
+leib|
+õun|
+muna|
+riis|
+juust|
+Ma sooviksin kohvi, palun|
+Mulle meeldib leib|
+ma tahan|
+mul on|
+ma söön|
+ma joon|
+ma lähen|
+ma räägin|
+ma saan aru|
+Ma ei tea|
+Ma tahan vett|
+Ma räägin natuke eesti keelt|
+maja|
+uks|
+võti|
+laud|
+tool|
+voodi|
+telefon|
+aken|
+Kus on minu telefon?|
+Võti on laua peal|
+mees|
+naine|
+laps|
+beebi|
+sõber|
+ema|
+isa|
+pere|
+See on minu sõber|
+Ma armastan oma peret|
+üks|
+kaks|
+kolm|
+neli|
+viis|
+kuus|
+seitse|
+kaheksa|
+üheksa|
+kümme|
+auto|
+buss|
+jalgratas|
+tänav|
+pood|
+kool|
+raha|
+raamat|
+Ma lähen kooli|
+Pood on avatud|
+punane|
+sinine|
+roheline|
+kollane|
+must|
+valge|
+särk|
+kingad|
+Särk on punane|
+Mulle meeldib sinine|
+koer|
+kass|
+lind|
+kala|
+hobune|
+puu|
+lill|
+päike|
+Koer on suur|
+Mul on kass|
+täna|
+homme|
+praegu|
+hommik|
+öö|
+suur|
+väike|
+hea|
+Homseni|
+Täna on hea päev|
+Vabandage|
+Kas te räägite inglise keelt?|
+Ma ei saa aru|
+Palun rääkige aeglaselt|
+Kas te saate mind aidata?|
+Kus on tualett?|
+Kuidas seda öeldakse?|
+Ma olen Inglismaalt|
+lennujaam|
+rongijaam|
+takso|
+pilet|
+vasak|
+parem|
+Kus on rongijaam?|
+Üks pilet, palun|
+menüü|
+arve|
+Laud kahele, palun|
+Menüü, palun|
+Arve, palun|
+Ma ei söö liha|
+Ma olen pähklite vastu allergiline|
+See on väga maitsev|
+hotell|
+tuba|
+pass|
+kohver|
+wifi|
+Mul on broneering|
+Mis on wifi parool?|
+Võti, palun|
+Kui palju see maksab?|
+See on liiga kallis|
+Kas ma saan kaardiga maksta?|
+Ma ainult vaatan|
+Ma sooviksin seda|
+avatud|
+suletud|
+kviitung|
+Appi!|
+politsei|
+arst|
+haigla|
+apteek|
+Siit valutab|
+Ma kaotasin oma passi|
+Palun kutsuge kiirabi|
+Mis on teie nimi?|
+Kust te pärit olete?|
+Mida te soovite?|
+Kas veel midagi?|
+Palun, siin|
+Minge otse edasi|
+See on vasakul|
+Teie pass, palun|
+üksteist|
+kaksteist|
+kolmteist|
+neliteist|
+viisteist|
+kuusteist|
+seitseteist|
+kaheksateist|
+üheksateist|
+kakskümmend|
+kolmkümmend|
+nelikümmend|
+viiskümmend|
+kuuskümmend|
+seitsekümmend|
+kaheksakümmend|
+üheksakümmend|
+sada|
+kakssada|
+viissada|
+tuhat|
+kümme tuhat|
+sularaha|
+münt|
+rahatäht|
+hind|
+vahetusraha|
+sularahaautomaat|
+pank|
+allahindlus|
+tasuta|
+odav|
+Kui palju üks maksab?|
+Kui palju kõik maksab?|
+Kas see on lõplik hind?|
+Kas saaks odavamalt?|
+Palun kirjutage hind üles|
+Ma mõtlen selle üle|
+Kui palju maksab kilo?|
+See ei ole hind, mida te ütlesite|
+Ma annan viiskümmend|
+Ei, aitäh|
+Palun minu vahetusraha|
+Kas teil on vahetusraha?|
+Ma andsin teile sada|
+Vahetusraha on vale|
+Palun lugege uuesti|
+Jätke ülejäänu endale|
+Mul ei ole väikseid rahatähti|
+Kus on sularahaautomaat?|
+Kas teenindus on hinna sees?|
+Arves on viga|
+See teeb kakskümmend|
+Sularaha või kaart?|
+Kas teil väiksemat on?|
+Siin on teie vahetusraha|
+Ainult sularaha|
+Teile erihind|
+Mitu te soovite?|
+See on läbi müüdud|
+Kas soovite kotti?|
+Makske seal|
+Palun kasutage taksomeetrit|
+Kui palju maksab kesklinna?|
+Palun viige mind sellele aadressile|
+Palun peatuge siin|
+Milline buss läheb kesklinna?|
+Millal väljub järgmine rong?|
+Ma olen eksinud|
+Kas see on kaugel?|
+sissepääs|
+väljapääs|
+Tere hommikust|
+Tere õhtust|
+Mis see on?|
+See ei meeldi mulle|
+Mul on kõht tühi|
+Mul on janu|
+Ma olen väsinud|
+Kas ma võin siia istuda?|
+Kas ma võin pildistada?|
+Palun jätke mind rahule|
+liha|
+kana|
+köögiviljad|
+puuvili|
+piim|
+õlu|
+suhkur|
+sool|
+supp|
+hommikusöök|

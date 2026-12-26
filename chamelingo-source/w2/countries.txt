@@ -1,0 +1,212 @@
+AF|AFN|fa-AF ps|Kabul speaks mostly Dari, the south mostly Pashto
+AL|ALL|sq|Tirana, Durrës
+DZ|DZD|ar fr|Algiers, Oran: Arabic, with a lot of French
+AD|EUR|ca es|Andorra la Vella
+AO|AOA|pt:pt-PT|Luanda, Benguela
+AG|XCD|en|St John’s: English
+AR|ARS|es:es-AR|Buenos Aires, Córdoba, Rosario
+AM|AMD|hy|Yerevan, Gyumri
+AW|AWG|pap nl en|Oranjestad: Papiamento, with Dutch, English and Spanish
+AU|AUD|en|Sydney, Melbourne, Brisbane
+AT|EUR|de:de-AT|Vienna, Salzburg, Graz
+AZ|AZN|az|Baku, Ganja
+BS|BSD|en|Nassau: English
+BH|BHD|ar:ar-AE en|Manama
+BD|BDT|bn|Dhaka, Chittagong
+BB|BBD|en bjs|Bridgetown: English everywhere, Bajan between locals
+BY|BYN|ru be|Minsk speaks mostly Russian
+BE|EUR|nl fr:fr-BE|Brussels speaks mostly French, Antwerp and Ghent Dutch
+BZ|BZD|en es|Belize City: English
+BJ|XOF|fr:fr-AF yo|Cotonou, Porto-Novo
+BM|BMD|en|Hamilton: English
+BT|BTN|dz en|Thimphu
+BO|BOB|es:es-PE qu ay|La Paz, Santa Cruz
+BA|BAM|bs|Sarajevo, Banja Luka
+BW|BWP|tn en|Gaborone, Francistown
+BR|BRL|pt|São Paulo, Rio de Janeiro, Salvador
+BN|BND|ms en|Bandar Seri Begawan
+BG|EUR|bg|Sofia, Plovdiv, Varna
+BF|XOF|fr:fr-AF|Ouagadougou: French for business, Mooré and Dyula in the street
+BI|BIF|rn fr:fr-AF|Bujumbura
+KH|KHR|km|Phnom Penh, Siem Reap. US dollars are used too
+CM|XAF|fr:fr-AF en|Yaoundé and Douala speak French, Bamenda and Buea English
+CA|CAD|en fr:fr-CA|Toronto and Vancouver speak English, Montreal and Quebec City French
+CV|CVE|pt:pt-PT|Praia: Portuguese in offices, Kriolu in the street
+KY|KYD|en|George Town: English
+CF|XAF|fr:fr-AF sg|Bangui: Sango and French
+TD|XAF|fr:fr-AF ar|N’Djamena
+CL|CLP|es:es-CL|Santiago, Valparaíso
+CN|CNY|zh|Beijing, Shanghai, Shenzhen
+CO|COP|es:es-CO|Bogotá, Medellín, Cali, Cartagena
+KM|KMF|fr:fr-AF ar|Moroni
+CG|XAF|fr:fr-AF ln|Brazzaville
+CD|CDF|fr:fr-AF ln sw|Kinshasa speaks Lingala and French, Goma Swahili
+CR|CRC|es|San José
+CI|XOF|fr:fr-AF|Abidjan
+HR|EUR|hr|Zagreb, Split, Dubrovnik
+CU|CUP|es:es-CU|Havana, Santiago de Cuba
+CW|XCG|pap nl en|Willemstad: Papiamento
+CY|EUR|el tr|Nicosia, Limassol speak Greek, the north Turkish
+CZ|CZK|cs|Prague, Brno
+DK|DKK|da|Copenhagen, Aarhus
+DJ|DJF|fr:fr-AF ar so|Djibouti City
+DM|XCD|en acf|Roseau: English everywhere, Kwéyòl between locals
+DO|DOP|es:es-DO|Santo Domingo, Santiago, Punta Cana
+EC|USD|es:es-PE qu|Quito, Guayaquil
+EG|EGP|ar:ar-EG|Cairo, Alexandria, Luxor
+SV|USD|es|San Salvador
+GQ|XAF|es fr:fr-AF|Malabo, Bata
+ER|ERN|ti ar en|Asmara: Tigrinya
+EE|EUR|et ru|Tallinn, Tartu
+SZ|SZL|ss en|Mbabane, Manzini
+ET|ETB|am om ti|Addis Ababa speaks Amharic, Adama Oromo, Mekelle Tigrinya
+FJ|FJD|en fj hi|Suva, Nadi: English, Fijian and Fiji Hindi
+FI|EUR|fi sv|Helsinki, Tampere
+FR|EUR|fr|Paris, Marseille, Lyon
+GF|EUR|fr|Cayenne
+PF|XPF|fr ty|Papeete
+GA|XAF|fr:fr-AF|Libreville
+GM|GMD|en wo|Banjul, Serekunda: Wolof and Mandinka in the street
+GE|GEL|ka|Tbilisi, Batumi
+DE|EUR|de|Berlin, Munich, Hamburg
+GH|GHS|ak en|Accra and Kumasi: Twi and English
+GI|GIP|en es|Gibraltar
+GR|EUR|el|Athens, Thessaloniki
+GD|XCD|en gcl|St George’s: English everywhere, Grenadian Creole between locals
+GP|EUR|fr acf|Pointe-à-Pitre: French and Creole
+GT|GTQ|es|Guatemala City, Antigua
+GN|GNF|fr:fr-AF|Conakry: French and Susu
+GW|XOF|pt:pt-PT|Bissau: Kriol in the street
+GY|GYD|en|Georgetown: English and Creolese
+HT|HTG|ht fr|Port-au-Prince, Cap-Haïtien
+HN|HNL|es|Tegucigalpa, San Pedro Sula
+HK|HKD|yue en|Hong Kong: Cantonese and English
+HU|HUF|hu|Budapest, Debrecen
+IS|ISK|is en|Reykjavik
+IN|INR|hi en mr bn ta te kn gu ml pa ur|Delhi speaks Hindi, Mumbai Marathi and Hindi, Kolkata Bengali, Chennai Tamil, Hyderabad Telugu and Urdu, Bengaluru Kannada
+ID|IDR|id jv|Jakarta, Bali, Surabaya
+IR|IRR|fa az ku|Tehran, Isfahan
+IQ|IQD|ar:ar-LB ku|Baghdad and Basra speak Arabic, Erbil Kurdish
+IE|EUR|en ga|Dublin and Cork speak English, Irish in the west
+IL|ILS|he ar:ar-LB|Tel Aviv, Jerusalem, Haifa
+IT|EUR|it|Rome, Milan, Naples
+JM|JMD|jam en|Kingston, Montego Bay: Patois, with English in shops and offices
+JP|JPY|ja|Tokyo, Osaka, Kyoto
+JO|JOD|ar:ar-LB|Amman, Aqaba
+KZ|KZT|kk ru|Almaty and Astana use Kazakh and Russian
+KE|KES|sw en|Nairobi, Mombasa: Swahili and English
+KW|KWD|ar:ar-AE|Kuwait City
+KG|KGS|ky ru|Bishkek: Kyrgyz and Russian
+LA|LAK|lo|Vientiane, Luang Prabang
+LV|EUR|lv ru|Riga
+LB|LBP|ar:ar-LB fr en|Beirut, Tripoli. US dollars are used too
+LS|LSL|st en|Maseru
+LR|LRD|en|Monrovia: Liberian English
+LY|LYD|ar|Tripoli, Benghazi
+LI|CHF|de:de-CH|Vaduz
+LT|EUR|lt|Vilnius, Kaunas
+LU|EUR|lb fr de|Luxembourg City: Luxembourgish and French
+MO|MOP|yue zh pt:pt-PT|Macau: Cantonese
+MG|MGA|mg fr:fr-AF|Antananarivo
+MW|MWK|ny en|Lilongwe, Blantyre
+MY|MYR|ms en zh ta|Kuala Lumpur, Penang
+MV|MVR|dv en|Malé
+ML|XOF|bm fr:fr-AF|Bamako: Bambara
+MT|EUR|mt en|Valletta, Sliema
+MQ|EUR|fr acf|Fort-de-France: French and Creole
+MR|MRU|ar fr:fr-AF|Nouakchott
+MU|MUR|mfe fr en|Port Louis: Creole, French and English
+MX|MXN|es:es-MX|Mexico City, Guadalajara, Cancún
+MD|MDL|ro ru|Chișinău
+MC|EUR|fr|Monaco
+MN|MNT|mn|Ulaanbaatar
+ME|EUR|sr|Podgorica, Kotor
+MA|MAD|ar:ar-MA fr|Casablanca, Marrakech, Rabat: Darija, with French
+MZ|MZN|pt:pt-PT|Maputo, Beira
+MM|MMK|my|Yangon, Mandalay
+NA|NAD|en af de|Windhoek: English and Afrikaans
+NP|NPR|ne|Kathmandu, Pokhara
+NL|EUR|nl en|Amsterdam, Rotterdam
+NZ|NZD|en mi|Auckland, Wellington
+NI|NIO|es|Managua, Granada
+NE|XOF|ha fr:fr-AF|Niamey: Zarma, Hausa and French
+NG|NGN|en yo ig ha|Lagos and Ibadan speak Yoruba, Enugu Igbo, Kano Hausa. English and Pidgin work everywhere
+MK|MKD|mk sq|Skopje, Ohrid
+NO|NOK|no en|Oslo, Bergen
+OM|OMR|ar:ar-AE en|Muscat
+PK|PKR|ur pa ps sd|Karachi and Islamabad speak Urdu, Lahore Punjabi, Peshawar Pashto
+PS|ILS|ar:ar-LB|Ramallah, Bethlehem
+PA|USD|es|Panama City
+PG|PGK|en tpi|Port Moresby: Tok Pisin and English
+PY|PYG|es:es-AR gn|Asunción: Spanish and Guaraní
+PE|PEN|es:es-PE qu|Lima, Cusco, Arequipa
+PH|PHP|tl en ceb|Manila speaks Tagalog, Cebu City Cebuano
+PL|PLN|pl|Warsaw, Kraków
+PT|EUR|pt:pt-PT|Lisbon, Porto, Faro
+PR|USD|es:es-PR en|San Juan, Ponce
+QA|QAR|ar:ar-AE en|Doha
+RE|EUR|fr|Saint-Denis: French and Creole
+RO|RON|ro|Bucharest, Cluj
+RU|RUB|ru|Moscow, St Petersburg
+RW|RWF|rw en fr:fr-AF sw|Kigali
+KN|XCD|en|Basseterre: English
+LC|XCD|en acf|Castries: English everywhere, Kwéyòl between locals
+VC|XCD|en svc|Kingstown and the Grenadines: English everywhere, Vincentian Creole between locals
+WS|WST|sm en|Apia
+SM|EUR|it|San Marino
+ST|STN|pt:pt-PT|São Tomé
+SA|SAR|ar:ar-AE|Riyadh, Jeddah
+SN|XOF|wo fr:fr-AF|Dakar: Wolof, with French
+RS|RSD|sr|Belgrade, Novi Sad
+SC|SCR|crs en fr|Victoria: Creole
+SL|SLE|kri en|Freetown: Krio
+SG|SGD|en zh ms ta|Singapore: English works everywhere
+SX|XCG|en nl|Philipsburg: English
+SK|EUR|sk|Bratislava, Košice
+SI|EUR|sl|Ljubljana
+SB|SBD|en|Honiara: Pijin and English
+SO|SOS|so ar|Mogadishu, Hargeisa
+ZA|ZAR|en zu xh af st tn|Johannesburg and Durban speak Zulu, Cape Town Afrikaans and Xhosa, Bloemfontein Sesotho. English works in cities
+KR|KRW|ko|Seoul, Busan
+SS|SSP|en ar|Juba: Juba Arabic and English
+ES|EUR|es ca eu gl|Madrid and Seville speak Spanish, Barcelona Catalan and Spanish, Bilbao Basque and Spanish
+LK|LKR|si ta en|Colombo and Kandy speak Sinhala, Jaffna Tamil
+SD|SDG|ar|Khartoum
+SR|SRD|nl|Paramaribo: Dutch and Sranan
+SE|SEK|sv en|Stockholm, Gothenburg
+CH|CHF|gsw fr:fr-CH it:it-CH de:de-CH|Zürich, Bern and Basel speak Swiss German, Geneva and Lausanne French, Lugano Italian
+SY|SYP|ar:ar-LB|Damascus, Aleppo
+TW|TWD|zh:zh-TW|Taipei, Kaohsiung: Mandarin, with Taiwanese between locals
+TJ|TJS|tg ru|Dushanbe
+TZ|TZS|sw en|Dar es Salaam, Arusha, Zanzibar
+TH|THB|th|Bangkok, Chiang Mai, Phuket
+TL|USD|tet pt:pt-PT|Dili: Tetum
+TG|XOF|fr:fr-AF ee|Lomé: Ewe and French
+TO|TOP|to en|Nukuʻalofa
+TT|TTD|en|Port of Spain: English and Trinidadian Creole
+TN|TND|ar fr|Tunis, Sousse: Arabic, with French
+TR|TRY|tr|Istanbul, Ankara, Antalya
+TM|TMT|tk ru|Ashgabat
+TC|USD|en|Providenciales: English
+UG|UGX|en lg sw|Kampala: Luganda and English
+UA|UAH|uk|Kyiv, Lviv, Odesa
+AE|AED|ar:ar-AE en|Dubai, Abu Dhabi: English works everywhere
+GB|GBP|en cy|London, Manchester, Edinburgh. Welsh is spoken across Wales
+US|USD|en es:es-MX|New York, Los Angeles, Miami: English, with a lot of Spanish
+UY|UYU|es:es-AR|Montevideo
+UZ|UZS|uz ru|Tashkent, Samarkand
+VU|VUV|en fr|Port Vila: Bislama, English and French
+VA|EUR|it la|Vatican City: Italian in the street, Latin in documents
+VE|VES|es:es-CO|Caracas, Maracaibo. US dollars are used too
+VN|VND|vi|Hanoi, Ho Chi Minh City, Da Nang
+VG|USD|en|Road Town: English
+VI|USD|en|Charlotte Amalie: English
+YE|YER|ar|Sana’a, Aden
+ZM|ZMW|en ny bem|Lusaka speaks Nyanja, the Copperbelt Bemba
+ZW|USD|en sn nd|Harare speaks Shona, Bulawayo Ndebele. US dollars are most used, with ZiG
+AI|XCD|en|The Valley: English
+MS|XCD|en|Brades: English
+BQ|USD|pap nl en|Kralendijk: Papiamento
+GL|DKK|kl da|Nuuk
+FO|DKK|fo da|Tórshavn
+XK|EUR|sq sr|Pristina

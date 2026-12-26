@@ -1,0 +1,248 @@
+salam|
+sağ olun|
+zəhmət olmasa|
+təşəkkür edirəm|
+bəli|
+xeyr|
+bağışlayın|
+Necəsiniz?|
+Mənim adım Semdir|
+Tanış olmağa şadam|
+su|
+qəhvə|
+çay|
+çörək|
+alma|
+yumurta|
+düyü|
+pendir|
+Bir qəhvə, zəhmət olmasa|
+Mən çörəyi sevirəm|
+mən istəyirəm|
+məndə var|
+mən yeyirəm|
+mən içirəm|
+mən gedirəm|
+mən danışıram|
+mən başa düşürəm|
+Bilmirəm|
+Mən su istəyirəm|
+Mən bir az azərbaycanca danışıram|
+ev|
+qapı|
+açar|
+masa|
+stul|
+çarpayı|
+telefon|
+pəncərə|
+Telefonum haradadır?|
+Açar masanın üstündədir|
+kişi|
+qadın|
+uşaq|
+körpə|
+dost|
+ana|
+ata|
+ailə|
+Bu mənim dostumdur|
+Mən ailəmi sevirəm|
+bir|
+iki|
+üç|
+dörd|
+beş|
+altı|
+yeddi|
+səkkiz|
+doqquz|
+on|
+maşın|
+avtobus|
+velosiped|
+küçə|
+mağaza|
+məktəb|
+pul|
+kitab|
+Mən məktəbə gedirəm|
+Mağaza açıqdır|
+qırmızı|
+mavi|
+yaşıl|
+sarı|
+qara|
+ağ|
+köynək|
+ayaqqabı|
+Köynək qırmızıdır|
+Mən mavini sevirəm|
+it|
+pişik|
+quş|
+balıq|
+at|
+ağac|
+gül|
+günəş|
+İt böyükdür|
+Mənim pişiyim var|
+bu gün|
+sabah|
+indi|
+səhər|
+gecə|
+böyük|
+kiçik|
+yaxşı|
+Sabah görüşərik|
+Bu gün yaxşı gündür|
+Üzr istəyirəm|
+İngiliscə danışırsınız?|
+Başa düşmürəm|
+Zəhmət olmasa, yavaş danışın|
+Mənə kömək edə bilərsiniz?|
+Tualet haradadır?|
+Bunu necə deyirlər?|
+Mən İngiltərədənəm|
+hava limanı|
+qatar stansiyası|
+taksi|
+bilet|
+sol|
+sağ|
+Qatar stansiyası haradadır?|
+Bir bilet, zəhmət olmasa|
+menyu|
+hesab|
+İki nəfərlik masa, zəhmət olmasa|
+Menyunu verin, zəhmət olmasa|
+Hesabı verin, zəhmət olmasa|
+Mən ət yemirəm|
+Mənim qoz-fındığa allergiyam var|
+Çox dadlıdır|
+otel|
+otaq|
+pasport|
+çamadan|
+vayfay|
+Mənim rezervasiyam var|
+Vayfayın şifrəsi nədir?|
+Açarı verin, zəhmət olmasa|
+Bu neçəyədir?|
+Çox bahadır|
+Kartla ödəyə bilərəm?|
+Sadəcə baxıram|
+Mən bunu istəyirəm|
+açıq|
+bağlı|
+qəbz|
+Kömək edin!|
+polis|
+həkim|
+xəstəxana|
+aptek|
+Buram ağrıyır|
+Pasportumu itirmişəm|
+Zəhmət olmasa, təcili yardım çağırın|
+Adınız nədir?|
+Haradansınız?|
+Nə istəyirsiniz?|
+Başqa bir şey?|
+Buyurun|
+Düz gedin|
+O, sol tərəfdədir|
+Pasportunuz, zəhmət olmasa|
+on bir|
+on iki|
+on üç|
+on dörd|
+on beş|
+on altı|
+on yeddi|
+on səkkiz|
+on doqquz|
+iyirmi|
+otuz|
+qırx|
+əlli|
+altmış|
+yetmiş|
+səksən|
+doxsan|
+yüz|
+iki yüz|
+beş yüz|
+min|
+on min|
+nağd pul|
+sikkə|
+əskinas|
+qiymət|
+pulun qalığı|
+bankomat|
+bank|
+endirim|
+pulsuz|
+ucuz|
+Biri neçəyədir?|
+Hamısı neçəyədir?|
+Bu son qiymətdir?|
+Bir az ucuz olar?|
+Zəhmət olmasa, qiyməti yazın|
+Fikirləşərəm|
+Kilosu neçəyədir?|
+Bu, mənə dediyiniz qiymət deyil|
+Əlli verərəm|
+Xeyr, sağ olun|
+Zəhmət olmasa, pulun qalığını verin|
+Xırda pulunuz var?|
+Mən sizə yüz verdim|
+Qalıq səhvdir|
+Zəhmət olmasa, yenidən sayın|
+Qalığı sizdə qalsın|
+Məndə xırda pul yoxdur|
+Bankomat haradadır?|
+Xidmət haqqı daxildir?|
+Hesabda səhv var|
+İyirmi edir|
+Nağd, yoxsa kart?|
+Daha xırda pulunuz var?|
+Buyurun, pulunuzun qalığı|
+Yalnız nağd|
+Sizin üçün xüsusi qiymət|
+Neçə dənə istəyirsiniz?|
+Satılıb qurtarıb|
+Paket istəyirsiniz?|
+Orada ödəyin|
+Zəhmət olmasa, taksometri yandırın|
+Mərkəzə neçəyədir?|
+Zəhmət olmasa, məni bu ünvana aparın|
+Zəhmət olmasa, burada saxlayın|
+Hansı avtobus mərkəzə gedir?|
+Növbəti qatar nə vaxt gedir?|
+Mən azmışam|
+Uzaqdır?|
+giriş|
+çıxış|
+Sabahınız xeyir|
+Axşamınız xeyir|
+Bu nədir?|
+Xoşuma gəlmir|
+Acam|
+Susamışam|
+Yorulmuşam|
+Burada otura bilərəm?|
+Şəkil çəkə bilərəm?|
+Zəhmət olmasa, məni rahat buraxın|
+ət|
+toyuq|
+tərəvəz|
+meyvə|
+süd|
+pivə|
+şəkər|
+duz|
+şorba|
+səhər yeməyi|

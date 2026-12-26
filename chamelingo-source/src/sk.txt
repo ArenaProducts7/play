@@ -1,0 +1,248 @@
+ahoj|
+dovidenia|
+prosím|
+ďakujem|
+áno|
+nie|
+prepáčte|
+Ako sa máš?|
+Volám sa Sam|
+Teší ma|
+voda|
+káva|
+čaj|
+chlieb|
+jablko|
+vajce|
+ryža|
+syr|
+Dám si kávu, prosím|
+Mám rád chlieb|
+chcem|
+mám|
+jem|
+pijem|
+idem|
+hovorím|
+rozumiem|
+Neviem|
+Chcem vodu|
+Hovorím trochu po slovensky|
+dom|
+dvere|
+kľúč|
+stôl|
+stolička|
+posteľ|
+telefón|
+okno|
+Kde je môj telefón?|
+Kľúč je na stole|
+muž|
+žena|
+dieťa|
+bábätko|
+priateľ|
+matka|
+otec|
+rodina|
+To je môj priateľ|
+Milujem svoju rodinu|
+jeden|
+dva|
+tri|
+štyri|
+päť|
+šesť|
+sedem|
+osem|
+deväť|
+desať|
+auto|
+autobus|
+bicykel|
+ulica|
+obchod|
+škola|
+peniaze|
+kniha|
+Idem do školy|
+Obchod je otvorený|
+červená|
+modrá|
+zelená|
+žltá|
+čierna|
+biela|
+košeľa|
+topánky|
+Košeľa je červená|
+Páči sa mi modrá|
+pes|
+mačka|
+vták|
+ryba|
+kôň|
+strom|
+kvet|
+slnko|
+Pes je veľký|
+Mám mačku|
+dnes|
+zajtra|
+teraz|
+ráno|
+noc|
+veľký|
+malý|
+dobrý|
+Vidíme sa zajtra|
+Dnes je dobrý deň|
+S dovolením|
+Hovoríte po anglicky?|
+Nerozumiem|
+Hovorte pomaly, prosím|
+Môžete mi pomôcť?|
+Kde je toaleta?|
+Ako sa to povie?|
+Som z Anglicka|
+letisko|
+železničná stanica|
+taxík|
+lístok|
+vľavo|
+vpravo|
+Kde je železničná stanica?|
+Jeden lístok, prosím|
+jedálny lístok|
+účet|
+Stôl pre dvoch, prosím|
+Jedálny lístok, prosím|
+Účet, prosím|
+Nejem mäso|
+Mám alergiu na orechy|
+Je to vynikajúce|
+hotel|
+izba|
+pas|
+kufor|
+wi-fi|
+Mám rezerváciu|
+Aké je heslo na wi-fi?|
+Kľúč, prosím|
+Koľko to stojí?|
+Je to príliš drahé|
+Môžem platiť kartou?|
+Len sa pozerám|
+Chcel by som toto|
+otvorené|
+zatvorené|
+bloček|
+Pomoc!|
+polícia|
+lekár|
+nemocnica|
+lekáreň|
+Tu ma to bolí|
+Stratil som pas|
+Zavolajte sanitku, prosím|
+Ako sa voláte?|
+Odkiaľ ste?|
+Čo si dáte?|
+Ešte niečo?|
+Nech sa páči|
+Choďte rovno|
+Je to vľavo|
+Váš pas, prosím|
+jedenásť|
+dvanásť|
+trinásť|
+štrnásť|
+pätnásť|
+šestnásť|
+sedemnásť|
+osemnásť|
+devätnásť|
+dvadsať|
+tridsať|
+štyridsať|
+päťdesiat|
+šesťdesiat|
+sedemdesiat|
+osemdesiat|
+deväťdesiat|
+sto|
+dvesto|
+päťsto|
+tisíc|
+desaťtisíc|
+hotovosť|
+minca|
+bankovka|
+cena|
+výdavok|
+bankomat|
+banka|
+zľava|
+zadarmo|
+lacné|
+Koľko stojí jeden?|
+Koľko stojí všetko?|
+Je to konečná cena?|
+Môžete to dať lacnejšie?|
+Napíšte cenu, prosím|
+Rozmyslím si to|
+Koľko stojí kilo?|
+To nie je cena, ktorú ste povedali|
+Dám vám päťdesiat|
+Nie, ďakujem|
+Môj výdavok, prosím|
+Máte drobné?|
+Dal som vám sto|
+Výdavok nesedí|
+Prepočítajte to, prosím|
+Výdavok si nechajte|
+Nemám malé bankovky|
+Kde je bankomat?|
+Je obsluha v cene?|
+Na účte je chyba|
+To je dvadsať|
+V hotovosti alebo kartou?|
+Nemáte menšie?|
+Tu je váš výdavok|
+Iba hotovosť|
+Špeciálna cena pre vás|
+Koľko ich chcete?|
+Je vypredané|
+Chcete tašku?|
+Zaplaťte tam|
+Zapnite taxameter, prosím|
+Koľko to stojí do centra?|
+Odvezte ma na túto adresu, prosím|
+Zastavte tu, prosím|
+Ktorý autobus ide do centra?|
+Kedy ide ďalší vlak?|
+Stratil som sa|
+Je to ďaleko?|
+vchod|
+východ|
+Dobré ráno|
+Dobrý večer|
+Čo je to?|
+Nepáči sa mi to|
+Som hladný|
+Som smädný|
+Som unavený|
+Môžem si tu sadnúť?|
+Môžem si to odfotiť?|
+Nechajte ma na pokoji, prosím|
+mäso|
+kura|
+zelenina|
+ovocie|
+mlieko|
+pivo|
+cukor|
+soľ|
+polievka|
+raňajky|

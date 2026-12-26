@@ -1,0 +1,248 @@
+hei|
+ha det|
+vær så snill|
+takk|
+ja|
+nei|
+unnskyld|
+Hvordan har du det?|
+Jeg heter Sam|
+Hyggelig å møte deg|
+vann|
+kaffe|
+te|
+brød|
+et eple|
+et egg|
+ris|
+ost|
+Jeg vil gjerne ha en kaffe, takk|
+Jeg liker brød|
+jeg vil ha|
+jeg har|
+jeg spiser|
+jeg drikker|
+jeg går|
+jeg snakker|
+jeg forstår|
+Jeg vet ikke|
+Jeg vil ha vann|
+Jeg snakker litt norsk|
+et hus|
+en dør|
+en nøkkel|
+et bord|
+en stol|
+en seng|
+en telefon|
+et vindu|
+Hvor er telefonen min?|
+Nøkkelen ligger på bordet|
+en mann|
+en kvinne|
+et barn|
+en baby|
+en venn|
+en mor|
+en far|
+en familie|
+Dette er vennen min|
+Jeg elsker familien min|
+en|
+to|
+tre|
+fire|
+fem|
+seks|
+sju|
+åtte|
+ni|
+ti|
+en bil|
+en buss|
+en sykkel|
+en gate|
+en butikk|
+en skole|
+penger|
+en bok|
+Jeg går på skolen|
+Butikken er åpen|
+rød|
+blå|
+grønn|
+gul|
+svart|
+hvit|
+en skjorte|
+sko|
+Skjorten er rød|
+Jeg liker blått|
+en hund|
+en katt|
+en fugl|
+en fisk|
+en hest|
+et tre|
+en blomst|
+solen|
+Hunden er stor|
+Jeg har en katt|
+i dag|
+i morgen|
+nå|
+morgen|
+natt|
+stor|
+liten|
+god|
+Vi ses i morgen|
+I dag er en god dag|
+Unnskyld meg|
+Snakker du engelsk?|
+Jeg forstår ikke|
+Snakk sakte, takk|
+Kan du hjelpe meg?|
+Hvor er toalettet?|
+Hvordan sier man dette?|
+Jeg kommer fra England|
+en flyplass|
+en togstasjon|
+en taxi|
+en billett|
+venstre|
+høyre|
+Hvor er togstasjonen?|
+En billett, takk|
+en meny|
+en regning|
+Et bord til to, takk|
+Menyen, takk|
+Regningen, takk|
+Jeg spiser ikke kjøtt|
+Jeg er allergisk mot nøtter|
+Det smaker nydelig|
+et hotell|
+et rom|
+et pass|
+en koffert|
+trådløst nett|
+Jeg har en reservasjon|
+Hva er passordet til nettet?|
+Nøkkelen, takk|
+Hvor mye koster det?|
+Det er for dyrt|
+Kan jeg betale med kort?|
+Jeg bare ser meg rundt|
+Jeg vil gjerne ha denne|
+åpent|
+stengt|
+en kvittering|
+Hjelp!|
+politiet|
+en lege|
+et sykehus|
+et apotek|
+Det gjør vondt her|
+Jeg har mistet passet mitt|
+Ring etter en ambulanse, takk|
+Hva heter du?|
+Hvor kommer du fra?|
+Hva vil du ha?|
+Noe mer?|
+Vær så god|
+Gå rett fram|
+Det er til venstre|
+Passet ditt, takk|
+elleve|
+tolv|
+tretten|
+fjorten|
+femten|
+seksten|
+sytten|
+atten|
+nitten|
+tjue|
+tretti|
+førti|
+femti|
+seksti|
+sytti|
+åtti|
+nitti|
+hundre|
+to hundre|
+fem hundre|
+tusen|
+ti tusen|
+kontanter|
+en mynt|
+en seddel|
+prisen|
+vekslepenger|
+en minibank|
+en bank|
+en rabatt|
+gratis|
+billig|
+Hva koster én?|
+Hva koster alt?|
+Er det sluttprisen?|
+Kan du gjøre det billigere?|
+Skriv ned prisen, takk|
+Jeg skal tenke på det|
+Hva koster en kilo?|
+Det er ikke prisen du sa|
+Jeg gir deg femti|
+Nei takk|
+Vekslepengene mine, takk|
+Har du vekslepenger?|
+Jeg ga deg hundre|
+Vekslepengene er feil|
+Tell på nytt, takk|
+Behold resten|
+Jeg har ingen små sedler|
+Hvor er det en minibank?|
+Er service inkludert?|
+Det er en feil på regningen|
+Det blir tjue|
+Kontant eller kort?|
+Har du noe mindre?|
+Her er vekslepengene dine|
+Bare kontanter|
+Spesialpris til deg|
+Hvor mange vil du ha?|
+Det er utsolgt|
+Vil du ha en pose?|
+Betal der borte|
+Bruk taksameteret, takk|
+Hva koster det til sentrum?|
+Kjør meg til denne adressen, takk|
+Stopp her, takk|
+Hvilken buss går til sentrum?|
+Når går neste tog?|
+Jeg har gått meg bort|
+Er det langt?|
+inngang|
+utgang|
+God morgen|
+God kveld|
+Hva er dette?|
+Jeg liker det ikke|
+Jeg er sulten|
+Jeg er tørst|
+Jeg er trøtt|
+Kan jeg sitte her?|
+Kan jeg ta et bilde?|
+La meg være i fred, takk|
+kjøtt|
+kylling|
+grønnsaker|
+frukt|
+melk|
+øl|
+sukker|
+salt|
+suppe|
+frokost|

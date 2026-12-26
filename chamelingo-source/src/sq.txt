@@ -1,0 +1,248 @@
+përshëndetje|
+mirupafshim|
+ju lutem|
+faleminderit|
+po|
+jo|
+më falni|
+Si jeni?|
+Unë quhem Sam|
+Gëzohem që ju njoha|
+ujë|
+kafe|
+çaj|
+bukë|
+mollë|
+vezë|
+oriz|
+djathë|
+Do të doja një kafe, ju lutem|
+Më pëlqen buka|
+unë dua|
+unë kam|
+unë ha|
+unë pi|
+unë shkoj|
+unë flas|
+unë kuptoj|
+Nuk e di|
+Dua ujë|
+Flas pak shqip|
+shtëpi|
+derë|
+çelës|
+tavolinë|
+karrige|
+krevat|
+telefon|
+dritare|
+Ku është telefoni im?|
+Çelësi është mbi tavolinë|
+burrë|
+grua|
+fëmijë|
+bebe|
+shok|
+nënë|
+baba|
+familje|
+Ky është shoku im|
+E dua familjen time|
+një|
+dy|
+tre|
+katër|
+pesë|
+gjashtë|
+shtatë|
+tetë|
+nëntë|
+dhjetë|
+makinë|
+autobus|
+biçikletë|
+rrugë|
+dyqan|
+shkollë|
+para|
+libër|
+Unë shkoj në shkollë|
+Dyqani është i hapur|
+e kuqe|
+blu|
+jeshile|
+e verdhë|
+e zezë|
+e bardhë|
+këmishë|
+këpucë|
+Këmisha është e kuqe|
+Më pëlqen bluja|
+qen|
+mace|
+zog|
+peshk|
+kalë|
+pemë|
+lule|
+diell|
+Qeni është i madh|
+Unë kam një mace|
+sot|
+nesër|
+tani|
+mëngjes|
+natë|
+i madh|
+i vogël|
+i mirë|
+Shihemi nesër|
+Sot është një ditë e mirë|
+Më falni, ju lutem|
+A flisni anglisht?|
+Nuk kuptoj|
+Flisni ngadalë, ju lutem|
+A mund të më ndihmoni?|
+Ku është tualeti?|
+Si thuhet kjo?|
+Unë jam nga Anglia|
+aeroport|
+stacioni i trenit|
+taksi|
+biletë|
+majtas|
+djathtas|
+Ku është stacioni i trenit?|
+Një biletë, ju lutem|
+meny|
+faturë|
+Një tavolinë për dy, ju lutem|
+Menynë, ju lutem|
+Faturën, ju lutem|
+Unë nuk ha mish|
+Jam alergjik ndaj arrave|
+Është shumë e shijshme|
+hotel|
+dhomë|
+pasaportë|
+valixhe|
+internet pa tel|
+Kam një rezervim|
+Cili është fjalëkalimi i internetit?|
+Çelësin, ju lutem|
+Sa kushton?|
+Është shumë shtrenjtë|
+A mund të paguaj me kartë?|
+Po shikoj vetëm|
+Do ta doja këtë|
+hapur|
+mbyllur|
+kupon|
+Ndihmë!|
+policia|
+mjek|
+spital|
+farmaci|
+Më dhemb këtu|
+Kam humbur pasaportën|
+Thërrisni një ambulancë, ju lutem|
+Si quheni?|
+Nga jeni?|
+Çfarë dëshironi?|
+Diçka tjetër?|
+Urdhëroni|
+Ecni drejt|
+Është në të majtë|
+Pasaportën, ju lutem|
+njëmbëdhjetë|
+dymbëdhjetë|
+trembëdhjetë|
+katërmbëdhjetë|
+pesëmbëdhjetë|
+gjashtëmbëdhjetë|
+shtatëmbëdhjetë|
+tetëmbëdhjetë|
+nëntëmbëdhjetë|
+njëzet|
+tridhjetë|
+dyzet|
+pesëdhjetë|
+gjashtëdhjetë|
+shtatëdhjetë|
+tetëdhjetë|
+nëntëdhjetë|
+njëqind|
+dyqind|
+pesëqind|
+një mijë|
+dhjetë mijë|
+para në dorë|
+monedhë|
+kartëmonedhë|
+çmimi|
+kusuri|
+bankomat|
+bankë|
+ulje|
+falas|
+lirë|
+Sa kushton një?|
+Sa kushtojnë të gjitha?|
+Ky është çmimi përfundimtar?|
+Mund ta ulni çmimin?|
+Shkruajeni çmimin, ju lutem|
+Do ta mendoj|
+Sa kushton kilogrami?|
+Ky nuk është çmimi që më thatë|
+Ju jap pesëdhjetë|
+Jo, faleminderit|
+Kusurin tim, ju lutem|
+Keni të vogla?|
+Ju dhashë njëqind|
+Kusuri është gabim|
+Numërojeni përsëri, ju lutem|
+Mbajeni kusurin|
+Nuk kam kartëmonedha të vogla|
+Ku ka një bankomat?|
+A përfshihet shërbimi?|
+Ka një gabim në faturë|
+Bëhen njëzet|
+Para në dorë apo kartë?|
+Keni ndonjë më të vogël?|
+Ja kusuri juaj|
+Vetëm para në dorë|
+Çmim special për ju|
+Sa dëshironi?|
+Është shitur e gjitha|
+Dëshironi një qese?|
+Paguani atje|
+Ndizeni taksimetrin, ju lutem|
+Sa kushton deri në qendër?|
+Më çoni te kjo adresë, ju lutem|
+Ndaloni këtu, ju lutem|
+Cili autobus shkon në qendër?|
+Kur niset treni tjetër?|
+Kam humbur rrugën|
+Është larg?|
+hyrje|
+dalje|
+Mirëmëngjes|
+Mirëmbrëma|
+Çfarë është kjo?|
+Nuk më pëlqen|
+Jam i uritur|
+Kam etje|
+Jam i lodhur|
+Mund të ulem këtu?|
+Mund të bëj një foto?|
+Më lini të qetë, ju lutem|
+mish|
+pulë|
+perime|
+fruta|
+qumësht|
+birrë|
+sheqer|
+kripë|
+supë|
+mëngjes|

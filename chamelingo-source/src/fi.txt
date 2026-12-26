@@ -1,0 +1,248 @@
+hei|
+näkemiin|
+ole hyvä|
+kiitos|
+kyllä|
+ei|
+anteeksi|
+Mitä kuuluu?|
+Nimeni on Sam|
+Hauska tavata|
+vesi|
+kahvi|
+tee|
+leipä|
+omena|
+muna|
+riisi|
+juusto|
+Saisinko kahvin, kiitos|
+Pidän leivästä|
+minä haluan|
+minulla on|
+minä syön|
+minä juon|
+minä menen|
+minä puhun|
+minä ymmärrän|
+En tiedä|
+Haluan vettä|
+Puhun vähän suomea|
+talo|
+ovi|
+avain|
+pöytä|
+tuoli|
+sänky|
+puhelin|
+ikkuna|
+Missä puhelimeni on?|
+Avain on pöydällä|
+mies|
+nainen|
+lapsi|
+vauva|
+ystävä|
+äiti|
+isä|
+perhe|
+Tämä on ystäväni|
+Rakastan perhettäni|
+yksi|
+kaksi|
+kolme|
+neljä|
+viisi|
+kuusi|
+seitsemän|
+kahdeksan|
+yhdeksän|
+kymmenen|
+auto|
+bussi|
+polkupyörä|
+katu|
+kauppa|
+koulu|
+raha|
+kirja|
+Menen kouluun|
+Kauppa on auki|
+punainen|
+sininen|
+vihreä|
+keltainen|
+musta|
+valkoinen|
+paita|
+kengät|
+Paita on punainen|
+Pidän sinisestä|
+koira|
+kissa|
+lintu|
+kala|
+hevonen|
+puu|
+kukka|
+aurinko|
+Koira on iso|
+Minulla on kissa|
+tänään|
+huomenna|
+nyt|
+aamu|
+yö|
+iso|
+pieni|
+hyvä|
+Nähdään huomenna|
+Tänään on hyvä päivä|
+Anteeksi|
+Puhutteko englantia?|
+En ymmärrä|
+Puhukaa hitaasti, kiitos|
+Voitteko auttaa minua?|
+Missä on vessa?|
+Miten tämä sanotaan?|
+Olen Englannista|
+lentokenttä|
+rautatieasema|
+taksi|
+lippu|
+vasen|
+oikea|
+Missä on rautatieasema?|
+Yksi lippu, kiitos|
+ruokalista|
+lasku|
+Pöytä kahdelle, kiitos|
+Ruokalista, kiitos|
+Lasku, kiitos|
+En syö lihaa|
+Olen allerginen pähkinöille|
+Se on herkullista|
+hotelli|
+huone|
+passi|
+matkalaukku|
+wifi|
+Minulla on varaus|
+Mikä on wifin salasana?|
+Avain, kiitos|
+Paljonko se maksaa?|
+Se on liian kallis|
+Voinko maksaa kortilla?|
+Minä vain katselen|
+Haluaisin tämän|
+auki|
+suljettu|
+kuitti|
+Apua!|
+poliisi|
+lääkäri|
+sairaala|
+apteekki|
+Tähän sattuu|
+Olen hukannut passini|
+Soittakaa ambulanssi, kiitos|
+Mikä teidän nimenne on?|
+Mistä te olette kotoisin?|
+Mitä haluaisitte?|
+Tuleeko muuta?|
+Olkaa hyvä|
+Menkää suoraan eteenpäin|
+Se on vasemmalla|
+Passinne, kiitos|
+yksitoista|
+kaksitoista|
+kolmetoista|
+neljätoista|
+viisitoista|
+kuusitoista|
+seitsemäntoista|
+kahdeksantoista|
+yhdeksäntoista|
+kaksikymmentä|
+kolmekymmentä|
+neljäkymmentä|
+viisikymmentä|
+kuusikymmentä|
+seitsemänkymmentä|
+kahdeksankymmentä|
+yhdeksänkymmentä|
+sata|
+kaksisataa|
+viisisataa|
+tuhat|
+kymmenentuhatta|
+käteinen|
+kolikko|
+seteli|
+hinta|
+vaihtoraha|
+pankkiautomaatti|
+pankki|
+alennus|
+ilmainen|
+halpa|
+Paljonko yksi maksaa?|
+Paljonko kaikki maksaa?|
+Onko se lopullinen hinta?|
+Saisiko sen halvemmalla?|
+Kirjoittakaa hinta, kiitos|
+Mietin asiaa|
+Paljonko kilo maksaa?|
+Se ei ole hinta, jonka sanoitte|
+Annan viisikymmentä|
+Ei kiitos|
+Vaihtorahani, kiitos|
+Onko teillä vaihtorahaa?|
+Annoin teille sata|
+Vaihtoraha on väärin|
+Laskekaa uudelleen, kiitos|
+Pitäkää loput|
+Minulla ei ole pieniä seteleitä|
+Missä on pankkiautomaatti?|
+Sisältyykö palvelu hintaan?|
+Laskussa on virhe|
+Se tekee kaksikymmentä|
+Käteinen vai kortti?|
+Onko teillä pienempää?|
+Tässä vaihtorahanne|
+Vain käteinen|
+Erikoishinta teille|
+Montako haluatte?|
+Se on loppuunmyyty|
+Haluatteko kassin?|
+Maksakaa tuolla|
+Käyttäkää mittaria, kiitos|
+Paljonko maksaa keskustaan?|
+Viekää minut tähän osoitteeseen, kiitos|
+Pysähtykää tähän, kiitos|
+Mikä bussi menee keskustaan?|
+Milloin seuraava juna lähtee?|
+Olen eksyksissä|
+Onko se kaukana?|
+sisäänkäynti|
+uloskäynti|
+Hyvää huomenta|
+Hyvää iltaa|
+Mikä tämä on?|
+En pidä siitä|
+Minulla on nälkä|
+Minulla on jano|
+Olen väsynyt|
+Voinko istua tähän?|
+Saanko ottaa kuvan?|
+Jättäkää minut rauhaan, kiitos|
+liha|
+kana|
+vihannekset|
+hedelmä|
+maito|
+olut|
+sokeri|
+suola|
+keitto|
+aamiainen|

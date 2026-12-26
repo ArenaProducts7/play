@@ -1,0 +1,248 @@
+halló|
+bless|
+vinsamlegast|
+takk|
+já|
+nei|
+fyrirgefðu|
+Hvernig hefur þú það?|
+Ég heiti Sam|
+Gaman að kynnast þér|
+vatn|
+kaffi|
+te|
+brauð|
+epli|
+egg|
+hrísgrjón|
+ostur|
+Ég ætla að fá kaffi, takk|
+Mér finnst brauð gott|
+ég vil|
+ég á|
+ég borða|
+ég drekk|
+ég fer|
+ég tala|
+ég skil|
+Ég veit það ekki|
+Ég vil vatn|
+Ég tala smá íslensku|
+hús|
+hurð|
+lykill|
+borð|
+stóll|
+rúm|
+sími|
+gluggi|
+Hvar er síminn minn?|
+Lykillinn er á borðinu|
+maður|
+kona|
+barn|
+ungbarn|
+vinur|
+mamma|
+pabbi|
+fjölskylda|
+Þetta er vinur minn|
+Ég elska fjölskylduna mína|
+einn|
+tveir|
+þrír|
+fjórir|
+fimm|
+sex|
+sjö|
+átta|
+níu|
+tíu|
+bíll|
+strætó|
+hjól|
+gata|
+búð|
+skóli|
+peningar|
+bók|
+Ég fer í skólann|
+Búðin er opin|
+rauður|
+blár|
+grænn|
+gulur|
+svartur|
+hvítur|
+skyrta|
+skór|
+Skyrtan er rauð|
+Mér finnst blátt fallegt|
+hundur|
+köttur|
+fugl|
+fiskur|
+hestur|
+tré|
+blóm|
+sól|
+Hundurinn er stór|
+Ég á kött|
+í dag|
+á morgun|
+núna|
+morgunn|
+nótt|
+stór|
+lítill|
+góður|
+Sjáumst á morgun|
+Í dag er góður dagur|
+Afsakið|
+Talar þú ensku?|
+Ég skil ekki|
+Talaðu hægt, takk|
+Getur þú hjálpað mér?|
+Hvar er klósettið?|
+Hvernig segir maður þetta?|
+Ég er frá Englandi|
+flugvöllur|
+lestarstöð|
+leigubíll|
+miði|
+vinstri|
+hægri|
+Hvar er lestarstöðin?|
+Einn miða, takk|
+matseðill|
+reikningur|
+Borð fyrir tvo, takk|
+Matseðilinn, takk|
+Reikninginn, takk|
+Ég borða ekki kjöt|
+Ég er með ofnæmi fyrir hnetum|
+Þetta er mjög gott|
+hótel|
+herbergi|
+vegabréf|
+ferðataska|
+þráðlaust net|
+Ég á pantað|
+Hvað er lykilorðið á netið?|
+Lykilinn, takk|
+Hvað kostar þetta?|
+Þetta er of dýrt|
+Get ég borgað með korti?|
+Ég er bara að skoða|
+Ég ætla að fá þennan|
+opið|
+lokað|
+kvittun|
+Hjálp!|
+lögregla|
+læknir|
+sjúkrahús|
+apótek|
+Mér er illt hérna|
+Ég týndi vegabréfinu mínu|
+Hringdu á sjúkrabíl, takk|
+Hvað heitir þú?|
+Hvaðan ert þú?|
+Hvað má bjóða þér?|
+Eitthvað fleira?|
+Gjörðu svo vel|
+Farðu beint áfram|
+Það er til vinstri|
+Vegabréfið þitt, takk|
+ellefu|
+tólf|
+þrettán|
+fjórtán|
+fimmtán|
+sextán|
+sautján|
+átján|
+nítján|
+tuttugu|
+þrjátíu|
+fjörutíu|
+fimmtíu|
+sextíu|
+sjötíu|
+áttatíu|
+níutíu|
+hundrað|
+tvö hundruð|
+fimm hundruð|
+þúsund|
+tíu þúsund|
+reiðufé|
+mynt|
+seðill|
+verð|
+afgangur|
+hraðbanki|
+banki|
+afsláttur|
+ókeypis|
+ódýrt|
+Hvað kostar eitt?|
+Hvað kostar allt?|
+Er það lokaverð?|
+Geturðu lækkað verðið?|
+Skrifaðu verðið niður, takk|
+Ég ætla að hugsa málið|
+Hvað kostar kílóið?|
+Þetta er ekki verðið sem þú sagðir|
+Ég skal borga fimmtíu|
+Nei, takk|
+Afganginn minn, takk|
+Áttu skiptimynt?|
+Ég lét þig fá hundrað|
+Afgangurinn er rangur|
+Teldu aftur, takk|
+Eigðu afganginn|
+Ég á enga litla seðla|
+Hvar er hraðbanki?|
+Er þjónusta innifalin?|
+Það er villa í reikningnum|
+Þetta eru tuttugu|
+Reiðufé eða kort?|
+Áttu eitthvað minna?|
+Hér er afgangurinn|
+Bara reiðufé|
+Sérstakt verð fyrir þig|
+Hvað viltu mörg?|
+Það er uppselt|
+Viltu poka?|
+Borgaðu þarna|
+Notaðu gjaldmælinn, takk|
+Hvað kostar í miðbæinn?|
+Keyrðu mig á þetta heimilisfang, takk|
+Stoppaðu hér, takk|
+Hvaða strætó fer í miðbæinn?|
+Hvenær fer næsta lest?|
+Ég er villtur|
+Er það langt?|
+inngangur|
+útgangur|
+Góðan daginn|
+Gott kvöld|
+Hvað er þetta?|
+Mér líkar það ekki|
+Ég er svangur|
+Ég er þyrstur|
+Ég er þreyttur|
+Má ég sitja hér?|
+Má ég taka mynd?|
+Láttu mig í friði, takk|
+kjöt|
+kjúklingur|
+grænmeti|
+ávextir|
+mjólk|
+bjór|
+sykur|
+salt|
+súpa|
+morgunmatur|

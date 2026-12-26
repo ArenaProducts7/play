@@ -1,0 +1,82 @@
+nl Tik en spreek
+sv Tryck och tala
+da Tryk og tal
+no Trykk og snakk
+fi Napauta ja puhu
+is Ýttu og talaðu
+et Puuduta ja räägi
+lv Pieskarieties un runājiet
+lt Palieskite ir kalbėkite
+pl Dotknij i mów
+cs Klepněte a mluvte
+sk Ťuknite a hovorte
+sl Tapnite in govorite
+hr Dodirnite i govorite
+hu Koppintson és beszéljen
+ro Atingeți și vorbiți
+bg Докоснете и говорете
+ru Нажмите и говорите
+uk Натисніть і говоріть
+be Націсніце і гаварыце
+mk Допрете и зборувајте
+sr Додирните и говорите
+bs Dodirnite i govorite
+sq Prekni dhe flisni
+el Πατήστε και μιλήστε
+ca Toqui i parli
+eu Sakatu eta hitz egin
+gl Toque e fale
+cy Tapiwch a siaradwch
+ga Tapáil agus labhair
+mt Agħfas u tkellem
+lb Tippt a schwätzt
+eo Tuŝu kaj parolu
+tr Dokunun ve konuşun
+am ይጫኑና ይናገሩ
+ti ጠውቑን ተዛረቡን
+om Tuqaatii dubbadhaa
+sw Gusa na uzungumze
+yo Tẹ̀ ẹ́ kí ẹ sì sọ̀rọ̀
+ig Pịa ma kwuo okwu
+ha Taɓa ka yi magana
+zu Thepha bese ukhuluma
+xh Cofa uze uthethe
+st Tobetsa o bue
+tn Tobetsa o bue
+so Taabo oo hadal
+rw Kanda uvuge
+sn Dzvanyai motaura
+ny Dinani ndi kulankhula
+mg Tsindrio dia mitenena
+af Tik en praat
+id Ketuk dan bicara
+ms Ketik dan bercakap
+jv Pencet banjur ngomong
+tl Pindutin at magsalita
+vi Chạm và nói
+th แตะแล้วพูด
+lo ແຕະແລ້ວເວົ້າ
+km ចុច ហើយនិយាយ
+my နှိပ်ပြီး ပြောပါ
+yue 撳一下,然後講嘢
+bn চাপুন এবং বলুন
+gu દબાવો અને બોલો
+mr दाबा आणि बोला
+ne थिच्नुहोस् र बोल्नुहोस्
+pa ਦਬਾਓ ਅਤੇ ਬੋਲੋ
+ta தட்டி பேசுங்கள்
+te నొక్కి మాట్లాడండి
+kn ಒತ್ತಿ ಮಾತನಾಡಿ
+ml അമർത്തി സംസാരിക്കൂ
+si ඔබා කතා කරන්න
+ur دبائیں اور بولیں
+fa لمس کنید و صحبت کنید
+he לחצו ודברו
+hy Սեղմեք և խոսեք
+ka შეეხეთ და ილაპარაკეთ
+az Toxunun və danışın
+kk Басып, сөйлеңіз
+uz Bosing va gapiring
+tt Басыгыз һәм сөйләгез
+mn Дараад ярина уу
+ht Peze epi pale

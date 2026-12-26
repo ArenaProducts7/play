@@ -1,0 +1,248 @@
+hallo|
+totsiens|
+asseblief|
+dankie|
+ja|
+nee|
+jammer|
+Hoe gaan dit?|
+My naam is Sam|
+Bly te kenne|
+water|
+koffie|
+tee|
+brood|
+appel|
+eier|
+rys|
+kaas|
+Ek wil graag 'n koffie hê, asseblief|
+Ek hou van brood|
+ek wil hê|
+ek het|
+ek eet|
+ek drink|
+ek gaan|
+ek praat|
+ek verstaan|
+Ek weet nie|
+Ek wil water hê|
+Ek praat 'n bietjie Afrikaans|
+huis|
+deur|
+sleutel|
+tafel|
+stoel|
+bed|
+telefoon|
+venster|
+Waar is my telefoon?|
+Die sleutel is op die tafel|
+man|
+vrou|
+kind|
+baba|
+vriend|
+ma|
+pa|
+familie|
+Dit is my vriend|
+Ek is lief vir my familie|
+een|
+twee|
+drie|
+vier|
+vyf|
+ses|
+sewe|
+agt|
+nege|
+tien|
+motor|
+bus|
+fiets|
+straat|
+winkel|
+skool|
+geld|
+boek|
+Ek gaan skool toe|
+Die winkel is oop|
+rooi|
+blou|
+groen|
+geel|
+swart|
+wit|
+hemp|
+skoene|
+Die hemp is rooi|
+Ek hou van blou|
+hond|
+kat|
+voël|
+vis|
+perd|
+boom|
+blom|
+son|
+Die hond is groot|
+Ek het 'n kat|
+vandag|
+môre|
+nou|
+oggend|
+nag|
+groot|
+klein|
+goed|
+Sien jou môre|
+Vandag is 'n goeie dag|
+Verskoon my|
+Praat u Engels?|
+Ek verstaan nie|
+Praat asseblief stadig|
+Kan u my help?|
+Waar is die toilet?|
+Hoe sê mens dit?|
+Ek kom van Engeland|
+lughawe|
+treinstasie|
+taxi|
+kaartjie|
+links|
+regs|
+Waar is die treinstasie?|
+Een kaartjie, asseblief|
+spyskaart|
+rekening|
+'n Tafel vir twee, asseblief|
+Die spyskaart, asseblief|
+Die rekening, asseblief|
+Ek eet nie vleis nie|
+Ek is allergies vir neute|
+Dit is heerlik|
+hotel|
+kamer|
+paspoort|
+tas|
+wifi|
+Ek het 'n bespreking|
+Wat is die wifi-wagwoord?|
+Die sleutel, asseblief|
+Hoeveel kos dit?|
+Dit is te duur|
+Kan ek met 'n kaart betaal?|
+Ek kyk net|
+Ek wil hierdie een hê|
+oop|
+gesluit|
+kwitansie|
+Help!|
+polisie|
+dokter|
+hospitaal|
+apteek|
+Dit is hier seer|
+Ek het my paspoort verloor|
+Bel asseblief 'n ambulans|
+Wat is u naam?|
+Waar kom u vandaan?|
+Wat wil u hê?|
+Nog iets?|
+Hier is dit|
+Gaan reguit aan|
+Dit is aan die linkerkant|
+U paspoort, asseblief|
+elf|
+twaalf|
+dertien|
+veertien|
+vyftien|
+sestien|
+sewentien|
+agtien|
+negentien|
+twintig|
+dertig|
+veertig|
+vyftig|
+sestig|
+sewentig|
+tagtig|
+negentig|
+honderd|
+tweehonderd|
+vyfhonderd|
+duisend|
+tienduisend|
+kontant|
+'n munt|
+'n banknoot|
+die prys|
+kleingeld|
+'n kitsbank|
+'n bank|
+'n afslag|
+gratis|
+goedkoop|
+Hoeveel kos een?|
+Hoeveel kos alles?|
+Is dit die finale prys?|
+Kan jy dit goedkoper maak?|
+Skryf asseblief die prys neer|
+Ek sal daaroor dink|
+Hoeveel kos 'n kilogram?|
+Dit is nie die prys wat jy gesê het nie|
+Ek gee jou vyftig|
+Nee, dankie|
+My kleingeld, asseblief|
+Het jy kleingeld?|
+Ek het jou honderd gegee|
+Die kleingeld is verkeerd|
+Tel dit asseblief weer|
+Hou die kleingeld|
+Ek het nie klein note nie|
+Waar is 'n kitsbank?|
+Is diens ingesluit?|
+Daar is 'n fout op die rekening|
+Dit is twintig|
+Kontant of kaart?|
+Het jy iets kleiner?|
+Hier is jou kleingeld|
+Net kontant|
+Spesiale prys vir jou|
+Hoeveel wil jy hê?|
+Dit is uitverkoop|
+Wil jy 'n sakkie hê?|
+Betaal daar oorkant|
+Gebruik asseblief die meter|
+Hoeveel kos dit na die middestad?|
+Neem my asseblief na hierdie adres|
+Stop asseblief hier|
+Watter bus gaan na die middestad?|
+Wanneer vertrek die volgende trein?|
+Ek is verdwaal|
+Is dit ver?|
+ingang|
+uitgang|
+Goeiemôre|
+Goeienaand|
+Wat is dit?|
+Ek hou nie daarvan nie|
+Ek is honger|
+Ek is dors|
+Ek is moeg|
+Mag ek hier sit?|
+Mag ek 'n foto neem?|
+Los my asseblief uit|
+vleis|
+hoender|
+groente|
+vrugte|
+melk|
+bier|
+suiker|
+sout|
+sop|
+ontbyt|

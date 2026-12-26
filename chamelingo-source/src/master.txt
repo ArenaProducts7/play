@@ -1,0 +1,274 @@
+#hello|Say hello|everyday|waving hand
+hello|Hello|waving hand
+bye|Goodbye|hand with fingers splayed
+please|Please|folded hands
+thanks|Thank you|smiling face with hearts
+yes|Yes|check mark button
+no|No|cross mark
+sorry|Sorry|pleading face
+howareyou|How are you?|thinking face
+myname|My name is Sam|name badge
+nice|Nice to meet you|handshake
+#food|Food and drink|everyday|hot beverage
+water|Water|droplet
+coffee|Coffee|hot beverage
+tea|Tea|teacup without handle
+bread|Bread|bread
+apple|Apple|red apple
+egg|Egg|egg
+rice|Rice|cooked rice
+cheese|Cheese|cheese wedge
+wouldlike|I would like a coffee, please|hot beverage
+likebread|I like bread|bread
+#doing|Say what you want|everyday|speaking head
+iwant|I want|backhand index pointing right
+ihave|I have|open hands
+ieat|I eat|fork and knife with plate
+idrink|I drink|cup with straw
+igo|I go|person walking
+ispeak|I speak|speaking head
+iunderstand|I understand|light bulb
+idk|I don’t know|person shrugging
+wantwater|I want water|droplet
+speaklittle|I speak a little {L}|pinching hand
+#home|Around the home|everyday|house
+house|House|house
+door|Door|door
+key|Key|key
+table|Table|*table
+chair|Chair|chair
+bed|Bed|bed
+phone|Phone|mobile phone
+window|Window|window
+wheresphone|Where is my phone?|mobile phone
+keytable|The key is on the table|key
+#people|People you love|everyday|family
+man|Man|man
+woman|Woman|woman
+child|Child|child
+baby|Baby|baby
+friend|Friend|people hugging
+mother|Mother|woman feeding baby
+father|Father|man feeding baby
+family|Family|family
+thisfriend|This is my friend|people hugging
+lovefam|I love my family|red heart
+#numbers|Count to ten|everyday|input numbers
+n1|One|*1
+n2|Two|*2
+n3|Three|*3
+n4|Four|*4
+n5|Five|*5
+n6|Six|*6
+n7|Seven|*7
+n8|Eight|*8
+n9|Nine|*9
+n10|Ten|*10
+#town|Out in town|everyday|bus
+car|Car|automobile
+bus|Bus|bus
+bike|Bicycle|bicycle
+street|Street|motorway
+shop|Shop|convenience store
+school|School|school
+money|Money|money bag
+book|Book|open book
+goschool|I go to school|school
+shopopen|The shop is open|convenience store
+#colours|Colours and clothes|everyday|artist palette
+red|Red|*c:#E3262E
+blue|Blue|*c:#2067E8
+green|Green|*c:#1FA64A
+yellow|Yellow|*c:#FFD21F
+black|Black|*c:#17171B
+white|White|*c:#FFFFFF
+shirt|Shirt|t-shirt
+shoes|Shoes|running shoe
+shirtred|The shirt is red|t-shirt
+likeblue|I like blue|blue heart
+#nature|Animals and nature|everyday|dog
+dog|Dog|dog
+cat|Cat|cat
+bird|Bird|bird
+fish|Fish|tropical fish
+horse|Horse|horse
+tree|Tree|deciduous tree
+flower|Flower|hibiscus
+sun|Sun|sun
+dogbig|The dog is big|dog
+havecat|I have a cat|cat
+#time|Days and sizes|everyday|sunrise
+today|Today|spiral calendar
+tomorrow|Tomorrow|sunrise
+now|Now|watch
+morning|Morning|sunrise over mountains
+night|Night|crescent moon
+big|Big|elephant
+small|Small|mouse
+good|Good|thumbs up
+seetom|See you tomorrow|waving hand
+todaygood|Today is a good day|sun with face
+#getby|Get by anywhere|travel|SOS button
+excuse|Excuse me|person raising hand
+speaken|Do you speak English?|speech balloon
+notunder|I don’t understand|confused face
+slowly|Please speak slowly|turtle
+helpme|Can you help me?|folded hands
+toilet|Where is the toilet?|toilet
+howsay|How do you say this?|thinking face
+fromeng|I am from England|world map
+#around|Getting around|travel|train
+airport|Airport|airplane
+station|Train station|station
+taxi|Taxi|taxi
+ticket|Ticket|ticket
+left|Left|left arrow
+right|Right|right arrow
+wherestation|Where is the train station?|train
+oneticket|One ticket, please|ticket
+#eatout|Eating out|travel|fork and knife with plate
+menu|Menu|clipboard
+bill|Bill|receipt
+tabletwo|A table for two, please|wine glass
+menuplease|The menu, please|clipboard
+billplease|The bill, please|receipt
+nomeat|I don’t eat meat|cut of meat
+nuts|I am allergic to nuts|peanuts
+delicious|It is delicious|face savoring food
+#hotel|At the hotel|travel|hotel
+hotel|Hotel|hotel
+room|Room|bed
+passport|Passport|passport control
+suitcase|Suitcase|luggage
+wifi|Wi-Fi|antenna bars
+reservation|I have a reservation|spiral calendar
+wifipass|What is the Wi-Fi password?|locked
+keyplease|The key, please|key
+#buying|Shopping|travel|shopping bags
+howmuch|How much is it?|money with wings
+expensive|It is too expensive|money bag
+card|Can I pay by card?|credit card
+looking|I am just looking|eyes
+thisone|I would like this one|backhand index pointing down
+openw|Open|unlocked
+closed|Closed|locked
+receipt|Receipt|receipt
+#emergency|In an emergency|travel|ambulance
+help|Help!|SOS button
+police|Police|police car
+doctor|Doctor|stethoscope
+hospital|Hospital|hospital
+pharmacy|Pharmacy|pill
+hurts|It hurts here|adhesive bandage
+lostpass|I have lost my passport|passport control
+ambulance|Call an ambulance, please|ambulance
+#hear|What they’ll say to you|travel|ear
+whatname|What is your name?|name badge
+wherefrom|Where are you from?|globe showing europe-africa
+whatlike|What would you like?|person tipping hand
+anything|Anything else?|plus
+hereyou|Here you are|palm up hand
+straight|Go straight ahead|up arrow
+onleft|It is on the left|left arrow
+seepass|Your passport, please|passport control
+#teens|Eleven to twenty|money|input numbers
+t11|Eleven|*11
+t12|Twelve|*12
+t13|Thirteen|*13
+t14|Fourteen|*14
+t15|Fifteen|*15
+t16|Sixteen|*16
+t17|Seventeen|*17
+t18|Eighteen|*18
+t19|Nineteen|*19
+t20|Twenty|*20
+#big|Bigger numbers|money|abacus
+b30|Thirty|*30
+b40|Forty|*40
+b50|Fifty|*50
+b60|Sixty|*60
+b70|Seventy|*70
+b80|Eighty|*80
+b90|Ninety|*90
+b100|One hundred|*100
+b200|Two hundred|*200
+b500|Five hundred|*500
+b1000|One thousand|*1,000
+b10000|Ten thousand|*10,000
+#cash|Cash and change|money|money bag
+cash|Cash|dollar banknote
+coin|Coin|coin
+note|Banknote|pound banknote
+price|Price|label
+chg|Change (money back)|money with wings
+atm|Cash machine|ATM sign
+bank|Bank|bank
+disc|Discount|heart with ribbon
+free|Free (no cost)|wrapped gift
+cheap|Cheap|down arrow
+#price|Ask and agree a price|money|label
+pone|How much for one?|label
+pall|How much for everything?|shopping cart
+pfinal|Is that the final price?|label
+pless|Can you make it cheaper?|down arrow
+pwrite|Please write the price down|memo
+pthink|I’ll think about it|thinking face
+pkilo|How much per kilo?|balance scale
+pnot|That’s not the price you told me|face with raised eyebrow
+p50|I’ll give you fifty|dollar banknote
+pno|No, thank you|raised hand
+#change|Get the right change|money|coin
+cmine|My change, please|coin
+chave|Do you have change?|coin
+c100|I gave you one hundred|hundred points
+cwrong|The change is wrong|warning
+ccount|Please count it again|abacus
+ckeep|Keep the change|smiling face with smiling eyes
+csmall|I have no small notes|dollar banknote
+catm|Where is a cash machine?|ATM sign
+cserv|Is service included?|person in tuxedo
+cbill|There’s a mistake on the bill|receipt
+#till|What sellers say|money|convenience store
+s20|That’s twenty|dollar banknote
+scard|Cash or card?|credit card
+ssmall|Do you have anything smaller?|coin
+schg|Here is your change|palm up hand
+scash|Cash only|dollar banknote
+sspec|Special price for you|wrapped gift
+smany|How many would you like?|input numbers
+sout|It is sold out|prohibited
+sbag|Would you like a bag?|shopping bags
+spay|Pay over there|backhand index pointing right
+#ride|Taxis, buses and signs|travel|taxi
+rmeter|Please use the meter|taxi
+rcentre|How much to the city centre?|cityscape
+raddr|Take me to this address, please|round pushpin
+rstop|Stop here, please|stop sign
+rbus|Which bus goes to the centre?|bus
+rtrain|When does the next train leave?|train
+rlost|I’m lost|world map
+rfar|Is it far?|motorway
+rin|Entrance|door
+rout|Exit|person running
+#social|Small talk|travel|people hugging
+gm|Good morning|sun with face
+ge|Good evening|crescent moon
+what|What is this?|red question mark
+nolike|I don’t like it|thumbs down
+hungry|I’m hungry|fork and knife with plate
+thirsty|I’m thirsty|cup with straw
+tired|I’m tired|sleeping face
+sit|May I sit here?|chair
+photo|May I take a photo?|camera
+alone|Leave me alone, please|raised hand
+#market|At the market|everyday|shopping cart
+meat|Meat|cut of meat
+chicken|Chicken|poultry leg
+veg|Vegetables|carrot
+fruit|Fruit|grapes
+milk|Milk|glass of milk
+beer|Beer|beer mug
+sugar|Sugar|candy
+salt|Salt|salt
+soup|Soup|steaming bowl
+bfast|Breakfast|pancakes

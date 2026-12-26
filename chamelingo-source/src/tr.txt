@@ -1,0 +1,248 @@
+merhaba|
+hoşça kal|
+lütfen|
+teşekkür ederim|
+evet|
+hayır|
+özür dilerim|
+Nasılsınız?|
+Benim adım Sam|
+Memnun oldum|
+su|
+kahve|
+çay|
+ekmek|
+elma|
+yumurta|
+pirinç|
+peynir|
+Bir kahve istiyorum, lütfen|
+Ekmek severim|
+istiyorum|
+bende var|
+yiyorum|
+içiyorum|
+gidiyorum|
+konuşuyorum|
+anlıyorum|
+Bilmiyorum|
+Su istiyorum|
+Biraz Türkçe konuşuyorum|
+ev|
+kapı|
+anahtar|
+masa|
+sandalye|
+yatak|
+telefon|
+pencere|
+Telefonum nerede?|
+Anahtar masanın üstünde|
+adam|
+kadın|
+çocuk|
+bebek|
+arkadaş|
+anne|
+baba|
+aile|
+Bu benim arkadaşım|
+Ailemi seviyorum|
+bir|
+iki|
+üç|
+dört|
+beş|
+altı|
+yedi|
+sekiz|
+dokuz|
+on|
+araba|
+otobüs|
+bisiklet|
+sokak|
+dükkan|
+okul|
+para|
+kitap|
+Okula gidiyorum|
+Dükkan açık|
+kırmızı|
+mavi|
+yeşil|
+sarı|
+siyah|
+beyaz|
+gömlek|
+ayakkabı|
+Gömlek kırmızı|
+Maviyi severim|
+köpek|
+kedi|
+kuş|
+balık|
+at|
+ağaç|
+çiçek|
+güneş|
+Köpek büyük|
+Bir kedim var|
+bugün|
+yarın|
+şimdi|
+sabah|
+gece|
+büyük|
+küçük|
+iyi|
+Yarın görüşürüz|
+Bugün güzel bir gün|
+Affedersiniz|
+İngilizce konuşuyor musunuz?|
+Anlamıyorum|
+Lütfen yavaş konuşun|
+Bana yardım eder misiniz?|
+Tuvalet nerede?|
+Bunu nasıl söylersiniz?|
+İngiltere'den geliyorum|
+havaalanı|
+tren istasyonu|
+taksi|
+bilet|
+sol|
+sağ|
+Tren istasyonu nerede?|
+Bir bilet, lütfen|
+menü|
+hesap|
+İki kişilik bir masa, lütfen|
+Menü, lütfen|
+Hesap, lütfen|
+Et yemiyorum|
+Kuruyemişe alerjim var|
+Çok lezzetli|
+otel|
+oda|
+pasaport|
+bavul|
+kablosuz internet|
+Rezervasyonum var|
+Kablosuz internet şifresi nedir?|
+Anahtar, lütfen|
+Ne kadar?|
+Çok pahalı|
+Kartla ödeyebilir miyim?|
+Sadece bakıyorum|
+Bunu istiyorum|
+açık|
+kapalı|
+fiş|
+İmdat!|
+polis|
+doktor|
+hastane|
+eczane|
+Burası ağrıyor|
+Pasaportumu kaybettim|
+Lütfen ambulans çağırın|
+Adınız ne?|
+Nerelisiniz?|
+Ne istersiniz?|
+Başka bir şey?|
+Buyurun|
+Düz gidin|
+Sol tarafta|
+Pasaportunuz, lütfen|
+on bir|
+on iki|
+on üç|
+on dört|
+on beş|
+on altı|
+on yedi|
+on sekiz|
+on dokuz|
+yirmi|
+otuz|
+kırk|
+elli|
+altmış|
+yetmiş|
+seksen|
+doksan|
+yüz|
+iki yüz|
+beş yüz|
+bin|
+on bin|
+nakit|
+bozuk para|
+banknot|
+fiyat|
+para üstü|
+bankamatik|
+banka|
+indirim|
+bedava|
+ucuz|
+Bir tanesi ne kadar?|
+Hepsi ne kadar?|
+Son fiyat bu mu?|
+Biraz indirim yapar mısınız?|
+Lütfen fiyatı yazın|
+Biraz düşüneyim|
+Kilosu ne kadar?|
+Bana söylediğiniz fiyat bu değildi|
+Elli veririm|
+Hayır, teşekkürler|
+Para üstümü alabilir miyim?|
+Bozuk paranız var mı?|
+Size yüz verdim|
+Para üstü yanlış|
+Lütfen tekrar sayın|
+Üstü kalsın|
+Küçük param yok|
+Bankamatik nerede?|
+Servis ücreti dahil mi?|
+Hesapta bir hata var|
+Yirmi tutuyor|
+Nakit mi, kart mı?|
+Daha küçük paranız var mı?|
+Buyurun para üstünüz|
+Sadece nakit|
+Size özel fiyat|
+Kaç tane istersiniz?|
+Tükendi|
+Poşet ister misiniz?|
+Orada ödeyin|
+Lütfen taksimetreyi açın|
+Merkeze ne kadar?|
+Lütfen beni bu adrese götürün|
+Lütfen burada durun|
+Hangi otobüs merkeze gider?|
+Sonraki tren ne zaman kalkıyor?|
+Kayboldum|
+Uzak mı?|
+giriş|
+çıkış|
+Günaydın|
+İyi akşamlar|
+Bu nedir?|
+Bunu sevmedim|
+Açım|
+Susadım|
+Yorgunum|
+Buraya oturabilir miyim?|
+Fotoğraf çekebilir miyim?|
+Lütfen beni rahat bırakın|
+et|
+tavuk|
+sebze|
+meyve|
+süt|
+bira|
+şeker|
+tuz|
+çorba|
+kahvaltı|

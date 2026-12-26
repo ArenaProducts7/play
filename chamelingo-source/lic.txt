@@ -1,0 +1,55 @@
+af_ZA-google-medium | 9 | https://openslr.org/32/ * License: Attribution-ShareAlike 4.0 International
+bn_BD-google-medium | 16 | http://www.openslr.org/37/     * License:  Attribution-ShareAlike 4.0 International http://festvox.org/cmu_indic/index.html     * License: See CMU License below ## CMU License   distribute, sublicense, and/or sell copies of this w
+ca_ES-upc_ona-medium | 1 | https://collectivat.cat/asr#upc-festcat-tts-corpora * License: CC BY-SA 3.0 ES
+ca_ES-upc_ona-x_low | 1 | https://collectivat.cat/asr#upc-festcat-tts-corpora * License: CC BY-SA 3.0 ES
+ca_ES-upc_pau-x_low | 1 | https://collectivat.cat/asr#upc-festcat-tts-corpora * License: CC BY-SA 3.0 ES
+cy_GB-bu_tts-medium | 7 | https://huggingface.co/datasets/techiaith/bu-tts-cy-en * License: CC-BY
+cy_GB-gwryw_gogleddol-medium | 1 | https://git.techiaith.bangor.ac.uk/data-porth-technolegau-iaith/corpws-talentau-llais * License: See URL
+eu_ES-antton-medium | 1 | https://huggingface.co/datasets/itzune/antton-dataset * License: Creative Commons Attribution 4.0
+eu_ES-maider-medium | 1 | https://huggingface.co/datasets/itzune/maider-dataset * License: Creative Commons Attribution 4.0
+fa_IR-amir-medium | 1 | https://datacula.com/tts-databases * License: CC0
+fa_IR-ganji-medium | 1 | https://tts.datacula.com/ * License: CC0
+fa_IR-ganji_adabi-medium | 1 | https://tts.datacula.com/ * License: CC0
+fa_IR-gyro-medium | 1 | https://github.com/gyroing * License: See URL
+fa_IR-magnoliasis-medium | 1 | https://www.kaggle.com/datasets/magnoliasis/persian-tts-dataset * License: **None.** The dataset has no license: its Kaggle page lists the license as "Unknown", and it does not say who the speaker is or where the recordings came f
+fa_IR-reza_ibrahim-medium | 1 | https://huggingface.co/datasets/mah92/Hedayatfar-Persian-Quran-Audio-Dataset https://huggingface.co/datasets/mah92/Ibrahim-Walk-English-Quran-Audio-Dataset * License: CC0
+gu_IN-google-medium | 35 | https://openslr.org/78/ * License: Attribution-ShareAlike 4.0 International
+he_IL-saspeech-medium | 1 | https://www.openslr.org/134 * License: See dataset URL
+hy_AM-gor-medium | 1 | https://huggingface.co/davit312/piper-TTS-Armenian * License: GPL 2.0
+is_IS-bui-medium | 1 | http://hdl.handle.net/20.500.12537/104 * License: See URL
+is_IS-salka-medium | 1 | http://hdl.handle.net/20.500.12537/104 * License: See URL
+is_IS-steinn-medium | 1 | http://hdl.handle.net/20.500.12537/104 * License: See URL
+is_IS-talromur-medium | 4 | http://hdl.handle.net/20.500.12537/104 * License: CC BY 4.0
+is_IS-ugla-medium | 1 | http://hdl.handle.net/20.500.12537/104 * License: See URL
+ka_GE-natia-medium | 1 | http://github.com/Olga-Yakovleva/RHVoice * License: See LICENSE file
+kk_KZ-iseke-x_low | 1 | https://github.com/IS2AI/Kazakh_TTS * License:  CC-BY-4.0
+kk_KZ-issai-high | 6 | https://github.com/IS2AI/Kazakh_TTS * License:  CC-BY-4.0
+kk_KZ-raya-x_low | 1 | https://github.com/IS2AI/Kazakh_TTS * License:  CC-BY-4.0
+kn_IN-google-medium | 45 | https://openslr.org/79/ * License: Attribution-ShareAlike 4.0 International
+ku_TR-berfin_renas-medium | 2 | license: cc-by-nc-4.0 https://github.com/OHF-Voice/piper1) - **License:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — free for non-commercial use with attribution; commercial use restricted due to [Blizzard 2
+lb_LU-marylux-medium | 1 | https://github.com/marytts/marylux-data * License: http://creativecommons.org/licenses/by-nc-sa/4.0/
+ml_IN-arjun-medium | 1 | https://www.kaggle.com/code/mpwolke/indic-tts-malayalam-speech-corpus * License:  See URL
+ml_IN-google-medium | 38 | https://openslr.org/63/ * License: Attribution-ShareAlike 4.0 International
+ml_IN-meera-medium | 1 | https://www.kaggle.com/code/mpwolke/indic-tts-malayalam-speech-corpus * License:  See URL
+mr_IN-google-medium | 9 | https://openslr.org/64/ * License: Attribution-ShareAlike 4.0 International
+ne_NP-chitwan-medium | 1 | https://github.com/OHF-Voice/voice-datasets * License:  CC0
+ne_NP-google-medium | 18 | http://www.openslr.org/43/ * License:  CC-BY-SA-4.0 International
+ne_NP-google-x_low | 18 | http://www.openslr.org/43/ * License:  CC-BY-SA-4.0 International
+no_NO-nvcc-medium | 10 | https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-75/ * License:  CC0
+no_NO-talesyntese-medium | 1 | https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/ * License:  CC0
+si_LK-google-medium | 11 | https://openslr.org/30/ * License: Attribution-ShareAlike 4.0 International
+sq_AL-edon-medium | 1 | https://huggingface.co/edonseki/folsh.ai * License: CC0
+sr_RS-serbski_institut-medium | 2 | https://github.com/marytts/serbski-institut-dsb-data * License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+st_ZA-google-medium | 4 | https://openslr.org/32/ * License: Attribution-ShareAlike 4.0 International
+sw_CD-lanfrica-medium | 1 | https://lanfrica.com/record/kiswahili-tts-dataset * License: See URL
+ta_IN-google-medium | 40 | https://openslr.org/65/ * License: Attribution-ShareAlike 4.0 International
+te_IN-google-medium | 39 | https://openslr.org/66/ * License: Attribution-ShareAlike 4.0 International
+te_IN-maya-medium | 1 | https://www.iitm.ac.in/donlab/indictts * License:  www.iitm.ac.in/donlab/indictts/downloads/license.pdf
+te_IN-padmavathi-medium | 1 | https://huggingface.co/datasets/ai4bharat/indicvoices_r * License:  CC-BY-4.0 https://github.com/PravalX
+te_IN-venkatesh-medium | 1 | https://huggingface.co/datasets/ai4bharat/indicvoices_r * License:  CC-BY-4.0 https://github.com/PravalX
+th_TH-tsync2-medium | 1 | https://huggingface.co/datasets/dubbing-ai/vaja-thai * License: CC BY-NC-SA 3.0 (**non-commercial**)
+tn_ZA-google-medium | 4 | https://openslr.org/32/ * License: Attribution-ShareAlike 4.0 International
+tt_RU-issai_female-medium | 1 | https://github.com/IS2AI/TatarTTS * License: CC BY 4.0
+ur_PK-aegis_female-medium | 1 | license: mit ## License
+ur_PK-fasih-medium | 1 | license: mit https://github.com/OHF-Voice/piper1-gpl). https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih/resolve/main/samples/sample.wav"></audio>| https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih/resolve/main/sampl
+xh_ZA-google-medium | 7 | https://openslr.org/32/ * License: Attribution-ShareAlike 4.0 International

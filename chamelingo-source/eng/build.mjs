@@ -1,0 +1,3 @@
+import { build } from "esbuild"; import fs from "fs"; const S = "/root/app/site/";
+const r = await build({ entryPoints: ["engine.src.js"], bundle: true, minify: true, format: "esm", outfile: S + "engine.js", legalComments: "none", alias: { "onnxruntime-web/webgpu": "onnxruntime-web/wasm", "onnxruntime-node": "./empty.js", sharp: "./empty.js" }, conditions: ["browser", "import"], platform: "browser", external: ["fs", "path", "url", "node:*"], logLevel: "error" });
+for (const f of ["ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"]) fs.copyFileSync("node_modules/onnxruntime-web/dist/" + f, S + f); console.log(fs.statSync(S + "engine.js").size);

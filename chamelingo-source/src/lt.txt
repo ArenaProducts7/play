@@ -1,0 +1,248 @@
+labas|
+viso gero|
+prašau|
+ačiū|
+taip|
+ne|
+atsiprašau|
+Kaip sekasi?|
+Mano vardas Sam|
+Malonu susipažinti|
+vanduo|
+kava|
+arbata|
+duona|
+obuolys|
+kiaušinis|
+ryžiai|
+sūris|
+Norėčiau kavos, prašau|
+Man patinka duona|
+aš noriu|
+aš turiu|
+aš valgau|
+aš geriu|
+aš einu|
+aš kalbu|
+aš suprantu|
+Aš nežinau|
+Aš noriu vandens|
+Aš truputį kalbu lietuviškai|
+namas|
+durys|
+raktas|
+stalas|
+kėdė|
+lova|
+telefonas|
+langas|
+Kur yra mano telefonas?|
+Raktas yra ant stalo|
+vyras|
+moteris|
+vaikas|
+kūdikis|
+draugas|
+mama|
+tėvas|
+šeima|
+Tai mano draugas|
+Aš myliu savo šeimą|
+vienas|
+du|
+trys|
+keturi|
+penki|
+šeši|
+septyni|
+aštuoni|
+devyni|
+dešimt|
+automobilis|
+autobusas|
+dviratis|
+gatvė|
+parduotuvė|
+mokykla|
+pinigai|
+knyga|
+Aš einu į mokyklą|
+Parduotuvė atidaryta|
+raudona|
+mėlyna|
+žalia|
+geltona|
+juoda|
+balta|
+marškiniai|
+batai|
+Marškiniai yra raudoni|
+Man patinka mėlyna spalva|
+šuo|
+katė|
+paukštis|
+žuvis|
+arklys|
+medis|
+gėlė|
+saulė|
+Šuo yra didelis|
+Aš turiu katę|
+šiandien|
+rytoj|
+dabar|
+rytas|
+naktis|
+didelis|
+mažas|
+geras|
+Iki rytojaus|
+Šiandien gera diena|
+Atleiskite|
+Ar kalbate angliškai?|
+Aš nesuprantu|
+Prašau kalbėti lėtai|
+Ar galite man padėti?|
+Kur yra tualetas?|
+Kaip tai pasakyti?|
+Aš esu iš Anglijos|
+oro uostas|
+traukinių stotis|
+taksi|
+bilietas|
+kairė|
+dešinė|
+Kur yra traukinių stotis?|
+Vieną bilietą, prašau|
+meniu|
+sąskaita|
+Staliuką dviem, prašau|
+Meniu, prašau|
+Sąskaitą, prašau|
+Aš nevalgau mėsos|
+Aš alergiškas riešutams|
+Labai skanu|
+viešbutis|
+kambarys|
+pasas|
+lagaminas|
+belaidis internetas|
+Turiu rezervaciją|
+Koks interneto slaptažodis?|
+Raktą, prašau|
+Kiek tai kainuoja?|
+Tai per brangu|
+Ar galiu mokėti kortele?|
+Aš tik žiūriu|
+Norėčiau šito|
+atidaryta|
+uždaryta|
+kvitas|
+Padėkite!|
+policija|
+gydytojas|
+ligoninė|
+vaistinė|
+Man skauda čia|
+Aš pamečiau savo pasą|
+Prašau iškviesti greitąją pagalbą|
+Koks jūsų vardas?|
+Iš kur jūs esate?|
+Ko norėtumėte?|
+Ar dar ko nors?|
+Prašom|
+Eikite tiesiai|
+Tai yra kairėje|
+Jūsų pasą, prašau|
+vienuolika|
+dvylika|
+trylika|
+keturiolika|
+penkiolika|
+šešiolika|
+septyniolika|
+aštuoniolika|
+devyniolika|
+dvidešimt|
+trisdešimt|
+keturiasdešimt|
+penkiasdešimt|
+šešiasdešimt|
+septyniasdešimt|
+aštuoniasdešimt|
+devyniasdešimt|
+šimtas|
+du šimtai|
+penki šimtai|
+tūkstantis|
+dešimt tūkstančių|
+grynieji|
+moneta|
+banknotas|
+kaina|
+grąža|
+bankomatas|
+bankas|
+nuolaida|
+nemokamai|
+pigu|
+Kiek kainuoja vienas?|
+Kiek kainuoja viskas?|
+Ar tai galutinė kaina?|
+Ar galima pigiau?|
+Prašau užrašyti kainą|
+Aš pagalvosiu|
+Kiek kainuoja kilogramas?|
+Tai ne ta kaina, kurią sakėte|
+Duosiu penkiasdešimt|
+Ne, ačiū|
+Mano grąžą, prašau|
+Ar turite smulkių?|
+Aš jums daviau šimtą|
+Grąža neteisinga|
+Prašau suskaičiuoti dar kartą|
+Grąžos nereikia|
+Neturiu smulkių banknotų|
+Kur yra bankomatas?|
+Ar aptarnavimas įskaičiuotas?|
+Sąskaitoje yra klaida|
+Iš viso dvidešimt|
+Grynaisiais ar kortele?|
+Ar turite smulkesnių?|
+Štai jūsų grąža|
+Tik grynaisiais|
+Speciali kaina jums|
+Kiek norėtumėte?|
+Išparduota|
+Ar norite maišelio?|
+Mokėkite ten|
+Prašau įjungti taksometrą|
+Kiek kainuoja iki centro?|
+Prašau nuvežti mane šiuo adresu|
+Prašau sustoti čia|
+Kuris autobusas važiuoja į centrą?|
+Kada išvyksta kitas traukinys?|
+Aš pasiklydau|
+Ar toli?|
+įėjimas|
+išėjimas|
+Labas rytas|
+Labas vakaras|
+Kas tai?|
+Man nepatinka|
+Aš alkanas|
+Aš ištroškęs|
+Aš pavargęs|
+Ar galiu čia atsisėsti?|
+Ar galiu nufotografuoti?|
+Prašau palikti mane ramybėje|
+mėsa|
+vištiena|
+daržovės|
+vaisiai|
+pienas|
+alus|
+cukrus|
+druska|
+sriuba|
+pusryčiai|

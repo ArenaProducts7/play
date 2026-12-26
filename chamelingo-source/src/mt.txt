@@ -1,0 +1,248 @@
+bonġu|
+saħħa|
+jekk jogħġbok|
+grazzi|
+iva|
+le|
+skużi|
+Kif int?|
+Jisimni Sam|
+Għandi pjaċir|
+ilma|
+kafè|
+te|
+ħobż|
+tuffieħa|
+bajda|
+ross|
+ġobon|
+Kafè wieħed, jekk jogħġbok|
+Jogħġobni l-ħobż|
+irrid|
+għandi|
+niekol|
+nixrob|
+immur|
+nitkellem|
+nifhem|
+Ma nafx|
+Irrid l-ilma|
+Nitkellem ftit Malti|
+dar|
+bieb|
+ċavetta|
+mejda|
+siġġu|
+sodda|
+telefon|
+tieqa|
+Fejn hu t-telefon tiegħi?|
+Iċ-ċavetta qiegħda fuq il-mejda|
+raġel|
+mara|
+tifel|
+tarbija|
+ħabib|
+omm|
+missier|
+familja|
+Dan huwa ħabibi|
+Inħobb lill-familja tiegħi|
+wieħed|
+tnejn|
+tlieta|
+erbgħa|
+ħamsa|
+sitta|
+sebgħa|
+tmienja|
+disgħa|
+għaxra|
+karozza|
+xarabank|
+rota|
+triq|
+ħanut|
+skola|
+flus|
+ktieb|
+Immur l-iskola|
+Il-ħanut miftuħ|
+aħmar|
+blu|
+aħdar|
+isfar|
+iswed|
+abjad|
+qmis|
+żraben|
+Il-qmis ħamra|
+Jogħġobni l-blu|
+kelb|
+qattus|
+għasfur|
+ħuta|
+żiemel|
+siġra|
+fjura|
+xemx|
+Il-kelb kbir|
+Għandi qattus|
+illum|
+għada|
+issa|
+filgħodu|
+lejl|
+kbir|
+żgħir|
+tajjeb|
+Narak għada|
+Illum hija ġurnata tajba|
+Skużani|
+Titkellem bl-Ingliż?|
+Ma nifhimx|
+Tkellem bil-mod, jekk jogħġbok|
+Tista' tgħinni?|
+Fejn hu t-tojlit?|
+Kif tgħidha din?|
+Jien mill-Ingilterra|
+ajruport|
+stazzjon tal-ferrovija|
+taksi|
+biljett|
+xellug|
+lemin|
+Fejn hu l-istazzjon tal-ferrovija?|
+Biljett wieħed, jekk jogħġbok|
+menu|
+kont|
+Mejda għal tnejn, jekk jogħġbok|
+Il-menu, jekk jogħġbok|
+Il-kont, jekk jogħġbok|
+Ma nikolx laħam|
+Jien allerġiku għall-ġewż|
+Tajjeb ħafna|
+lukanda|
+kamra|
+passaport|
+bagalja|
+wifi|
+Għandi prenotazzjoni|
+X'inhi l-password tal-wifi?|
+Iċ-ċavetta, jekk jogħġbok|
+Kemm jiswa?|
+Għoli wisq|
+Nista' nħallas bil-kard?|
+Qed inħares biss|
+Irrid dan|
+miftuħ|
+magħluq|
+irċevuta|
+Għajnuna!|
+pulizija|
+tabib|
+sptar|
+spiżerija|
+Tuġagħni hawn|
+Tlift il-passaport tiegħi|
+Ċempel ambulanza, jekk jogħġbok|
+X'jismek?|
+Minn fejn int?|
+X'tixtieq?|
+Xi ħaġa oħra?|
+Hawn hu|
+Ibqa' sejjer dritt|
+Qiegħed fuq ix-xellug|
+Il-passaport tiegħek, jekk jogħġbok|
+ħdax|
+tnax|
+tlettax|
+erbatax|
+ħmistax|
+sittax|
+sbatax|
+tmintax|
+dsatax|
+għoxrin|
+tletin|
+erbgħin|
+ħamsin|
+sittin|
+sebgħin|
+tmenin|
+disgħin|
+mija|
+mitejn|
+ħames mija|
+elf|
+għaxart elef|
+flus kontanti|
+munita|
+karta tal-flus|
+prezz|
+bqija|
+ATM|
+bank|
+skont|
+b'xejn|
+irħis|
+Kemm jiswa wieħed?|
+Kemm jiswa kollox?|
+Dan hu l-prezz finali?|
+Tista' tagħmilhom irħas?|
+Ikteb il-prezz, jekk jogħġbok|
+Naħseb fuqha|
+Kemm jiswa kilo?|
+Dan mhux il-prezz li għidtli|
+Intik ħamsin|
+Le, grazzi|
+Il-bqija tiegħi, jekk jogħġbok|
+Għandek munita żgħira?|
+Tajtek mija|
+Il-bqija ħażina|
+Erġa' għoddhom, jekk jogħġbok|
+Żomm il-bqija|
+M'għandix karti żgħar|
+Fejn hemm ATM?|
+Is-servizz inkluż?|
+Hemm żball fil-kont|
+Jiġu għoxrin|
+Kontanti jew kard?|
+Għandek xi ħaġa iżgħar?|
+Hawn hi l-bqija|
+Kontanti biss|
+Prezz speċjali għalik|
+Kemm trid?|
+Spiċċa kollox|
+Trid borża?|
+Ħallas hemmhekk|
+Uża l-miter, jekk jogħġbok|
+Kemm jiswa sal-belt?|
+Ħudni f'dan l-indirizz, jekk jogħġbok|
+Ieqaf hawn, jekk jogħġbok|
+Liema xarabank tmur il-belt?|
+Meta jitlaq il-ferrovija li jmiss?|
+Intlift|
+Huwa 'l bogħod?|
+dħul|
+ħruġ|
+L-għodwa t-tajba|
+Il-lejla t-tajba|
+X'inhu dan?|
+Ma jogħġobnix|
+Għandi l-ġuħ|
+Għandi l-għatx|
+Għajjien|
+Nista' noqgħod hawn bilqiegħda?|
+Nista' nieħu ritratt?|
+Ħallini kwiet, jekk jogħġbok|
+laħam|
+tiġieġ|
+ħaxix|
+frott|
+ħalib|
+birra|
+zokkor|
+melħ|
+soppa|
+kolazzjon|

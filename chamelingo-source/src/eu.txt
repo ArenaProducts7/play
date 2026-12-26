@@ -1,0 +1,248 @@
+kaixo|
+agur|
+mesedez|
+eskerrik asko|
+bai|
+ez|
+barkatu|
+Zer moduz?|
+Nire izena Sam da|
+Pozten naiz zu ezagutzeaz|
+ura|
+kafea|
+tea|
+ogia|
+sagarra|
+arrautza|
+arroza|
+gazta|
+Kafe bat nahi nuke, mesedez|
+Ogia gustatzen zait|
+nahi dut|
+daukat|
+jaten dut|
+edaten dut|
+banoa|
+hitz egiten dut|
+ulertzen dut|
+Ez dakit|
+Ura nahi dut|
+Euskaraz pixka bat hitz egiten dut|
+etxea|
+atea|
+giltza|
+mahaia|
+aulkia|
+ohea|
+telefonoa|
+leihoa|
+Non dago nire telefonoa?|
+Giltza mahai gainean dago|
+gizona|
+emakumea|
+umea|
+haurtxoa|
+laguna|
+ama|
+aita|
+familia|
+Hau nire laguna da|
+Nire familia maite dut|
+bat|
+bi|
+hiru|
+lau|
+bost|
+sei|
+zazpi|
+zortzi|
+bederatzi|
+hamar|
+autoa|
+autobusa|
+bizikleta|
+kalea|
+denda|
+eskola|
+dirua|
+liburua|
+Eskolara noa|
+Denda irekita dago|
+gorria|
+urdina|
+berdea|
+horia|
+beltza|
+zuria|
+alkandora|
+zapatak|
+Alkandora gorria da|
+Urdina gustatzen zait|
+txakurra|
+katua|
+txoria|
+arraina|
+zaldia|
+zuhaitza|
+lorea|
+eguzkia|
+Txakurra handia da|
+Katu bat daukat|
+gaur|
+bihar|
+orain|
+goiza|
+gaua|
+handia|
+txikia|
+ona|
+Bihar arte|
+Gaur egun ona da|
+Aizu, barkatu|
+Ingelesez hitz egiten duzu?|
+Ez dut ulertzen|
+Hitz egin poliki, mesedez|
+Lagunduko didazu?|
+Non dago komuna?|
+Nola esaten da hau?|
+Ingalaterrakoa naiz|
+aireportua|
+tren geltokia|
+taxia|
+txartela|
+ezkerra|
+eskuina|
+Non dago tren geltokia?|
+Txartel bat, mesedez|
+menua|
+kontua|
+Birentzako mahai bat, mesedez|
+Menua, mesedez|
+Kontua, mesedez|
+Ez dut haragirik jaten|
+Fruitu lehorrei alergia diet|
+Oso goxoa dago|
+hotela|
+gela|
+pasaportea|
+maleta|
+wifia|
+Erreserba bat daukat|
+Zein da wifiaren pasahitza?|
+Giltza, mesedez|
+Zenbat balio du?|
+Garestiegia da|
+Txartelarekin ordaindu dezaket?|
+Begiratzen ari naiz bakarrik|
+Hau nahi nuke|
+irekita|
+itxita|
+ordainagiria|
+Lagundu!|
+polizia|
+medikua|
+ospitalea|
+farmazia|
+Hemen min dut|
+Pasaportea galdu dut|
+Deitu anbulantzia bat, mesedez|
+Zein da zure izena?|
+Nongoa zara?|
+Zer nahi duzu?|
+Beste ezer?|
+Hemen duzu|
+Joan zuzen|
+Ezkerrean dago|
+Zure pasaportea, mesedez|
+hamaika|
+hamabi|
+hamahiru|
+hamalau|
+hamabost|
+hamasei|
+hamazazpi|
+hemezortzi|
+hemeretzi|
+hogei|
+hogeita hamar|
+berrogei|
+berrogeita hamar|
+hirurogei|
+hirurogeita hamar|
+laurogei|
+laurogeita hamar|
+ehun|
+berrehun|
+bostehun|
+mila|
+hamar mila|
+eskudirua|
+txanpona|
+billetea|
+prezioa|
+itzulia|
+kutxazaina|
+bankua|
+beherapena|
+doan|
+merkea|
+Zenbat balio du batek?|
+Zenbat balio du denak?|
+Hori da azken prezioa?|
+Merkeago utziko didazu?|
+Idatzi prezioa, mesedez|
+Pentsatuko dut|
+Zenbat balio du kiloak?|
+Hori ez da esan didazun prezioa|
+Berrogeita hamar emango dizut|
+Ez, eskerrik asko|
+Nire itzulia, mesedez|
+Baduzu txanponik?|
+Ehun eman dizut|
+Itzulia gaizki dago|
+Zenbatu berriro, mesedez|
+Gorde itzulia|
+Ez dut billete txikirik|
+Non dago kutxazain bat?|
+Zerbitzua barne dago?|
+Akats bat dago kontuan|
+Hogei da|
+Eskudirua ala txartela?|
+Baduzu txikiagorik?|
+Hemen duzu itzulia|
+Eskudirua bakarrik|
+Prezio berezia zuretzat|
+Zenbat nahi dituzu?|
+Agortuta dago|
+Poltsa bat nahi duzu?|
+Ordaindu han|
+Jarri taximetroa, mesedez|
+Zenbat balio du erdiraino?|
+Eraman nazazu helbide honetara, mesedez|
+Gelditu hemen, mesedez|
+Zein autobus doa erdira?|
+Noiz irteten da hurrengo trena?|
+Galduta nago|
+Urrun dago?|
+sarrera|
+irteera|
+Egun on|
+Arratsalde on|
+Zer da hau?|
+Ez zait gustatzen|
+Gose naiz|
+Egarri naiz|
+Nekatuta nago|
+Hemen eseri naiteke?|
+Argazki bat atera dezaket?|
+Utzi bakean, mesedez|
+haragia|
+oilaskoa|
+barazkiak|
+fruta|
+esnea|
+garagardoa|
+azukrea|
+gatza|
+zopa|
+gosaria|

@@ -1,0 +1,248 @@
+bok|
+doviđenja|
+molim|
+hvala|
+da|
+ne|
+oprostite|
+Kako si?|
+Zovem se Sam|
+Drago mi je|
+voda|
+kava|
+čaj|
+kruh|
+jabuka|
+jaje|
+riža|
+sir|
+Htio bih kavu, molim|
+Volim kruh|
+želim|
+imam|
+jedem|
+pijem|
+idem|
+govorim|
+razumijem|
+Ne znam|
+Želim vodu|
+Govorim malo hrvatski|
+kuća|
+vrata|
+ključ|
+stol|
+stolica|
+krevet|
+telefon|
+prozor|
+Gdje je moj telefon?|
+Ključ je na stolu|
+muškarac|
+žena|
+dijete|
+beba|
+prijatelj|
+majka|
+otac|
+obitelj|
+Ovo je moj prijatelj|
+Volim svoju obitelj|
+jedan|
+dva|
+tri|
+četiri|
+pet|
+šest|
+sedam|
+osam|
+devet|
+deset|
+auto|
+autobus|
+bicikl|
+ulica|
+trgovina|
+škola|
+novac|
+knjiga|
+Idem u školu|
+Trgovina je otvorena|
+crvena|
+plava|
+zelena|
+žuta|
+crna|
+bijela|
+košulja|
+cipele|
+Košulja je crvena|
+Volim plavu boju|
+pas|
+mačka|
+ptica|
+riba|
+konj|
+drvo|
+cvijet|
+sunce|
+Pas je velik|
+Imam mačku|
+danas|
+sutra|
+sada|
+jutro|
+noć|
+velik|
+malen|
+dobar|
+Vidimo se sutra|
+Danas je dobar dan|
+Ispričavam se|
+Govorite li engleski?|
+Ne razumijem|
+Govorite polako, molim|
+Možete li mi pomoći?|
+Gdje je toalet?|
+Kako se ovo kaže?|
+Ja sam iz Engleske|
+zračna luka|
+željeznički kolodvor|
+taksi|
+karta|
+lijevo|
+desno|
+Gdje je željeznički kolodvor?|
+Jednu kartu, molim|
+jelovnik|
+račun|
+Stol za dvoje, molim|
+Jelovnik, molim|
+Račun, molim|
+Ne jedem meso|
+Alergičan sam na orašaste plodove|
+Ukusno je|
+hotel|
+soba|
+putovnica|
+kovčeg|
+wi-fi|
+Imam rezervaciju|
+Koja je lozinka za wi-fi?|
+Ključ, molim|
+Koliko košta?|
+Preskupo je|
+Mogu li platiti karticom?|
+Samo gledam|
+Htio bih ovo|
+otvoreno|
+zatvoreno|
+potvrda|
+Upomoć!|
+policija|
+liječnik|
+bolnica|
+ljekarna|
+Boli me ovdje|
+Izgubio sam putovnicu|
+Pozovite hitnu pomoć, molim|
+Kako se zovete?|
+Odakle ste?|
+Što želite?|
+Još nešto?|
+Izvolite|
+Idite ravno|
+S lijeve je strane|
+Vašu putovnicu, molim|
+jedanaest|
+dvanaest|
+trinaest|
+četrnaest|
+petnaest|
+šesnaest|
+sedamnaest|
+osamnaest|
+devetnaest|
+dvadeset|
+trideset|
+četrdeset|
+pedeset|
+šezdeset|
+sedamdeset|
+osamdeset|
+devedeset|
+sto|
+dvjesto|
+petsto|
+tisuća|
+deset tisuća|
+gotovina|
+kovanica|
+novčanica|
+cijena|
+ostatak|
+bankomat|
+banka|
+popust|
+besplatno|
+jeftino|
+Koliko košta jedan?|
+Koliko košta sve?|
+Je li to konačna cijena?|
+Može li jeftinije?|
+Napišite cijenu, molim|
+Razmislit ću|
+Koliko košta kilogram?|
+To nije cijena koju ste rekli|
+Dat ću vam pedeset|
+Ne, hvala|
+Moj ostatak, molim|
+Imate li sitno?|
+Dao sam vam sto|
+Ostatak nije točan|
+Prebrojite ponovno, molim|
+Zadržite ostatak|
+Nemam sitne novčanice|
+Gdje je bankomat?|
+Je li usluga uključena?|
+Na računu je greška|
+To je dvadeset|
+Gotovina ili kartica?|
+Imate li nešto sitnije?|
+Izvolite ostatak|
+Samo gotovina|
+Posebna cijena za vas|
+Koliko ih želite?|
+Rasprodano je|
+Želite li vrećicu?|
+Platite tamo|
+Uključite taksimetar, molim|
+Koliko košta do centra?|
+Odvezite me na ovu adresu, molim|
+Stanite ovdje, molim|
+Koji autobus ide u centar?|
+Kada polazi sljedeći vlak?|
+Izgubio sam se|
+Je li daleko?|
+ulaz|
+izlaz|
+Dobro jutro|
+Dobra večer|
+Što je ovo?|
+Ne sviđa mi se|
+Gladan sam|
+Žedan sam|
+Umoran sam|
+Mogu li sjesti ovdje?|
+Mogu li fotografirati?|
+Ostavite me na miru, molim|
+meso|
+piletina|
+povrće|
+voće|
+mlijeko|
+pivo|
+šećer|
+sol|
+juha|
+doručak|

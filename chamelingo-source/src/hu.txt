@@ -1,0 +1,248 @@
+szia|
+viszontlátásra|
+kérem|
+köszönöm|
+igen|
+nem|
+sajnálom|
+Hogy vagy?|
+Sam vagyok|
+Örülök, hogy megismertelek|
+víz|
+kávé|
+tea|
+kenyér|
+alma|
+tojás|
+rizs|
+sajt|
+Kérek egy kávét|
+Szeretem a kenyeret|
+akarok|
+nekem van|
+eszem|
+iszom|
+megyek|
+beszélek|
+értem|
+Nem tudom|
+Vizet kérek|
+Egy kicsit beszélek magyarul|
+ház|
+ajtó|
+kulcs|
+asztal|
+szék|
+ágy|
+telefon|
+ablak|
+Hol van a telefonom?|
+A kulcs az asztalon van|
+férfi|
+nő|
+gyerek|
+kisbaba|
+barát|
+anya|
+apa|
+család|
+Ő a barátom|
+Szeretem a családomat|
+egy|
+kettő|
+három|
+négy|
+öt|
+hat|
+hét|
+nyolc|
+kilenc|
+tíz|
+autó|
+busz|
+kerékpár|
+utca|
+bolt|
+iskola|
+pénz|
+könyv|
+Iskolába megyek|
+A bolt nyitva van|
+piros|
+kék|
+zöld|
+sárga|
+fekete|
+fehér|
+ing|
+cipő|
+Az ing piros|
+Szeretem a kéket|
+kutya|
+macska|
+madár|
+hal|
+ló|
+fa|
+virág|
+nap|
+A kutya nagy|
+Van egy macskám|
+ma|
+holnap|
+most|
+reggel|
+éjszaka|
+nagy|
+kicsi|
+jó|
+Holnap találkozunk|
+Ma jó nap van|
+Elnézést|
+Beszél angolul?|
+Nem értem|
+Kérem, beszéljen lassan|
+Tud segíteni?|
+Hol van a mosdó?|
+Hogy mondják ezt?|
+Angliából jöttem|
+repülőtér|
+vasútállomás|
+taxi|
+jegy|
+bal|
+jobb|
+Hol van a vasútállomás?|
+Egy jegyet kérek|
+étlap|
+számla|
+Két főre kérek asztalt|
+Az étlapot kérem|
+A számlát kérem|
+Nem eszem húst|
+Allergiás vagyok a diófélékre|
+Nagyon finom|
+szálloda|
+szoba|
+útlevél|
+bőrönd|
+wifi|
+Van foglalásom|
+Mi a wifi jelszava?|
+A kulcsot kérem|
+Mennyibe kerül?|
+Túl drága|
+Fizethetek kártyával?|
+Csak nézelődöm|
+Ezt kérem|
+nyitva|
+zárva|
+nyugta|
+Segítség!|
+rendőrség|
+orvos|
+kórház|
+gyógyszertár|
+Itt fáj|
+Elvesztettem az útlevelemet|
+Kérem, hívjon mentőt|
+Hogy hívják?|
+Honnan jött?|
+Mit szeretne?|
+Még valamit?|
+Tessék|
+Menjen egyenesen|
+A bal oldalon van|
+Az útlevelét kérem|
+tizenegy|
+tizenkettő|
+tizenhárom|
+tizennégy|
+tizenöt|
+tizenhat|
+tizenhét|
+tizennyolc|
+tizenkilenc|
+húsz|
+harminc|
+negyven|
+ötven|
+hatvan|
+hetven|
+nyolcvan|
+kilencven|
+száz|
+kétszáz|
+ötszáz|
+ezer|
+tízezer|
+készpénz|
+érme|
+bankjegy|
+ár|
+visszajáró|
+bankautomata|
+bank|
+kedvezmény|
+ingyenes|
+olcsó|
+Mennyibe kerül egy?|
+Mennyibe kerül az egész?|
+Ez a végső ár?|
+Lehetne olcsóbban?|
+Kérem, írja le az árat|
+Még átgondolom|
+Mennyibe kerül egy kiló?|
+Nem ezt az árat mondta|
+Ötvenet adok|
+Nem, köszönöm|
+Kérem a visszajárót|
+Van aprója?|
+Százat adtam|
+Nem jó a visszajáró|
+Kérem, számolja meg újra|
+Tartsa meg az aprót|
+Nincs kis címletem|
+Hol van bankautomata?|
+A felszolgálás benne van?|
+Hiba van a számlában|
+Húsz lesz|
+Készpénz vagy kártya?|
+Van kisebb pénze?|
+Itt a visszajáró|
+Csak készpénz|
+Önnek különleges ár|
+Hányat kér?|
+Elfogyott|
+Kér szatyrot?|
+Ott fizessen|
+Kérem, kapcsolja be a taxiórát|
+Mennyibe kerül a központig?|
+Kérem, vigyen erre a címre|
+Kérem, itt álljon meg|
+Melyik busz megy a központba?|
+Mikor indul a következő vonat?|
+Eltévedtem|
+Messze van?|
+bejárat|
+kijárat|
+Jó reggelt|
+Jó estét|
+Mi ez?|
+Nem tetszik|
+Éhes vagyok|
+Szomjas vagyok|
+Fáradt vagyok|
+Leülhetek ide?|
+Lefényképezhetem?|
+Kérem, hagyjon békén|
+hús|
+csirke|
+zöldségek|
+gyümölcs|
+tej|
+sör|
+cukor|
+só|
+leves|
+reggeli|

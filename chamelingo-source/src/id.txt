@@ -1,0 +1,248 @@
+halo|
+selamat tinggal|
+tolong|
+terima kasih|
+ya|
+tidak|
+maaf|
+Apa kabar?|
+Nama saya Sam|
+Senang bertemu dengan Anda|
+air|
+kopi|
+teh|
+roti|
+apel|
+telur|
+nasi|
+keju|
+Saya mau kopi, tolong|
+Saya suka roti|
+saya mau|
+saya punya|
+saya makan|
+saya minum|
+saya pergi|
+saya berbicara|
+saya mengerti|
+Saya tidak tahu|
+Saya mau air|
+Saya bisa sedikit bahasa Indonesia|
+rumah|
+pintu|
+kunci|
+meja|
+kursi|
+tempat tidur|
+telepon|
+jendela|
+Di mana telepon saya?|
+Kuncinya di atas meja|
+pria|
+wanita|
+anak|
+bayi|
+teman|
+ibu|
+ayah|
+keluarga|
+Ini teman saya|
+Saya cinta keluarga saya|
+satu|
+dua|
+tiga|
+empat|
+lima|
+enam|
+tujuh|
+delapan|
+sembilan|
+sepuluh|
+mobil|
+bus|
+sepeda|
+jalan|
+toko|
+sekolah|
+uang|
+buku|
+Saya pergi ke sekolah|
+Tokonya buka|
+merah|
+biru|
+hijau|
+kuning|
+hitam|
+putih|
+kemeja|
+sepatu|
+Kemejanya merah|
+Saya suka biru|
+anjing|
+kucing|
+burung|
+ikan|
+kuda|
+pohon|
+bunga|
+matahari|
+Anjingnya besar|
+Saya punya kucing|
+hari ini|
+besok|
+sekarang|
+pagi|
+malam|
+besar|
+kecil|
+baik|
+Sampai besok|
+Hari ini hari yang baik|
+Permisi|
+Apakah Anda bisa bahasa Inggris?|
+Saya tidak mengerti|
+Tolong bicara pelan-pelan|
+Bisa bantu saya?|
+Di mana toilet?|
+Bagaimana cara mengatakan ini?|
+Saya dari Inggris|
+bandara|
+stasiun kereta|
+taksi|
+tiket|
+kiri|
+kanan|
+Di mana stasiun kereta?|
+Satu tiket, tolong|
+menu|
+tagihan|
+Meja untuk dua orang, tolong|
+Minta menunya|
+Minta tagihannya|
+Saya tidak makan daging|
+Saya alergi kacang|
+Ini enak sekali|
+hotel|
+kamar|
+paspor|
+koper|
+wifi|
+Saya punya reservasi|
+Apa kata sandi wifinya?|
+Minta kuncinya|
+Berapa harganya?|
+Ini terlalu mahal|
+Bisa bayar dengan kartu?|
+Saya hanya melihat-lihat|
+Saya mau yang ini|
+buka|
+tutup|
+kuitansi|
+Tolong!|
+polisi|
+dokter|
+rumah sakit|
+apotek|
+Sakit di sini|
+Paspor saya hilang|
+Tolong panggil ambulans|
+Siapa nama Anda?|
+Anda berasal dari mana?|
+Anda mau apa?|
+Ada lagi?|
+Ini, silakan|
+Jalan lurus saja|
+Di sebelah kiri|
+Paspornya, tolong|
+sebelas|
+dua belas|
+tiga belas|
+empat belas|
+lima belas|
+enam belas|
+tujuh belas|
+delapan belas|
+sembilan belas|
+dua puluh|
+tiga puluh|
+empat puluh|
+lima puluh|
+enam puluh|
+tujuh puluh|
+delapan puluh|
+sembilan puluh|
+seratus|
+dua ratus|
+lima ratus|
+seribu|
+sepuluh ribu|
+uang tunai|
+koin|
+uang kertas|
+harga|
+kembalian|
+ATM|
+bank|
+diskon|
+gratis|
+murah|
+Berapa harga satu?|
+Berapa semuanya?|
+Itu harga pas?|
+Bisa lebih murah?|
+Tolong tulis harganya|
+Saya pikir-pikir dulu|
+Berapa sekilo?|
+Itu bukan harga yang Anda bilang tadi|
+Saya kasih lima puluh|
+Tidak, terima kasih|
+Kembalian saya, tolong|
+Ada uang kembalian?|
+Saya kasih seratus tadi|
+Kembaliannya salah|
+Tolong hitung lagi|
+Ambil saja kembaliannya|
+Saya tidak punya uang kecil|
+Di mana ada ATM?|
+Sudah termasuk servis?|
+Ada kesalahan di tagihannya|
+Dua puluh|
+Tunai atau kartu?|
+Ada uang yang lebih kecil?|
+Ini kembaliannya|
+Tunai saja|
+Harga khusus untuk Anda|
+Mau berapa?|
+Sudah habis|
+Mau pakai tas?|
+Bayar di sana|
+Tolong pakai argo|
+Berapa ke pusat kota?|
+Tolong antar saya ke alamat ini|
+Tolong berhenti di sini|
+Bus mana yang ke pusat kota?|
+Kapan kereta berikutnya berangkat?|
+Saya tersesat|
+Apakah jauh?|
+pintu masuk|
+pintu keluar|
+Selamat pagi|
+Selamat malam|
+Apa ini?|
+Saya tidak suka|
+Saya lapar|
+Saya haus|
+Saya capek|
+Boleh saya duduk di sini?|
+Boleh saya ambil foto?|
+Tolong jangan ganggu saya|
+daging|
+ayam|
+sayuran|
+buah|
+susu|
+bir|
+gula|
+garam|
+sup|
+sarapan|

@@ -1,0 +1,248 @@
+안녕하세요|an-nyeong-ha-se-yo
+안녕히 가세요|an-nyeong-hi ga-se-yo
+부탁합니다|boo-tak-ham-ni-da
+감사합니다|gam-sa-ham-ni-da
+네|neh
+아니요|a-ni-yo
+죄송합니다|jwe-song-ham-ni-da
+어떻게 지내세요?|eo-tteo-keh ji-neh-se-yo
+제 이름은 샘이에요|jeh i-reu-meun sem-i-e-yo
+만나서 반갑습니다|man-na-seo ban-gap-seum-ni-da
+물|mool
+커피|keo-pi
+차|cha
+빵|bbang
+사과|sa-gwa
+달걀|dal-gyal
+밥|bap
+치즈|chi-jeu
+커피 한 잔 주세요|keo-pi han jan joo-se-yo
+저는 빵을 좋아해요|jeo-neun bbang-eul jo-a-heh-yo
+원해요|won-heh-yo
+있어요|i-sseo-yo
+먹어요|meo-geo-yo
+마셔요|ma-syeo-yo
+가요|ga-yo
+말해요|mal-heh-yo
+이해해요|i-heh-heh-yo
+몰라요|mol-la-yo
+물 주세요|mool joo-se-yo
+한국어를 조금 해요|han-goo-geo-reul jo-geum heh-yo
+집|jip
+문|moon
+열쇠|yeol-sweh
+탁자|tak-ja
+의자|ui-ja
+침대|chim-deh
+전화기|jeon-hwa-gi
+창문|chang-moon
+제 전화기가 어디 있어요?|jeh jeon-hwa-gi-ga eo-di i-sseo-yo
+열쇠가 탁자 위에 있어요|yeol-sweh-ga tak-ja wi-eh i-sseo-yo
+남자|nam-ja
+여자|yeo-ja
+아이|a-i
+아기|a-gi
+친구|chin-goo
+어머니|eo-meo-ni
+아버지|a-beo-ji
+가족|ga-jok
+이 사람은 제 친구예요|i sa-ra-meun jeh chin-goo-ye-yo
+저는 가족을 사랑해요|jeo-neun ga-jo-geul sa-rang-heh-yo
+하나|ha-na
+둘|dool
+셋|set
+넷|net
+다섯|da-seot
+여섯|yeo-seot
+일곱|il-gop
+여덟|yeo-deol
+아홉|a-hop
+열|yeol
+자동차|ja-dong-cha
+버스|beo-seu
+자전거|ja-jeon-geo
+거리|geo-ri
+가게|ga-geh
+학교|hak-gyo
+돈|don
+책|chek
+학교에 가요|hak-gyo-eh ga-yo
+가게가 열려 있어요|ga-geh-ga yeol-lyeo i-sseo-yo
+빨간색|bbal-gan-sek
+파란색|pa-ran-sek
+초록색|cho-rok-sek
+노란색|no-ran-sek
+검은색|geo-meun-sek
+흰색|hin-sek
+셔츠|syeo-cheu
+신발|shin-bal
+셔츠가 빨간색이에요|syeo-cheu-ga bbal-gan-sek-i-e-yo
+저는 파란색을 좋아해요|jeo-neun pa-ran-sek-eul jo-a-heh-yo
+개|geh
+고양이|go-yang-i
+새|seh
+물고기|mool-go-gi
+말|mal
+나무|na-moo
+꽃|kkot
+태양|teh-yang
+개가 커요|geh-ga keo-yo
+저는 고양이가 있어요|jeo-neun go-yang-i-ga i-sseo-yo
+오늘|o-neul
+내일|neh-il
+지금|ji-geum
+아침|a-chim
+밤|bam
+커요|keo-yo
+작아요|ja-ga-yo
+좋아요|jo-a-yo
+내일 봐요|neh-il bwa-yo
+오늘은 좋은 날이에요|o-neu-reun jo-eun na-ri-e-yo
+실례합니다|shil-leh-ham-ni-da
+영어 하세요?|yeong-eo ha-se-yo
+이해가 안 돼요|i-heh-ga an dweh-yo
+천천히 말해 주세요|cheon-cheon-hi mal-heh joo-se-yo
+도와주시겠어요?|do-wa-joo-shi-ge-sseo-yo
+화장실이 어디예요?|hwa-jang-shi-ri eo-di-ye-yo
+이거 어떻게 말해요?|i-geo eo-tteo-keh mal-heh-yo
+저는 영국에서 왔어요|jeo-neun yeong-goo-geh-seo wa-sseo-yo
+공항|gong-hang
+기차역|gi-cha-yeok
+택시|tek-shi
+표|pyo
+왼쪽|wen-jjok
+오른쪽|o-reun-jjok
+기차역이 어디예요?|gi-cha-yeo-gi eo-di-ye-yo
+표 한 장 주세요|pyo han jang joo-se-yo
+메뉴|meh-nyoo
+계산서|gye-san-seo
+두 명이에요|doo myeong-i-e-yo
+메뉴 주세요|meh-nyoo joo-se-yo
+계산서 주세요|gye-san-seo joo-se-yo
+저는 고기를 안 먹어요|jeo-neun go-gi-reul an meo-geo-yo
+견과류 알레르기가 있어요|gyeon-gwa-ryoo al-le-reu-gi-ga i-sseo-yo
+맛있어요|ma-shi-sseo-yo
+호텔|ho-tel
+방|bang
+여권|yeo-kkwon
+여행 가방|yeo-heng ga-bang
+와이파이|wa-i-pa-i
+예약했어요|ye-yak-heh-sseo-yo
+와이파이 비밀번호가 뭐예요?|wa-i-pa-i bi-mil-beon-ho-ga mwo-ye-yo
+열쇠 주세요|yeol-sweh joo-se-yo
+얼마예요?|eol-ma-ye-yo
+너무 비싸요|neo-moo bi-ssa-yo
+카드로 계산해도 돼요?|ka-deu-ro gye-san-heh-do dweh-yo
+그냥 구경하고 있어요|geu-nyang goo-gyeong-ha-go i-sseo-yo
+이거 주세요|i-geo joo-se-yo
+영업 중|yeong-eop joong
+영업 종료|yeong-eop jong-nyo
+영수증|yeong-soo-jeung
+도와주세요!|do-wa-joo-se-yo
+경찰|gyeong-chal
+의사|ui-sa
+병원|byeong-won
+약국|yak-gook
+여기가 아파요|yeo-gi-ga a-pa-yo
+여권을 잃어버렸어요|yeo-kkwo-neul i-reo-beo-ryeo-sseo-yo
+구급차를 불러 주세요|goo-geup-cha-reul bool-leo joo-se-yo
+이름이 뭐예요?|i-reu-mi mwo-ye-yo
+어디에서 오셨어요?|eo-di-eh-seo o-syeo-sseo-yo
+뭐 드릴까요?|mwo deu-ril-kka-yo
+더 필요하세요?|deo pi-ryo-ha-se-yo
+여기 있어요|yeo-gi i-sseo-yo
+쭉 가세요|jjook ga-se-yo
+왼쪽에 있어요|wen-jjo-geh i-sseo-yo
+여권 보여 주세요|yeo-kkwon bo-yeo joo-se-yo
+십일|shee-beel
+십이|shee-bee
+십삼|ship-sahm
+십사|ship-sah
+십오|shee-boh
+십육|shim-nyook
+십칠|ship-cheel
+십팔|ship-pahl
+십구|ship-goo
+이십|ee-ship
+삼십|sahm-ship
+사십|sah-ship
+오십|oh-ship
+육십|yook-ship
+칠십|cheel-ship
+팔십|pahl-ship
+구십|goo-ship
+백|bek
+이백|ee-bek
+오백|oh-bek
+천|chun
+만|mahn
+현금|hyun-geum
+동전|dohng-jun
+지폐|jee-peh
+가격|gah-gyuk
+거스름돈|guh-seu-reum-dohn
+현금 인출기|hyun-geum in-chool-gee
+은행|eun-heng
+할인|hah-rin
+무료|moo-ryoh
+싸요|ssah-yoh
+하나에 얼마예요?|hah-nah-eh ul-mah-yeh-yoh
+전부 얼마예요?|jun-boo ul-mah-yeh-yoh
+그게 최종 가격이에요?|geu-geh chweh-johng gah-gyuh-gee-eh-yoh
+좀 깎아 주세요|johm kkah-kkah joo-seh-yoh
+가격을 적어 주세요|gah-gyuh-geul juh-guh joo-seh-yoh
+생각해 볼게요|seng-gah-keh bohl-geh-yoh
+일 킬로에 얼마예요?|eel keel-loh-eh ul-mah-yeh-yoh
+아까 말한 가격이 아니에요|ah-kkah mahl-hahn gah-gyuh-gee ah-nee-eh-yoh
+오십 드릴게요|oh-ship deu-reel-geh-yoh
+아니요, 괜찮아요|ah-nee-yoh, gwen-chah-nah-yoh
+거스름돈 주세요|guh-seu-reum-dohn joo-seh-yoh
+잔돈 있어요?|jahn-dohn ee-ssuh-yoh
+백을 드렸어요|beh-geul deu-ryuh-ssuh-yoh
+거스름돈이 틀렸어요|guh-seu-reum-doh-nee teul-lyuh-ssuh-yoh
+다시 세어 주세요|dah-shee seh-uh joo-seh-yoh
+잔돈은 가지세요|jahn-doh-neun gah-jee-seh-yoh
+작은 지폐가 없어요|jah-geun jee-peh-gah up-ssuh-yoh
+현금 인출기가 어디예요?|hyun-geum in-chool-gee-gah uh-dee-yeh-yoh
+봉사료가 포함되어 있어요?|bohng-sah-ryoh-gah poh-hahm-dweh-uh ee-ssuh-yoh
+계산서가 틀렸어요|gyeh-sahn-suh-gah teul-lyuh-ssuh-yoh
+이십이에요|ee-ship-ee-eh-yoh
+현금이에요, 카드예요?|hyun-geum-ee-eh-yoh, kah-deu-yeh-yoh
+더 작은 돈 있으세요?|duh jah-geun dohn ee-sseu-seh-yoh
+거스름돈 여기 있어요|guh-seu-reum-dohn yuh-gee ee-ssuh-yoh
+현금만 받아요|hyun-geum-mahn bah-dah-yoh
+특별 가격이에요|teuk-byul gah-gyuh-gee-eh-yoh
+몇 개 드릴까요?|myut geh deu-reel-kkah-yoh
+다 팔렸어요|dah pahl-lyuh-ssuh-yoh
+봉투 드릴까요?|bohng-too deu-reel-kkah-yoh
+저기서 계산하세요|juh-gee-suh gyeh-sahn-hah-seh-yoh
+미터기를 켜 주세요|mee-tuh-gee-reul kyuh joo-seh-yoh
+시내까지 얼마예요?|shee-neh-kkah-jee ul-mah-yeh-yoh
+이 주소로 가 주세요|ee joo-soh-roh gah joo-seh-yoh
+여기 세워 주세요|yuh-gee seh-woh joo-seh-yoh
+어느 버스가 시내로 가요?|uh-neu buh-seu-gah shee-neh-roh gah-yoh
+다음 기차는 언제 출발해요?|dah-eum gee-chah-neun un-jeh chool-bahl-heh-yoh
+길을 잃었어요|gee-reul ee-ruh-ssuh-yoh
+멀어요?|muh-ruh-yoh
+입구|ip-goo
+출구|chool-goo
+좋은 아침이에요|joh-eun ah-chee-mee-eh-yoh
+좋은 저녁이에요|joh-eun juh-nyuh-gee-eh-yoh
+이게 뭐예요?|ee-geh mwuh-yeh-yoh
+안 좋아해요|ahn joh-ah-heh-yoh
+배고파요|beh-goh-pah-yoh
+목말라요|mohng-mahl-lah-yoh
+피곤해요|pee-gohn-heh-yoh
+여기 앉아도 돼요?|yuh-gee ahn-jah-doh dweh-yoh
+사진 찍어도 돼요?|sah-jin jjee-guh-doh dweh-yoh
+혼자 있게 해 주세요|hohn-jah eet-geh heh joo-seh-yoh
+고기|goh-gee
+닭고기|dahk-goh-gee
+채소|cheh-soh
+과일|gwah-eel
+우유|oo-yoo
+맥주|mek-joo
+설탕|sul-tahng
+소금|soh-geum
+국|gook
+아침 식사|ah-chim shik-sah

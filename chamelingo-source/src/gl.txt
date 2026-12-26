@@ -1,0 +1,248 @@
+ola|
+adeus|
+por favor|
+grazas|
+si|
+non|
+perdón|
+Como estás?|
+Chámome Sam|
+Encantado de coñecerte|
+auga|
+café|
+té|
+pan|
+mazá|
+ovo|
+arroz|
+queixo|
+Un café, por favor|
+Gústame o pan|
+quero|
+teño|
+como|
+bebo|
+vou|
+falo|
+entendo|
+Non o sei|
+Quero auga|
+Falo un pouco de galego|
+casa|
+porta|
+chave|
+mesa|
+cadeira|
+cama|
+teléfono|
+ventá|
+Onde está o meu teléfono?|
+A chave está na mesa|
+home|
+muller|
+neno|
+bebé|
+amigo|
+nai|
+pai|
+familia|
+Este é o meu amigo|
+Quero á miña familia|
+un|
+dous|
+tres|
+catro|
+cinco|
+seis|
+sete|
+oito|
+nove|
+dez|
+coche|
+autobús|
+bicicleta|
+rúa|
+tenda|
+escola|
+diñeiro|
+libro|
+Vou á escola|
+A tenda está aberta|
+vermello|
+azul|
+verde|
+amarelo|
+negro|
+branco|
+camisa|
+zapatos|
+A camisa é vermella|
+Gústame o azul|
+can|
+gato|
+paxaro|
+peixe|
+cabalo|
+árbore|
+flor|
+sol|
+O can é grande|
+Teño un gato|
+hoxe|
+mañá|
+agora|
+pola mañá|
+noite|
+grande|
+pequeno|
+bo|
+Vémonos mañá|
+Hoxe é un bo día|
+Desculpe|
+Fala inglés?|
+Non entendo|
+Fale amodo, por favor|
+Pode axudarme?|
+Onde está o baño?|
+Como se di isto?|
+Son de Inglaterra|
+aeroporto|
+estación de tren|
+taxi|
+billete|
+esquerda|
+dereita|
+Onde está a estación de tren?|
+Un billete, por favor|
+carta|
+conta|
+Unha mesa para dous, por favor|
+A carta, por favor|
+A conta, por favor|
+Non como carne|
+Teño alerxia aos froitos secos|
+Está delicioso|
+hotel|
+cuarto|
+pasaporte|
+maleta|
+wifi|
+Teño unha reserva|
+Cal é o contrasinal da wifi?|
+A chave, por favor|
+Canto custa?|
+É demasiado caro|
+Podo pagar con tarxeta?|
+Só estou mirando|
+Quero este|
+aberto|
+pechado|
+recibo|
+Axuda!|
+policía|
+médico|
+hospital|
+farmacia|
+Dóeme aquí|
+Perdín o pasaporte|
+Chame unha ambulancia, por favor|
+Como se chama?|
+De onde é?|
+Que desexa?|
+Algo máis?|
+Aquí ten|
+Siga todo recto|
+Está á esquerda|
+O seu pasaporte, por favor|
+once|
+doce|
+trece|
+catorce|
+quince|
+dezaseis|
+dezasete|
+dezaoito|
+dezanove|
+vinte|
+trinta|
+corenta|
+cincuenta|
+sesenta|
+setenta|
+oitenta|
+noventa|
+cen|
+douscentos|
+cincocentos|
+mil|
+dez mil|
+efectivo|
+moeda|
+billete de banco|
+prezo|
+o cambio|
+caixeiro automático|
+banco|
+desconto|
+gratis|
+barato|
+Canto custa un?|
+Canto custa todo?|
+É o prezo final?|
+Pode deixalo máis barato?|
+Escriba o prezo, por favor|
+Vouno pensar|
+Canto custa o quilo?|
+Ese non é o prezo que me dixo|
+Doulle cincuenta|
+Non, grazas|
+O meu cambio, por favor|
+Ten cambio?|
+Deille cen|
+O cambio está mal|
+Cónteo outra vez, por favor|
+Quede co cambio|
+Non teño billetes pequenos|
+Onde hai un caixeiro?|
+O servizo está incluído?|
+Hai un erro na conta|
+Son vinte|
+Efectivo ou tarxeta?|
+Ten algo máis pequeno?|
+Aquí ten o seu cambio|
+Só efectivo|
+Prezo especial para vostede|
+Cantos quere?|
+Está esgotado|
+Quere unha bolsa?|
+Pague alí|
+Poña o taxímetro, por favor|
+Canto custa ir ao centro?|
+Léveme a este enderezo, por favor|
+Pare aquí, por favor|
+Que autobús vai ao centro?|
+Cando sae o próximo tren?|
+Estou perdido|
+Está lonxe?|
+entrada|
+saída|
+Bos días|
+Boas noites|
+Que é isto?|
+Non me gusta|
+Teño fame|
+Teño sede|
+Estou canso|
+Podo sentar aquí?|
+Podo facer unha foto?|
+Déixeme en paz, por favor|
+carne|
+polo|
+verduras|
+froita|
+leite|
+cervexa|
+azucre|
+sal|
+sopa|
+almorzo|

@@ -1,0 +1,248 @@
+Grüezi|
+Uf Widerluege|
+Bitte|
+Merci|
+Ja|
+Nei|
+Sorry|
+Wie gaht's?|
+Ich heisse Sam|
+Freut mi|
+Wasser|
+Kafi|
+Tee|
+Brot|
+Öpfel|
+Ei|
+Riis|
+Chäs|
+Ich hett gern en Kafi, bitte|
+Ich ha gern Brot|
+ich wott|
+ich ha|
+ich isse|
+ich trinke|
+ich gahne|
+ich rede|
+ich verstahne|
+ich weiss nöd|
+ich wott Wasser|
+ich rede es bitzeli Schwiizerdütsch|
+Huus|
+Tür|
+Schlüssel|
+Tisch|
+Stuel|
+Bett|
+Handy|
+Fänschter|
+Wo isch mis Handy?|
+De Schlüssel isch uf em Tisch|
+Maa|
+Frau|
+Chind|
+Bébé|
+Fründ|
+Mueter|
+Vater|
+Familie|
+Das isch min Fründ|
+Ich liebe mini Familie|
+eis|
+zwei|
+drü|
+vier|
+föif|
+sächs|
+sibe|
+acht|
+nüün|
+zäh|
+Auto|
+Bus|
+Velo|
+Straass|
+Lade|
+Schuel|
+Gäld|
+Buech|
+Ich gang i d Schuel|
+De Lade isch offe|
+rot|
+blau|
+grüen|
+gääl|
+schwarz|
+wiiss|
+Hämp|
+Schue|
+S Hämp isch rot|
+Ich ha gern Blau|
+Hund|
+Chatz|
+Vogel|
+Fisch|
+Ross|
+Baum|
+Blueme|
+Sunne|
+De Hund isch gross|
+Ich ha e Chatz|
+hüt|
+morn|
+jetzt|
+Morge|
+Nacht|
+gross|
+chlii|
+guet|
+Bis morn|
+Hüt isch en guete Tag|
+Exgüsi|
+Reded Sie Änglisch?|
+Ich verstahn nöd|
+Reded Sie bitte langsam|
+Chönd Sie mir hälfe?|
+Wo isch s WC?|
+Wie seit mer das?|
+Ich chume us England|
+Flughafe|
+Bahnhof|
+Taxi|
+Billet|
+links|
+rächts|
+Wo isch de Bahnhof?|
+Es Billet, bitte|
+Spiischarte|
+Rächnig|
+En Tisch für zwei, bitte|
+D Spiischarte, bitte|
+D Rächnig, bitte|
+Ich iss kei Fleisch|
+Ich bi allergisch uf Nüss|
+Es isch fein|
+Hotel|
+Zimmer|
+Pass|
+Koffer|
+WLAN|
+Ich ha reserviert|
+Was isch s WLAN-Passwort?|
+De Schlüssel, bitte|
+Was choschtet das?|
+Das isch z tüür|
+Chan ich mit Charte zahle?|
+Ich lueg nume|
+Ich hett gern das da|
+offe|
+zue|
+Quittig|
+Hilfe!|
+Polizei|
+Dokter|
+Spital|
+Apithek|
+Es tuet da weh|
+Ich ha min Pass verlore|
+Rüefed Sie bitte d Ambulanz|
+Wie heissed Sie?|
+Vo wo chömed Sie?|
+Was hetted Sie gern?|
+Susch no öppis?|
+Da, bitte|
+Gönd Sie graduus|
+Es isch uf de linke Siite|
+Ihre Pass, bitte|
+elf|
+zwölf|
+drizäh|
+vierzäh|
+füfzäh|
+sächzäh|
+sibzäh|
+achtzäh|
+nüünzäh|
+zwänzg|
+driissg|
+vierzg|
+füfzg|
+sächzg|
+sibezg|
+achtzg|
+nüünzg|
+hundert|
+zweihundert|
+föifhundert|
+tuusig|
+zähtuusig|
+Bargäld|
+Münz|
+Banknote|
+Priis|
+Usegäld|
+Bankomat|
+Bank|
+Rabatt|
+gratis|
+billig|
+Was choschtet eis?|
+Was choschtet alles zäme?|
+Isch das de ändgültig Priis?|
+Gaht's au billiger?|
+Schriibed Sie de Priis bitte uf|
+Ich überleg's mer|
+Was choschtet s Kilo?|
+Das isch nöd de Priis, wo Sie gseit händ|
+Ich gib Ihne füfzg|
+Nei, merci|
+Mis Usegäld, bitte|
+Händ Sie Münz?|
+Ich ha Ihne hundert gää|
+S Usegäld stimmt nöd|
+Zelled Sie's bitte nomal|
+S stimmt so|
+Ich ha kei chliini Note|
+Wo hät's en Bankomat?|
+Isch de Service debii?|
+Uf de Rächnig hät's en Fähler|
+Das macht zwänzg|
+Bar oder mit Charte?|
+Händ Sie's chliiner?|
+Da isch Ihres Usegäld|
+Nume Bargäld|
+Spezialpriis für Sie|
+Wie vill hetted Sie gern?|
+Das isch usverchauft|
+Wänd Sie en Sack?|
+Zahled Sie det äne|
+Stelled Sie bitte de Taxameter ii|
+Was choschtet's is Zäntrum?|
+Fahred Sie mich bitte zu dere Adrässe|
+Halted Sie bitte da aa|
+Weles Tram fahrt is Zäntrum?|
+Wänn fahrt de nächscht Zug?|
+Ich ha mi verlaufe|
+Isch es wiit?|
+Iigang|
+Uusgang|
+Guete Morge|
+Guete Abig|
+Was isch das?|
+Das han ich nöd gern|
+Ich ha Hunger|
+Ich ha Durscht|
+Ich bi müed|
+Dörf ich da absitze?|
+Dörf ich es Foti mache?|
+Lönd Sie mich bitte in Rue|
+Fleisch|
+Poulet|
+Gmües|
+Frücht|
+Milch|
+Bier|
+Zucker|
+Salz|
+Suppe|
+Zmorge|

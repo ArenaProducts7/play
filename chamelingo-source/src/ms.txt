@@ -1,0 +1,248 @@
+helo|
+selamat tinggal|
+tolong|
+terima kasih|
+ya|
+tidak|
+maaf|
+Apa khabar?|
+Nama saya Sam|
+Gembira bertemu dengan awak|
+air|
+kopi|
+teh|
+roti|
+epal|
+telur|
+nasi|
+keju|
+Saya mahu secawan kopi|
+Saya suka roti|
+saya mahu|
+saya ada|
+saya makan|
+saya minum|
+saya pergi|
+saya bercakap|
+saya faham|
+Saya tidak tahu|
+Saya mahu air|
+Saya bercakap sedikit bahasa Melayu|
+rumah|
+pintu|
+kunci|
+meja|
+kerusi|
+katil|
+telefon|
+tingkap|
+Di mana telefon saya?|
+Kunci ada di atas meja|
+lelaki|
+perempuan|
+kanak-kanak|
+bayi|
+kawan|
+ibu|
+bapa|
+keluarga|
+Ini kawan saya|
+Saya sayang keluarga saya|
+satu|
+dua|
+tiga|
+empat|
+lima|
+enam|
+tujuh|
+lapan|
+sembilan|
+sepuluh|
+kereta|
+bas|
+basikal|
+jalan|
+kedai|
+sekolah|
+duit|
+buku|
+Saya pergi ke sekolah|
+Kedai itu buka|
+merah|
+biru|
+hijau|
+kuning|
+hitam|
+putih|
+baju|
+kasut|
+Baju itu merah|
+Saya suka warna biru|
+anjing|
+kucing|
+burung|
+ikan|
+kuda|
+pokok|
+bunga|
+matahari|
+Anjing itu besar|
+Saya ada seekor kucing|
+hari ini|
+esok|
+sekarang|
+pagi|
+malam|
+besar|
+kecil|
+baik|
+Jumpa esok|
+Hari ini hari yang baik|
+Tumpang tanya|
+Adakah anda bercakap bahasa Inggeris?|
+Saya tidak faham|
+Tolong cakap perlahan-lahan|
+Bolehkah anda tolong saya?|
+Di mana tandas?|
+Bagaimana menyebut ini?|
+Saya dari England|
+lapangan terbang|
+stesen kereta api|
+teksi|
+tiket|
+kiri|
+kanan|
+Di mana stesen kereta api?|
+Tolong beri satu tiket|
+menu|
+bil|
+Meja untuk dua orang|
+Tolong beri saya menu|
+Tolong beri saya bil|
+Saya tidak makan daging|
+Saya alah kepada kacang|
+Sedap sungguh|
+hotel|
+bilik|
+pasport|
+beg pakaian|
+wifi|
+Saya ada tempahan|
+Apakah kata laluan wifi?|
+Tolong beri saya kunci|
+Berapa harganya?|
+Mahal sangat|
+Boleh saya bayar dengan kad?|
+Saya tengok-tengok sahaja|
+Saya mahu yang ini|
+buka|
+tutup|
+resit|
+Tolong!|
+polis|
+doktor|
+hospital|
+farmasi|
+Sakit di sini|
+Pasport saya hilang|
+Tolong panggil ambulans|
+Siapa nama anda?|
+Anda dari mana?|
+Anda mahu apa?|
+Ada apa-apa lagi?|
+Nah, ini dia|
+Jalan terus|
+Ia di sebelah kiri|
+Tolong tunjukkan pasport anda|
+sebelas|
+dua belas|
+tiga belas|
+empat belas|
+lima belas|
+enam belas|
+tujuh belas|
+lapan belas|
+sembilan belas|
+dua puluh|
+tiga puluh|
+empat puluh|
+lima puluh|
+enam puluh|
+tujuh puluh|
+lapan puluh|
+sembilan puluh|
+seratus|
+dua ratus|
+lima ratus|
+seribu|
+sepuluh ribu|
+wang tunai|
+syiling|
+wang kertas|
+harga|
+baki|
+ATM|
+bank|
+diskaun|
+percuma|
+murah|
+Berapa harga satu?|
+Berapa semuanya?|
+Itu harga akhir?|
+Boleh kurang sikit?|
+Tolong tulis harganya|
+Saya fikir dulu|
+Berapa sekilo?|
+Itu bukan harga yang anda beritahu saya|
+Saya bagi lima puluh|
+Tidak, terima kasih|
+Tolong beri baki saya|
+Ada duit kecil?|
+Saya bagi seratus tadi|
+Bakinya salah|
+Tolong kira sekali lagi|
+Simpan bakinya|
+Saya tiada duit kecil|
+Di mana ada ATM?|
+Sudah termasuk servis?|
+Ada kesilapan dalam bil|
+Dua puluh|
+Tunai atau kad?|
+Ada duit yang lebih kecil?|
+Ini bakinya|
+Tunai sahaja|
+Harga istimewa untuk anda|
+Nak berapa?|
+Sudah habis|
+Nak beg?|
+Bayar di sana|
+Tolong guna meter|
+Berapa ke pusat bandar?|
+Tolong bawa saya ke alamat ini|
+Tolong berhenti di sini|
+Bas mana pergi ke pusat bandar?|
+Bila kereta api seterusnya bertolak?|
+Saya sesat|
+Jauh tak?|
+pintu masuk|
+pintu keluar|
+Selamat pagi|
+Selamat petang|
+Apa ini?|
+Saya tidak suka|
+Saya lapar|
+Saya dahaga|
+Saya penat|
+Boleh saya duduk di sini?|
+Boleh saya ambil gambar?|
+Tolong jangan ganggu saya|
+daging|
+ayam|
+sayur|
+buah|
+susu|
+bir|
+gula|
+garam|
+sup|
+sarapan|

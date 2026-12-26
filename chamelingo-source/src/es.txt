@@ -1,0 +1,248 @@
+hola|OH-lah
+adiós|ah-DYOHS
+por favor|por fah-VOR
+gracias|GRAH-syahs
+sí|see
+no|noh
+perdón|pehr-DOHN
+¿Cómo estás?|KOH-moh ehs-TAHS
+Me llamo Sam|meh YAH-moh sahm
+Mucho gusto|MOO-choh GOOS-toh
+el agua|el AH-gwah
+el café|el kah-FEH
+el té|el teh
+el pan|el pahn
+la manzana|lah mahn-SAH-nah
+el huevo|el WEH-voh
+el arroz|el ah-ROHS
+el queso|el KEH-soh
+Quisiera un café, por favor|kee-SYEH-rah oon kah-FEH, por fah-VOR
+Me gusta el pan|meh GOOS-tah el pahn
+quiero|KYEH-roh
+tengo|TEHN-goh
+como|KOH-moh
+bebo|BEH-boh
+voy|boy
+hablo|AH-bloh
+entiendo|ehn-TYEHN-doh
+No sé|noh seh
+Quiero agua|KYEH-roh AH-gwah
+Hablo un poco de español|AH-bloh oon POH-koh deh ehs-pah-NYOHL
+la casa|lah KAH-sah
+la puerta|lah PWEHR-tah
+la llave|lah YAH-veh
+la mesa|lah MEH-sah
+la silla|lah SEE-yah
+la cama|lah KAH-mah
+el teléfono|el teh-LEH-foh-noh
+la ventana|lah vehn-TAH-nah
+¿Dónde está mi teléfono?|DOHN-deh ehs-TAH mee teh-LEH-foh-noh
+La llave está en la mesa|lah YAH-veh ehs-TAH ehn lah MEH-sah
+el hombre|el OHM-breh
+la mujer|lah moo-HEHR
+el niño|el NEE-nyoh
+el bebé|el beh-BEH
+el amigo|el ah-MEE-goh
+la madre|lah MAH-dreh
+el padre|el PAH-dreh
+la familia|lah fah-MEE-lyah
+Este es mi amigo|EHS-teh ehs mee ah-MEE-goh
+Amo a mi familia|AH-moh ah mee fah-MEE-lyah
+uno|OO-noh
+dos|dohs
+tres|trehs
+cuatro|KWAH-troh
+cinco|SEEN-koh
+seis|says
+siete|SYEH-teh
+ocho|OH-choh
+nueve|NWEH-veh
+diez|dyehs
+el coche|el KOH-cheh
+el autobús|el ow-toh-BOOS
+la bicicleta|lah bee-see-KLEH-tah
+la calle|lah KAH-yeh
+la tienda|lah TYEHN-dah
+la escuela|lah ehs-KWEH-lah
+el dinero|el dee-NEH-roh
+el libro|el LEE-broh
+Voy a la escuela|boy ah lah ehs-KWEH-lah
+La tienda está abierta|lah TYEHN-dah ehs-TAH ah-BYEHR-tah
+rojo|ROH-hoh
+azul|ah-SOOL
+verde|VEHR-deh
+amarillo|ah-mah-REE-yoh
+negro|NEH-groh
+blanco|BLAHN-koh
+la camisa|lah kah-MEE-sah
+los zapatos|lohs sah-PAH-tohs
+La camisa es roja|lah kah-MEE-sah ehs ROH-hah
+Me gusta el azul|meh GOOS-tah el ah-SOOL
+el perro|el PEH-rroh
+el gato|el GAH-toh
+el pájaro|el PAH-hah-roh
+el pez|el pehs
+el caballo|el kah-BAH-yoh
+el árbol|el AR-bohl
+la flor|lah flor
+el sol|el sohl
+El perro es grande|el PEH-rroh ehs GRAHN-deh
+Tengo un gato|TEHN-goh oon GAH-toh
+hoy|oy
+mañana|mah-NYAH-nah
+ahora|ah-OH-rah
+la mañana|lah mah-NYAH-nah
+la noche|lah NOH-cheh
+grande|GRAHN-deh
+pequeño|peh-KEH-nyoh
+bueno|BWEH-noh
+Hasta mañana|AHS-tah mah-NYAH-nah
+Hoy es un buen día|oy ehs oon bwehn DEE-ah
+Disculpe|dees-KOOL-peh
+¿Habla inglés?|AH-blah een-GLEHS
+No entiendo|noh ehn-TYEHN-doh
+Hable despacio, por favor|AH-bleh dehs-PAH-syoh, por fah-VOR
+¿Puede ayudarme?|PWEH-deh ah-yoo-DAR-meh
+¿Dónde está el baño?|DOHN-deh ehs-TAH el BAH-nyoh
+¿Cómo se dice esto?|KOH-moh seh DEE-seh EHS-toh
+Soy de Inglaterra|soy deh een-glah-TEH-rrah
+el aeropuerto|el ah-eh-roh-PWEHR-toh
+la estación de tren|lah ehs-tah-SYOHN deh trehn
+el taxi|el TAHK-see
+el billete|el bee-YEH-teh
+izquierda|ees-KYEHR-dah
+derecha|deh-REH-chah
+¿Dónde está la estación de tren?|DOHN-deh ehs-TAH lah ehs-tah-SYOHN deh trehn
+Un billete, por favor|oon bee-YEH-teh, por fah-VOR
+el menú|el meh-NOO
+la cuenta|lah KWEHN-tah
+Una mesa para dos, por favor|OO-nah MEH-sah PAH-rah dohs, por fah-VOR
+El menú, por favor|el meh-NOO, por fah-VOR
+La cuenta, por favor|lah KWEHN-tah, por fah-VOR
+No como carne|noh KOH-moh KAR-neh
+Tengo alergia a los frutos secos|TEHN-goh ah-LEHR-hyah ah lohs FROO-tohs SEH-kohs
+Está delicioso|ehs-TAH deh-lee-SYOH-soh
+el hotel|el oh-TEHL
+la habitación|lah ah-bee-tah-SYOHN
+el pasaporte|el pah-sah-POR-teh
+la maleta|lah mah-LEH-tah
+el wifi|el WEE-fee
+Tengo una reserva|TEHN-goh OO-nah reh-SEHR-vah
+¿Cuál es la contraseña del wifi?|kwahl ehs lah kohn-trah-SEH-nyah dehl WEE-fee
+La llave, por favor|lah YAH-veh, por fah-VOR
+¿Cuánto cuesta?|KWAHN-toh KWEHS-tah
+Es demasiado caro|ehs deh-mah-SYAH-doh KAH-roh
+¿Puedo pagar con tarjeta?|PWEH-doh pah-GAR kohn tar-HEH-tah
+Solo estoy mirando|SOH-loh ehs-TOY mee-RAHN-doh
+Quisiera este|kee-SYEH-rah EHS-teh
+abierto|ah-BYEHR-toh
+cerrado|seh-RRAH-doh
+el recibo|el reh-SEE-boh
+¡Ayuda!|ah-YOO-dah
+la policía|lah poh-lee-SEE-ah
+el médico|el MEH-dee-koh
+el hospital|el ohs-pee-TAHL
+la farmacia|lah far-MAH-syah
+Me duele aquí|meh DWEH-leh ah-KEE
+He perdido mi pasaporte|eh pehr-DEE-doh mee pah-sah-POR-teh
+Llame a una ambulancia, por favor|YAH-meh ah OO-nah ahm-boo-LAHN-syah, por fah-VOR
+¿Cómo se llama?|KOH-moh seh YAH-mah
+¿De dónde es?|deh DOHN-deh ehs
+¿Qué desea?|keh deh-SEH-ah
+¿Algo más?|AHL-goh mahs
+Aquí tiene|ah-KEE TYEH-neh
+Siga todo recto|SEE-gah TOH-doh REHK-toh
+Está a la izquierda|ehs-TAH ah lah ees-KYEHR-dah
+Su pasaporte, por favor|soo pah-sah-POR-teh, por fah-VOR
+once|OHN-seh
+doce|DOH-seh
+trece|TREH-seh
+catorce|kah-TOR-seh
+quince|KEEN-seh
+dieciséis|dyeh-see-SAYS
+diecisiete|dyeh-see-SYEH-teh
+dieciocho|dyeh-see-OH-choh
+diecinueve|dyeh-see-NWEH-veh
+veinte|BAYN-teh
+treinta|TRAYN-tah
+cuarenta|kwah-REN-tah
+cincuenta|seen-KWEN-tah
+sesenta|seh-SEN-tah
+setenta|seh-TEN-tah
+ochenta|oh-CHEN-tah
+noventa|noh-BEN-tah
+cien|syen
+doscientos|dohs-SYEN-tohs
+quinientos|kee-NYEN-tohs
+mil|meel
+diez mil|dyehs meel
+efectivo|eh-fek-TEE-voh
+moneda|moh-NEH-dah
+billete|bee-YEH-teh
+precio|PREH-syoh
+el cambio|el KAHM-byoh
+cajero automático|kah-HEH-roh ow-toh-MAH-tee-koh
+banco|BAHN-koh
+descuento|des-KWEN-toh
+gratis|GRAH-tees
+barato|bah-RAH-toh
+¿Cuánto cuesta uno?|KWAHN-toh KWES-tah OO-noh
+¿Cuánto cuesta todo?|KWAHN-toh KWES-tah TOH-doh
+¿Es el precio final?|es el PREH-syoh fee-NAHL
+¿Me lo deja más barato?|meh loh DEH-hah mahs bah-RAH-toh
+Escriba el precio, por favor|es-KREE-bah el PREH-syoh, por fah-VOR
+Lo voy a pensar|loh voy ah pen-SAR
+¿Cuánto cuesta el kilo?|KWAHN-toh KWES-tah el KEE-loh
+Ese no es el precio que me dijo|EH-seh noh es el PREH-syoh keh meh DEE-hoh
+Le doy cincuenta|leh doy seen-KWEN-tah
+No, gracias|noh, GRAH-syahs
+Mi cambio, por favor|mee KAHM-byoh, por fah-VOR
+¿Tiene cambio?|TYEH-neh KAHM-byoh
+Le di cien|leh dee syen
+El cambio está mal|el KAHM-byoh es-TAH mahl
+Cuéntelo otra vez, por favor|KWEN-teh-loh OH-trah ves, por fah-VOR
+Quédese con el cambio|KEH-deh-seh kohn el KAHM-byoh
+No tengo billetes pequeños|noh TEN-goh bee-YEH-tes peh-KEH-nyohs
+¿Dónde hay un cajero?|DOHN-deh eye oon kah-HEH-roh
+¿El servicio está incluido?|el sehr-VEE-syoh es-TAH een-kloo-EE-doh
+Hay un error en la cuenta|eye oon eh-RROR en lah KWEN-tah
+Son veinte|sohn BAYN-teh
+¿Efectivo o tarjeta?|eh-fek-TEE-voh oh tar-HEH-tah
+¿Tiene algo más pequeño?|TYEH-neh AHL-goh mahs peh-KEH-nyoh
+Aquí tiene su cambio|ah-KEE TYEH-neh soo KAHM-byoh
+Solo efectivo|SOH-loh eh-fek-TEE-voh
+Precio especial para usted|PREH-syoh es-peh-SYAHL PAH-rah oos-TED
+¿Cuántos quiere?|KWAHN-tohs KYEH-reh
+Está agotado|es-TAH ah-goh-TAH-doh
+¿Quiere una bolsa?|KYEH-reh OO-nah BOHL-sah
+Pague allí|PAH-geh ah-YEE
+Ponga el taxímetro, por favor|POHN-gah el tahk-SEE-meh-troh, por fah-VOR
+¿Cuánto cuesta ir al centro?|KWAHN-toh KWES-tah eer ahl SEN-troh
+Lléveme a esta dirección, por favor|YEH-veh-meh ah ES-tah dee-rek-SYOHN, por fah-VOR
+Pare aquí, por favor|PAH-reh ah-KEE, por fah-VOR
+¿Qué autobús va al centro?|keh ow-toh-BOOS vah ahl SEN-troh
+¿Cuándo sale el próximo tren?|KWAHN-doh SAH-leh el PROHK-see-moh tren
+Estoy perdido|es-TOY pehr-DEE-doh
+¿Está lejos?|es-TAH LEH-hohs
+entrada|en-TRAH-dah
+salida|sah-LEE-dah
+Buenos días|BWEH-nohs DEE-ahs
+Buenas noches|BWEH-nahs NOH-ches
+¿Qué es esto?|keh es ES-toh
+No me gusta|noh meh GOOS-tah
+Tengo hambre|TEN-goh AHM-breh
+Tengo sed|TEN-goh sed
+Estoy cansado|es-TOY kahn-SAH-doh
+¿Puedo sentarme aquí?|PWEH-doh sen-TAR-meh ah-KEE
+¿Puedo hacer una foto?|PWEH-doh ah-SEHR OO-nah FOH-toh
+Déjeme en paz, por favor|DEH-heh-meh en pahs, por fah-VOR
+carne|KAR-neh
+pollo|POH-yoh
+verduras|vehr-DOO-rahs
+fruta|FROO-tah
+leche|LEH-cheh
+cerveza|sehr-VEH-sah
+azúcar|ah-SOO-kar
+sal|sahl
+sopa|SOH-pah
+desayuno|des-ah-YOO-noh

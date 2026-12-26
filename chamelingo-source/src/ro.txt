@@ -1,0 +1,248 @@
+salut|
+la revedere|
+te rog|
+mulțumesc|
+da|
+nu|
+scuze|
+Ce mai faci?|
+Mă numesc Sam|
+Îmi pare bine|
+apă|
+cafea|
+ceai|
+pâine|
+măr|
+ou|
+orez|
+brânză|
+Aș dori o cafea, vă rog|
+Îmi place pâinea|
+vreau|
+am|
+mănânc|
+beau|
+merg|
+vorbesc|
+înțeleg|
+Nu știu|
+Vreau apă|
+Vorbesc puțin românește|
+casă|
+ușă|
+cheie|
+masă|
+scaun|
+pat|
+telefon|
+fereastră|
+Unde este telefonul meu?|
+Cheia este pe masă|
+bărbat|
+femeie|
+copil|
+bebeluș|
+prieten|
+mamă|
+tată|
+familie|
+Acesta este prietenul meu|
+Îmi iubesc familia|
+unu|
+doi|
+trei|
+patru|
+cinci|
+șase|
+șapte|
+opt|
+nouă|
+zece|
+mașină|
+autobuz|
+bicicletă|
+stradă|
+magazin|
+școală|
+bani|
+carte|
+Merg la școală|
+Magazinul este deschis|
+roșu|
+albastru|
+verde|
+galben|
+negru|
+alb|
+cămașă|
+pantofi|
+Cămașa este roșie|
+Îmi place albastrul|
+câine|
+pisică|
+pasăre|
+pește|
+cal|
+copac|
+floare|
+soare|
+Câinele este mare|
+Am o pisică|
+astăzi|
+mâine|
+acum|
+dimineață|
+noapte|
+mare|
+mic|
+bun|
+Pe mâine|
+Astăzi este o zi bună|
+Scuzați-mă|
+Vorbiți engleză?|
+Nu înțeleg|
+Vorbiți rar, vă rog|
+Mă puteți ajuta?|
+Unde este toaleta?|
+Cum se spune asta?|
+Sunt din Anglia|
+aeroport|
+gară|
+taxi|
+bilet|
+stânga|
+dreapta|
+Unde este gara?|
+Un bilet, vă rog|
+meniu|
+nota de plată|
+O masă pentru doi, vă rog|
+Meniul, vă rog|
+Nota de plată, vă rog|
+Nu mănânc carne|
+Sunt alergic la nuci|
+Este delicios|
+hotel|
+cameră|
+pașaport|
+valiză|
+wi-fi|
+Am o rezervare|
+Care este parola de wi-fi?|
+Cheia, vă rog|
+Cât costă?|
+Este prea scump|
+Pot plăti cu cardul?|
+Doar mă uit|
+Aș dori acesta|
+deschis|
+închis|
+chitanță|
+Ajutor!|
+poliție|
+doctor|
+spital|
+farmacie|
+Mă doare aici|
+Mi-am pierdut pașaportul|
+Chemați o ambulanță, vă rog|
+Cum vă numiți?|
+De unde sunteți?|
+Ce doriți?|
+Altceva?|
+Poftiți|
+Mergeți drept înainte|
+Este pe stânga|
+Pașaportul, vă rog|
+unsprezece|
+doisprezece|
+treisprezece|
+paisprezece|
+cincisprezece|
+șaisprezece|
+șaptesprezece|
+optsprezece|
+nouăsprezece|
+douăzeci|
+treizeci|
+patruzeci|
+cincizeci|
+șaizeci|
+șaptezeci|
+optzeci|
+nouăzeci|
+o sută|
+două sute|
+cinci sute|
+o mie|
+zece mii|
+numerar|
+monedă|
+bancnotă|
+preț|
+rest|
+bancomat|
+bancă|
+reducere|
+gratuit|
+ieftin|
+Cât costă unul?|
+Cât costă tot?|
+Acesta e prețul final?|
+Se poate mai ieftin?|
+Scrieți prețul, vă rog|
+Mă mai gândesc|
+Cât costă kilogramul?|
+Nu acesta e prețul pe care l-ați spus|
+Vă dau cincizeci|
+Nu, mulțumesc|
+Restul meu, vă rog|
+Aveți mărunt?|
+V-am dat o sută|
+Restul e greșit|
+Numărați din nou, vă rog|
+Păstrați restul|
+Nu am bancnote mici|
+Unde este un bancomat?|
+Serviciul este inclus?|
+Este o greșeală pe notă|
+Costă douăzeci|
+Numerar sau card?|
+Aveți ceva mai mic?|
+Poftiți restul|
+Doar numerar|
+Preț special pentru dumneavoastră|
+Câte doriți?|
+S-a epuizat|
+Doriți o pungă?|
+Plătiți acolo|
+Porniți aparatul de taxat, vă rog|
+Cât costă până în centru?|
+Duceți-mă la această adresă, vă rog|
+Opriți aici, vă rog|
+Ce autobuz merge în centru?|
+Când pleacă următorul tren?|
+M-am rătăcit|
+Este departe?|
+intrare|
+ieșire|
+Bună dimineața|
+Bună seara|
+Ce este asta?|
+Nu îmi place|
+Mi-e foame|
+Mi-e sete|
+Sunt obosit|
+Pot să stau aici?|
+Pot să fac o poză?|
+Lăsați-mă în pace, vă rog|
+carne|
+pui|
+legume|
+fructe|
+lapte|
+bere|
+zahăr|
+sare|
+supă|
+mic dejun|

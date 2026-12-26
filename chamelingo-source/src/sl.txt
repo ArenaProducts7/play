@@ -1,0 +1,248 @@
+zdravo|
+nasvidenje|
+prosim|
+hvala|
+da|
+ne|
+oprostite|
+Kako si?|
+Ime mi je Sam|
+Lepo te je spoznati|
+voda|
+kava|
+čaj|
+kruh|
+jabolko|
+jajce|
+riž|
+sir|
+Rad bi kavo, prosim|
+Rad imam kruh|
+hočem|
+imam|
+jem|
+pijem|
+grem|
+govorim|
+razumem|
+Ne vem|
+Hočem vodo|
+Govorim malo slovensko|
+hiša|
+vrata|
+ključ|
+miza|
+stol|
+postelja|
+telefon|
+okno|
+Kje je moj telefon?|
+Ključ je na mizi|
+moški|
+ženska|
+otrok|
+dojenček|
+prijatelj|
+mama|
+oče|
+družina|
+To je moj prijatelj|
+Ljubim svojo družino|
+ena|
+dva|
+tri|
+štiri|
+pet|
+šest|
+sedem|
+osem|
+devet|
+deset|
+avto|
+avtobus|
+kolo|
+ulica|
+trgovina|
+šola|
+denar|
+knjiga|
+Grem v šolo|
+Trgovina je odprta|
+rdeča|
+modra|
+zelena|
+rumena|
+črna|
+bela|
+srajca|
+čevlji|
+Srajca je rdeča|
+Všeč mi je modra|
+pes|
+mačka|
+ptica|
+riba|
+konj|
+drevo|
+roža|
+sonce|
+Pes je velik|
+Imam mačko|
+danes|
+jutri|
+zdaj|
+jutro|
+noč|
+velik|
+majhen|
+dober|
+Se vidimo jutri|
+Danes je lep dan|
+Oprostite, prosim|
+Ali govorite angleško?|
+Ne razumem|
+Govorite počasi, prosim|
+Mi lahko pomagate?|
+Kje je stranišče?|
+Kako se to reče?|
+Sem iz Anglije|
+letališče|
+železniška postaja|
+taksi|
+vozovnica|
+levo|
+desno|
+Kje je železniška postaja?|
+Eno vozovnico, prosim|
+jedilni list|
+račun|
+Mizo za dva, prosim|
+Jedilni list, prosim|
+Račun, prosim|
+Ne jem mesa|
+Alergičen sem na oreščke|
+Zelo je okusno|
+hotel|
+soba|
+potni list|
+kovček|
+wi-fi|
+Imam rezervacijo|
+Kakšno je geslo za wi-fi?|
+Ključ, prosim|
+Koliko stane?|
+Predrago je|
+Lahko plačam s kartico?|
+Samo gledam|
+Rad bi tega|
+odprto|
+zaprto|
+potrdilo|
+Na pomoč!|
+policija|
+zdravnik|
+bolnišnica|
+lekarna|
+Tukaj me boli|
+Izgubil sem potni list|
+Pokličite rešilca, prosim|
+Kako vam je ime?|
+Od kod ste?|
+Kaj želite?|
+Še kaj?|
+Izvolite|
+Pojdite naravnost|
+Na levi strani je|
+Vaš potni list, prosim|
+enajst|
+dvanajst|
+trinajst|
+štirinajst|
+petnajst|
+šestnajst|
+sedemnajst|
+osemnajst|
+devetnajst|
+dvajset|
+trideset|
+štirideset|
+petdeset|
+šestdeset|
+sedemdeset|
+osemdeset|
+devetdeset|
+sto|
+dvesto|
+petsto|
+tisoč|
+deset tisoč|
+gotovina|
+kovanec|
+bankovec|
+cena|
+drobiž nazaj|
+bankomat|
+banka|
+popust|
+brezplačno|
+poceni|
+Koliko stane eden?|
+Koliko stane vse skupaj?|
+Je to končna cena?|
+Lahko znižate ceno?|
+Napišite ceno, prosim|
+Premislil bom|
+Koliko stane kilogram?|
+To ni cena, ki ste jo povedali|
+Dam vam petdeset|
+Ne, hvala|
+Moj drobiž, prosim|
+Imate drobiž?|
+Dal sem vam sto|
+Vrnili ste mi napačno|
+Preštejte še enkrat, prosim|
+Obdržite drobiž|
+Nimam majhnih bankovcev|
+Kje je bankomat?|
+Je postrežba vključena?|
+Na računu je napaka|
+To je dvajset|
+Gotovina ali kartica?|
+Imate kaj manjšega?|
+Izvolite drobiž|
+Samo gotovina|
+Posebna cena za vas|
+Koliko jih želite?|
+Razprodano je|
+Želite vrečko?|
+Plačajte tam|
+Vklopite taksimeter, prosim|
+Koliko stane do centra?|
+Peljite me na ta naslov, prosim|
+Ustavite tukaj, prosim|
+Kateri avtobus pelje v center?|
+Kdaj odpelje naslednji vlak?|
+Izgubil sem se|
+Je daleč?|
+vhod|
+izhod|
+Dobro jutro|
+Dober večer|
+Kaj je to?|
+Ni mi všeč|
+Lačen sem|
+Žejen sem|
+Utrujen sem|
+Lahko sedem tukaj?|
+Lahko fotografiram?|
+Pustite me pri miru, prosim|
+meso|
+piščanec|
+zelenjava|
+sadje|
+mleko|
+pivo|
+sladkor|
+sol|
+juha|
+zajtrk|

@@ -1,0 +1,248 @@
+cześć|
+do widzenia|
+proszę|
+dziękuję|
+tak|
+nie|
+przepraszam|
+Jak się masz?|
+Mam na imię Sam|
+Miło mi cię poznać|
+woda|
+kawa|
+herbata|
+chleb|
+jabłko|
+jajko|
+ryż|
+ser|
+Poproszę kawę|
+Lubię chleb|
+chcę|
+mam|
+jem|
+piję|
+idę|
+mówię|
+rozumiem|
+Nie wiem|
+Chcę wodę|
+Mówię trochę po polsku|
+dom|
+drzwi|
+klucz|
+stół|
+krzesło|
+łóżko|
+telefon|
+okno|
+Gdzie jest mój telefon?|
+Klucz jest na stole|
+mężczyzna|
+kobieta|
+dziecko|
+niemowlę|
+przyjaciel|
+matka|
+ojciec|
+rodzina|
+To jest mój przyjaciel|
+Kocham moją rodzinę|
+jeden|
+dwa|
+trzy|
+cztery|
+pięć|
+sześć|
+siedem|
+osiem|
+dziewięć|
+dziesięć|
+samochód|
+autobus|
+rower|
+ulica|
+sklep|
+szkoła|
+pieniądze|
+książka|
+Idę do szkoły|
+Sklep jest otwarty|
+czerwony|
+niebieski|
+zielony|
+żółty|
+czarny|
+biały|
+koszula|
+buty|
+Koszula jest czerwona|
+Lubię niebieski|
+pies|
+kot|
+ptak|
+ryba|
+koń|
+drzewo|
+kwiat|
+słońce|
+Pies jest duży|
+Mam kota|
+dzisiaj|
+jutro|
+teraz|
+rano|
+noc|
+duży|
+mały|
+dobry|
+Do jutra|
+Dzisiaj jest dobry dzień|
+Przepraszam pana|
+Czy mówi pan po angielsku?|
+Nie rozumiem|
+Proszę mówić powoli|
+Czy może mi pan pomóc?|
+Gdzie jest toaleta?|
+Jak to powiedzieć?|
+Jestem z Anglii|
+lotnisko|
+dworzec kolejowy|
+taksówka|
+bilet|
+lewo|
+prawo|
+Gdzie jest dworzec kolejowy?|
+Poproszę jeden bilet|
+menu|
+rachunek|
+Poproszę stolik dla dwóch osób|
+Poproszę menu|
+Poproszę rachunek|
+Nie jem mięsa|
+Mam alergię na orzechy|
+To jest pyszne|
+hotel|
+pokój|
+paszport|
+walizka|
+wi-fi|
+Mam rezerwację|
+Jakie jest hasło do wi-fi?|
+Poproszę klucz|
+Ile to kosztuje?|
+To jest za drogie|
+Czy mogę zapłacić kartą?|
+Tylko oglądam|
+Poproszę ten|
+otwarte|
+zamknięte|
+paragon|
+Pomocy!|
+policja|
+lekarz|
+szpital|
+apteka|
+Tutaj mnie boli|
+Mój paszport zaginął|
+Proszę wezwać karetkę|
+Jak się pan nazywa?|
+Skąd pan jest?|
+Co podać?|
+Coś jeszcze?|
+Proszę bardzo|
+Proszę iść prosto|
+To jest po lewej stronie|
+Poproszę paszport|
+jedenaście|
+dwanaście|
+trzynaście|
+czternaście|
+piętnaście|
+szesnaście|
+siedemnaście|
+osiemnaście|
+dziewiętnaście|
+dwadzieścia|
+trzydzieści|
+czterdzieści|
+pięćdziesiąt|
+sześćdziesiąt|
+siedemdziesiąt|
+osiemdziesiąt|
+dziewięćdziesiąt|
+sto|
+dwieście|
+pięćset|
+tysiąc|
+dziesięć tysięcy|
+gotówka|
+moneta|
+banknot|
+cena|
+reszta|
+bankomat|
+bank|
+zniżka|
+za darmo|
+tanio|
+Ile kosztuje jeden?|
+Ile kosztuje wszystko?|
+Czy to ostateczna cena?|
+Czy może być taniej?|
+Proszę zapisać cenę|
+Zastanowię się|
+Ile kosztuje kilogram?|
+To nie jest cena, którą pan podał|
+Dam pięćdziesiąt|
+Nie, dziękuję|
+Poproszę resztę|
+Czy ma pan drobne?|
+Dałem panu sto|
+Reszta się nie zgadza|
+Proszę policzyć jeszcze raz|
+Reszty nie trzeba|
+Nie mam drobnych banknotów|
+Gdzie jest bankomat?|
+Czy obsługa jest wliczona?|
+Na rachunku jest błąd|
+Razem dwadzieścia|
+Gotówką czy kartą?|
+Czy ma pan coś drobniejszego?|
+Oto pana reszta|
+Tylko gotówka|
+Specjalna cena dla pana|
+Ile pan chce?|
+Wyprzedane|
+Czy podać torbę?|
+Proszę zapłacić tam|
+Proszę włączyć taksometr|
+Ile kosztuje do centrum?|
+Proszę mnie zawieźć pod ten adres|
+Proszę się tu zatrzymać|
+Który autobus jedzie do centrum?|
+Kiedy odjeżdża następny pociąg?|
+Zgubiłem się|
+Czy to daleko?|
+wejście|
+wyjście|
+Dzień dobry|
+Dobry wieczór|
+Co to jest?|
+Nie podoba mi się to|
+Jestem głodny|
+Chce mi się pić|
+Jestem zmęczony|
+Czy mogę tu usiąść?|
+Czy mogę zrobić zdjęcie?|
+Proszę zostawić mnie w spokoju|
+mięso|
+kurczak|
+warzywa|
+owoce|
+mleko|
+piwo|
+cukier|
+sól|
+zupa|
+śniadanie|

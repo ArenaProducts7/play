@@ -1,0 +1,248 @@
+sveiki|
+uz redzēšanos|
+lūdzu|
+paldies|
+jā|
+nē|
+atvainojiet|
+Kā jums klājas?|
+Mani sauc Sam|
+Prieks iepazīties|
+ūdens|
+kafija|
+tēja|
+maize|
+ābols|
+ola|
+rīsi|
+siers|
+Es vēlētos kafiju, lūdzu|
+Man garšo maize|
+es gribu|
+man ir|
+es ēdu|
+es dzeru|
+es eju|
+es runāju|
+es saprotu|
+Es nezinu|
+Es gribu ūdeni|
+Es mazliet runāju latviski|
+māja|
+durvis|
+atslēga|
+galds|
+krēsls|
+gulta|
+telefons|
+logs|
+Kur ir mans telefons?|
+Atslēga ir uz galda|
+vīrietis|
+sieviete|
+bērns|
+mazulis|
+draugs|
+māte|
+tēvs|
+ģimene|
+Šis ir mans draugs|
+Es mīlu savu ģimeni|
+viens|
+divi|
+trīs|
+četri|
+pieci|
+seši|
+septiņi|
+astoņi|
+deviņi|
+desmit|
+mašīna|
+autobuss|
+velosipēds|
+iela|
+veikals|
+skola|
+nauda|
+grāmata|
+Es eju uz skolu|
+Veikals ir atvērts|
+sarkans|
+zils|
+zaļš|
+dzeltens|
+melns|
+balts|
+krekls|
+kurpes|
+Krekls ir sarkans|
+Man patīk zilā krāsa|
+suns|
+kaķis|
+putns|
+zivs|
+zirgs|
+koks|
+puķe|
+saule|
+Suns ir liels|
+Man ir kaķis|
+šodien|
+rīt|
+tagad|
+rīts|
+nakts|
+liels|
+mazs|
+labs|
+Līdz rītam|
+Šodien ir laba diena|
+Atvainojiet|
+Vai jūs runājat angliski?|
+Es nesaprotu|
+Lūdzu, runājiet lēnām|
+Vai varat man palīdzēt?|
+Kur ir tualete?|
+Kā to pasaka?|
+Es esmu no Anglijas|
+lidosta|
+dzelzceļa stacija|
+taksometrs|
+biļete|
+pa kreisi|
+pa labi|
+Kur ir dzelzceļa stacija?|
+Vienu biļeti, lūdzu|
+ēdienkarte|
+rēķins|
+Galdiņu diviem, lūdzu|
+Ēdienkarti, lūdzu|
+Rēķinu, lūdzu|
+Es neēdu gaļu|
+Man ir alerģija pret riekstiem|
+Tas ir ļoti garšīgi|
+viesnīca|
+istaba|
+pase|
+čemodāns|
+bezvadu internets|
+Man ir rezervācija|
+Kāda ir interneta parole?|
+Atslēgu, lūdzu|
+Cik tas maksā?|
+Tas ir pārāk dārgi|
+Vai varu maksāt ar karti?|
+Es tikai skatos|
+Es vēlētos šo|
+atvērts|
+slēgts|
+čeks|
+Palīgā!|
+policija|
+ārsts|
+slimnīca|
+aptieka|
+Man sāp šeit|
+Es pazaudēju savu pasi|
+Lūdzu, izsauciet ātro palīdzību|
+Kā jūs sauc?|
+No kurienes jūs esat?|
+Ko jūs vēlētos?|
+Vai vēl kaut ko?|
+Lūdzu, ņemiet|
+Ejiet taisni|
+Tas ir pa kreisi|
+Jūsu pasi, lūdzu|
+vienpadsmit|
+divpadsmit|
+trīspadsmit|
+četrpadsmit|
+piecpadsmit|
+sešpadsmit|
+septiņpadsmit|
+astoņpadsmit|
+deviņpadsmit|
+divdesmit|
+trīsdesmit|
+četrdesmit|
+piecdesmit|
+sešdesmit|
+septiņdesmit|
+astoņdesmit|
+deviņdesmit|
+simts|
+divi simti|
+pieci simti|
+tūkstotis|
+desmit tūkstoši|
+skaidra nauda|
+monēta|
+banknote|
+cena|
+atlikums|
+bankomāts|
+banka|
+atlaide|
+bez maksas|
+lēts|
+Cik maksā viens?|
+Cik maksā viss kopā?|
+Vai tā ir galīgā cena?|
+Vai var lētāk?|
+Lūdzu, uzrakstiet cenu|
+Es padomāšu|
+Cik maksā kilograms?|
+Tā nav cena, ko jūs teicāt|
+Es došu piecdesmit|
+Nē, paldies|
+Manu atlikumu, lūdzu|
+Vai jums ir sīknauda?|
+Es jums iedevu simts|
+Atlikums nav pareizs|
+Lūdzu, pārskaitiet vēlreiz|
+Paturiet atlikumu|
+Man nav mazu banknošu|
+Kur ir bankomāts?|
+Vai apkalpošana ir iekļauta?|
+Rēķinā ir kļūda|
+Tas ir divdesmit|
+Skaidrā naudā vai ar karti?|
+Vai jums ir sīkāka nauda?|
+Lūdzu, jūsu atlikums|
+Tikai skaidra nauda|
+Īpaša cena jums|
+Cik daudz vēlaties?|
+Tas ir izpārdots|
+Vai vēlaties maisiņu?|
+Maksājiet tur|
+Lūdzu, ieslēdziet skaitītāju|
+Cik maksā līdz centram?|
+Lūdzu, aizvediet mani uz šo adresi|
+Lūdzu, apstājieties šeit|
+Kurš autobuss brauc uz centru?|
+Kad atiet nākamais vilciens?|
+Es esmu apmaldījies|
+Vai tas ir tālu?|
+ieeja|
+izeja|
+Labrīt|
+Labvakar|
+Kas tas ir?|
+Man tas nepatīk|
+Es esmu izsalcis|
+Man slāpst|
+Es esmu noguris|
+Vai drīkstu šeit sēdēt?|
+Vai drīkstu nofotografēt?|
+Lūdzu, lieciet mani mierā|
+gaļa|
+vista|
+dārzeņi|
+augļi|
+piens|
+alus|
+cukurs|
+sāls|
+zupa|
+brokastis|

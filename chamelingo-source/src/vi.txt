@@ -1,0 +1,248 @@
+xin chào|
+tạm biệt|
+làm ơn|
+cảm ơn|
+vâng|
+không|
+xin lỗi|
+Bạn có khỏe không?|
+Tôi tên là Sam|
+Rất vui được gặp bạn|
+nước|
+cà phê|
+trà|
+bánh mì|
+quả táo|
+quả trứng|
+cơm|
+phô mai|
+Cho tôi một cà phê|
+Tôi thích bánh mì|
+tôi muốn|
+tôi có|
+tôi ăn|
+tôi uống|
+tôi đi|
+tôi nói|
+tôi hiểu|
+Tôi không biết|
+Tôi muốn uống nước|
+Tôi nói được một chút tiếng Việt|
+ngôi nhà|
+cửa|
+chìa khóa|
+cái bàn|
+cái ghế|
+cái giường|
+điện thoại|
+cửa sổ|
+Điện thoại của tôi ở đâu?|
+Chìa khóa ở trên bàn|
+đàn ông|
+phụ nữ|
+trẻ em|
+em bé|
+bạn bè|
+mẹ|
+bố|
+gia đình|
+Đây là bạn của tôi|
+Tôi yêu gia đình tôi|
+một|
+hai|
+ba|
+bốn|
+năm|
+sáu|
+bảy|
+tám|
+chín|
+mười|
+ô tô|
+xe buýt|
+xe đạp|
+đường phố|
+cửa hàng|
+trường học|
+tiền|
+sách|
+Tôi đi học|
+Cửa hàng đang mở cửa|
+màu đỏ|
+màu xanh dương|
+màu xanh lá|
+màu vàng|
+màu đen|
+màu trắng|
+áo sơ mi|
+đôi giày|
+Áo sơ mi màu đỏ|
+Tôi thích màu xanh dương|
+con chó|
+con mèo|
+con chim|
+con cá|
+con ngựa|
+cái cây|
+bông hoa|
+mặt trời|
+Con chó to|
+Tôi có một con mèo|
+hôm nay|
+ngày mai|
+bây giờ|
+buổi sáng|
+ban đêm|
+to|
+nhỏ|
+tốt|
+Hẹn gặp lại ngày mai|
+Hôm nay là một ngày đẹp|
+Xin lỗi, cho tôi hỏi|
+Bạn có nói tiếng Anh không?|
+Tôi không hiểu|
+Xin hãy nói chậm|
+Bạn có thể giúp tôi không?|
+Nhà vệ sinh ở đâu?|
+Cái này nói thế nào?|
+Tôi đến từ nước Anh|
+sân bay|
+ga tàu|
+xe taxi|
+vé|
+bên trái|
+bên phải|
+Ga tàu ở đâu?|
+Cho tôi một vé|
+thực đơn|
+hóa đơn|
+Cho tôi bàn hai người|
+Cho tôi xem thực đơn|
+Cho tôi thanh toán|
+Tôi không ăn thịt|
+Tôi bị dị ứng với các loại hạt|
+Ngon quá|
+khách sạn|
+phòng|
+hộ chiếu|
+va li|
+mạng không dây|
+Tôi đã đặt phòng|
+Mật khẩu mạng là gì?|
+Cho tôi xin chìa khóa|
+Bao nhiêu tiền?|
+Đắt quá|
+Tôi trả bằng thẻ được không?|
+Tôi chỉ xem thôi|
+Tôi muốn cái này|
+mở cửa|
+đóng cửa|
+biên lai|
+Cứu tôi với!|
+cảnh sát|
+bác sĩ|
+bệnh viện|
+hiệu thuốc|
+Tôi đau ở đây|
+Tôi bị mất hộ chiếu|
+Xin gọi xe cứu thương|
+Bạn tên là gì?|
+Bạn đến từ đâu?|
+Bạn muốn dùng gì?|
+Còn gì nữa không?|
+Của bạn đây|
+Đi thẳng|
+Nó ở bên trái|
+Cho tôi xem hộ chiếu|
+mười một|
+mười hai|
+mười ba|
+mười bốn|
+mười lăm|
+mười sáu|
+mười bảy|
+mười tám|
+mười chín|
+hai mươi|
+ba mươi|
+bốn mươi|
+năm mươi|
+sáu mươi|
+bảy mươi|
+tám mươi|
+chín mươi|
+một trăm|
+hai trăm|
+năm trăm|
+một nghìn|
+mười nghìn|
+tiền mặt|
+đồng xu|
+tờ tiền|
+giá|
+tiền thừa|
+cây ATM|
+ngân hàng|
+giảm giá|
+miễn phí|
+rẻ|
+Một cái bao nhiêu tiền?|
+Tất cả bao nhiêu tiền?|
+Đó là giá cuối cùng à?|
+Bớt cho tôi được không?|
+Làm ơn viết giá ra|
+Để tôi suy nghĩ đã|
+Một cân bao nhiêu tiền?|
+Đó không phải giá bạn đã nói|
+Tôi trả năm mươi|
+Không, cảm ơn|
+Cho tôi xin tiền thừa|
+Bạn có tiền lẻ không?|
+Tôi đã đưa bạn một trăm|
+Tiền thừa bị sai|
+Làm ơn đếm lại|
+Giữ lại tiền thừa đi|
+Tôi không có tiền lẻ|
+Cây ATM ở đâu?|
+Đã bao gồm phí phục vụ chưa?|
+Hóa đơn bị sai|
+Hết hai mươi|
+Tiền mặt hay thẻ?|
+Bạn có tờ nhỏ hơn không?|
+Tiền thừa của bạn đây|
+Chỉ nhận tiền mặt|
+Giá đặc biệt cho bạn|
+Bạn muốn mấy cái?|
+Hết hàng rồi|
+Bạn có cần túi không?|
+Thanh toán ở đằng kia|
+Làm ơn bật đồng hồ|
+Đến trung tâm bao nhiêu tiền?|
+Làm ơn đưa tôi đến địa chỉ này|
+Làm ơn dừng ở đây|
+Xe buýt nào đi trung tâm?|
+Khi nào chuyến tàu tiếp theo chạy?|
+Tôi bị lạc|
+Có xa không?|
+lối vào|
+lối ra|
+Chào buổi sáng|
+Chào buổi tối|
+Đây là cái gì?|
+Tôi không thích|
+Tôi đói|
+Tôi khát|
+Tôi mệt|
+Tôi ngồi đây được không?|
+Tôi chụp ảnh được không?|
+Làm ơn để tôi yên|
+thịt|
+thịt gà|
+rau|
+trái cây|
+sữa|
+bia|
+đường|
+muối|
+canh|
+bữa sáng|

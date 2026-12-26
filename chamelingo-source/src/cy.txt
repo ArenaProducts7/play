@@ -1,0 +1,248 @@
+helo|
+hwyl fawr|
+os gwelwch yn dda|
+diolch|
+ie|
+na|
+mae'n ddrwg gen i|
+Sut wyt ti?|
+Sam ydw i|
+Braf cwrdd â chi|
+dŵr|
+coffi|
+te|
+bara|
+afal|
+wy|
+reis|
+caws|
+Hoffwn i goffi, os gwelwch yn dda|
+Dw i'n hoffi bara|
+dw i eisiau|
+mae gen i|
+dw i'n bwyta|
+dw i'n yfed|
+dw i'n mynd|
+dw i'n siarad|
+dw i'n deall|
+Dw i ddim yn gwybod|
+Dw i eisiau dŵr|
+Dw i'n siarad tipyn bach o Gymraeg|
+tŷ|
+drws|
+allwedd|
+bwrdd|
+cadair|
+gwely|
+ffôn|
+ffenestr|
+Ble mae fy ffôn i?|
+Mae'r allwedd ar y bwrdd|
+dyn|
+menyw|
+plentyn|
+babi|
+ffrind|
+mam|
+tad|
+teulu|
+Dyma fy ffrind i|
+Dw i'n caru fy nheulu|
+un|
+dau|
+tri|
+pedwar|
+pump|
+chwech|
+saith|
+wyth|
+naw|
+deg|
+car|
+bws|
+beic|
+stryd|
+siop|
+ysgol|
+arian|
+llyfr|
+Dw i'n mynd i'r ysgol|
+Mae'r siop ar agor|
+coch|
+glas|
+gwyrdd|
+melyn|
+du|
+gwyn|
+crys|
+esgidiau|
+Mae'r crys yn goch|
+Dw i'n hoffi glas|
+ci|
+cath|
+aderyn|
+pysgodyn|
+ceffyl|
+coeden|
+blodyn|
+haul|
+Mae'r ci yn fawr|
+Mae gen i gath|
+heddiw|
+yfory|
+nawr|
+bore|
+nos|
+mawr|
+bach|
+da|
+Wela i di yfory|
+Mae heddiw yn ddiwrnod da|
+Esgusodwch fi|
+Ydych chi'n siarad Saesneg?|
+Dw i ddim yn deall|
+Siaradwch yn araf, os gwelwch yn dda|
+Allwch chi fy helpu i?|
+Ble mae'r tŷ bach?|
+Sut mae dweud hyn?|
+Dw i'n dod o Loegr|
+maes awyr|
+gorsaf drenau|
+tacsi|
+tocyn|
+chwith|
+de|
+Ble mae'r orsaf drenau?|
+Un tocyn, os gwelwch yn dda|
+bwydlen|
+bil|
+Bwrdd i ddau, os gwelwch yn dda|
+Y fwydlen, os gwelwch yn dda|
+Y bil, os gwelwch yn dda|
+Dw i ddim yn bwyta cig|
+Mae gen i alergedd i gnau|
+Mae'n flasus|
+gwesty|
+ystafell|
+pasbort|
+cês|
+wi-fi|
+Mae gen i archeb|
+Beth yw cyfrinair y wi-fi?|
+Yr allwedd, os gwelwch yn dda|
+Faint yw e?|
+Mae'n rhy ddrud|
+Ga i dalu â cherdyn?|
+Dim ond edrych dw i|
+Hoffwn i hwn|
+ar agor|
+ar gau|
+derbynneb|
+Help!|
+heddlu|
+meddyg|
+ysbyty|
+fferyllfa|
+Mae'n brifo yma|
+Dw i wedi colli fy mhasbort|
+Ffoniwch am ambiwlans, os gwelwch yn dda|
+Beth yw eich enw chi?|
+O ble dych chi'n dod?|
+Beth hoffech chi?|
+Unrhyw beth arall?|
+Dyma chi|
+Ewch yn syth ymlaen|
+Mae ar y chwith|
+Eich pasbort, os gwelwch yn dda|
+un ar ddeg|
+deuddeg|
+tri ar ddeg|
+pedwar ar ddeg|
+pymtheg|
+un ar bymtheg|
+dau ar bymtheg|
+deunaw|
+pedwar ar bymtheg|
+ugain|
+tri deg|
+pedwar deg|
+pum deg|
+chwe deg|
+saith deg|
+wyth deg|
+naw deg|
+cant|
+dau gant|
+pum cant|
+mil|
+deg mil|
+arian parod|
+darn arian|
+papur arian|
+pris|
+newid|
+twll yn y wal|
+banc|
+gostyngiad|
+am ddim|
+rhad|
+Faint yw un?|
+Faint yw popeth?|
+Ai dyna'r pris terfynol?|
+Allwch chi ei wneud yn rhatach?|
+Ysgrifennwch y pris, os gwelwch yn dda|
+Fe wna i feddwl am y peth|
+Faint yw cilo?|
+Nid dyna'r pris ddwedoch chi|
+Fe ro i bum deg i chi|
+Dim diolch|
+Fy newid, os gwelwch yn dda|
+Oes newid gyda chi?|
+Rhoddais i gant i chi|
+Mae'r newid yn anghywir|
+Cyfrwch e eto, os gwelwch yn dda|
+Cadwch y newid|
+Does gen i ddim papurau bach|
+Ble mae twll yn y wal?|
+Ydy'r gwasanaeth wedi'i gynnwys?|
+Mae camgymeriad yn y bil|
+Ugain yw e|
+Arian parod neu gerdyn?|
+Oes rhywbeth llai gyda chi?|
+Dyma'ch newid|
+Arian parod yn unig|
+Pris arbennig i chi|
+Faint hoffech chi?|
+Mae wedi gwerthu allan|
+Hoffech chi fag?|
+Talwch draw fan'na|
+Defnyddiwch y mesurydd, os gwelwch yn dda|
+Faint yw hi i ganol y ddinas?|
+Ewch â fi i'r cyfeiriad hwn, os gwelwch yn dda|
+Stopiwch yma, os gwelwch yn dda|
+Pa fws sy'n mynd i'r canol?|
+Pryd mae'r trên nesaf yn gadael?|
+Dw i ar goll|
+Ydy e'n bell?|
+mynedfa|
+allanfa|
+Bore da|
+Noswaith dda|
+Beth yw hwn?|
+Dw i ddim yn ei hoffi|
+Dw i eisiau bwyd|
+Dw i'n sychedig|
+Dw i wedi blino|
+Ga i eistedd yma?|
+Ga i dynnu llun?|
+Gadewch lonydd i fi, os gwelwch yn dda|
+cig|
+cyw iâr|
+llysiau|
+ffrwythau|
+llaeth|
+cwrw|
+siwgr|
+halen|
+cawl|
+brecwast|

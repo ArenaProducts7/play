@@ -1,0 +1,248 @@
+hej|
+hej då|
+snälla|
+tack|
+ja|
+nej|
+förlåt|
+Hur mår du?|
+Jag heter Sam|
+Trevligt att träffas|
+vatten|
+kaffe|
+te|
+bröd|
+ett äpple|
+ett ägg|
+ris|
+ost|
+Jag skulle vilja ha en kaffe, tack|
+Jag gillar bröd|
+jag vill ha|
+jag har|
+jag äter|
+jag dricker|
+jag går|
+jag talar|
+jag förstår|
+Jag vet inte|
+Jag vill ha vatten|
+Jag talar lite svenska|
+ett hus|
+en dörr|
+en nyckel|
+ett bord|
+en stol|
+en säng|
+en telefon|
+ett fönster|
+Var är min telefon?|
+Nyckeln ligger på bordet|
+en man|
+en kvinna|
+ett barn|
+en bebis|
+en vän|
+en mamma|
+en pappa|
+en familj|
+Det här är min vän|
+Jag älskar min familj|
+ett|
+två|
+tre|
+fyra|
+fem|
+sex|
+sju|
+åtta|
+nio|
+tio|
+en bil|
+en buss|
+en cykel|
+en gata|
+en affär|
+en skola|
+pengar|
+en bok|
+Jag går till skolan|
+Affären är öppen|
+röd|
+blå|
+grön|
+gul|
+svart|
+vit|
+en skjorta|
+skor|
+Skjortan är röd|
+Jag gillar blått|
+en hund|
+en katt|
+en fågel|
+en fisk|
+en häst|
+ett träd|
+en blomma|
+solen|
+Hunden är stor|
+Jag har en katt|
+idag|
+imorgon|
+nu|
+morgon|
+natt|
+stor|
+liten|
+bra|
+Vi ses imorgon|
+Idag är en bra dag|
+Ursäkta|
+Talar du engelska?|
+Jag förstår inte|
+Tala långsamt, tack|
+Kan du hjälpa mig?|
+Var är toaletten?|
+Hur säger man det här?|
+Jag kommer från England|
+en flygplats|
+en tågstation|
+en taxi|
+en biljett|
+vänster|
+höger|
+Var är tågstationen?|
+En biljett, tack|
+en meny|
+en nota|
+Ett bord för två, tack|
+Menyn, tack|
+Notan, tack|
+Jag äter inte kött|
+Jag är allergisk mot nötter|
+Det är jättegott|
+ett hotell|
+ett rum|
+ett pass|
+en resväska|
+wifi|
+Jag har en bokning|
+Vad är lösenordet till wifi?|
+Nyckeln, tack|
+Hur mycket kostar det?|
+Det är för dyrt|
+Kan jag betala med kort?|
+Jag tittar bara|
+Jag skulle vilja ha den här|
+öppet|
+stängt|
+ett kvitto|
+Hjälp!|
+polisen|
+en läkare|
+ett sjukhus|
+ett apotek|
+Det gör ont här|
+Jag har tappat bort mitt pass|
+Ring en ambulans, tack|
+Vad heter du?|
+Var kommer du ifrån?|
+Vad vill du ha?|
+Något mer?|
+Varsågod|
+Gå rakt fram|
+Det är till vänster|
+Ditt pass, tack|
+elva|
+tolv|
+tretton|
+fjorton|
+femton|
+sexton|
+sjutton|
+arton|
+nitton|
+tjugo|
+trettio|
+fyrtio|
+femtio|
+sextio|
+sjuttio|
+åttio|
+nittio|
+hundra|
+tvåhundra|
+femhundra|
+tusen|
+tiotusen|
+kontanter|
+ett mynt|
+en sedel|
+priset|
+växeln|
+en bankomat|
+en bank|
+en rabatt|
+gratis|
+billig|
+Vad kostar en?|
+Vad kostar allt?|
+Är det slutpriset?|
+Kan du göra det billigare?|
+Skriv ner priset, tack|
+Jag ska tänka på det|
+Vad kostar ett kilo?|
+Det är inte priset du sa|
+Jag ger dig femtio|
+Nej, tack|
+Min växel, tack|
+Har du växel?|
+Jag gav dig hundra|
+Växeln är fel|
+Räkna igen, tack|
+Behåll växeln|
+Jag har inga små sedlar|
+Var finns en bankomat?|
+Ingår serveringsavgiften?|
+Det är fel på notan|
+Det blir tjugo|
+Kontant eller kort?|
+Har du något mindre?|
+Här är din växel|
+Bara kontanter|
+Specialpris för dig|
+Hur många vill du ha?|
+Det är slutsålt|
+Vill du ha en påse?|
+Betala där borta|
+Använd taxametern, tack|
+Vad kostar det till centrum?|
+Kör mig till den här adressen, tack|
+Stanna här, tack|
+Vilken buss går till centrum?|
+När går nästa tåg?|
+Jag har gått vilse|
+Är det långt?|
+ingång|
+utgång|
+God morgon|
+God kväll|
+Vad är det här?|
+Jag tycker inte om det|
+Jag är hungrig|
+Jag är törstig|
+Jag är trött|
+Får jag sitta här?|
+Får jag ta ett foto?|
+Lämna mig ifred, tack|
+kött|
+kyckling|
+grönsaker|
+frukt|
+mjölk|
+öl|
+socker|
+salt|
+soppa|
+frukost|

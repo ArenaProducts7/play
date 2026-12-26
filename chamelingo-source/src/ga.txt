@@ -1,0 +1,248 @@
+dia duit|
+slán|
+le do thoil|
+go raibh maith agat|
+tá|
+níl|
+tá brón orm|
+Conas atá tú?|
+Sam is ainm dom|
+Is deas bualadh leat|
+uisce|
+caife|
+tae|
+arán|
+úll|
+ubh|
+rís|
+cáis|
+Caife amháin, le do thoil|
+Is maith liom arán|
+teastaíonn uaim|
+tá agam|
+ithim|
+ólaim|
+téim|
+labhraím|
+tuigim|
+Níl a fhios agam|
+Teastaíonn uisce uaim|
+Labhraím beagán Gaeilge|
+teach|
+doras|
+eochair|
+bord|
+cathaoir|
+leaba|
+fón|
+fuinneog|
+Cá bhfuil m'fhón?|
+Tá an eochair ar an mbord|
+fear|
+bean|
+páiste|
+leanbh|
+cara|
+máthair|
+athair|
+teaghlach|
+Seo é mo chara|
+Is breá liom mo theaghlach|
+a haon|
+a dó|
+a trí|
+a ceathair|
+a cúig|
+a sé|
+a seacht|
+a hocht|
+a naoi|
+a deich|
+carr|
+bus|
+rothar|
+sráid|
+siopa|
+scoil|
+airgead|
+leabhar|
+Téim ar scoil|
+Tá an siopa ar oscailt|
+dearg|
+gorm|
+glas|
+buí|
+dubh|
+bán|
+léine|
+bróga|
+Tá an léine dearg|
+Is maith liom gorm|
+madra|
+cat|
+éan|
+iasc|
+capall|
+crann|
+bláth|
+grian|
+Tá an madra mór|
+Tá cat agam|
+inniu|
+amárach|
+anois|
+maidin|
+oíche|
+mór|
+beag|
+maith|
+Feicfidh mé amárach thú|
+Is lá maith é inniu|
+Gabh mo leithscéal|
+An labhraíonn tú Béarla?|
+Ní thuigim|
+Labhair go mall, le do thoil|
+An féidir leat cabhrú liom?|
+Cá bhfuil an leithreas?|
+Conas a deir tú é seo?|
+Is as Sasana mé|
+aerfort|
+stáisiún traenach|
+tacsaí|
+ticéad|
+ar chlé|
+ar dheis|
+Cá bhfuil an stáisiún traenach?|
+Ticéad amháin, le do thoil|
+biachlár|
+bille|
+Bord do bheirt, le do thoil|
+An biachlár, le do thoil|
+An bille, le do thoil|
+Ní ithim feoil|
+Tá ailléirge agam le cnónna|
+Tá sé an-bhlasta|
+óstán|
+seomra|
+pas|
+mála taistil|
+wifi|
+Tá áirithint agam|
+Cad é pasfhocal an wifi?|
+An eochair, le do thoil|
+Cé mhéad atá air?|
+Tá sé ródhaor|
+An féidir liom íoc le cárta?|
+Níl mé ach ag féachaint|
+Teastaíonn an ceann seo uaim|
+ar oscailt|
+dúnta|
+admháil|
+Cabhair!|
+gardaí|
+dochtúir|
+ospidéal|
+cógaslann|
+Tá pian anseo|
+Chaill mé mo phas|
+Cuir glao ar otharcharr, le do thoil|
+Cad is ainm duit?|
+Cad as duit?|
+Cad ba mhaith leat?|
+Aon rud eile?|
+Seo duit|
+Téigh díreach ar aghaidh|
+Tá sé ar chlé|
+Do phas, le do thoil|
+a haon déag|
+a dó dhéag|
+a trí déag|
+a ceathair déag|
+a cúig déag|
+a sé déag|
+a seacht déag|
+a hocht déag|
+a naoi déag|
+fiche|
+tríocha|
+daichead|
+caoga|
+seasca|
+seachtó|
+ochtó|
+nócha|
+céad|
+dhá chéad|
+cúig chéad|
+míle|
+deich míle|
+airgead tirim|
+bonn airgid|
+nóta bainc|
+praghas|
+sóinseáil|
+bancmheaisín|
+banc|
+lascaine|
+saor in aisce|
+saor|
+Cé mhéad atá ar cheann amháin?|
+Cé mhéad atá ar gach rud?|
+An é sin an praghas deiridh?|
+An féidir leat é a dhéanamh níos saoire?|
+Scríobh síos an praghas, le do thoil|
+Smaoineoidh mé air|
+Cé mhéad atá ar chileagram?|
+Ní hé sin an praghas a dúirt tú|
+Tabharfaidh mé caoga duit|
+Níl, go raibh maith agat|
+Mo shóinseáil, le do thoil|
+An bhfuil sóinseáil agat?|
+Thug mé céad duit|
+Tá an tsóinseáil mícheart|
+Comhair arís é, le do thoil|
+Coinnigh an tsóinseáil|
+Níl aon nótaí beaga agam|
+Cá bhfuil bancmheaisín?|
+An bhfuil seirbhís san áireamh?|
+Tá botún sa bhille|
+Fiche atá air|
+Airgead tirim nó cárta?|
+An bhfuil aon rud níos lú agat?|
+Seo do shóinseáil|
+Airgead tirim amháin|
+Praghas speisialta duitse|
+Cé mhéad ceann atá uait?|
+Tá sé díolta amach|
+Ar mhaith leat mála?|
+Íoc thall ansin|
+Úsáid an méadar, le do thoil|
+Cé mhéad atá air go lár na cathrach?|
+Tabhair mé chuig an seoladh seo, le do thoil|
+Stop anseo, le do thoil|
+Cén bus a théann go dtí an lár?|
+Cathain a fhágann an chéad traein eile?|
+Tá mé ar strae|
+An bhfuil sé i bhfad?|
+bealach isteach|
+bealach amach|
+Maidin mhaith|
+Tráthnóna maith|
+Cad é seo?|
+Ní maith liom é|
+Tá ocras orm|
+Tá tart orm|
+Tá tuirse orm|
+An féidir liom suí anseo?|
+An féidir liom grianghraf a ghlacadh?|
+Lig dom, le do thoil|
+feoil|
+sicín|
+glasraí|
+torthaí|
+bainne|
+beoir|
+siúcra|
+salann|
+anraith|
+bricfeasta|

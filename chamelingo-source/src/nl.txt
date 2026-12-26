@@ -1,0 +1,248 @@
+hallo|
+tot ziens|
+alstublieft|
+dank u wel|
+ja|
+nee|
+sorry|
+Hoe gaat het?|
+Ik heet Sam|
+Aangenaam kennis te maken|
+het water|
+de koffie|
+de thee|
+het brood|
+de appel|
+het ei|
+de rijst|
+de kaas|
+Ik wil graag een koffie, alstublieft|
+Ik hou van brood|
+ik wil|
+ik heb|
+ik eet|
+ik drink|
+ik ga|
+ik spreek|
+ik begrijp|
+Ik weet het niet|
+Ik wil water|
+Ik spreek een beetje Nederlands|
+het huis|
+de deur|
+de sleutel|
+de tafel|
+de stoel|
+het bed|
+de telefoon|
+het raam|
+Waar is mijn telefoon?|
+De sleutel ligt op de tafel|
+de man|
+de vrouw|
+het kind|
+de baby|
+de vriend|
+de moeder|
+de vader|
+de familie|
+Dit is mijn vriend|
+Ik hou van mijn familie|
+een|
+twee|
+drie|
+vier|
+vijf|
+zes|
+zeven|
+acht|
+negen|
+tien|
+de auto|
+de bus|
+de fiets|
+de straat|
+de winkel|
+de school|
+het geld|
+het boek|
+Ik ga naar school|
+De winkel is open|
+rood|
+blauw|
+groen|
+geel|
+zwart|
+wit|
+het overhemd|
+de schoenen|
+Het overhemd is rood|
+Ik hou van blauw|
+de hond|
+de kat|
+de vogel|
+de vis|
+het paard|
+de boom|
+de bloem|
+de zon|
+De hond is groot|
+Ik heb een kat|
+vandaag|
+morgen|
+nu|
+de ochtend|
+de nacht|
+groot|
+klein|
+goed|
+Tot morgen|
+Vandaag is een goede dag|
+Pardon|
+Spreekt u Engels?|
+Ik begrijp het niet|
+Spreek langzaam, alstublieft|
+Kunt u mij helpen?|
+Waar is het toilet?|
+Hoe zeg je dit?|
+Ik kom uit Engeland|
+het vliegveld|
+het treinstation|
+de taxi|
+het kaartje|
+links|
+rechts|
+Waar is het treinstation?|
+Eén kaartje, alstublieft|
+de menukaart|
+de rekening|
+Een tafel voor twee, alstublieft|
+De menukaart, alstublieft|
+De rekening, alstublieft|
+Ik eet geen vlees|
+Ik ben allergisch voor noten|
+Het is heerlijk|
+het hotel|
+de kamer|
+het paspoort|
+de koffer|
+de wifi|
+Ik heb een reservering|
+Wat is het wifi-wachtwoord?|
+De sleutel, alstublieft|
+Hoeveel kost het?|
+Het is te duur|
+Kan ik met de kaart betalen?|
+Ik kijk alleen even|
+Ik wil graag deze|
+open|
+gesloten|
+de bon|
+Help!|
+de politie|
+de dokter|
+het ziekenhuis|
+de apotheek|
+Het doet hier pijn|
+Ik ben mijn paspoort kwijt|
+Bel een ambulance, alstublieft|
+Hoe heet u?|
+Waar komt u vandaan?|
+Wat wilt u hebben?|
+Anders nog iets?|
+Alstublieft|
+Ga rechtdoor|
+Het is aan de linkerkant|
+Uw paspoort, alstublieft|
+elf|
+twaalf|
+dertien|
+veertien|
+vijftien|
+zestien|
+zeventien|
+achttien|
+negentien|
+twintig|
+dertig|
+veertig|
+vijftig|
+zestig|
+zeventig|
+tachtig|
+negentig|
+honderd|
+tweehonderd|
+vijfhonderd|
+duizend|
+tienduizend|
+contant geld|
+de munt|
+het biljet|
+de prijs|
+het wisselgeld|
+de geldautomaat|
+de bank|
+de korting|
+gratis|
+goedkoop|
+Hoeveel kost één?|
+Hoeveel kost alles samen?|
+Is dat de eindprijs?|
+Kan het goedkoper?|
+Schrijf de prijs op, alstublieft|
+Ik denk erover na|
+Hoeveel kost een kilo?|
+Dat is niet de prijs die u noemde|
+Ik geef u vijftig|
+Nee, bedankt|
+Mijn wisselgeld, alstublieft|
+Heeft u wisselgeld?|
+Ik gaf u honderd|
+Het wisselgeld klopt niet|
+Tel het nog eens, alstublieft|
+Houd het wisselgeld maar|
+Ik heb geen kleine biljetten|
+Waar is een geldautomaat?|
+Is de bediening inbegrepen?|
+Er zit een fout in de rekening|
+Dat is twintig|
+Contant of met kaart?|
+Heeft u het kleiner?|
+Hier is uw wisselgeld|
+Alleen contant|
+Speciale prijs voor u|
+Hoeveel wilt u er?|
+Het is uitverkocht|
+Wilt u een tasje?|
+Betaal daar maar|
+Zet de meter aan, alstublieft|
+Hoeveel kost het naar het centrum?|
+Breng me naar dit adres, alstublieft|
+Stop hier, alstublieft|
+Welke bus gaat naar het centrum?|
+Wanneer vertrekt de volgende trein?|
+Ik ben verdwaald|
+Is het ver?|
+de ingang|
+de uitgang|
+Goedemorgen|
+Goedenavond|
+Wat is dit?|
+Ik vind het niet lekker|
+Ik heb honger|
+Ik heb dorst|
+Ik ben moe|
+Mag ik hier zitten?|
+Mag ik een foto maken?|
+Laat me met rust, alstublieft|
+het vlees|
+de kip|
+de groenten|
+het fruit|
+de melk|
+het bier|
+de suiker|
+het zout|
+de soep|
+het ontbijt|

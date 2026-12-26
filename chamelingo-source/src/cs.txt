@@ -1,0 +1,248 @@
+ahoj|
+na shledanou|
+prosím|
+děkuji|
+ano|
+ne|
+promiňte|
+Jak se máš?|
+Jmenuji se Sam|
+Těší mě|
+voda|
+káva|
+čaj|
+chléb|
+jablko|
+vejce|
+rýže|
+sýr|
+Dám si kávu, prosím|
+Mám rád chléb|
+chci|
+mám|
+jím|
+piju|
+jdu|
+mluvím|
+rozumím|
+Nevím|
+Chci vodu|
+Mluvím trochu česky|
+dům|
+dveře|
+klíč|
+stůl|
+židle|
+postel|
+telefon|
+okno|
+Kde je můj telefon?|
+Klíč je na stole|
+muž|
+žena|
+dítě|
+miminko|
+přítel|
+matka|
+otec|
+rodina|
+To je můj přítel|
+Miluji svou rodinu|
+jedna|
+dva|
+tři|
+čtyři|
+pět|
+šest|
+sedm|
+osm|
+devět|
+deset|
+auto|
+autobus|
+kolo|
+ulice|
+obchod|
+škola|
+peníze|
+kniha|
+Jdu do školy|
+Obchod je otevřený|
+červená|
+modrá|
+zelená|
+žlutá|
+černá|
+bílá|
+košile|
+boty|
+Košile je červená|
+Líbí se mi modrá|
+pes|
+kočka|
+pták|
+ryba|
+kůň|
+strom|
+květina|
+slunce|
+Pes je velký|
+Mám kočku|
+dnes|
+zítra|
+teď|
+ráno|
+noc|
+velký|
+malý|
+dobrý|
+Uvidíme se zítra|
+Dnes je dobrý den|
+S dovolením|
+Mluvíte anglicky?|
+Nerozumím|
+Mluvte pomalu, prosím|
+Můžete mi pomoci?|
+Kde je toaleta?|
+Jak se to řekne?|
+Jsem z Anglie|
+letiště|
+vlakové nádraží|
+taxi|
+jízdenka|
+vlevo|
+vpravo|
+Kde je vlakové nádraží?|
+Jednu jízdenku, prosím|
+jídelní lístek|
+účet|
+Stůl pro dva, prosím|
+Jídelní lístek, prosím|
+Účet, prosím|
+Nejím maso|
+Mám alergii na ořechy|
+Je to výborné|
+hotel|
+pokoj|
+pas|
+kufr|
+wi-fi|
+Mám rezervaci|
+Jaké je heslo k wi-fi?|
+Klíč, prosím|
+Kolik to stojí?|
+Je to moc drahé|
+Můžu platit kartou?|
+Jen se dívám|
+Chtěl bych tohle|
+otevřeno|
+zavřeno|
+účtenka|
+Pomoc!|
+policie|
+lékař|
+nemocnice|
+lékárna|
+Tady to bolí|
+Ztratil jsem pas|
+Zavolejte sanitku, prosím|
+Jak se jmenujete?|
+Odkud jste?|
+Co si dáte?|
+Ještě něco?|
+Tady máte|
+Jděte rovně|
+Je to vlevo|
+Váš pas, prosím|
+jedenáct|
+dvanáct|
+třináct|
+čtrnáct|
+patnáct|
+šestnáct|
+sedmnáct|
+osmnáct|
+devatenáct|
+dvacet|
+třicet|
+čtyřicet|
+padesát|
+šedesát|
+sedmdesát|
+osmdesát|
+devadesát|
+sto|
+dvě stě|
+pět set|
+tisíc|
+deset tisíc|
+hotovost|
+mince|
+bankovka|
+cena|
+drobné nazpět|
+bankomat|
+banka|
+sleva|
+zdarma|
+levné|
+Kolik stojí jeden?|
+Kolik stojí všechno?|
+Je to konečná cena?|
+Můžete to dát levněji?|
+Napište cenu, prosím|
+Rozmyslím si to|
+Kolik stojí kilo?|
+To není cena, kterou jste řekl|
+Dám vám padesát|
+Ne, děkuji|
+Moje drobné, prosím|
+Máte drobné?|
+Dal jsem vám sto|
+Vrátil jste mi špatně|
+Přepočítejte to, prosím|
+Drobné si nechte|
+Nemám malé bankovky|
+Kde je bankomat?|
+Je obsluha v ceně?|
+Na účtu je chyba|
+To je dvacet|
+Hotově nebo kartou?|
+Nemáte menší?|
+Tady jsou drobné nazpět|
+Pouze hotově|
+Speciální cena pro vás|
+Kolik jich chcete?|
+Je vyprodáno|
+Chcete tašku?|
+Zaplaťte tamhle|
+Zapněte taxametr, prosím|
+Kolik to stojí do centra?|
+Odvezte mě na tuto adresu, prosím|
+Zastavte tady, prosím|
+Který autobus jede do centra?|
+Kdy jede další vlak?|
+Ztratil jsem se|
+Je to daleko?|
+vchod|
+východ|
+Dobré ráno|
+Dobrý večer|
+Co je to?|
+Nelíbí se mi to|
+Mám hlad|
+Mám žízeň|
+Jsem unavený|
+Můžu si sem sednout?|
+Můžu si to vyfotit?|
+Nechte mě být, prosím|
+maso|
+kuře|
+zelenina|
+ovoce|
+mléko|
+pivo|
+cukr|
+sůl|
+polévka|
+snídaně|

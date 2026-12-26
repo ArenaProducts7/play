@@ -1,0 +1,248 @@
+hola|
+adeu|
+si us plau|
+gràcies|
+sí|
+no|
+perdó|
+Com estàs?|
+Em dic Sam|
+Molt de gust|
+l'aigua|
+el cafè|
+el te|
+el pa|
+la poma|
+l'ou|
+l'arròs|
+el formatge|
+Voldria un cafè, si us plau|
+M'agrada el pa|
+vull|
+tinc|
+menjo|
+bec|
+vaig|
+parlo|
+entenc|
+No ho sé|
+Vull aigua|
+Parlo una mica de català|
+la casa|
+la porta|
+la clau|
+la taula|
+la cadira|
+el llit|
+el telèfon|
+la finestra|
+On és el meu telèfon?|
+La clau és a la taula|
+l'home|
+la dona|
+el nen|
+el nadó|
+l'amic|
+la mare|
+el pare|
+la família|
+Aquest és el meu amic|
+Estimo la meva família|
+un|
+dos|
+tres|
+quatre|
+cinc|
+sis|
+set|
+vuit|
+nou|
+deu|
+el cotxe|
+l'autobús|
+la bicicleta|
+el carrer|
+la botiga|
+l'escola|
+els diners|
+el llibre|
+Vaig a l'escola|
+La botiga és oberta|
+vermell|
+blau|
+verd|
+groc|
+negre|
+blanc|
+la camisa|
+les sabates|
+La camisa és vermella|
+M'agrada el blau|
+el gos|
+el gat|
+l'ocell|
+el peix|
+el cavall|
+l'arbre|
+la flor|
+el sol|
+El gos és gran|
+Tinc un gat|
+avui|
+demà|
+ara|
+el matí|
+la nit|
+gran|
+petit|
+bo|
+Fins demà|
+Avui és un bon dia|
+Disculpi|
+Parla anglès?|
+No ho entenc|
+Parli a poc a poc, si us plau|
+Em pot ajudar?|
+On és el lavabo?|
+Com es diu això?|
+Soc d'Anglaterra|
+l'aeroport|
+l'estació de tren|
+el taxi|
+el bitllet|
+esquerra|
+dreta|
+On és l'estació de tren?|
+Un bitllet, si us plau|
+el menú|
+el compte|
+Una taula per a dos, si us plau|
+El menú, si us plau|
+El compte, si us plau|
+No menjo carn|
+Soc al·lèrgic als fruits secs|
+És deliciós|
+l'hotel|
+l'habitació|
+el passaport|
+la maleta|
+el wifi|
+Tinc una reserva|
+Quina és la contrasenya del wifi?|
+La clau, si us plau|
+Quant costa?|
+És massa car|
+Puc pagar amb targeta?|
+Només estic mirant|
+Voldria aquest|
+obert|
+tancat|
+el rebut|
+Ajuda!|
+la policia|
+el metge|
+l'hospital|
+la farmàcia|
+Em fa mal aquí|
+He perdut el passaport|
+Truqui a una ambulància, si us plau|
+Com es diu vostè?|
+D'on és?|
+Què voldria?|
+Alguna cosa més?|
+Aquí té|
+Segueixi tot recte|
+És a l'esquerra|
+El seu passaport, si us plau|
+onze|
+dotze|
+tretze|
+catorze|
+quinze|
+setze|
+disset|
+divuit|
+dinou|
+vint|
+trenta|
+quaranta|
+cinquanta|
+seixanta|
+setanta|
+vuitanta|
+noranta|
+cent|
+dos-cents|
+cinc-cents|
+mil|
+deu mil|
+els diners en efectiu|
+la moneda|
+el bitllet de banc|
+el preu|
+el canvi|
+el caixer automàtic|
+el banc|
+el descompte|
+gratis|
+barat|
+Quant costa un?|
+Quant costa tot?|
+És el preu final?|
+M'ho pot deixar més barat?|
+Escrigui el preu, si us plau|
+M'ho pensaré|
+Quant costa el quilo?|
+Aquest no és el preu que m'ha dit|
+Li dono cinquanta|
+No, gràcies|
+El meu canvi, si us plau|
+Té canvi?|
+Li he donat cent|
+El canvi està malament|
+Compti-ho un altre cop, si us plau|
+Quedi's el canvi|
+No tinc bitllets petits|
+On hi ha un caixer?|
+El servei està inclòs?|
+Hi ha un error al compte|
+Són vint|
+Efectiu o targeta?|
+Té res més petit?|
+Aquí té el canvi|
+Només efectiu|
+Preu especial per a vostè|
+Quants en vol?|
+Està esgotat|
+Vol una bossa?|
+Pagui allà|
+Posi el taxímetre, si us plau|
+Quant costa anar al centre?|
+Porti'm a aquesta adreça, si us plau|
+Pari aquí, si us plau|
+Quin autobús va al centre?|
+Quan surt el pròxim tren?|
+M'he perdut|
+És lluny?|
+l'entrada|
+la sortida|
+Bon dia|
+Bona nit|
+Què és això?|
+No m'agrada|
+Tinc gana|
+Tinc set|
+Estic cansat|
+Puc seure aquí?|
+Puc fer una foto?|
+Deixi'm en pau, si us plau|
+la carn|
+el pollastre|
+les verdures|
+la fruita|
+la llet|
+la cervesa|
+el sucre|
+la sal|
+la sopa|
+l'esmorzar|

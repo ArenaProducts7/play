@@ -1,0 +1,248 @@
+مرحبا|MAR-ha-ban
+مع السلامة|ma-a sa-LAA-ma
+من فضلك|min FAD-lak
+شكرا|SHUK-ran
+نعم|NA-am
+لا|laa
+آسف|AA-sif
+كيف حالك؟|KAY-fa HAA-lak
+اسمي سام|IS-mee saam
+تشرفنا|ta-shar-RAF-naa
+ماء|maa
+قهوة|QAH-wa
+شاي|shaay
+خبز|khubz
+تفاحة|tuf-FAA-ha
+بيضة|BAY-da
+أرز|a-ROZ
+جبن|jubn
+أريد قهوة من فضلك|u-REED QAH-wa min FAD-lak
+أحب الخبز|u-HIB al-khubz
+أريد|u-REED
+عندي|IN-dee
+آكل|AA-kul
+أشرب|ASH-rab
+أذهب|ATH-hab
+أتكلم|a-ta-KAL-lam
+أفهم|AF-ham
+لا أعرف|laa A-rif
+أريد ماء|u-REED maa
+أتكلم العربية قليلا|a-ta-KAL-lam al-a-ra-BEE-ya qa-LEE-lan
+بيت|bayt
+باب|baab
+مفتاح|mif-TAAH
+طاولة|TAA-wi-la
+كرسي|KUR-see
+سرير|sa-REER
+هاتف|HAA-tif
+نافذة|NAA-fi-tha
+أين هاتفي؟|AY-na HAA-ti-fee
+المفتاح على الطاولة|al-mif-TAAH A-la at-TAA-wi-la
+رجل|RA-jul
+امرأة|IM-ra-a
+طفل|tifl
+رضيع|ra-DEE-a
+صديق|sa-DEEQ
+أم|umm
+أب|ab
+عائلة|AA-i-la
+هذا صديقي|HAA-tha sa-DEE-qee
+أحب عائلتي|u-HIB AA-i-la-tee
+واحد|WAA-hid
+اثنان|ith-NAAN
+ثلاثة|tha-LAA-tha
+أربعة|AR-ba-a
+خمسة|KHAM-sa
+ستة|SIT-ta
+سبعة|SAB-a
+ثمانية|tha-MAA-nee-ya
+تسعة|TIS-a
+عشرة|ASH-a-ra
+سيارة|say-YAA-ra
+حافلة|HAA-fi-la
+دراجة|dar-RAA-ja
+شارع|SHAA-ri
+متجر|MAT-jar
+مدرسة|MAD-ra-sa
+مال|maal
+كتاب|ki-TAAB
+أذهب إلى المدرسة|ATH-hab I-la al-MAD-ra-sa
+المتجر مفتوح|al-MAT-jar maf-TOOH
+أحمر|AH-mar
+أزرق|AZ-raq
+أخضر|AKH-dar
+أصفر|AS-far
+أسود|AS-wad
+أبيض|AB-yad
+قميص|qa-MEES
+حذاء|hi-THAA
+القميص أحمر|al-qa-MEES AH-mar
+أحب الأزرق|u-HIB al-AZ-raq
+كلب|kalb
+قطة|QIT-ta
+طائر|TAA-ir
+سمكة|SA-ma-ka
+حصان|hi-SAAN
+شجرة|SHA-ja-ra
+زهرة|ZAH-ra
+شمس|shams
+الكلب كبير|al-KALB ka-BEER
+عندي قطة|IN-dee QIT-ta
+اليوم|al-YAWM
+غدا|GHA-dan
+الآن|al-AAN
+صباح|sa-BAAH
+ليل|layl
+كبير|ka-BEER
+صغير|sa-GHEER
+جيد|JAY-yid
+أراك غدا|a-RAAK GHA-dan
+اليوم يوم جيد|al-YAWM yawm JAY-yid
+عفوا|AF-wan
+هل تتكلم الإنجليزية؟|hal ta-ta-KAL-lam al-in-glee-ZEE-ya
+لا أفهم|laa AF-ham
+تكلم ببطء من فضلك|ta-KAL-lam bi-BUT min FAD-lak
+هل يمكنك مساعدتي؟|hal yum-KI-nuk mu-SAA-a-da-tee
+أين الحمام؟|AY-na al-ham-MAAM
+كيف تقول هذا؟|KAY-fa ta-QOOL HAA-tha
+أنا من إنجلترا|A-na min in-gil-TAR-ra
+مطار|ma-TAAR
+محطة القطار|ma-HAT-tat al-qi-TAAR
+تاكسي|TAK-see
+تذكرة|TATH-ka-ra
+يسار|ya-SAAR
+يمين|ya-MEEN
+أين محطة القطار؟|AY-na ma-HAT-tat al-qi-TAAR
+تذكرة واحدة من فضلك|TATH-ka-ra WAA-hi-da min FAD-lak
+قائمة الطعام|QAA-i-mat at-ta-AAM
+الفاتورة|al-faa-TOO-ra
+طاولة لشخصين من فضلك|TAA-wi-la li-shakh-SAYN min FAD-lak
+قائمة الطعام من فضلك|QAA-i-mat at-ta-AAM min FAD-lak
+الفاتورة من فضلك|al-faa-TOO-ra min FAD-lak
+لا آكل اللحم|laa AA-kul al-LAHM
+عندي حساسية من المكسرات|IN-dee has-saa-SEE-ya min al-mu-kas-sa-RAAT
+هذا لذيذ|HAA-tha la-THEETH
+فندق|FUN-duq
+غرفة|GHUR-fa
+جواز السفر|ja-WAAZ as-SA-far
+حقيبة سفر|ha-QEE-bat SA-far
+واي فاي|WY-fy
+عندي حجز|IN-dee hajz
+ما كلمة سر الواي فاي؟|maa KA-li-mat sirr al-WY-fy
+المفتاح من فضلك|al-mif-TAAH min FAD-lak
+بكم هذا؟|bi-KAM HAA-tha
+هذا غال جدا|HAA-tha ghaal JID-dan
+هل يمكنني الدفع بالبطاقة؟|hal yum-KI-nu-nee ad-DAF bil-bi-TAA-qa
+أنا أتفرج فقط|A-na a-ta-FAR-raj FA-qat
+أريد هذا|u-REED HAA-tha
+مفتوح|maf-TOOH
+مغلق|MUGH-laq
+إيصال|ee-SAAL
+النجدة!|an-NAJ-da
+شرطة|SHUR-ta
+طبيب|ta-BEEB
+مستشفى|mus-TASH-fa
+صيدلية|say-da-LEE-ya
+يؤلمني هنا|yu-LI-mu-nee HU-na
+فقدت جواز سفري|fa-QAD-tu ja-WAAZ SA-fa-ree
+اتصل بالإسعاف من فضلك|it-TA-sil bil-is-AAF min FAD-lak
+ما اسمك؟|mas-MUK
+من أين أنت؟|min AY-na AN-ta
+ماذا تريد؟|MAA-tha tu-REED
+هل تريد شيئا آخر؟|hal tu-REED SHAY-an AA-khar
+تفضل|ta-FAD-dal
+اذهب مباشرة|ITH-hab mu-BAA-sha-ra
+على اليسار|A-la al-ya-SAAR
+جواز سفرك من فضلك|ja-WAAZ SA-fa-rak min FAD-lak
+أحد عشر|AH-had AH-shar
+اثنا عشر|ith-NAH AH-shar
+ثلاثة عشر|tha-LAH-that AH-shar
+أربعة عشر|AR-ba-at AH-shar
+خمسة عشر|KHAM-sat AH-shar
+ستة عشر|SIT-tat AH-shar
+سبعة عشر|SAB-at AH-shar
+ثمانية عشر|tha-MAH-ni-yat AH-shar
+تسعة عشر|TIS-at AH-shar
+عشرون|ish-ROON
+ثلاثون|tha-la-THOON
+أربعون|ar-ba-OON
+خمسون|kham-SOON
+ستون|sit-TOON
+سبعون|sab-OON
+ثمانون|tha-ma-NOON
+تسعون|tis-OON
+مئة|MEE-ah
+مئتان|mee-a-TAHN
+خمسمئة|KHAMS MEE-ah
+ألف|alf
+عشرة آلاف|AH-sha-rat aa-LAHF
+نقد|naqd
+عملة معدنية|UM-la ma-da-NEE-ya
+ورقة نقدية|WA-ra-qa naq-DEE-ya
+سعر|sir
+الباقي|al-BAH-qee
+صراف آلي|sar-RAHF AH-lee
+بنك|bank
+خصم|khasm
+مجاني|maj-JAH-nee
+رخيص|ra-KHEES
+كم سعر الواحد؟|kam sir al-WAH-hid
+كم سعر الكل؟|kam sir al-KUL
+هل هذا هو السعر النهائي؟|hal HAH-dha hu-wa as-SIR an-ni-HAH-ee
+هل يمكن أن يكون أرخص؟|hal YUM-kin an ya-KOON AR-khas
+اكتب السعر من فضلك|UK-tub as-SIR min FAD-lak
+سأفكر في الأمر|sa-u-FAK-kir fil AMR
+كم سعر الكيلو؟|kam sir al-KEE-lo
+هذا ليس السعر الذي قلته لي|HAH-dha LAY-sa as-SIR al-LA-dhee QUL-ta-hu lee
+سأعطيك خمسين|sa-u-TEEK kham-SEEN
+لا، شكرا|lah, SHUK-ran
+الباقي من فضلك|al-BAH-qee min FAD-lak
+هل لديك فكة؟|hal la-DAYK FAK-ka
+أعطيتك مئة|a-tay-TUK MEE-ah
+الباقي غير صحيح|al-BAH-qee ghayr sa-HEEH
+عده مرة أخرى من فضلك|UD-du-hu MAR-ra UKH-ra min FAD-lak
+احتفظ بالباقي|ih-TA-fidh bil-BAH-qee
+ليس لدي أوراق صغيرة|LAY-sa la-DAY-ya aw-RAHQ sa-GHEE-ra
+أين يوجد صراف آلي؟|AY-na YOO-jad sar-RAHF AH-lee
+هل الخدمة مشمولة؟|hal al-KHID-ma mash-MOO-la
+هناك خطأ في الحساب|hu-NAH-ka KHA-ta fil hi-SAHB
+المبلغ عشرون|al-MAB-lagh ish-ROON
+نقدا أم بالبطاقة؟|NAQ-dan am bil-bi-TAH-qa
+هل لديك أصغر من هذا؟|hal la-DAYK AS-ghar min HAH-dha
+تفضل الباقي|ta-FAD-dal al-BAH-qee
+نقدا فقط|NAQ-dan FA-qat
+سعر خاص لك|sir KHAHS lak
+كم تريد؟|kam tu-REED
+لقد نفد|la-QAD na-FID
+هل تريد كيسا؟|hal tu-REED KEE-san
+ادفع هناك|ID-fa hu-NAHK
+شغل العداد من فضلك|SHAGH-ghil al-ad-DAHD min FAD-lak
+كم الأجرة إلى وسط المدينة؟|kam al-UJ-ra I-la WA-sat al-ma-DEE-na
+خذني إلى هذا العنوان من فضلك|KHUDH-nee I-la HAH-dha al-un-WAHN min FAD-lak
+توقف هنا من فضلك|ta-WAQ-qaf HU-na min FAD-lak
+أي حافلة تذهب إلى وسط المدينة؟|ay HAH-fi-la TADH-hab I-la WA-sat al-ma-DEE-na
+متى يغادر القطار القادم؟|MA-ta yu-GHAH-dir al-qi-TAHR al-QAH-dim
+أنا تائه|AH-na TAH-ih
+هل هو بعيد؟|hal hu-wa ba-EED
+مدخل|MAD-khal
+مخرج|MAKH-raj
+صباح الخير|sa-BAH al-KHAYR
+مساء الخير|ma-SAH al-KHAYR
+ما هذا؟|ma HAH-dha
+لا يعجبني|la yu-JI-bu-nee
+أنا جائع|AH-na JAH-i
+أنا عطشان|AH-na at-SHAHN
+أنا متعب|AH-na MUT-ab
+هل يمكنني الجلوس هنا؟|hal yum-KI-nu-nee al-ju-LOOS HU-na
+هل يمكنني التقاط صورة؟|hal yum-KI-nu-nee il-ti-QAHT SOO-ra
+اتركني وشأني من فضلك|UT-ruk-nee wa SHA-nee min FAD-lak
+لحم|lahm
+دجاج|da-JAHJ
+خضروات|khud-ra-WAHT
+فاكهة|FAH-ki-ha
+حليب|ha-LEEB
+بيرة|BEE-ra
+سكر|SUK-kar
+ملح|milh
+حساء|ha-SAH
+فطور|fu-TOOR

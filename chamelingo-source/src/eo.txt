@@ -1,0 +1,248 @@
+saluton|
+ĝis revido|
+bonvolu|
+dankon|
+jes|
+ne|
+pardonu|
+Kiel vi fartas?|
+Mia nomo estas Sam|
+Mi ĝojas renkonti vin|
+akvo|
+kafo|
+teo|
+pano|
+pomo|
+ovo|
+rizo|
+fromaĝo|
+Unu kafon, mi petas|
+Mi ŝatas panon|
+mi volas|
+mi havas|
+mi manĝas|
+mi trinkas|
+mi iras|
+mi parolas|
+mi komprenas|
+Mi ne scias|
+Mi volas akvon|
+Mi parolas iom da Esperanto|
+domo|
+pordo|
+ŝlosilo|
+tablo|
+seĝo|
+lito|
+telefono|
+fenestro|
+Kie estas mia telefono?|
+La ŝlosilo estas sur la tablo|
+viro|
+virino|
+infano|
+bebo|
+amiko|
+patrino|
+patro|
+familio|
+Ĉi tiu estas mia amiko|
+Mi amas mian familion|
+unu|
+du|
+tri|
+kvar|
+kvin|
+ses|
+sep|
+ok|
+naŭ|
+dek|
+aŭto|
+buso|
+biciklo|
+strato|
+vendejo|
+lernejo|
+mono|
+libro|
+Mi iras al la lernejo|
+La vendejo estas malfermita|
+ruĝa|
+blua|
+verda|
+flava|
+nigra|
+blanka|
+ĉemizo|
+ŝuoj|
+La ĉemizo estas ruĝa|
+Mi ŝatas bluon|
+hundo|
+kato|
+birdo|
+fiŝo|
+ĉevalo|
+arbo|
+floro|
+suno|
+La hundo estas granda|
+Mi havas katon|
+hodiaŭ|
+morgaŭ|
+nun|
+mateno|
+nokto|
+granda|
+malgranda|
+bona|
+Ĝis morgaŭ|
+Hodiaŭ estas bona tago|
+Pardonu min|
+Ĉu vi parolas la anglan?|
+Mi ne komprenas|
+Bonvolu paroli malrapide|
+Ĉu vi povas helpi min?|
+Kie estas la necesejo?|
+Kiel oni diras ĉi tion?|
+Mi estas el Anglio|
+flughaveno|
+stacidomo|
+taksio|
+bileto|
+maldekstren|
+dekstren|
+Kie estas la stacidomo?|
+Unu bileton, mi petas|
+menuo|
+fakturo|
+Tablon por du, mi petas|
+La menuon, mi petas|
+La fakturon, mi petas|
+Mi ne manĝas viandon|
+Mi estas alergia al nuksoj|
+Ĝi estas tre bongusta|
+hotelo|
+ĉambro|
+pasporto|
+valizo|
+vifio|
+Mi havas rezervon|
+Kio estas la pasvorto de la vifio?|
+La ŝlosilon, mi petas|
+Kiom ĝi kostas?|
+Ĝi estas tro multekosta|
+Ĉu mi povas pagi per karto?|
+Mi nur rigardas|
+Mi volas ĉi tiun|
+malfermita|
+fermita|
+kvitanco|
+Helpon!|
+polico|
+kuracisto|
+hospitalo|
+apoteko|
+Doloras ĉi tie|
+Mi perdis mian pasporton|
+Bonvolu voki ambulancon|
+Kiel vi nomiĝas?|
+De kie vi venas?|
+Kion vi ŝatus?|
+Ĉu ion alian?|
+Jen, bonvolu|
+Iru rekte antaŭen|
+Ĝi estas maldekstre|
+Vian pasporton, mi petas|
+dek unu|
+dek du|
+dek tri|
+dek kvar|
+dek kvin|
+dek ses|
+dek sep|
+dek ok|
+dek naŭ|
+dudek|
+tridek|
+kvardek|
+kvindek|
+sesdek|
+sepdek|
+okdek|
+naŭdek|
+cent|
+ducent|
+kvincent|
+mil|
+dek mil|
+kontanto|
+monero|
+monbileto|
+prezo|
+restmono|
+bankaŭtomato|
+banko|
+rabato|
+senpage|
+malmultekosta|
+Kiom kostas unu?|
+Kiom kostas ĉio?|
+Ĉu tio estas la fina prezo?|
+Ĉu vi povas malaltigi la prezon?|
+Bonvolu skribi la prezon|
+Mi pripensos|
+Kiom kostas kilogramo?|
+Tio ne estas la prezo, kiun vi diris|
+Mi donos kvindek|
+Ne, dankon|
+Mian restmonon, mi petas|
+Ĉu vi havas monerojn?|
+Mi donis al vi cent|
+La restmono estas malĝusta|
+Bonvolu rekalkuli|
+Konservu la restmonon|
+Mi ne havas malgrandajn biletojn|
+Kie estas bankaŭtomato?|
+Ĉu la servo estas inkluzivita?|
+Estas eraro en la fakturo|
+Tio estas dudek|
+Kontante aŭ per karto?|
+Ĉu vi havas ion pli malgrandan?|
+Jen via restmono|
+Nur kontante|
+Speciala prezo por vi|
+Kiom da ili vi volas?|
+Ĝi elvendiĝis|
+Ĉu vi volas sakon?|
+Pagu tie|
+Bonvolu uzi la taksimetron|
+Kiom kostas ĝis la centro?|
+Bonvolu veturigi min al ĉi tiu adreso|
+Bonvolu halti ĉi tie|
+Kiu buso iras al la centro?|
+Kiam foriras la sekva trajno?|
+Mi perdiĝis|
+Ĉu ĝi estas malproksima?|
+enirejo|
+elirejo|
+Bonan matenon|
+Bonan vesperon|
+Kio estas ĉi tio?|
+Mi ne ŝatas ĝin|
+Mi malsatas|
+Mi soifas|
+Mi estas laca|
+Ĉu mi povas sidi ĉi tie?|
+Ĉu mi povas fari foton?|
+Lasu min trankvila, mi petas|
+viando|
+kokidaĵo|
+legomoj|
+fruktoj|
+lakto|
+biero|
+sukero|
+salo|
+supo|
+matenmanĝo|

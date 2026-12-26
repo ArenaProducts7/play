@@ -1,0 +1,248 @@
+こんにちは|kon-ni-chi-wa
+さようなら|sa-yō-na-ra
+お願いします|o-ne-gai shi-mas
+ありがとう|a-ri-ga-tō
+はい|hai
+いいえ|ī-e
+ごめんなさい|go-men na-sai
+お元気 です か？|o-gen-ki des ka
+私は サム です|wa-ta-shi wa sa-mu des
+はじめまして|ha-ji-me-mash-te
+水|mi-zu
+コーヒー|kō-hī
+お茶|o-cha
+パン|pan
+りんご|rin-go
+卵|ta-ma-go
+ご飯|go-han
+チーズ|chī-zu
+コーヒーを ください|kō-hī o ku-da-sai
+パンが 好き です|pan ga ski des
+欲しい です|ho-shī des
+あります|a-ri-mas
+食べます|ta-be-mas
+飲みます|no-mi-mas
+行きます|i-ki-mas
+話します|ha-na-shi-mas
+わかります|wa-ka-ri-mas
+知りません|shi-ri-ma-sen
+水が 欲しい です|mi-zu ga ho-shī des
+日本語を 少し 話します|ni-hon-go o su-ko-shi ha-na-shi-mas
+家|i-e
+ドア|do-a
+鍵|ka-gi
+テーブル|tē-bu-ru
+椅子|i-su
+ベッド|bed-do
+電話|den-wa
+窓|ma-do
+私の 電話は どこ です か？|wa-ta-shi no den-wa wa do-ko des ka
+鍵は テーブルの 上 です|ka-gi wa tē-bu-ru no ue des
+男の人|o-to-ko no hi-to
+女の人|on-na no hi-to
+子ども|ko-do-mo
+赤ちゃん|a-ka-chan
+友達|to-mo-da-chi
+お母さん|o-kā-san
+お父さん|o-tō-san
+家族|ka-zo-ku
+こちらは 私の 友達 です|ko-chi-ra wa wa-ta-shi no to-mo-da-chi des
+家族が 大好き です|ka-zo-ku ga dai-ski des
+一|i-chi
+二|ni
+三|san
+四|yon
+五|go
+六|ro-ku
+七|na-na
+八|ha-chi
+九|kyū
+十|jū
+車|ku-ru-ma
+バス|ba-su
+自転車|ji-ten-sha
+道|mi-chi
+店|mi-se
+学校|gak-kō
+お金|o-ka-ne
+本|hon
+学校に 行きます|gak-kō ni i-ki-mas
+店は 開いて います|mi-se wa a-i-te i-mas
+赤|a-ka
+青|a-o
+緑|mi-do-ri
+黄色|kī-ro
+黒|ku-ro
+白|shi-ro
+シャツ|sha-tsu
+靴|ku-tsu
+シャツは 赤い です|sha-tsu wa a-kai des
+青が 好き です|a-o ga ski des
+犬|i-nu
+猫|ne-ko
+鳥|to-ri
+魚|sa-ka-na
+馬|u-ma
+木|ki
+花|ha-na
+太陽|tai-yō
+犬は 大きい です|i-nu wa ō-kī des
+猫を 飼って います|ne-ko o kat-te i-mas
+今日|kyō
+明日|a-shi-ta
+今|i-ma
+朝|a-sa
+夜|yo-ru
+大きい|ō-kī
+小さい|chī-sai
+いい|ī
+また 明日|ma-ta a-shi-ta
+今日は いい 日 です|kyō wa ī hi des
+すみません|su-mi-ma-sen
+英語を 話せます か？|ē-go o ha-na-se-mas ka
+わかりません|wa-ka-ri-ma-sen
+ゆっくり 話して ください|yuk-ku-ri ha-na-shi-te ku-da-sai
+手伝って くれます か？|te-tsu-dat-te ku-re-mas ka
+トイレは どこ です か？|to-i-re wa do-ko des ka
+これは 何と 言います か？|ko-re wa nan to ī-mas ka
+イギリスから 来ました|i-gi-ri-su ka-ra ki-mash-ta
+空港|kū-kō
+駅|e-ki
+タクシー|tak-shī
+切符|kip-pu
+左|hi-da-ri
+右|mi-gi
+駅は どこ です か？|e-ki wa do-ko des ka
+切符を 一枚 ください|kip-pu o i-chi-mai ku-da-sai
+メニュー|me-nyū
+お会計|o-kai-kē
+二人 です|fu-ta-ri des
+メニューを ください|me-nyū o ku-da-sai
+お会計を お願いします|o-kai-kē o o-ne-gai shi-mas
+肉は 食べません|ni-ku wa ta-be-ma-sen
+ナッツ アレルギー です|nat-tsu a-re-ru-gī des
+おいしい です|oy-shī des
+ホテル|ho-te-ru
+部屋|he-ya
+パスポート|pa-su-pō-to
+スーツケース|sū-tsu-kē-su
+ワイファイ|wai-fai
+予約が あります|yo-ya-ku ga a-ri-mas
+ワイファイの パスワードは 何 です か？|wai-fai no pa-su-wā-do wa nan des ka
+鍵を お願いします|ka-gi o o-ne-gai shi-mas
+いくら です か？|i-ku-ra des ka
+高すぎます|ta-ka-su-gi-mas
+カードで 払えます か？|kā-do de ha-ra-e-mas ka
+見て いる だけ です|mi-te i-ru da-ke des
+これを ください|ko-re o ku-da-sai
+営業中|ē-gyō-chū
+閉店|hē-ten
+レシート|re-shī-to
+助けて！|ta-su-ke-te
+警察|kē-sa-tsu
+医者|i-sha
+病院|byō-in
+薬局|yak-kyo-ku
+ここが 痛い です|ko-ko ga i-tai des
+パスポートを なくしました|pa-su-pō-to o na-ku-shi-mash-ta
+救急車を 呼んで ください|kyū-kyū-sha o yon-de ku-da-sai
+お名前は 何 です か？|o-na-mae wa nan des ka
+どちらから 来ました か？|do-chi-ra ka-ra ki-mash-ta ka
+何に します か？|na-ni ni shi-mas ka
+他に ありますか？|ho-ka ni a-ri-mas ka
+はい、 どうぞ|hai, dō-zo
+まっすぐ 行って ください|mas-su-gu it-te ku-da-sai
+左側に あります|hi-da-ri-ga-wa ni a-ri-mas
+パスポートを お願いします|pa-su-pō-to o o-ne-gai shi-mas
+じゅういち|joo-ee-chee
+じゅうに|joo-nee
+じゅうさん|joo-sahn
+じゅうよん|joo-yohn
+じゅうご|joo-goh
+じゅうろく|joo-roh-koo
+じゅうなな|joo-nah-nah
+じゅうはち|joo-hah-chee
+じゅうきゅう|joo-kyoo
+にじゅう|nee-joo
+さんじゅう|sahn-joo
+よんじゅう|yohn-joo
+ごじゅう|goh-joo
+ろくじゅう|roh-koo-joo
+ななじゅう|nah-nah-joo
+はちじゅう|hah-chee-joo
+きゅうじゅう|kyoo-joo
+ひゃく|hyah-koo
+にひゃく|nee-hyah-koo
+ごひゃく|goh-hyah-koo
+せん|sen
+いちまん|ee-chee-mahn
+現金|gen-keen
+小銭|koh-zeh-nee
+お札|oh-sah-tsoo
+値段|neh-dahn
+お釣り|oh-tsoo-ree
+ATM|ay-tee-em
+銀行|geen-kō
+割引|wah-ree-bee-kee
+無料|moo-ryō
+安い|yah-soo-ee
+一つ いくら です か？|hee-toh-tsoo ee-koo-rah dess kah
+全部 で いくら です か？|zen-boo deh ee-koo-rah dess kah
+それ が 最終 価格 です か？|soh-reh gah sye-shoo kah-kah-koo dess kah
+安く して もらえます か？|yah-soo-koo shteh moh-rah-eh-mahss kah
+値段 を 書いて ください|neh-dahn oh kye-teh koo-dah-sye
+考えて みます|kahn-gah-eh-teh mee-mahss
+一キロ いくら です か？|ee-chee-kee-roh ee-koo-rah dess kah
+聞いた 値段 と 違います|kee-tah neh-dahn toh chee-gye-mahss
+五十 払います|goh-joo hah-rye-mahss
+いいえ、 結構 です|ee-eh, kek-kō dess
+お釣り を ください|oh-tsoo-ree oh koo-dah-sye
+小銭 は あります か？|koh-zeh-nee wah ah-ree-mahss kah
+百 渡しました|hyah-koo wah-tah-shee-mahsh-tah
+お釣り が 違います|oh-tsoo-ree gah chee-gye-mahss
+もう 一度 数えて ください|mō ee-chee-doh kah-zoh-eh-teh koo-dah-sye
+お釣り は いりません|oh-tsoo-ree wah ee-ree-mah-sen
+小さい お札 が ありません|chee-sye oh-sah-tsoo gah ah-ree-mah-sen
+ATM は どこ です か？|ay-tee-em wah doh-koh dess kah
+サービス料 込み です か？|sah-bee-soo-ryō koh-mee dess kah
+伝票 が 間違って います|den-pyō gah mah-chee-gaht-teh ee-mahss
+二十 です|nee-joo dess
+現金 です か、 カード です か？|gen-keen dess kah, kah-doh dess kah
+もっと 細かい お金 は あります か？|moht-toh koh-mah-kye oh-kah-neh wah ah-ree-mahss kah
+お釣り です|oh-tsoo-ree dess
+現金 のみ です|gen-keen noh-mee dess
+特別 価格 です|toh-koo-beh-tsoo kah-kah-koo dess
+いくつ 要ります か？|ee-koo-tsoo ee-ree-mahss kah
+売り切れ です|oo-ree-kee-reh dess
+袋 は 要ります か？|foo-koo-roh wah ee-ree-mahss kah
+あちら で お支払い ください|ah-chee-rah deh oh-shee-hah-rye koo-dah-sye
+メーター を 使って ください|meh-tah oh tskaht-teh koo-dah-sye
+中心街 まで いくら です か？|choo-sheen-gye mah-deh ee-koo-rah dess kah
+この 住所 まで お願い します|koh-noh joo-shoh mah-deh oh-neh-gye shee-mahss
+ここ で 止めて ください|koh-koh deh toh-meh-teh koo-dah-sye
+どの バス が 中心街 に 行きます か？|doh-noh bah-soo gah choo-sheen-gye nee ee-kee-mahss kah
+次 の 電車 は 何時 です か？|tsoo-gee noh den-shah wah nahn-jee dess kah
+道 に 迷いました|mee-chee nee mah-yoy-mahsh-tah
+遠い です か？|tō-ee dess kah
+入口|ee-ree-goo-chee
+出口|deh-goo-chee
+おはよう ございます|oh-hah-yō goh-zye-mahss
+こんばんは|kohn-bahn-wah
+これ は 何 です か？|koh-reh wah nahn dess kah
+好き では ありません|skee deh-wah ah-ree-mah-sen
+お腹 が 空きました|oh-nah-kah gah skee-mahsh-tah
+喉 が 渇きました|noh-doh gah kah-wah-kee-mahsh-tah
+疲れました|tskah-reh-mahsh-tah
+ここ に 座って も いい です か？|koh-koh nee soo-waht-teh moh ee dess kah
+写真 を 撮って も いい です か？|shah-sheen oh toht-teh moh ee dess kah
+ほっといて ください|hoht-toy-teh koo-dah-sye
+肉|nee-koo
+鶏肉|toh-ree-nee-koo
+野菜|yah-sye
+果物|koo-dah-moh-noh
+牛乳|gyoo-nyoo
+ビール|bee-roo
+砂糖|sah-tō
+塩|shee-oh
+スープ|soo-poo
+朝ごはん|ah-sah-goh-hahn
