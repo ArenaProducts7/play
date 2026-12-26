@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script data-gate-boot>(function () {
+var B = "../", R = document.documentElement, g = {}, G;
+try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
+G = window.__gate = { base: B, locked: false,
+lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
+open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
+var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
+if (!g.in && g.need !== false) G.lock();
+["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (ev) {
+addEventListener(ev, function (e) { if (G.locked && !(e.target && e.target.id === "arena-gate")) e.stopImmediatePropagation(); }, true); });
+function add(src, ok, no) { var s = document.createElement("script"); s.src = B + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }
+function miss() { if (!g.need) { G.open(); return; } late(); }   // no internet and a password is needed: say so
+function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
+d.textContent = "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
+add("board-config.js", function () { add("gate.js", null, miss); }, miss);
+})();</script>
+<title>Chamelingo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFC42E">
+<meta name="description" content="Learn to hear, read, say, write and use ten languages, with a travel phrasebook and a two-way translator.">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<meta property="og:type" content="website"><meta property="og:title" content="Chamelingo: learn ten languages"><meta property="og:description" content="Hear it, say it, use it. Lessons, a travel phrasebook and a two-way translator. Free."><meta property="og:url" content="https://arenaproducts7.github.io/play/chamelingo/"><meta property="og:image" content="https://arenaproducts7.github.io/play/chamelingo/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arenaproducts7.github.io/play/chamelingo/">
+</head><body>
+<div id="app"><main id="view"><p class="boot">Opening Chamelingo…</p></main><nav id="tabs" aria-label="Main" hidden></nav></div>
+<div id="layer"></div>
+<svg id="tongue" aria-hidden="true"><path/><circle r="11"/></svg>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

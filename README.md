@@ -7,3 +7,5 @@ Built by `offline-games/tools/build.py`; do not edit these files by hand.
 
 Password screen: a small script at the top of each page plus `gate.js`. Leaderboards: `board.js` (the Scores button), `parents.html` (note for parents). `dashboard.html` is the owner's page. They stay off until `board-config.js` is filled in.
 `board-config.js` holds the live settings and exists only here: edit it by hand and never overwrite it when publishing a new build. It is public, so only the publishable key goes in it.
+
+`chamelingo/` is a separate app (language lessons and translator), not built by `build.py`. Its card is the `APPS` list in `index.html`: keep that list when publishing a new build.

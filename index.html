@@ -58,7 +58,7 @@ details{margin-top:26px}summary{font-weight:800;padding:12px 0;cursor:pointer}#f
 dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:760px){.cta .wa{flex:1 1 100%}header{padding-top:20px}header,ul,footer dl{grid-template-columns:minmax(0,1fr)}.con{padding:16px 16px 78px;border-radius:30px}.pad,.ab{top:auto;bottom:16px;transform:none}.pad{left:32px}.ab{right:32px}}
 </style></head><body>
-<header><div><h1>Arena Agency Games</h1><p>13 free games. Tap one to play now, or install it on your phone and play with no internet.</p><p class="cta"><a class="wa" id="first" href="#lantern-isles"><img src="img/lantern-isles.webp" alt="" width="288" height="288">Play Lantern Maths</a><a class="wa ol" href="https://wa.me/?text=Play%20our%20games%20here%3A%20https%3A%2F%2Farenaproducts7.github.io%2Fplay%2F" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
+<header><div><h1>Arena Agency Games</h1><p>13 free games and a language app. Tap one to play now, or install it on your phone and play with no internet.</p><p class="cta"><a class="wa" id="first" href="#lantern-isles"><img src="img/lantern-isles.webp" alt="" width="288" height="288">Play Lantern Maths</a><a class="wa ol" href="https://wa.me/?text=Play%20our%20games%20here%3A%20https%3A%2F%2Farenaproducts7.github.io%2Fplay%2F" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
 <nav class="con" aria-label="Play a game"><i class="pad"></i><div class="scr" id="scr"></div><i class="ab"></i></nav></header>
 <main id="list"></main>
 <div id="play" role="dialog" aria-label="Game" hidden><div><button type="button" id="back">Back to games</button><b id="pt"></b></div></div>
@@ -97,6 +97,8 @@ const groups = [
   ["riddim-rush","Reggae Run","Everyone: swipe and dodge","Reggae Run - swipe and dodge","Switch lanes and grab the vinyl.","0.2 MB"],
   ["sound-man","Reggae Crew","Strategy fans: run a sound system","Reggae Crew - run a sound system","Pack the van, set up and win the clash.","0.1 MB"]]]
 ];
+// Chamelingo is built outside offline-games and has no one-file download
+const APPS = [["chamelingo","Chamelingo","Ages 5 to adult: ten languages","Lessons, a travel phrasebook and a two-way translator."]];
 const SITE = "https://arenaproducts7.github.io/play/";
 const WEB = document.documentElement.dataset.site === "web";   // true on the public website
 const UA = navigator.userAgent;
@@ -111,6 +113,10 @@ document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<
  <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
  <div class="b2">${PHONE ? `<a href="${file(f)}" download="${fn}.html" data-d aria-label="Download ${t} as a file, ${mb}">Download (${mb})</a><button type="button" data-s="${f}" data-n="${t}" aria-label="Send ${t} to a friend">Send to a friend</button>` : WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
 
+if (WEB) {
+  document.getElementById("scr").insertAdjacentHTML("afterbegin", APPS.map(([f,t]) => `<a href="${f}/" title="Open ${t}"><img src="img/${f}.webp" alt="Open ${t}" width="288" height="288"></a>`).join(""));
+  document.querySelector("#list ul").insertAdjacentHTML("afterbegin", APPS.map(([f,t,who,d]) => `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div><div class="b"><a class="ol" href="${f}/" aria-label="Open ${t}">Open now</a></div></li>`).join(""));
+}
 document.getElementById("first").href = play("lantern-isles");
 if (PHONE) {
   document.getElementById("list").addEventListener("click", async e => {
