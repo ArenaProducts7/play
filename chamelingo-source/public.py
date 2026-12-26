@@ -7,7 +7,7 @@ gate=re.search(r'<script data-gate-boot>.*?</script>',open(D+'lantern-isles/inde
 h=open(T+'index.html').read()
 h=re.sub(r'<meta name="claude:search".*?>\n','',h)
 U='https://arenaproducts7.github.io/play/chamelingo/'
-og=f"""<meta property="og:type" content="website"><meta property="og:title" content="Chamelingo: learn 106 languages"><meta property="og:description" content="Hear it, say it, use it. 6 and 12-week courses, money tools, a sign reader and a translator. Free."><meta property="og:url" content="{U}"><meta property="og:image" content="{U}share.jpg"><meta name="twitter:card" content="summary_large_image">
+og=f"""<meta property="og:type" content="website"><meta property="og:title" content="Hollaloo: learn 106 languages"><meta property="og:description" content="Hear it, say it, use it. 6 and 12-week courses, money tools, a sign reader and a translator. Free."><meta property="og:url" content="{U}"><meta property="og:image" content="{U}share.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{U}">
 """
 h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">'+gate,1).replace('</head>',og+'</head>',1)
@@ -22,7 +22,7 @@ if NOENG: i2=i2.replace('Courses, money tools, a sign reader and a translator.',
 if i2!=i: open(p,'w').write(i2); i=i2
 if 'chamelingo' not in i:
     i=i.replace('<nav class="con"','<nav class="con"',1)
-    i=i.replace('const SITE = ','// Chamelingo is built outside offline-games and has no one-file download\nconst APPS = [["chamelingo","Chamelingo","Ages 5 to adult: 92 languages","Lessons, a travel phrasebook and a two-way translator."]];\nconst SITE = ',1)
+    i=i.replace('const SITE = ','// Hollaloo is built outside offline-games and has no one-file download\nconst APPS = [["chamelingo","Hollaloo","Ages 5 to adult: 92 languages","Lessons, a travel phrasebook and a two-way translator."]];\nconst SITE = ',1)
     a='document.getElementById("first").href'
     i=i.replace(a,"""if (WEB) {
   document.getElementById("scr").insertAdjacentHTML("afterbegin", APPS.map(([f,t]) => `<a href="${f}/" title="Open ${t}"><img src="img/${f}.webp" alt="Open ${t}" width="288" height="288"></a>`).join(""));

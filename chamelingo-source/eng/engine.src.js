@@ -1,4 +1,4 @@
-/* Chamelingo's own translator, listener and sign reader. Everything here runs on the device, in a background worker:
+/* Hollaloo's own translator, listener and sign reader. Everything here runs on the device, in a background worker:
    Whisper (MIT) hears speech, OPUS-MT (Apache 2.0 and CC BY 4.0) translates, PP-OCRv5 (Apache 2.0) reads signs.
    Model files come from Hugging Face the first time and are kept on the device. */
 import { env, pipeline, AutoProcessor, AutoTokenizer, WhisperForConditionalGeneration, Tensor, LogLevel } from "@huggingface/transformers";

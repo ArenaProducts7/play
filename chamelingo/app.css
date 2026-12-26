@@ -173,3 +173,4 @@ label.f{display:grid;gap:6px;font-weight:800}
 .week,.brow,.money .place button,.heard,.quiz .ft,.trick p,.ages [aria-pressed=true]{color:var(--d)}.week.now{background:var(--dk);color:var(--dki)}.week.now .no{color:#1B1408}[data-skin=studio] .week.now .no{color:var(--d)}
 [data-skin=toy] :is(.week,.brow,.heard,.quiz .ft,.place button,.chips button){border:3px solid var(--d)}[data-skin=night] :is(.week,.brow,.heard,.quiz .ft,.place button){border:1.5px solid #6C4A93}
 .score b,.wkn b{font-weight:var(--hw)}
+.brand{font-family:var(--disp);font-weight:var(--hw);font-size:calc(26px*var(--hs));margin:0;text-align:center}

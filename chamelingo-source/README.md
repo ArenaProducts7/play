@@ -1,4 +1,6 @@
-# Chamelingo: source and rebuild guide
+# Hollaloo: source and rebuild guide
+
+The app was called Chamelingo until 26 December 2026. The folder, web address, save keys and cache names keep the old word on purpose, so links and saved progress still work.
 
 The live app is `../chamelingo/` (https://arenaproducts7.github.io/play/chamelingo/). This folder holds the word lists, scripts and tests that make it. It is public, so never put keys, personal details or business plans here.
 
@@ -33,7 +35,7 @@ The scripts expect to live in `/root/app`, with the site in `/root/app/site` and
 - **Look or behaviour:** edit the files in `/root/app/site`.
 - **Words:** edit `src/`. `python build.py <codes>` rebuilds those languages. The original voice recordings (wav) are not kept, so make them again for any language you rebuild (`gen.py` for the first nine, `gen2.py` for the rest, `genvar.py` for country versions). The mp3 files in `../chamelingo/audio` are the only copies: keep them safe.
 - **Chinese:** never rebuild the 17 original units. Their recordings can't be reproduced with these scripts.
-- **Release:** `python release.py <n>` stamps the version, then `python public.py noengine` copies to this repo. Run `node live.js` once it is online. The last public release is 5, so the next is 6.
+- **Release:** `python release.py <n>` stamps the version, then `python public.py noengine` copies to this repo. Run `node live.js` once it is online. The last public release is 6, so the next is 7.
 - `build.py` and `emo.py` also need the Fluent emoji and currency packages from npm, unpacked in `/tmp` and `/root/ft`; the paths are in the scripts.
 - `artifact.py` makes the smaller copy for use inside Claude: one sound file per language. That copy has since had a separate update with other features, so compare the two before replacing either.
 - Keep the `APPS` list in `../index.html`, and never overwrite `../board-config.js`.
