@@ -1,0 +1,38 @@
+{
+ "name": "Domino Yard",
+ "short_name": "Domino Yard",
+ "description": "1 to 4 players: partner dominoes. Four players, two teams. Slam your last tile down first.",
+ "id": "./",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=domino-yard",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0F4A46",
+ "theme_color": "#0F4A46",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/domino-yard/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/domino-yard/"
+  }
+ ]
+}
