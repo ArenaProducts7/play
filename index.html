@@ -40,7 +40,7 @@ p{margin:0;max-width:66ch}header p{font-size:17px;margin-top:14px}header .tag{fo
 .con{background:var(--body);border-radius:38px;padding:20px 76px;position:relative;box-shadow:inset 0 -9px 0 #0003,inset 0 5px 0 #fff3}
 .scr{background:#0d0a1c;border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .scr a{display:block;border-radius:22%;overflow:hidden}.scr img,li img{display:block;width:100%;height:auto}
-.scr a:hover{outline:3px solid #ffc928}.scr a:active,.wa:active,.b a:active{transform:scale(.95)}
+.scr a:hover{outline:3px solid #ffc928}.scr a:active,.wa:active,.b a:active,.b button:active{transform:scale(.95)}
 .pad,.ab{position:absolute;top:50%;width:46px;height:46px;transform:translateY(-50%)}
 .pad{left:15px;background:linear-gradient(#24104a,#24104a) 50%/16px 100% no-repeat,linear-gradient(#24104a,#24104a) 50%/100% 16px no-repeat}
 .ab{right:15px}.ab::before,.ab::after{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:var(--hot);box-shadow:inset 0 -3px 0 #0003}
@@ -48,11 +48,11 @@ p{margin:0;max-width:66ch}header p{font-size:17px;margin-top:14px}header .tag{fo
 ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 li{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-content:start;scroll-margin-top:16px}
 li img{border-radius:18px}li p{font-size:15px;line-height:1.4;margin-top:3px}
-.b{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-.b a{flex:1;min-height:46px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--btn);font:800 15px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:4px 6px;text-align:center;white-space:nowrap}
-.b a{background:var(--btn);color:var(--on)}.b .ol{background:none;color:inherit}h3 span{font-weight:600;font-size:16px;display:block;margin-top:2px}
+.b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.b a,.b button{flex:1 1 40%;min-height:46px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--btn);font:800 15px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:4px 6px;text-align:center;white-space:nowrap}
+.b a{background:var(--btn);color:var(--on)}.b .ol,.b button{background:none;color:inherit}h3 span{font-weight:600;font-size:16px;display:block;margin-top:2px}
 .b2{grid-column:1/-1;text-align:center}.b2 a,.b2 button{display:inline-block;min-height:44px;padding:11px 8px;border:0;background:none;color:inherit;font:600 15px/1.45 "Albert Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.b2 button:disabled{opacity:.65;cursor:progress}
-.m{grid-column:1/-1;font-size:14px;line-height:1.4}.m:empty{display:none}.m a{color:inherit;font-weight:600}
+.m{grid-column:1/-1;font-size:14px;line-height:1.4}.m:empty{display:none}.m a{color:inherit;font-weight:600}.m b{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 details{margin-top:26px}summary{font-weight:800;padding:12px 0;cursor:pointer}#fl a{display:block;padding:11px 0}footer{padding-block:38px 56px}footer h2{margin-top:0}footer dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin:14px 0 0}
 dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
@@ -67,7 +67,7 @@ dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;over
 <div><dt>iPhone or iPad</dt><dd>Tap Install in Safari and follow the steps it shows: Share, Add to Home Screen, Add. Then open the new icon once while you're online.</dd></div>
 <div><dt>Computer</dt><dd>Download the file, then double-click it. It opens in your web browser and plays with no internet.</dd></div>
 <div><dt>The file won't play on my phone?</dt><dd>Phones often open a downloaded game as a preview, which can't run games. Use Install instead.</dd></div>
-<div><dt>Send one game to someone</dt><dd>Open the game and tap Share. They get a link to that game only. They don't need an account.</dd></div>
+<div><dt>Send one game to someone</dt><dd>Tap Share or Copy link under the game. They get a link to that game only. They don't need an account.</dd></div>
 <div><dt>Scores</dt><dd>Your progress stays where you play. On an iPhone, the installed game and Safari keep separate scores.</dd></div>
 <div class="web" id="lbn" hidden><dt>Leaderboards</dt><dd>Open a game and tap Scores to join with a nickname. It's optional. <a href="parents.html">For parents: what it saves and how to delete it</a>.</dd></div>
 <div><dt>What needs internet</dt><dd>Online two-player (Neon Tennis, Glow Paddle) and radio (the reggae games). <span class="app">They are blocked when you play on this page, so use the public website.</span></dd></div>
@@ -103,6 +103,7 @@ const SITE = "https://arenaproducts7.github.io/play/";
 const WEB = document.documentElement.dataset.site === "web";   // true on the public website
 const UA = navigator.userAgent;
 const PHONE = WEB && (/Android|iPhone|iPad|iPod/.test(UA) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1));   // iPads say they are Macs
+const SHARE = !!navigator.share;   // phones and some computers have a share sheet; everyone gets Copy link
 const file = f => (WEB ? "downloads/" : "games/") + f + "-offline.html";
 const inv = WEB && /[?&]i=([A-Za-z0-9]{4,12})(?=&|$)/.exec(location.search);   // invite code from a share link: pass it on to the game
 const play = f => WEB ? f + "/" + (inv ? "?i=" + inv[1] : "") : "#play-" + f;
@@ -110,8 +111,8 @@ const all = groups.flatMap(g => g[2]);
 document.getElementById("scr").innerHTML = all.map(([f,t]) => `<a href="${play(f)}" title="Play ${t}"><img src="img/${f}.webp" alt="Play ${t}" width="288" height="288"></a>`).join("");
 document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<section><h2>${name}</h2>${note ? `<p>${note}</p>` : ""}<ul>${games.map(([f,t,who,fn,d,mb]) =>
  `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div>
- <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
- <div class="b2">${PHONE ? `<a href="${file(f)}" download="${fn}.html" data-d aria-label="Download ${t} as a file, ${mb}">Download (${mb})</a><button type="button" data-s="${f}" data-n="${t}" aria-label="Send ${t} to a friend">Send to a friend</button>` : WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
+ <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a>${SHARE ? `<button type="button" data-s="${f}" data-n="${t}" aria-label="Share ${t}">Share</button>` : ""}<button type="button" data-c="${f}" aria-label="Copy the link to ${t}">Copy link</button></div>
+ <div class="b2">${PHONE ? `<a href="${file(f)}" download="${fn}.html" data-d aria-label="Download ${t} as a file, ${mb}">Download (${mb})</a>` : WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
 
 if (WEB) {
   document.getElementById("scr").insertAdjacentHTML("afterbegin", APPS.map(([f,t]) => `<a href="${f}/" title="Open ${t}"><img src="img/${f}.webp" alt="Open ${t}" width="288" height="288"></a>`).join(""));
@@ -119,15 +120,25 @@ if (WEB) {
 }
 document.getElementById("first").href = play("lantern-isles");
 if (PHONE) {
-  document.getElementById("list").addEventListener("click", async e => {
+  document.getElementById("list").addEventListener("click", e => {
     const d = e.target.closest("a[data-d]");
     if (d) d.closest("li").querySelector(".m").textContent = /Android/.test(UA) ? "Saving to your phone. To play it, open it from your Files app and choose Chrome. If you only see a preview, tap Install instead." : "Saving to Files. iPhones and iPads can only preview game files, so tap Install to play.";
-    const b = e.target.closest("button[data-s]"); if (!b) return;
-    const url = SITE + b.dataset.s + "/" + (inv ? "?i=" + inv[1] : ""), text = `Play ${b.dataset.n} with me:`;
-    try { if (navigator.share) await navigator.share({title: b.dataset.n, text, url}); else location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url); }
-    catch (err) { if (err.name !== "AbortError") location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url); }
   });
 }
+
+// Share or copy one game's own address
+const link = f => SITE + f + "/" + (inv ? "?i=" + inv[1] : "");
+const copy = async (f, box) => {
+  try { await navigator.clipboard.writeText(link(f)); box.textContent = "Link copied. Paste it anywhere to share this game."; }
+  catch { const a = document.createElement("b"); a.textContent = link(f); box.replaceChildren("Copy this link: ", a); }
+};
+document.getElementById("list").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-s],button[data-c]"); if (!b) return;
+  const box = b.closest("li").querySelector(".m");
+  if (b.dataset.c) return copy(b.dataset.c, box);
+  try { await navigator.share({title: b.dataset.n, text: `Play ${b.dataset.n} with me:`, url: link(b.dataset.s)}); }
+  catch (err) { if (err.name !== "AbortError") copy(b.dataset.s, box); }
+});
 
 if (WEB) { const c = document.createElement("script"); c.src = "board-config.js"; c.onload = () => { const b = window.BOARD_CONFIG || {}; document.getElementById("lbn").hidden = !(b.url && b.key && b.owner && b.contact); }; document.head.append(c); }
 
