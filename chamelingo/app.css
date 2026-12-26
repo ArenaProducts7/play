@@ -2,12 +2,11 @@
 @font-face { font-family: 'Albert Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/albert-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Bagel Fat One'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/bagel-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Bagel Fat One'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/bagel-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-/* The whole page takes the colour of the language being learned (--f field, --d ink, --p accent, --s/--s2 chameleon). White sheets sit on top. */
-:root{color-scheme:light;--f:#FFC42E;--d:#4A1503;--p:#D92B1A;--s:#E8452C;--s2:#FFD86B;--w:#fff;--soft:color-mix(in srgb,var(--f) 26%,#fff);--mid:color-mix(in srgb,var(--f) 72%,var(--d));--quiet:color-mix(in srgb,var(--d) 78%,#fff);
---disp:"Bagel Fat One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--body:"Albert Sans","Noto Sans","Noto Sans SC","Noto Sans JP","Noto Sans KR","Noto Sans Arabic","Noto Sans Devanagari",system-ui,sans-serif;--ok:#0B7A3E;--okbg:#D8F6E2;--no:#A81B10;--nobg:#FFE2DC}
+/* Layout. Colours, lettering and scenery come from skins.css; --s/--s2 (the chameleon) from the language. */
+:root{--ok:#0B7A3E;--okbg:#D8F6E2;--no:#A81B10;--nobg:#FFE2DC;--body:"Albert Sans","Noto Sans","Noto Sans SC","Noto Sans JP","Noto Sans KR","Noto Sans Arabic","Noto Sans Devanagari",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--f);color:var(--d);font:17px/1.45 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .5s}
+body{margin:0;background:var(--f);color:var(--d);font:17px/1.45 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent;}
 button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:38px}h2{font-size:25px}h3{font-size:20px}
 p{margin:0}a{color:inherit}
