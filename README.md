@@ -1,4 +1,4 @@
-# Arena Agency Games
+# 360 Arena
 
 13 free browser games: https://arenaproducts7.github.io/play/
 Each one installs to a phone home screen and plays offline. There is also a one-file download of each for computers.
