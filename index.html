@@ -16,51 +16,74 @@ d.textContent = "Connect to the internet once to type the password. After that y
 add("board-config.js", function () { add("gate.js", null, miss); }, miss);
 })();</script>
 <title>360 Arena</title>
-<meta name="claude:search" content="A links page for a game studio, like a Linktree. It lists 13 browser games with a Play button and a Download button for each, and saves each game as one file that opens with no internet. Bright yellow page with a purple handheld console whose screen is a grid of game icons.">
+<meta name="claude:search" content="A links page for a game studio, like a Linktree. It lists 13 browser games with a Play button and a Download button for each, and saves each game as one file that opens with no internet. A graffiti wall with a bubble-letter 360 degree title and a ring of game icons turning around it.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Bowlby+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Chango&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
 <meta name="description" content="13 free games. Play now, or put them on your phone and play with no internet."><meta property="og:type" content="website"><meta property="og:title" content="360 Arena"><meta property="og:description" content="13 free games. Play now, or put them on your phone and play with no internet.">
 <meta property="og:url" content="https://arenaproducts7.github.io/play/"><meta property="og:image" content="https://arenaproducts7.github.io/play/share.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffc928">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffc928,#24104a);--ink:light-dark(#24104a,#fff3cf);--card:light-dark(#fff6da,#351b66);--btn:light-dark(#24104a,#ffc928);--on:light-dark(#fff6da,#24104a);--body:light-dark(#5b2fc0,#6f42d6);--hot:#ff4b5c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@property --c{syntax:"<color>";inherits:true;initial-value:#ffd21f}
+:root{color-scheme:dark;--ink:#160a33;--paper:#fff6dc;--sun:#ffd21f;--pink:#ff2e88;--aqua:#12d6d0;--lime:#a6ee2c;--disp:Chango,"Arial Black",sans-serif;--tag:"Sedgwick Ave Display","Marker Felt",cursive}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
-header,main,footer{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
-header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,52px)}
-h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:24px;margin:34px 0 6px}
-h3{font-size:19px;font-weight:800;line-height:1.2;margin:0}
-p{margin:0;max-width:66ch}header p{font-size:17px;margin-top:14px}header .tag{font-size:clamp(20px,2.6vw,26px);font-weight:800;margin-top:8px}
-[data-site=web] .app,:root:not([data-site=web]) .web{display:none}
-.cta{display:flex;flex-wrap:wrap;gap:10px}.wa{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;background:var(--btn);color:var(--on);border:2px solid var(--btn);font-weight:800;text-decoration:none;border-radius:14px;padding:6px 18px}.wa img{width:42px;height:42px;border-radius:10px;margin-left:-8px}.wa.ol{background:none;color:inherit}
-#play{position:fixed;inset:0;z-index:9;background:#0d0a1c;color:#fff;display:flex;flex-direction:column}#play[hidden]{display:none}
-#play div{display:flex;align-items:center;gap:12px;padding:6px 10px}#play button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ffc928;color:#24104a;font:800 15px "Albert Sans",system-ui,sans-serif;cursor:pointer;flex:none}#play b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play iframe{flex:1;width:100%;border:0;background:#0d0a1c}
-.con{background:var(--body);border-radius:38px;padding:20px 76px;position:relative;box-shadow:inset 0 -9px 0 #0003,inset 0 5px 0 #fff3}
-.scr{background:#0d0a1c;border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.scr a{display:block;border-radius:22%;overflow:hidden}.scr img,li img{display:block;width:100%;height:auto}
-.scr a:hover{outline:3px solid #ffc928}.scr a:active,.wa:active,.b a:active{transform:scale(.95)}
-.pad,.ab{position:absolute;top:50%;width:46px;height:46px;transform:translateY(-50%)}
-.pad{left:15px;background:linear-gradient(#24104a,#24104a) 50%/16px 100% no-repeat,linear-gradient(#24104a,#24104a) 50%/100% 16px no-repeat}
-.ab{right:15px}.ab::before,.ab::after{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:var(--hot);box-shadow:inset 0 -3px 0 #0003}
-.ab::before{right:0;top:0}.ab::after{left:0;bottom:0}
-ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-li{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-content:start;scroll-margin-top:16px}
-li img{border-radius:18px}li p{font-size:15px;line-height:1.4;margin-top:3px}
-.b{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-.b a{flex:1;min-height:46px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--btn);font:800 15px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:4px 6px;text-align:center;white-space:nowrap}
-.b a{background:var(--btn);color:var(--on)}.b .ol{background:none;color:inherit}h3 span{font-weight:600;font-size:16px;display:block;margin-top:2px}
-.b2{grid-column:1/-1;text-align:center}.b2 a,.b2 button{display:inline-block;min-height:44px;padding:11px 8px;border:0;background:none;color:inherit;font:600 15px/1.45 "Albert Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.b2 button:disabled{opacity:.65;cursor:progress}
-.m{grid-column:1/-1;font-size:14px;line-height:1.4}.m:empty{display:none}.m a{color:inherit;font-weight:600}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-details{margin-top:26px}summary{font-weight:800;padding:12px 0;cursor:pointer}#fl a{display:block;padding:11px 0}footer{padding-block:38px 56px}footer h2{margin-top:0}footer dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin:14px 0 0}
-dt{font-weight:800}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
-@media(max-width:760px){.cta .wa{flex:1 1 100%}header{padding-top:20px}header,ul,footer dl{grid-template-columns:minmax(0,1fr)}.con{padding:16px 16px 78px;border-radius:30px}.pad,.ab{top:auto;bottom:16px;transform:none}.pad{left:32px}.ab{right:32px}}
+body{margin:0;background:#1a0b3d;color:var(--paper);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1}h2{font:400 clamp(46px,9vw,92px)/1 var(--tag)}
+h3{font-size:20px;font-weight:800;line-height:1.2;margin:0}h3 span{font-weight:600;font-size:16px;display:block;margin-top:2px}
+p{margin:0;max-width:62ch}
+:root:not([data-site=web]) .web,[data-site=web] .app{display:none}
+a,button{-webkit-tap-highlight-color:transparent}:focus-visible{outline:4px solid var(--aqua);outline-offset:3px}
+
+header{--c:var(--sun);transition:--c .6s;text-align:center;overflow:clip;padding:8px 0 74px;background:#1a0b3d url(img/wall-wide.webp) 50% 0/max(100%,1500px) auto no-repeat}
+.ring{--rx:min(60vw,560px);--ry:clamp(150px,16vw,206px);--s:clamp(104px,12vw,146px);position:relative;height:calc(var(--ry)*2 + var(--s)*1.36);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ring:active{cursor:grabbing}
+.ring>*{position:absolute;left:50%;top:calc(var(--ry) + var(--s)*.42)}
+.ring::after{content:"";position:absolute;left:50%;bottom:-70px;width:min(94vw,560px);height:300px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--c),#0000);opacity:.6;mix-blend-mode:screen;pointer-events:none}
+.dial{width:calc(var(--rx)*2);height:calc(var(--rx)*2);margin:calc(var(--rx)*-1);border-radius:50%;opacity:.5;pointer-events:none;background:repeating-conic-gradient(from -.5deg,var(--paper) 0 1deg,#0000 1deg 4deg);-webkit-mask:radial-gradient(closest-side,#0000 90%,#000 90.4%);mask:radial-gradient(closest-side,#0000 90%,#000 90.4%)}
+.logo{z-index:50;transform:translate(-50%,-55%);pointer-events:none;width:clamp(300px,38vw,470px)}.logo img{display:block;width:100%;height:auto}
+.ring a{width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:24%;will-change:transform}
+.ring a img{display:block;width:100%;height:100%;border-radius:24%;border:4px solid var(--paper);box-shadow:0 0 0 4px var(--ink),7px 9px 0 3px var(--ink)}
+.now{position:relative;z-index:1;padding:18px 16px 0;max-width:620px;margin:auto}
+#fn{font-family:var(--disp);font-size:clamp(27px,4vw,40px);line-height:1.1;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;filter:drop-shadow(3px 4px 0 var(--ink))}
+#fw{display:table;margin:9px auto 0;padding:3px 14px;border-radius:9px;background:var(--ink);font-weight:600;font-size:17px}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px auto 0;max-width:430px}
+.go>*{flex:1 1 40%;display:grid;place-items:center;min-height:54px;padding:6px 14px;border-radius:16px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:800 17px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:4px 5px 0 var(--ink)}
+.go>.pl{flex-basis:100%;min-height:68px;font:400 25px/1 var(--disp);background:var(--c)}
+.go>*:active,.b>*:active{transform:translate(3px,4px);box-shadow:none}
+.lead{font-size:17px;margin:22px auto 0;text-wrap:balance;max-width:460px;padding:8px 16px;border-radius:12px;background:#160a33d9}
+
+/* each group is its own painted stretch of wall; paint from the one above drips over it */
+section{position:relative;padding:104px max(16px,calc(50vw - 580px)) 72px;background:url(img/wall-grit.webp) 0 0/414px auto,var(--g);color:var(--ink)}
+section::before,footer::before{content:"";position:absolute;inset:-1px 0 auto;height:78px;background:var(--d) 0 0/520px 78px repeat-x;pointer-events:none}
+section:nth-of-type(1){--g:#12cfc9;--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90'%3E%3Cpath fill='%231a0b3d' d='M0 0H600V14C590 14 590 30 582 30S574 16 560 16 548 58 539 58 530 18 512 18 500 34 490 34 482 14 462 14 452 84 442 84 432 20 414 20 404 40 394 40 386 16 362 16 350 52 341 52 332 14 306 14 296 28 287 28 278 18 258 18 248 70 238 70 228 16 204 16 194 36 184 36 176 14 152 14 142 62 133 62 124 18 100 18 90 30 82 30 74 16 52 16 42 78 32 78 22 14 0 14Z'/%3E%3C/svg%3E")}
+section:nth-of-type(2){--g:#ff4b98;--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90'%3E%3Cpath fill='%2312cfc9' d='M0 0H600V14C590 14 590 30 582 30S574 16 560 16 548 58 539 58 530 18 512 18 500 34 490 34 482 14 462 14 452 84 442 84 432 20 414 20 404 40 394 40 386 16 362 16 350 52 341 52 332 14 306 14 296 28 287 28 278 18 258 18 248 70 238 70 228 16 204 16 194 36 184 36 176 14 152 14 142 62 133 62 124 18 100 18 90 30 82 30 74 16 52 16 42 78 32 78 22 14 0 14Z'/%3E%3C/svg%3E")}
+section:nth-of-type(3){--g:#ff8a2b;--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90'%3E%3Cpath fill='%23ff4b98' d='M0 0H600V14C590 14 590 30 582 30S574 16 560 16 548 58 539 58 530 18 512 18 500 34 490 34 482 14 462 14 452 84 442 84 432 20 414 20 404 40 394 40 386 16 362 16 350 52 341 52 332 14 306 14 296 28 287 28 278 18 258 18 248 70 238 70 228 16 204 16 194 36 184 36 176 14 152 14 142 62 133 62 124 18 100 18 90 30 82 30 74 16 52 16 42 78 32 78 22 14 0 14Z'/%3E%3C/svg%3E")}
+section:nth-of-type(4){--g:#8fdc3a;--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90'%3E%3Cpath fill='%23ff8a2b' d='M0 0H600V14C590 14 590 30 582 30S574 16 560 16 548 58 539 58 530 18 512 18 500 34 490 34 482 14 462 14 452 84 442 84 432 20 414 20 404 40 394 40 386 16 362 16 350 52 341 52 332 14 306 14 296 28 287 28 278 18 258 18 248 70 238 70 228 16 204 16 194 36 184 36 176 14 152 14 142 62 133 62 124 18 100 18 90 30 82 30 74 16 52 16 42 78 32 78 22 14 0 14Z'/%3E%3C/svg%3E")}
+section.all{--g:#ffd21f;--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90'%3E%3Cpath fill='%238fdc3a' d='M0 0H600V14C590 14 590 30 582 30S574 16 560 16 548 58 539 58 530 18 512 18 500 34 490 34 482 14 462 14 452 84 442 84 432 20 414 20 404 40 394 40 386 16 362 16 350 52 341 52 332 14 306 14 296 28 287 28 278 18 258 18 248 70 238 70 228 16 204 16 194 36 184 36 176 14 152 14 142 62 133 62 124 18 100 18 90 30 82 30 74 16 52 16 42 78 32 78 22 14 0 14Z'/%3E%3C/svg%3E");text-align:center}
+footer{--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90'%3E%3Cpath fill='%23ffd21f' d='M0 0H600V14C590 14 590 30 582 30S574 16 560 16 548 58 539 58 530 18 512 18 500 34 490 34 482 14 462 14 452 84 442 84 432 20 414 20 404 40 394 40 386 16 362 16 350 52 341 52 332 14 306 14 296 28 287 28 278 18 258 18 248 70 238 70 228 16 204 16 194 36 184 36 176 14 152 14 142 62 133 62 124 18 100 18 90 30 82 30 74 16 52 16 42 78 32 78 22 14 0 14Z'/%3E%3C/svg%3E")}
+.hd{display:flex;align-items:center;gap:18px}.hd img{width:clamp(104px,13vw,150px);height:auto;margin:-18px 0 -18px -8px;flex:none}.hd p{font-size:17px;font-weight:600}
+section.all p{margin:10px auto 0;font-size:18px;font-weight:600}
+ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+li{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 8px 0 var(--ink);padding:16px;display:flex;flex-direction:column;scroll-margin-top:16px}
+li .t{display:grid;gap:14px;align-content:start;flex:1}li img{display:block;width:124px;height:auto;border-radius:24%}li p{line-height:1.4;margin-top:6px}
+.b{display:flex;gap:10px;margin-top:16px}
+.b>*{flex:1 1 0;min-height:50px;display:grid;place-items:center;border-radius:14px;border:3px solid var(--ink);color:var(--ink);font:800 16px/1.2 "Albert Sans",system-ui,sans-serif;text-decoration:none;padding:4px 6px;text-align:center;white-space:nowrap}
+.b>.pl{background:var(--sun);box-shadow:3px 4px 0 var(--ink)}
+.b2{text-align:center;margin-top:6px}.b2 a,.b2 button{display:inline-block;min-height:44px;padding:11px 8px;border:0;background:none;color:inherit;font:600 15px/1.45 "Albert Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.b2 button:disabled{opacity:.65;cursor:progress}
+.m{font-size:15px;line-height:1.4;text-align:center}.m:empty{display:none}.all .m{margin-top:14px;font-weight:600}.m a{color:inherit;font-weight:600}.m b{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+footer{position:relative;padding:112px max(16px,calc(50vw - 580px)) 56px}footer h2{font-size:clamp(44px,6vw,68px)}footer dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin:26px 0 0}
+dt{font-weight:800;color:var(--sun)}dd{margin:2px 0 0}footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
+#play{position:fixed;inset:0;z-index:99;background:#0d0a1c;color:#fff;display:flex;flex-direction:column}#play[hidden]{display:none}
+#play div{display:flex;align-items:center;gap:12px;padding:6px 10px}#play button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#ffd21f;color:#160a33;font:800 15px "Albert Sans",system-ui,sans-serif;cursor:pointer;flex:none}#play b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play iframe{flex:1;width:100%;border:0;background:#0d0a1c}
+@media(max-width:700px){header{background-image:url(img/wall-tall.webp);background-size:max(100%,450px) auto}li .t{grid-template-columns:96px minmax(0,1fr)}li img{width:96px}ul{grid-template-columns:minmax(0,1fr);gap:20px}.hd{gap:10px}}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 </style></head><body>
-<header><div><h1>360 Arena</h1><p class="tag">Learning, fun and games</p><p>13 free games and a language app. Tap one to play now, or install it on your phone and play with no internet.</p><p class="cta"><a class="wa" id="first" href="#lantern-isles"><img src="img/lantern-isles.webp" alt="" width="288" height="288">Play Count with Shyla</a><a class="wa ol" href="https://wa.me/?text=Play%20our%20games%20here%3A%20https%3A%2F%2Farenaproducts7.github.io%2Fplay%2F" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
-<nav class="con" aria-label="Play a game"><i class="pad"></i><div class="scr" id="scr"></div><i class="ab"></i></nav></header>
-<main id="list"></main>
+<header id="top"><div class="ring" id="ring" role="group" aria-label="Pick a game"><div class="dial" id="dial"></div><h1 class="logo"><img src="img/wall-logo.webp" alt="360 Arena" width="1160" height="800"></h1></div>
+<div class="now"><p id="fn"></p><p id="fw"></p><div class="go"><a class="pl" id="fp" href="#lantern-isles">Play now</a><button type="button" id="spin">Spin the ring</button><a id="fi" href="#lantern-isles">Install</a></div><span class="vh" id="say" aria-live="polite"></span>
+<p class="lead">Learning, fun and games. 13 free games<span class="web"> and a language app</span> to play now, or install and play with no internet.</p></div></header>
+<main><div id="list" style="display:contents"></div>
+<section class="all"><h2>Bring a friend</h2><p>Send the whole arena, every game in one link.</p><div class="go"><a href="https://wa.me/?text=Play%20our%20games%20here%3A%20https%3A%2F%2Farenaproducts7.github.io%2Fplay%2F" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" id="copy" aria-label="Copy the link to all the games">Copy link</button></div><div class="m" role="status"></div></section></main>
 <div id="play" role="dialog" aria-label="Game" hidden><div><button type="button" id="back">Back to games</button><b id="pt"></b></div></div>
 <footer><h2>How to keep a game</h2><dl>
 <div><dt>Android phone</dt><dd>Tap Install, then tap Install again when the phone asks. If you only see steps, follow them: menu, Add to Home screen, Install.</dd></div>
@@ -97,8 +120,6 @@ const groups = [
   ["riddim-rush","Reggae Run","Everyone: swipe and dodge","Reggae Run - swipe and dodge","Switch lanes and grab the vinyl.","0.2 MB"],
   ["sound-man","Reggae Crew","Strategy fans: run a sound system","Reggae Crew - run a sound system","Pack the van, set up and win the clash.","0.1 MB"]]]
 ];
-// Hollaloo is built outside offline-games and has no one-file download
-const APPS = [["chamelingo","Hollaloo","Ages 5 to adult: 106 languages","Courses, money tools and a translator."]];
 const SITE = "https://arenaproducts7.github.io/play/";
 const WEB = document.documentElement.dataset.site === "web";   // true on the public website
 const UA = navigator.userAgent;
@@ -107,27 +128,79 @@ const file = f => (WEB ? "downloads/" : "games/") + f + "-offline.html";
 const inv = WEB && /[?&]i=([A-Za-z0-9]{4,12})(?=&|$)/.exec(location.search);   // invite code from a share link: pass it on to the game
 const play = f => WEB ? f + "/" + (inv ? "?i=" + inv[1] : "") : "#play-" + f;
 const all = groups.flatMap(g => g[2]);
-document.getElementById("scr").innerHTML = all.map(([f,t]) => `<a href="${play(f)}" title="Play ${t}"><img src="img/${f}.webp" alt="Play ${t}" width="288" height="288"></a>`).join("");
-document.getElementById("list").innerHTML = groups.map(([name,note,games]) => `<section><h2>${name}</h2>${note ? `<p>${note}</p>` : ""}<ul>${games.map(([f,t,who,fn,d,mb]) =>
- `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div>
- <div class="b"><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a><a class="ol" href="${play(f)}" aria-label="Play ${t} now">Play now</a></div>
+// The language app is built outside offline-games and has no one-file download
+const APPS = WEB ? [["chamelingo","Hollaloo","Ages 5 to adult: 106 languages","","Courses, money tools and a translator."]] : [];
+const top_ = (f, t, who, d) => `<li id="${f}"><div class="t"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div></div>`;
+const app = ([f,t,who,,d]) => `${top_(f,t,who,d)}<div class="b"><a class="pl" href="${f}/" aria-label="Open ${t}">Open now</a></div><div class="m" role="status"></div></li>`;
+document.getElementById("list").innerHTML = groups.map(([name,note,games],i) => `<section><div class="hd"><img src="img/wall-s-${["brain","stick","cup","boom"][i]}.webp" alt="" width="300" height="300" loading="lazy"><div><h2>${name}</h2>${note ? `<p>${note}</p>` : ""}</div></div><ul>${i ? "" : APPS.map(app).join("")}${games.map(([f,t,who,fn,d,mb]) =>
+ `${top_(f,t,who,d)}
+ <div class="b"><a class="pl" href="${play(f)}" aria-label="Play ${t} now">Play now</a><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a></div>
  <div class="b2">${PHONE ? `<a href="${file(f)}" download="${fn}.html" data-d aria-label="Download ${t} as a file, ${mb}">Download (${mb})</a>` : WEB ? `<a href="${file(f)}" download="${fn}.html" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</a>` : `<button type="button" data-f="${f}" data-n="${fn}" aria-label="Download ${t} as a file, ${mb}">Download the file (${mb})</button>`}</div><div class="m" role="status"></div></li>`).join("")}</ul></section>`).join("");
 
-if (WEB) {
-  document.getElementById("scr").insertAdjacentHTML("afterbegin", APPS.map(([f,t]) => `<a href="${f}/" title="Open ${t}"><img src="img/${f}.webp" alt="Open ${t}" width="288" height="288"></a>`).join(""));
-  document.querySelector("#list ul").insertAdjacentHTML("afterbegin", APPS.map(([f,t,who,d]) => `<li id="${f}"><img src="img/${f}.webp" alt="" width="288" height="288"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div><div class="b"><a class="ol" href="${f}/" aria-label="Open ${t}">Open now</a></div></li>`).join(""));
+
+// The ring: every game goes round the title. Drag it, spin it or use the arrow keys; the one at the front fills the page with its colour.
+{
+  // Per-game share buttons were taken off the cards on 26 Dec 2026 at Zion's request.
+  const $ = id => document.getElementById(id), hero = $("top"), ring = $("ring"), dial = $("dial");
+  const COLOR = {"chamelingo":"#ffa94d","lantern-isles":"#ffc928","glimbs":"#4fd8cc","phosphor-rally":"#ff9ccb","glowline":"#86cbff","reflex-lab-gamer":"#bda8ff","focus-reps":"#76e0ae","reflex-lab":"#ff9180","daily-lab":"#d3aaff","club-season":"#ffb648","dub-blocks":"#ffd84f","sound-yard":"#93e06a","riddim-rush":"#ff8f87","sound-man":"#6fdc98"};
+  const games = [...all, ...APPS], n = games.length, calm = matchMedia("(prefers-reduced-motion:reduce)");
+  ring.insertAdjacentHTML("beforeend", games.map(([f,t]) => `<a href="${f === "chamelingo" ? f + "/" : play(f)}" draggable="false" aria-label="Play ${t}"><img src="img/${f}.webp" alt="" width="288" height="288" draggable="false"></a>`).join(""));
+  const els = [...ring.querySelectorAll("a")]; let pos = 0, front = -1, raf = 0, rx = 0, ry = 0;
+  const mod = i => ((i % n) + n) % n;
+  const measure = () => { rx = dial.offsetWidth / 2; ry = parseFloat(getComputedStyle(ring).height) / 2 - els[0].offsetWidth * .66; };
+  const draw = () => {
+    els.forEach((el, i) => {
+      const a = (i - pos) / n * 2 * Math.PI, c = Math.cos(a), d = (c + 1) / 2; let off = Math.abs(mod(i - pos)); off = Math.min(off, n - off);
+      el.style.transform = `translate(${(Math.sin(a) * rx * .94).toFixed(1)}px,${(c * ry).toFixed(1)}px) scale(${(.4 + .48 * d * d + .28 * Math.max(0, 1 - off)).toFixed(3)})`;
+      el.style.zIndex = Math.round(d * 100);
+    });
+    dial.style.transform = `scaleY(${(ry / rx).toFixed(4)}) rotate(${(pos / n * 360).toFixed(2)}deg)`;
+    const now = mod(Math.round(pos)); if (now === front) return; front = now;
+    const [f, t, who] = games[now]; hero.style.setProperty("--c", COLOR[f]);
+    $("fn").textContent = t; $("fw").textContent = who; $("fp").href = els[now].getAttribute("href"); $("fp").setAttribute("aria-label", "Play " + t);
+    const s = $("fi"), own = document.querySelector(`#${f} a[href*="install"]`); s.hidden = !own; s.style.display = own ? "" : "none"; if (own) { s.href = own.getAttribute("href"); s.setAttribute("aria-label", "Install " + t); if (own.target) { s.target = own.target; s.rel = own.rel; } }
+  };
+  const go = (to, ms, done) => {
+    cancelAnimationFrame(raf); const from = pos, t0 = performance.now(); if (calm.matches) ms = 0;
+    const step = t => { const k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = 1 - Math.pow(1 - k, 4); pos = from + (to - from) * e; draw(); if (k < 1) raf = requestAnimationFrame(step); else { pos = mod(to); done?.(); } };
+    if (ms) raf = requestAnimationFrame(step); else step(t0);
+  };
+  measure(); draw(); addEventListener("resize", () => { measure(); draw(); });
+  // opening: one full turn, then a gentle step every few seconds until someone touches it (one lap at most)
+  let auto = 0, laps = 0, seen = true;
+  const stop = () => { clearInterval(auto); auto = 0; };
+  if (!calm.matches) {
+    pos = -n; go(0, 2400);
+    auto = setInterval(() => { if (!seen || document.hidden) return; if (++laps > n) return stop(); go(Math.round(pos) + 1, 1100); }, 5000);
+    new IntersectionObserver(x => { seen = x[0].isIntersecting; }).observe(ring);
+  }
+  for (const ev of ["pointerdown", "focusin", "keydown"]) hero.addEventListener(ev, stop);
+  hero.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") stop(); });
+  $("spin").addEventListener("click", () => { const k = n + 1 + Math.floor(Math.random() * (n - 1)); go(Math.round(pos) + k, 2600, () => { $("say").textContent = games[front][1]; }); });
+  ring.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); go(Math.round(pos) + d, 400); } });
+  let grab = null, moved = false;
+  ring.addEventListener("pointerdown", e => { if (e.button) return; cancelAnimationFrame(raf); grab = {x: e.clientX, p: pos, lx: e.clientX, lt: e.timeStamp, v: 0}; moved = false; });
+  addEventListener("pointermove", e => {
+    if (!grab) return; const dx = e.clientX - grab.x; if (!moved && Math.abs(dx) < 7) return; moved = true;
+    const per = n / (2 * Math.PI * rx * .94); pos = grab.p - dx * per; const dt = e.timeStamp - grab.lt; if (dt > 0) grab.v = -(e.clientX - grab.lx) * per / dt; grab.lx = e.clientX; grab.lt = e.timeStamp; draw();
+  });
+  const drop = e => { if (!grab) return; const v = e.timeStamp - grab.lt < 80 ? grab.v : 0; grab = null; go(Math.round(pos + Math.max(-2 * n, Math.min(2 * n, v * 420))), moved ? 1300 : 300); };
+  addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+  ring.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 }
-document.getElementById("first").href = play("lantern-isles");
 if (PHONE) {
-  document.getElementById("list").addEventListener("click", async e => {
+  document.getElementById("list").addEventListener("click", e => {
     const d = e.target.closest("a[data-d]");
     if (d) d.closest("li").querySelector(".m").textContent = /Android/.test(UA) ? "Saving to your phone. To play it, open it from your Files app and choose Chrome. If you only see a preview, tap Install instead." : "Saving to Files. iPhones and iPads can only preview game files, so tap Install to play.";
-    const b = e.target.closest("button[data-s]"); if (!b) return;
-    const url = SITE + b.dataset.s + "/" + (inv ? "?i=" + inv[1] : ""), text = `Play ${b.dataset.n} with me:`;
-    try { if (navigator.share) await navigator.share({title: b.dataset.n, text, url}); else location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url); }
-    catch (err) { if (err.name !== "AbortError") location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url); }
   });
 }
+
+// Copy the address of the whole page
+document.getElementById("copy").addEventListener("click", async e => {
+  const box = e.target.closest(".all").querySelector(".m");
+  try { await navigator.clipboard.writeText(SITE); box.textContent = "Link copied. Paste it anywhere to share the arena."; }
+  catch { const a = document.createElement("b"); a.textContent = SITE; box.replaceChildren("Copy this link: ", a); }
+});
 
 if (WEB) { const c = document.createElement("script"); c.src = "board-config.js"; c.onload = () => { const b = window.BOARD_CONFIG || {}; document.getElementById("lbn").hidden = !(b.url && b.key && b.owner && b.contact); }; document.head.append(c); }
 
