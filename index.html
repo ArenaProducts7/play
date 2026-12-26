@@ -131,7 +131,7 @@ const all = groups.flatMap(g => g[2]);
 // The language app is built outside offline-games and has no one-file download
 const APPS = WEB ? [["chamelingo","Hollaloo","Ages 5 to adult: 106 languages","","Courses, money tools and a translator."]] : [];
 const top_ = (f, t, who, d) => `<li id="${f}"><div class="t"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div></div>`;
-const app = ([f,t,who,,d]) => `${top_(f,t,who,d)}<div class="b"><a class="pl" href="${f}/" aria-label="Open ${t}">Open now</a><a href="${f}/?install=1" aria-label="Install ${t}">Install</a></div><div class="m" role="status"></div></li>`;
+const app = ([f,t,who,,d]) => `${top_(f,t,who,d)}<div class="b"><a class="pl" href="${f}/" aria-label="Open ${t}">Open now</a><a href="${f}/?install=1" aria-label="Install ${t}">Install</a></div><div class="b2"><a href="${f}/?install=1" aria-label="Download ${t} to this device">Download</a></div><div class="m" role="status"></div></li>`;
 document.getElementById("list").innerHTML = groups.map(([name,note,games],i) => `<section><div class="hd"><img src="img/wall-s-${["brain","stick","cup","boom"][i]}.webp" alt="" width="300" height="300" loading="lazy"><div><h2>${name}</h2>${note ? `<p>${note}</p>` : ""}</div></div><ul>${i ? "" : APPS.map(app).join("")}${games.map(([f,t,who,fn,d,mb]) =>
  `${top_(f,t,who,d)}
  <div class="b"><a class="pl" href="${play(f)}" aria-label="Play ${t} now">Play now</a><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a></div>
