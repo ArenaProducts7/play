@@ -16,7 +16,7 @@ if NOENG:
     m=open(T+'more.js').read(); assert m.count('ENGINE = true')==1; open(T+'more.js','w').write(m.replace('ENGINE = true','ENGINE = false'))
 open(T+'index.html','w').write(h)
 p=D+'index.html';i=open(p).read()
-row='  ["lantern-isles","Lantern Maths"'
+row='  ["lantern-isles","Count with Shyla"'
 i2=i.replace('Ages 5 to adult: 92 languages','Ages 5 to adult: 106 languages').replace('Lessons, a travel phrasebook and a two-way translator.','Courses, money tools and a translator.' if NOENG else 'Courses, money tools, a sign reader and a translator.')
 if NOENG: i2=i2.replace('Courses, money tools, a sign reader and a translator.','Courses, money tools and a translator.')
 if i2!=i: open(p,'w').write(i2); i=i2
