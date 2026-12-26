@@ -19,7 +19,7 @@ The live app is `../chamelingo/` (https://arenaproducts7.github.io/play/chamelin
 | `index.source.html` | The page before `public.py` adds the share tags and the password script |
 | `tests/` | Browser tests (Playwright) |
 
-`app.js`, `more.js`, `app.css`, `skins.*`, `sw.js`, the fonts and all sounds have no other source: edit the ones in `../chamelingo/`.
+`app.js`, `more.js`, `install.js`, `app.css`, `skins.*`, `sw.js`, the fonts and all sounds have no other source: edit the ones in `../chamelingo/`.
 
 ## Set up
 

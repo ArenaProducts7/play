@@ -14,6 +14,8 @@ h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">'+gate,1).replace('<
 if NOENG:
     h=h.replace('money tools, a sign reader and a translator','money tools and a translator').replace(', a photo sign reader and',' and')
     m=open(T+'more.js').read(); assert m.count('ENGINE = true')==1; open(T+'more.js','w').write(m.replace('ENGINE = true','ENGINE = false'))
+# the Install box for ?install=1 links from the home page; install.js itself lives only in ../chamelingo/
+assert os.path.exists(T+'install.js'); h=h.replace('</body>','<script src="install.js" defer></script>\n</body>',1)
 open(T+'index.html','w').write(h)
 p=D+'index.html';i=open(p).read()
 row='  ["lantern-isles","Count with Shyla"'
