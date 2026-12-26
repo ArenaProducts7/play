@@ -17,3 +17,5 @@ self.addEventListener("fetch", e => {
 });
 /* These two headers let the on-device translator use several processor cores. */
 function alone(r) { if (!r || r.type === "opaque" || r.status === 0 || r.status === 206) return r; const h = new Headers(r.headers); h.set("Cross-Origin-Opener-Policy", "same-origin"); h.set("Cross-Origin-Embedder-Policy", "require-corp"); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h }); }
+/* arena update check */
+for (const t of ["sync", "periodicsync"]) self.addEventListener(t, e => { if (e.tag === "arena-update") e.waitUntil(self.registration.update().catch(() => {})); });

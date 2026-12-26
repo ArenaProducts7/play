@@ -28,7 +28,7 @@ if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || w
 var SW = navigator.serviceWorker, t0 = Date.now(), href = location.href, had = !!SW.controller, touched = false, busy = false, reg = null, bar = null, later = false, last = 0, KEY = "arena-updated";
 ["pointerdown", "keydown", "touchstart"].forEach(function (e) { addEventListener(e, function () { touched = true; }, true); });
 function mem(v) { try { if (v === undefined) return sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, v); } catch (e) {} return null; }
-function plain() { var u = new URL(href), ok = !u.hash; u.searchParams.forEach(function (v, k) { if (!/^(utm_\w+|install|i)$/.test(k)) ok = false; }); return ok && !(window.__gate && window.__gate.locked); }
+function plain() { var u = new URL(href), ok = !u.hash; u.searchParams.forEach(function (v, k) { if (!/^(utm_\w+|install|i)$/.test(k)) ok = false; }); return ok; }
 function reload() { mem(Date.now()); if (!touched && href.split("#")[0] !== location.href.split("#")[0]) location.replace(href); else location.reload(); }   // href first: a link such as ?install=1 must still do its job after the switch
 function apply() { if (busy) return; busy = true; var w = reg && reg.waiting; if (!w) { reload(); return; } w.postMessage("arena-update"); setTimeout(reload, 4000); }
 function pill(text, btn) {
@@ -43,6 +43,7 @@ else d.style.padding = "11px 18px";
 }
 function ready() {
 if (busy || later || bar) return;
+if (window.__gate && window.__gate.locked) { setTimeout(ready, 250); return; }   // the password check is still running, or someone is typing the password
 if (!touched && plain() && Date.now() - t0 < 12000 && Date.now() - (+mem() || 0) > 60000) { apply(); return; }
 bar = pill("New version ready", true);
 }

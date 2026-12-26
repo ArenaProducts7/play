@@ -23,6 +23,46 @@ function miss() { if ((siteOk || !g.need) && was !== "password" && was !== "clos
 function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
 d.textContent = was === "closed" ? "This game was closed last time. Connect to the internet to see if it’s open again." : "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
 add("board-config.js", function () { add("gate.js", null, miss); }, miss);
+})();</script><script data-update-kit>(function () {
+if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || window.claude || /(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(location.hostname)) return;
+var SW = navigator.serviceWorker, t0 = Date.now(), href = location.href, had = !!SW.controller, touched = false, busy = false, reg = null, bar = null, later = false, last = 0, KEY = "arena-updated";
+["pointerdown", "keydown", "touchstart"].forEach(function (e) { addEventListener(e, function () { touched = true; }, true); });
+function mem(v) { try { if (v === undefined) return sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, v); } catch (e) {} return null; }
+function plain() { var u = new URL(href), ok = !u.hash; u.searchParams.forEach(function (v, k) { if (!/^(utm_\w+|install|i)$/.test(k)) ok = false; }); return ok; }
+function reload() { mem(Date.now()); if (!touched && href.split("#")[0] !== location.href.split("#")[0]) location.replace(href); else location.reload(); }   // href first: a link such as ?install=1 must still do its job after the switch
+function apply() { if (busy) return; busy = true; var w = reg && reg.waiting; if (!w) { reload(); return; } w.postMessage("arena-update"); setTimeout(reload, 4000); }
+function pill(text, btn) {
+var h = document.createElement("div"); h.className = "upd-host"; h.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:2147483645;height:0;touch-action:auto";
+["keydown", "keyup", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (e) { h.addEventListener(e, function (x) { x.stopPropagation(); }); });
+var r = h.attachShadow({ mode: "open" });
+r.innerHTML = '<style>div{box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);margin:calc(10px + env(safe-area-inset-top)) auto 0;display:flex;align-items:center;gap:6px;background:#160a33;color:#fff6dc;border:2px solid #fff6dc;border-radius:16px;padding:6px 6px 6px 16px;font:600 16px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.45)}button{min-height:44px;border:0;border-radius:11px;font:inherit;cursor:pointer}.u{background:#ffd21f;color:#160a33;font-weight:800;padding:0 18px;margin-left:6px}.x{width:44px;background:none;color:inherit;font-size:19px}:focus-visible{outline:3px solid #12d6d0;outline-offset:2px}</style><div role="status"><span></span></div>';
+var d = r.querySelector("div"); r.querySelector("span").textContent = text;
+if (btn) { var u = document.createElement("button"); u.className = "u"; u.textContent = "Update"; u.onclick = function () { u.textContent = "Updating…"; apply(); }; var x = document.createElement("button"); x.className = "x"; x.setAttribute("aria-label", "Later"); x.textContent = "✕"; x.onclick = function () { later = true; h.remove(); }; d.append(u, x); }
+else d.style.padding = "11px 18px";
+(document.body || document.documentElement).appendChild(h); return h;
+}
+function ready() {
+if (busy || later || bar) return;
+if (window.__gate && window.__gate.locked) { setTimeout(ready, 250); return; }   // the password check is still running, or someone is typing the password
+if (!touched && plain() && Date.now() - t0 < 12000 && Date.now() - (+mem() || 0) > 60000) { apply(); return; }
+bar = pill("New version ready", true);
+}
+function watch(w) { if (!w) return; function s() { if (w.state === "installed" && SW.controller && reg.waiting === w) ready(); } w.addEventListener("statechange", s); s(); }
+function check() {
+if (!reg) return; if (reg.waiting && SW.controller) ready();
+if (!navigator.onLine) { if (reg.sync) reg.sync.register("arena-update").catch(function () {}); return; }   // no signal: the phone checks by itself when it is back
+if (Date.now() - last < 60000) return; last = Date.now(); reg.update().catch(function () {});
+}
+SW.addEventListener("controllerchange", function () { if (!had) { had = true; return; } if (busy) reload(); else ready(); });
+function start() {
+if (mem() && Date.now() - mem() < 15000) { var h = pill("Updated to the newest version"); setTimeout(function () { h.remove(); }, 2600); }
+SW.register("sw.js").then(function (r) {
+reg = r; if (r.waiting && SW.controller) ready(); watch(r.installing); r.addEventListener("updatefound", function () { watch(r.installing); }); check();
+if (r.periodicSync && navigator.permissions) navigator.permissions.query({ name: "periodic-background-sync" }).then(function (p) { if (p.state === "granted") return r.periodicSync.register("arena-update", { minInterval: 12 * 36e5 }); }).catch(function () {});
+}).catch(function () {});
+addEventListener("online", check); document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); }); setInterval(function () { if (!document.hidden) check(); }, 30 * 6e4);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();</script> <meta property="og:type" content="website"> <meta property="og:title" content="Speaker Stack (Everyone: one-tap stacking)"> <meta property="og:description" content="One tap. How high can you stack the speakers? Free to play. Works offline after one visit."> <meta property="og:url" content="https://arenaproducts7.github.io/play/dub-blocks/"> <meta property="og:image" content="https://arenaproducts7.github.io/play/dub-blocks/share.jpg"> <meta property="og:image:type" content="image/jpeg"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta property="og:image:alt" content="Speaker Stack game artwork"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Speaker Stack (Everyone: one-tap stacking)"> <meta name="twitter:description" content="One tap. How high can you stack the speakers?"> <meta name="twitter:image" content="https://arenaproducts7.github.io/play/dub-blocks/share.jpg"> <link rel="canonical" href="https://arenaproducts7.github.io/play/dub-blocks/"> <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"> <link rel="apple-touch-icon" href="apple-touch-icon.png"> <link rel="manifest" href="manifest.webmanifest"> <meta name="description" content="Speaker Stack: One tap. How high can you stack the speakers?"> <meta name="apple-mobile-web-app-title" content="Speaker Stack"> <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"> <meta name="theme-color" content="#111111"> <title>Speaker Stack (Everyone: one-tap stacking)</title> <style> :root { --u: 1px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
