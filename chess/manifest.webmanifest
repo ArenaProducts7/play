@@ -2,7 +2,7 @@
  "name": "Ras Chess",
  "short_name": "Ras Chess",
  "description": "1 or 2 players: chess and draughts. Pick your empire and lead its army, on your own or against a friend anywhere.",
- "id": "./",
+ "id": "/play/chess/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=chess",
  "scope": "./",
  "display": "standalone",

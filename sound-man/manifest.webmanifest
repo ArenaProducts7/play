@@ -2,7 +2,7 @@
  "name": "Reggae Crew",
  "short_name": "Reggae Crew",
  "description": "Strategy fans: run a sound system. Pack the van, set up the speakers and win the clash.",
- "id": "./",
+ "id": "/play/sound-man/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=sound-man",
  "scope": "./",
  "display": "standalone",

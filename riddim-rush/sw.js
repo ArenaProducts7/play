@@ -1,9 +1,9 @@
 /* riddim-rush offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'riddim-rush-bbcaf12a56';
+var VERSION = 'riddim-rush-61cb546da3';
 var FILE_VERSION = '323414f69f';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "82778c4d9602", "./icon-192.png": "7a2b0e8e0740", "./icon-512.png": "c194fcb92b35", "./index.html": "3bab3a539ddd", "./manifest.webmanifest": "09f3bd085cc8"};
+var FILES = {"./apple-touch-icon.png": "82778c4d9602", "./icon-192.png": "7a2b0e8e0740", "./icon-512.png": "c194fcb92b35", "./index.html": "3bab3a539ddd", "./manifest.webmanifest": "b1595c34b828"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

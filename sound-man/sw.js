@@ -1,9 +1,9 @@
 /* sound-man offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'sound-man-0e50473bc6';
+var VERSION = 'sound-man-4d162c1fc3';
 var FILE_VERSION = '6769cc26d6';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "9b707ca8bcc7", "./icon-192.png": "9788d71bce37", "./icon-512.png": "16ff40368c5a", "./index.html": "896d91a9b419", "./manifest.webmanifest": "3491037d77d6"};
+var FILES = {"./apple-touch-icon.png": "9b707ca8bcc7", "./icon-192.png": "9788d71bce37", "./icon-512.png": "16ff40368c5a", "./index.html": "896d91a9b419", "./manifest.webmanifest": "40a6ef64bbc6"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

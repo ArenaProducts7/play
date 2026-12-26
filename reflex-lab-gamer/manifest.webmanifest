@@ -2,7 +2,7 @@
  "name": "Gamer Reflex",
  "short_name": "Gamer Reflex",
  "description": "Gamers: speed, aim and memory. Warm up your speed, aim and memory before you play.",
- "id": "./",
+ "id": "/play/reflex-lab-gamer/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=reflex-lab-gamer",
  "scope": "./",
  "display": "standalone",

@@ -2,7 +2,7 @@
  "name": "Gym Squads",
  "short_name": "Gym Squads",
  "description": "Gym members: six-week team game. Six weeks. One squad. Claim the town.",
- "id": "./",
+ "id": "/play/club-season/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=club-season",
  "scope": "./",
  "display": "standalone",

@@ -1,9 +1,9 @@
 /* reflex-lab offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'reflex-lab-be29364804';
+var VERSION = 'reflex-lab-920b7942f0';
 var FILE_VERSION = '910c42a30f';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "764e37927ac6", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "7cdf1b657ace", "./icon-192.png": "24303311ede1", "./icon-512.png": "300dfd356b08", "./index.html": "59730b51ab39", "./manifest.webmanifest": "74ec371c85f9"};
+var FILES = {"./apple-touch-icon.png": "764e37927ac6", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "7cdf1b657ace", "./icon-192.png": "24303311ede1", "./icon-512.png": "300dfd356b08", "./index.html": "59730b51ab39", "./manifest.webmanifest": "aa5c0d5081ac"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

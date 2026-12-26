@@ -2,7 +2,7 @@
  "name": "Hollaloo",
  "short_name": "Hollaloo",
  "description": "Learn 106 languages and get by abroad.",
- "id": "./",
+ "id": "/play/chamelingo/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

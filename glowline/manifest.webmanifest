@@ -2,7 +2,7 @@
  "name": "Glow Paddle",
  "short_name": "Glow Paddle",
  "description": "1 or 2 players: fast paddle game. Angle it. Curve it. Smash it.",
- "id": "./",
+ "id": "/play/glowline/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=glowline",
  "scope": "./",
  "display": "fullscreen",

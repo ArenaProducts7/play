@@ -1,9 +1,9 @@
 /* phosphor-rally offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'phosphor-rally-362af8c158';
+var VERSION = 'phosphor-rally-da30dbee64';
 var FILE_VERSION = '6489cd7c23';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "0c12400cc100", "./icon-192.png": "733edbbfab6f", "./icon-512.png": "3c6e60ba4ff2", "./index.html": "8d6aa73be3c6", "./manifest.webmanifest": "138251399472"};
+var FILES = {"./apple-touch-icon.png": "0c12400cc100", "./icon-192.png": "733edbbfab6f", "./icon-512.png": "3c6e60ba4ff2", "./index.html": "8d6aa73be3c6", "./manifest.webmanifest": "f08e42b5b243"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

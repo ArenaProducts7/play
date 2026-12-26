@@ -2,7 +2,7 @@
  "name": "Reggae Tycoon",
  "short_name": "Reggae Tycoon",
  "description": "1 to 6 players: reggae property game. Buy the world's reggae landmarks, string up sound systems and charge rent.",
- "id": "./",
+ "id": "/play/reggae-tycoon/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=reggae-tycoon",
  "scope": "./",
  "display": "standalone",

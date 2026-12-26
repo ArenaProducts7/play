@@ -2,7 +2,7 @@
  "name": "Domino Yard",
  "short_name": "Domino Yard",
  "description": "1 to 4 players: partner dominoes. Four players, two teams. Slam your last tile down first.",
- "id": "./",
+ "id": "/play/domino-yard/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=domino-yard",
  "scope": "./",
  "display": "standalone",

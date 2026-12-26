@@ -2,7 +2,7 @@
  "name": "Count with Shyla",
  "short_name": "Count with Shyla",
  "description": "Ages 5 to adult: times tables. Get quick at your times tables, from 2 × 2 to long division.",
- "id": "./",
+ "id": "/play/lantern-isles/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=lantern-isles",
  "scope": "./",
  "display": "standalone",

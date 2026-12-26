@@ -2,7 +2,7 @@
  "name": "Body Quiz",
  "short_name": "Body Quiz",
  "description": "Students: bones and muscles. Tap the body and name every bone and muscle in the game.",
- "id": "./",
+ "id": "/play/glimbs/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=glimbs",
  "scope": "./",
  "display": "standalone",

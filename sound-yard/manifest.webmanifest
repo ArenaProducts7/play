@@ -2,7 +2,7 @@
  "name": "Reggae Match",
  "short_name": "Reggae Match",
  "description": "Puzzle fans: match three. Match three, then build the biggest dance in the yard.",
- "id": "./",
+ "id": "/play/sound-yard/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=sound-yard",
  "scope": "./",
  "display": "standalone",

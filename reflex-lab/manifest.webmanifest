@@ -2,7 +2,7 @@
  "name": "Reflex Test",
  "short_name": "Reflex Test",
  "description": "Gym members: speed and memory. How fast are you, really?",
- "id": "./",
+ "id": "/play/reflex-lab/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=reflex-lab",
  "scope": "./",
  "display": "standalone",

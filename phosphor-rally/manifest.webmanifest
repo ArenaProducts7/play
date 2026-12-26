@@ -2,7 +2,7 @@
  "name": "Neon Tennis",
  "short_name": "Neon Tennis",
  "description": "1 or 2 players: tennis. Retro tennis that glows. Time it, aim it, win it.",
- "id": "./",
+ "id": "/play/phosphor-rally/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=phosphor-rally",
  "scope": "./",
  "display": "fullscreen",
