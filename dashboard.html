@@ -64,6 +64,8 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
  <h2 id="h3">Players</h2><p class="soft">Each nickname belongs to one device. Nobody else can take it or add scores to it.</p>
  <div class="bar"><div><label for="fg">Game</label><select id="fg"></select></div><div><label for="fi">Came from</label><select id="fi"></select></div></div>
  <div class="scroll"><table><thead><tr id="ph"></tr></thead><tbody id="pl"></tbody></table></div>
+ <div id="stu" hidden><h2 id="h9">Maths students</h2><p class="soft">Students in Count with Shyla whose grown-up switched on “Keep it up to date”. Please keep this to yourself: it shows children’s names and results. Switching it off in the game removes them from here.</p>
+ <div class="scroll"><table><thead><tr><th>Student</th><th>Age</th><th class="r">Tables at 100%</th><th class="r">Right, 7 days</th><th class="r">Days played, 7 days</th><th>Last played</th><th></th></tr></thead><tbody id="st"></tbody></table></div></div>
  <h2 id="h4">Share links</h2><p class="soft">Make one link for each place you share. Anyone who joins from it is counted here. Don’t put a child’s name in the description.</p>
  <form id="mk"><div class="bar"><div><label for="lb">Where will you share it?</label><input id="lb" maxlength="60" required placeholder="WhatsApp family group"></div><button class="main">Make a link</button></div></form>
  <div class="bar" style="margin-top:14px"><div><label for="pg">Links open</label><select id="pg"></select></div></div>
@@ -99,7 +101,7 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
     post("/auth/v1/token?grant_type=password", { email: $("em").value.trim(), password: $("pw").value }).then(function (j) { keep(j.access_token); $("pw").value = ""; load(); }, function (x) { $("lm").textContent = x.message === "offline" ? "Can’t reach Supabase. The project may be paused: open your Supabase dashboard and resume it." : "Wrong email or password."; });
   };
   $("out").onclick = function () { post("/auth/v1/logout", {}, true).catch(function () {}); signin("Signed out."); }; $("ref").onclick = function () { load(); };
-  function load(note) { return rpc("gb_owner_report").then(function (d) { D = d; return known(); }).then(function () { $("login").hidden = true; $("app").hidden = false; $("am").textContent = note || ""; draw(); }).catch(fail); }
+  function load(note) { return rpc("gb_owner_report").then(function (d) { D = d; return known(); }).then(function () { $("login").hidden = true; $("app").hidden = false; $("am").textContent = note || ""; draw(); students(); }).catch(fail); }
   // games.json lists what is on the site. A game the database doesn't know yet is added, so it can be watched and locked.
   var ON = null;
   function known() {
@@ -302,6 +304,21 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
     });
   }
   $("fg").onchange = $("fi").onchange = players;
+  // Count with Shyla students (progress.sql). "See progress" opens the game's own progress page for that student in a new tab
+  function students() {
+    if (C.progress !== true && !X.students) return;
+    rpc("gb_owner_students").then(function (L) {
+      var tb = $("st"); tb.textContent = ""; $("stu").hidden = false; if (!L.length) cell(tb.appendChild(document.createElement("tr")), "Nobody is connected yet.").colSpan = 7;
+      L.forEach(function (x) {
+        var tr = document.createElement("tr"), v = x.rec, b = document.createElement("b"), q = 0, k = 0, n = 0, a = document.createElement("a"), box = document.createElement("div"); b.textContent = v.n;
+        var ago = Math.floor(Date.now() / 864e5) - v.at; v.d.forEach(function (y, i) { if (y && y[0] && 13 - i + ago < 7) { q += y[0]; k += y[1]; n++; } });
+        cell(tr, b); cell(tr, { "5": "5 or under", "6": "6 or 7", "8": "8 or 9", "10": "10 to 13", "14": "14 to 17", "18": "Adult" }[v.a] || "", "", "", "Age"); cell(tr, v.k.filter(function (d) { return d > 0; }).length + " of 12", "r", "", "Tables at 100%");
+        cell(tr, q ? Math.round(k / q * 100) + "%" : "–", "r", "", "Right, 7 days"); cell(tr, n, "r", "", "Days played, 7 days"); cell(tr, v.l ? date(new Date(v.l * 864e5).toISOString().slice(0, 10)) : "Not yet", "", "", "Last played");
+        a.textContent = "See progress"; a.target = "_blank"; a.rel = "noopener"; a.href = (X.site || "") + "lantern-isles/#progress=" + btoa(unescape(encodeURIComponent(JSON.stringify(v)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        box.append(a, " ", sure("Delete", "Delete their online copy?", function () { rpc("gb_owner_student_delete", { p_id: x.id }).then(function () { load("Deleted."); }, fail); })); cell(tr, box, "act"); tb.appendChild(tr);
+      });
+    }, function () { $("stu").hidden = false; $("st").textContent = ""; cell($("st").appendChild(document.createElement("tr")), "Couldn’t load the students. Has progress.sql been run?").colSpan = 7; });
+  }
   $("mk").onsubmit = function (e) { e.preventDefault(); var l = $("lb").value.trim(); if (!l) return; rpc("gb_owner_invite", { p_label: l }).then(function () { $("lb").value = ""; load("Link made for " + l + ". Copy it below."); }, fail); };
   if (X.rpc) { if (X.note) { $("demo").hidden = false; $("dmt").textContent = X.note; } $("out").hidden = true; load(); } else if (tok) load(); else signin();
   }
