@@ -153,7 +153,7 @@ const inv = WEB && /[?&]i=([A-Za-z0-9]{4,12})(?=&|$)/.exec(location.search);   /
 const play = f => WEB ? f + "/" + (inv ? "?i=" + inv[1] : "") : "#play-" + f;
 const all = groups.flatMap(g => g[2]);
 // The language app is built outside offline-games and has no one-file download
-const APPS = WEB ? [["chamelingo","Hollaloo","Ages 5 to adult: 106 languages","","Courses, money tools and a translator."]] : [];
+const APPS = WEB ? [["chamelingo","Hollaloo","Ages 5 to adult: 253 languages","","Hear it, say it, use it: words and phrases with sound, and a travel phrasebook."]] : [];
 const SHARED = ["lantern-isles", "chamelingo"];   // cards with a Share button (Zion, 26 Dec 2026); add a folder name to give another card one
 const shareBtn = (f, t) => SHARED.includes(f) ? `<button type="button" class="sh" data-s="${f}" data-n="${t}" aria-label="Share ${t}">Share</button>` : "";
 const top_ = (f, t, who, d) => `<li id="${f}"><div class="t"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div></div>`;

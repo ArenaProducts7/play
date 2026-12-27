@@ -1,6 +1,6 @@
 /* The scenery behind each look, drawn to fit any width. scenery(skin, w, h) returns an SVG. */
 "use strict";
-const SKINS = [["forest", "Rainforest", "Lingo’s home, for everyone", "#14906A"], ["pass", "Boarding Pass", "For travellers", "#4FB0F2"], ["night", "After Dark", "City lights, for adults", "#1A1240"], ["toy", "Toybox", "For children", "#FF8CC6"], ["studio", "Studio", "Clean, no distractions", "#EDF0F5"]];
+const SKINS = [["wall", "Street Art", "Paint and colour, for everyone", "#3B1C86"], ["city", "City Nights", "Neon signs, for adults", "#0A1440"], ["school", "Classroom", "Chalk and pencils, for children", "#1D5A4F"], ["forest", "Rainforest", "Lingo’s old home", "#14906A"], ["pass", "Boarding Pass", "For travellers", "#4FB0F2"], ["night", "After Dark", "City lights, for adults", "#1A1240"], ["toy", "Toybox", "For children", "#FF8CC6"], ["studio", "Studio", "Clean, no distractions", "#EDF0F5"]];
 const scenery = (() => {
   const g = (x, y, r, s, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${s}</g>`;
   const blade = (l, w, c, rib) => `<path d="M0 0C${l * .25} ${-w} ${l * .75} ${-w * .9} ${l} 0C${l * .75} ${w * .9} ${l * .25} ${w} 0 0Z" fill="${c}"/><path d="M4 0H${l * .9}" stroke="${rib}" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -25,5 +25,5 @@ ${g(-14, 72, 24, frond("#1FA36F", "#0C6A4C", 170))}${g(-20, -6, 38, split("#0A5B
 ${star(w * .1, 116, 25, "#FFE03A", 'stroke="#24104F" stroke-width=".14" stroke-linejoin="round"')}${star(w * .9, 92, 18, "#fff", 'stroke="#24104F" stroke-width=".18" stroke-linejoin="round"')}${g(w - 48, 262, 8, `<rect x="-29" y="-29" width="58" height="58" rx="9" fill="#7FE0FF" ${o}/><text y="16" text-anchor="middle" font-family="Bagel Fat One" font-size="42" fill="#24104F">B</text>`)}${g(42, 272, -9, `<rect x="-29" y="-29" width="58" height="58" rx="9" fill="#B9F27C" ${o}/><text y="16" text-anchor="middle" font-family="Bagel Fat One" font-size="42" fill="#24104F">A</text>`)}`; },
     studio: w => `<circle cx="${w - 40}" cy="70" r="150" fill="#DAD6FF"/><path d="M${w - 40} 70V220A150 150 0 01${w - 190} 70Z" fill="#3D2BE0"/><path d="M0 330V190A140 140 0 01140 330Z" fill="#C9F26B"/>`
   };
-  return (k, w = 390, h = 400) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${D[k](w)}</svg>`;
+  return (k, w = 390, h = 400) => !D[k] ? `<svg viewBox="0 0 640 371" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><image href="img/look-${k}-sm.webp" width="640" height="371"/></svg>` : `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${D[k](w)}</svg>`;
 })();

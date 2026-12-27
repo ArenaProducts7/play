@@ -1,3 +1,7 @@
+# Hollaloo on the public site (since 28 December 2026)
+
+`chamelingo/` is now the 253-language app, made by `public38.py` from the private copy's working folder. The first public app (106 languages, courses, classes, homework, money tools) lives on in `chamelingo/classic/`, with its own save (`chamelingo-classic-1`) and offline worker. Old class, homework and quiz links (`#p`, `#h`, `#q`) open there. The notes below are about that older app.
+
 # Hollaloo: source and rebuild guide
 
 The app was called Chamelingo until 26 December 2026. The folder, web address, save keys and cache names keep the old word on purpose, so links and saved progress still work.
