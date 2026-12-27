@@ -1,0 +1,38 @@
+{
+ "name": "Original Zion",
+ "short_name": "Original Zion",
+ "description": "Ages 7 to adult: Africa map puzzle. Build Africa from 55 pieces and turn over every country.",
+ "id": "/play/original-zion/",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=original-zion",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1B1C5E",
+ "theme_color": "#1B1C5E",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/original-zion/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/original-zion/"
+  }
+ ]
+}
