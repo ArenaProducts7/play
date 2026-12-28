@@ -1,0 +1,38 @@
+{
+ "name": "Anchor Leg",
+ "short_name": "Anchor Leg",
+ "description": "1 to 4 players: relay race. Run your leg, then hand the baton on by WhatsApp.",
+ "id": "/play/anchor-leg/",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=anchor-leg",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0c2350",
+ "theme_color": "#0c2350",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/anchor-leg/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/anchor-leg/"
+  }
+ ]
+}
