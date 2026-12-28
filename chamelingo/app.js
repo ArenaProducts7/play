@@ -589,7 +589,7 @@ function editWho() {
 function resultsOf(p) {      // everything this person has finished, newest first
   const out = [];
   for (const g in p.L) for (const x of p.L[g].t || []) out.push({ at: x.at, g, n: TESTS[x.t] + (x.t === "stage" && STAGES[x.s] ? ": " + STAGES[x.s].n : ""), v: `${x.ok} of ${x.n}` });
-  for (const x of p.log || []) out.push({ at: x.at, g: x.g, n: x.k === "ways" ? "How I learn best" : x.k === "talk" ? "Conversation: " + (SCENES.find(s => s.id === x.x)?.n || "") : x.k === "game" ? "Tongue Catch" : x.k === "write" ? "Writing pad" : x.k === "duel" ? "Challenge: " + (x.x === "3" ? "Best of 3" : DUEL[x.x]?.n || "") : x.k === "level" ? "Level check" : x.x && UNIT[x.x] ? "Lesson: " + UNIT[x.x].n : "Review", v: x.k === "ways" ? x.x : x.k === "write" ? x.ok + (x.ok === 1 ? " word" : " words") : x.k === "game" ? x.ok + " caught" : x.k === "duel" ? x.ok + (x.n ? x.ok === 1 ? " star" : " stars" : " points") : x.n ? `${x.ok} of ${x.n}` : "Done" });
+  for (const x of p.log || []) out.push({ at: x.at, g: x.g, n: x.k === "ways" ? "How I learn best" : x.k === "talk" ? "Conversation: " + (SCENES.find(s => s.id === x.x)?.n || "") : x.k === "game" ? "Tongue Catch" : x.k === "write" ? "Writing pad" : x.k === "duel" ? "Challenge: " + (x.x === "3" ? "Best of 3" : x.x === "live" ? "Live game" : DUEL[x.x]?.n || "") : x.k === "level" ? "Level check" : x.x && UNIT[x.x] ? "Lesson: " + UNIT[x.x].n : "Review", v: x.k === "ways" ? x.x : x.k === "write" ? x.ok + (x.ok === 1 ? " word" : " words") : x.k === "game" ? x.ok + " caught" : x.k === "duel" ? x.ok + (x.n ? x.ok === 1 ? " star" : " stars" : " points") : x.n ? `${x.ok} of ${x.n}` : "Done" });
   return out.sort((a, b) => b.at - a.at);
 }
 SCREENS.me = () => {
@@ -893,9 +893,10 @@ function carryOver() {
 if (PUBLIC && /^#[pqh]=/.test(location.hash)) location.replace("classic/" + location.hash);      // class, homework and quiz links sent from the older app
 carryOver(); fixUp();
 function begin() {
+  const lc = liveCode() || liveBack(); if (lc) return liveJoin(lc); if (/[?&]live=1/.test(location.search)) { try { history.replaceState(null, "", location.pathname); } catch (e) {} if (P()) return go("duel", { live: 1 }); return go("duel"); }
   if (/[?&]challenge=1/.test(location.search)) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} if (!/^#duel=/.test(location.hash)) return go("duel"); }
   const d = duelArrive(); if (!d) return go(opening()); if (!d.bad) duelG = d.g; go("duel", d.bad ? d : { d }); }
-addEventListener("hashchange", () => { if (/^#duel=/.test(location.hash)) begin(); }); begin();
+addEventListener("hashchange", () => { if (/^#duel=/.test(location.hash) || liveCode() && !window.ArenaNet) begin(); }); begin();
 if (window.claude?.use) {       // extras when opened inside Claude: saved to the account, voices and free-text translation
   claude.use("tts").then(t => { TTS = t; if (t && screen === "book" && !layer.firstChild && !$("#q")?.value && !$("#c1")?.value && !view.scrollTop) go("book"); }).catch(() => {}); claude.use("sample").then(s => sample = s, seeing()).catch(() => {});
   (async () => { const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]); if (!db || !user) return; const id = await user.id(); if (!id) return; const doc = db.doc("data/users/" + id + "/progress"), snap = await doc.get(); if (snap.metadata?.fromCache) return; const d = snap.exists && snap.data(); if (d && d.at > S.at && d.json) { const x = JSON.parse(d.json); if (x && Array.isArray(x.players)) { S = x; fixUp(); try { localStorage.setItem(KEY, d.json); } catch (e) {} if (["start", "who", "home", "prog"].includes(screen)) go(opening()); } } store = doc; if (S.players.length && (!d || S.at > d.at)) save(); })().catch(() => {});
