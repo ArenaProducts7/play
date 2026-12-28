@@ -58,9 +58,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     close(); var was = document.activeElement, h = document.createElement("div"); h.className = "ac-host"; h.style.cssText = "position:fixed;inset:0;z-index:2147483000;touch-action:auto";
     ["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "touchmove", "click"].forEach(function (ev) { h.addEventListener(ev, function (e) { e.stopPropagation(); }); });
     var r = h.attachShadow({ mode: "open" });
-    r.innerHTML = '<style>*{box-sizing:border-box}.bg{position:absolute;inset:0;background:rgba(4,6,16,.72)}.sh{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;max-height:100%;overflow:auto;background:#161b2c;color:#f3f5ff;font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:22px 22px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}@media(min-width:560px){.sh{bottom:auto;top:50%;transform:translateY(-50%);border-radius:22px}}h2{margin:0;font-size:24px;line-height:1.2}p{margin:10px 0 6px}.pick{user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;white-space:pre-wrap;text-align:left}button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:12px;padding:10px 16px;border-radius:14px;border:2px solid #56608a;background:transparent;color:#fff;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}.wa{background:#0b7a45;border-color:#7fe3ad}button:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}.d{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.d i{width:13px;height:13px;border-radius:50%;background:#7fe3ad;animation:p 1.2s infinite alternate}.d i:nth-child(2){animation-delay:.3s}.d i:nth-child(3){animation-delay:.6s}@keyframes p{from{opacity:.2}}@media(prefers-reduced-motion:reduce){.d i{animation:none}}</style><div class="bg"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="t">' + (o.wait ? '<div class="d" aria-hidden="true"><i></i><i></i><i></i></div>' : "") + '<h2 id="t"></h2><p' + (o.pick ? ' class="pick"' : "") + '></p><div id="b"></div></div>';
-    r.querySelector("h2").textContent = o.title; r.querySelector("p").textContent = o.body;
-    o.buttons.forEach(function (b) { var x = document.createElement("button"); x.type = "button"; if (b[2]) { x.className = "wa"; x.innerHTML = label(""); x.querySelector("span").textContent = b[0]; } else x.textContent = b[0]; x.onclick = function () { if (!b[2]) close(me); if (b[1]) b[1](); }; r.querySelector("#b").appendChild(x); });
+    r.innerHTML = '<style>*{box-sizing:border-box}.bg{position:absolute;inset:0;background:rgba(4,6,16,.72)}.sh{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;max-height:100%;overflow:auto;background:#161b2c;color:#f3f5ff;font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:22px 22px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}@media(min-width:560px){.sh{bottom:auto;top:50%;transform:translateY(-50%);border-radius:22px}}h2{margin:0;font-size:24px;line-height:1.2}p{margin:10px 0 6px}.pick{user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;white-space:pre-wrap;text-align:left}button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:12px;padding:10px 16px;border-radius:14px;border:2px solid #56608a;background:transparent;color:#fff;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}.go{background:#f3f5ff;border-color:#f3f5ff;color:#161b2c}.wa{background:#0b7a45;border-color:#7fe3ad}button:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}.d{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.d i{width:13px;height:13px;border-radius:50%;background:#7fe3ad;animation:p 1.2s infinite alternate}.d i:nth-child(2){animation-delay:.3s}.d i:nth-child(3){animation-delay:.6s}@keyframes p{from{opacity:.2}}.tb{list-style:none;margin:14px 0 4px;padding:0;text-align:left}.tb li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#222a44;margin-top:6px}.tb .me{background:#0b5a35;outline:2px solid #7fe3ad}.tb i{font:700 18px/1 system-ui;min-width:18px}.tb b{flex:1;min-width:0;overflow-wrap:anywhere}.tb span{font-weight:700;white-space:nowrap}@media(prefers-reduced-motion:reduce){.d i{animation:none}}</style><div class="bg"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="t">' + (o.wait ? '<div class="d" aria-hidden="true"><i></i><i></i><i></i></div>' : "") + '<h2 id="t"></h2><p' + (o.pick ? ' class="pick"' : "") + '></p><div id="h"></div><div id="b"></div></div>';
+    r.querySelector("h2").textContent = o.title; r.querySelector("p").textContent = o.body; if (o.html) r.querySelector("#h").innerHTML = o.html;
+    o.buttons.forEach(function (b) { var x = document.createElement("button"); x.type = "button"; if (b[2]) { x.className = "wa"; x.innerHTML = label(""); x.querySelector("span").textContent = b[0]; } else { x.textContent = b[0]; if (b[4]) x.className = "go"; } x.onclick = function () { if (!b[2] && !b[3]) close(me); if (b[1]) b[1](); }; r.querySelector("#b").appendChild(x); });
     var me = { host: h, was: was, tag: o.tag }; now = me; document.body.appendChild(h); r.querySelector("button").focus({ preventScroll: true }); return me;
   }
   function close(m) { if (!now || m && m !== now) return; var n = now; now = null; n.host.remove(); if (n.was && n.was.isConnected && n.was.focus) n.was.focus({ preventScroll: true }); }
@@ -138,7 +138,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       if (!write(key(this.game, this.code), o)) { tidy(this.game, 1, this.code); write(key(this.game, this.code), o); }
     },
     _say: function (k, v) { if (this.L && this.L[k]) this.L[k](v); if (k === "players" && this._lb) this._lb.tick(); },
-    _wait: function (l, replay) { var o = this.lob; if (l.go) { if (o) o.go = true; else this.lob = { end: 0, go: true }; } else if (l.left > 0 && l.left <= 36e5 && !(o && o.until === l.until)) { var k = STORE + ":skew"; if (!replay && this.seat !== 0) write(k, Date.now() + l.left - l.until); this.lob = { m: l.m, until: l.until, end: l.until + (this.seat !== 0 && +read(k) || 0), go: !!(o && o.go) }; }   // skew: how far this device's clock is from the host's
+    _wait: function (l, replay) { var o = this.lob; if (l.go) { if (o) o.go = true; else this.lob = { end: 0, go: true }; } else if (l.left > 0 && l.left <= 36e5 && !(o && o.until === l.until && o.left === l.left)) { var k = STORE + ":skew"; if (!replay && this.seat !== 0) write(k, Date.now() + l.left - l.until); this.lob = { m: l.m, until: l.until, left: l.left, end: l.until + (this.seat !== 0 && +read(k) || 0), go: !!(o && o.go) }; }   // skew: how far this device's clock is from the host's
       if (this._lb) this._lb.tick(); },
     _tell: function (replay) { while (this.L && this.told < this.log.length) { var e = this.log[this.told++]; if (e.d && e.d.lobby) { if (e.seat === 0) this._wait(e.d.lobby, replay); } else if (this.L.event) this.L.event(e, !!replay); } },
     _state: function (s) { if (this.status !== s && !this.gone) { this.status = s; this._say("status", s); } },
@@ -323,7 +323,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function saved(game) {
     try { return Object.keys(localStorage).filter(function (k) { return k.indexOf(STORE + ":" + game + ":") === 0; }).map(read).filter(function (o) { return o && Date.now() - o.at < 3 * 864e5; }).sort(function (a, b) { return b.at - a.at; }).map(function (o) { return { code: o.code, seat: o.seat, at: o.at, players: o.players || [] }; }); } catch (e) { return []; }
   }
-  window.ArenaNet = { mode: mode, create: create, quick: function (o) { return create({ game: o.game, seats: o.seats, name: o.name, quick: true }); }, join: join, resume: resume, saved: saved, name: name, newName: newName,
+  window.ArenaNet = { mode: mode, create: create, quick: function (o) { return create({ game: o.game, seats: o.seats, name: o.name, quick: true }); }, join: join, resume: resume, saved: saved, name: name, newName: newName, goodName: goodName,
     forget: function (game, code) { drop(key(game, code)); }, linkCode: function () { var m = /[#&]room=([A-Za-z0-9]{6,10})/.exec(location.hash); return m ? m[1].toLowerCase() : marked(); },
     /* came from "Challenge a friend" on the 360 Arena page (?challenge=1): make a room at once. Answers true only the first time. */
     wantsChallenge: function () { if (!/[?&]challenge=1/.test(location.search)) return false; try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {} return true; } };
@@ -403,4 +403,108 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     return { el: root, set: k.set, now: k.now, close: function () { k.close(); root.remove(); } };
   }
   window.ArenaLobby = { open: open, clock: clock };
+})();
+
+/* Play when you like: a challenge that travels inside the link, so there is no server, no account, and nobody has to be online together.
+   Everybody plays the same round (same seed, same options) in their own time; the link carries each friend's first result, and results from several friends are put into one table.
+     L = ArenaLater.game({ slug, title, unit(score) -> "120 points", low (true when a smaller score is better), check(options) -> cleaned options or null, play(round), what(round) -> "ten-minute table", home() })
+     r = L.make(options)          a new round { id, seed, o: options, list: [{ p, n, s, t }] }. Plain data, so a game may save it with an unfinished match.
+     L.rnd(r, tag)                a random function that gives the same numbers on every phone. Use a tag ("seat 2, turn 9") where players' choices would otherwise change how many numbers get used.
+     L.done(r, score, tie)        the match is over: keeps the result (first try only) and shows the table. tie: optional, smaller is better, for equal scores.
+     L.invite(r)                  opens WhatsApp. Call it straight from a tap.
+     L.arrive()                   at start-up: true when a challenge link was opened. Shows "beat this score", then calls play(round).
+     L.open()  L.count()  L.show(r)   the player's challenges, how many, one table
+   ArenaLater.pack(value) / unpack(text) put small data in a link; ArenaLater.hash(text), ArenaLater.random(seed) for other uses.
+   Anyone can write a link, so everything in one is checked here, and the options by the game's own check(). Ready-made nicknames only. */
+(function () {
+  "use strict";
+  var A = window.ArenaNet, C = window.ArenaChallenge, MAX = 30, SITE = (window.ARENA_NET || {}).site || "https://arenaproducts7.github.io/play/", ABC = "abcdefghjkmnpqrstuvwxyz23456789";
+  function pack(v) { var b = new TextEncoder().encode(JSON.stringify(v)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function unpack(t) { try { if (!/^[\w-]{2,12000}$/.test(t)) return null; return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), function (c) { return c.charCodeAt(0); }))); } catch (e) { return null; } }
+  function hash(s) { s = String(s); for (var h = 2166136261, i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return (h ^ h >>> 15) >>> 0; }
+  function random(n) { var a = n >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function id() { var b = crypto.getRandomValues(new Uint8Array(8)), s = ""; b.forEach(function (x) { s += ABC[x % ABC.length]; }); return s; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function url(slug) { return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE + slug + "/"; }
+  /* a link's text, taken from the address. It is kept here until it has been dealt with, so closing the page too soon loses nothing */
+  function take(word, box) {
+    var m = new RegExp("[#&]" + word + "=([\\w-]+)").exec(location.hash), t = "";
+    if (m) { t = m[1]; try { localStorage.setItem(box, t); } catch (e) {} try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} return t; }
+    try { return localStorage.getItem(box) || ""; } catch (e) { return ""; }
+  }
+  function drop(box) { try { localStorage.removeItem(box); } catch (e) {} }
+
+  function game(cfg) {
+    var KEY = "arena-later-v1:" + cfg.slug, BOX = KEY + ":in", tag = "later:" + cfg.slug, L = {};
+    var unit = cfg.unit || function (s) { return s + (s === 1 ? " point" : " points"); }, what = function (r) { return cfg.what ? cfg.what(r) : ""; };
+    function all() { try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+    function keep(r) { var l = all().filter(function (x) { return x.id !== r.id; }); r.at = Date.now(); l.unshift(r); try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 40))); } catch (e) {} return r; }
+    function find(i) { return all().filter(function (x) { return x.id === i; })[0] || null; }
+    function mine(r) { return r.list.filter(function (x) { return x.p === r.me; })[0] || null; }
+    function others(r) { return r.list.filter(function (x) { return x.p !== r.me; }); }
+    function better(a, b) { return (cfg.low ? a.s - b.s : b.s - a.s) || (a.t || 0) - (b.t || 0); }
+    function table(r) { return r.list.slice().sort(better); }
+    function place(r, x) { return 1 + r.list.filter(function (y) { return better(y, x) < 0; }).length; }
+    function read(t) {
+      var x = unpack(t); if (!x || typeof x !== "object" || !/^[a-z2-9]{8}$/.test(x.i) || !(x.s >= 0 && x.s < 4294967296) || x.s % 1) return null;
+      var o; try { o = cfg.check ? cfg.check(x.o || {}) : {}; } catch (e) { o = null; } if (!o) return null;
+      var seen = {}, l = (Array.isArray(x.l) ? x.l : []).slice(0, MAX).filter(function (z) { if (!Array.isArray(z) || !/^[a-z2-9]{8}$/.test(z[0]) || seen[z[0]] || typeof z[2] !== "number" || !isFinite(z[2]) || Math.abs(z[2]) > 1e9) return false; seen[z[0]] = 1; return true; })
+        .map(function (z) { return { p: z[0], n: A.goodName(z[1]) ? z[1] : "A friend", s: z[2], t: typeof z[3] === "number" && isFinite(z[3]) ? z[3] : 0 }; });
+      return { id: x.i, seed: x.s, o: o, list: l, by: seen[x.f] ? x.f : "" };
+    }
+    function link(r) { return url(cfg.slug) + "#later=" + pack({ i: r.id, s: r.seed, o: r.o, l: table(r).slice(0, MAX).map(function (x) { return x.t ? [x.p, x.n, x.s, x.t] : [x.p, x.n, x.s]; }), f: r.me }); }
+    function words(r) {
+      var m = mine(r), o = others(r).sort(better), w = what(r), g = cfg.title + (w ? ", " + w : "");
+      if (!m) return "I challenge you to " + g + ". We both play the same game, whenever we like. Tap the link:";
+      if (!o.length) return "I got " + unit(m.s) + " in " + g + ". Can you beat me? Same game for both of us, play when you like:";
+      var k = place(r, m), tie = r.list.filter(function (x) { return !better(x, m); }).length > 1;
+      return "I got " + unit(m.s) + " in our " + cfg.title + " challenge. " + (o.length > 1 ? "That puts me " + nth(k) + (tie ? " equal" : "") + " of " + r.list.length : better(m, o[0]) < 0 ? "I beat " + unit(o[0].s) : better(m, o[0]) > 0 ? "You win with " + unit(o[0].s) : "It’s a draw") + ". Tap to see the table:";
+    }
+    function nth(n) { return n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); }
+    function rows(r) { return '<ol class="tb">' + table(r).map(function (x) { return '<li class="' + (x.p === r.me ? "me" : "") + '"><i>' + place(r, x) + "</i><b>" + (x.p === r.me ? "You" : esc(x.n)) + "</b><span>" + esc(unit(x.s)) + "</span></li>"; }).join("") + "</ol>"; }
+    function verdict(r) {
+      var m = mine(r), o = others(r).sort(better), k = place(r, m); if (!o.length) return "You got " + unit(m.s);
+      if (r.list.length > 2) return k === 1 ? "You are in the lead!" : "You are " + nth(k) + " of " + r.list.length;
+      var d = better(m, o[0]); return d < 0 ? "You win!" : d > 0 ? o[0].n + " wins this one" : "It’s a draw!";
+    }
+
+    L.make = function (o) { return keep({ id: id(), seed: crypto.getRandomValues(new Uint32Array(1))[0], o: o || {}, me: id(), list: [] }); };
+    L.get = find; L.count = function () { return all().length; }; L.mine = mine; L.link = link;
+    L.rnd = function (r, t) { return random(t === undefined ? r.seed : hash(r.seed + ":" + t)); };
+    L.message = function (r) { return { text: words(find(r.id) || r), url: link(find(r.id) || r) }; };
+    L.invite = function (r) { C.whatsapp(L.message(r)); };
+    L.done = function (r, s, t, note) {
+      r = find(r.id) || keep({ id: r.id, seed: r.seed, o: r.o, me: r.me || id(), list: r.list || [] }); var m = mine(r), was = !!m; drop(BOX);
+      if (!was) { r.list.push({ p: r.me, n: A.name(), s: s, t: t || 0 }); keep(r); }
+      L.show(r, { again: was ? s : null, note: note }); return r;
+    };
+    L.show = function (r, x) {
+      x = x || {}; var m = mine(r), o = others(r), b = [];
+      if (!m) return start(r); r.seen = r.list.length; keep(r);
+      b.push([o.length ? "Send the result back" : "Challenge a friend", function () { L.invite(r); }, 1]);
+      b.push(["Another app, or copy the link", function () { C.share(L.message(r)); }, 0, 1]);
+      b.push(["Play a new one", function () { cfg.play(L.make(r.o)); }]); b.push([x.back ? "Back" : "Close", x.back || cfg.home || null]);
+      return C.sheet({ tag: tag, title: verdict(r), body: (x.again !== null && x.again !== undefined ? "This time you got " + unit(x.again) + ". Only the first try counts. " : "") + (x.note ? x.note + " " : "") + (o.length ? "Everyone played the same game." : "Your friend plays the very same game, whenever they like. Their score comes back to you in a link."), html: rows(r), buttons: b });
+    };
+    function start(r) {
+      var o = others(r).sort(better), w = what(r);
+      return C.sheet({ tag: tag, title: o.length ? "Can you beat " + unit(o[0].s) + "?" : "You have a challenge", body: cfg.title + (w ? ", " + w : "") + ". You play the same game as your friend. Take your time, nobody is waiting online. Only the first try counts.", html: o.length ? rows(r) : "", buttons: [["Play", function () { drop(BOX); cfg.play(r); }, 0, 0, 1]].concat(o.length ? [] : [["Send it to a friend first", function () { L.invite(r); }, 1]], [["Not now", function () { drop(BOX); if (cfg.home) cfg.home(); }]]) });
+    }
+    L.start = start;
+    L.arrive = function () {
+      var had = /[#&]later=/.test(location.hash), t = take("later", BOX), x = t && read(t); if (!t) return false;
+      if (!x) { drop(BOX); if (!had) return false; C.sheet({ tag: tag, title: "That link is broken", body: "Part of it may be missing. Ask your friend to send it again.", buttons: [["OK", cfg.home || null]] }); return true; }
+      var r = find(x.id) || { id: x.id, seed: x.seed, o: x.o, me: id(), list: [] }, n = r.list.length;
+      x.list.forEach(function (z) { if (r.list.length < MAX && !r.list.some(function (y) { return y.p === z.p; })) r.list.push(z); }); keep(r);
+      if (mine(r)) { drop(BOX); L.show(r, { note: r.list.length > n ? (r.list.length - n > 1 ? "New results are in." : "A new result is in.") : others(r).length ? "" : "This is your own challenge." }); } else start(r);
+      return true;
+    };
+    L.open = function () {
+      var l = all().slice(0, 8);
+      return C.sheet({ tag: tag, title: "Your challenges", body: l.length ? "Tap one to see the table or send it again." : "Nothing here yet. Play a challenge and send it to a friend.", buttons: l.map(function (r) { var m = mine(r), o = others(r); return [(m ? !o.length ? unit(m.s) + ", waiting for friends" : verdict(r).replace(/!$/, "") + ", " + unit(m.s) : "Your turn to play") + (what(r) ? " (" + what(r) + ")" : ""), function () { L.show(r, { back: L.open }); }]; }).concat([["Close", cfg.home || null]]) });
+    };
+    addEventListener("hashchange", function () { if (/[#&]later=/.test(location.hash)) L.arrive(); });   // the link was tapped while the game was already open
+    return L;
+  }
+  window.ArenaLater = { game: game, pack: pack, unpack: unpack, hash: hash, random: random, take: take, drop: drop, url: url, id: id };
 })();
