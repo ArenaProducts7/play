@@ -1,9 +1,9 @@
 /* domino-yard offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'domino-yard-9b44217862';
-var FILE_VERSION = '80b71b7cec';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "99dca031b683", "./icon-192.png": "e4cfed54e44e", "./icon-512.png": "3d28ca0d9f37", "./index.html": "9dd1e2b5138d", "./manifest.webmanifest": "6ae64c53cefd"};
+var VERSION = 'domino-yard-e21136fe9c';
+var FILE_VERSION = 'fed1de248a';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "99dca031b683", "./icon-192.png": "e4cfed54e44e", "./icon-512.png": "3d28ca0d9f37", "./index.html": "42e75184de63", "./manifest.webmanifest": "6ae64c53cefd"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
