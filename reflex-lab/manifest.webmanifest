@@ -1,7 +1,7 @@
 {
  "name": "Reflex Test",
  "short_name": "Reflex Test",
- "description": "Gym members: speed and memory. How fast are you, really?",
+ "description": "1 to 6 players: speed, aim and memory. How fast are you, really?",
  "id": "/play/reflex-lab/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=reflex-lab",
  "scope": "./",
@@ -28,12 +28,12 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait",
  "related_applications": [
   {
    "platform": "webapp",
    "url": "https://arenaproducts7.github.io/play/reflex-lab/manifest.webmanifest",
    "id": "https://arenaproducts7.github.io/play/reflex-lab/"
   }
- ]
+ ],
+ "orientation": "portrait"
 }

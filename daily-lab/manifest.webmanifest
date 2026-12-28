@@ -1,7 +1,7 @@
 {
  "name": "Daily Dare",
  "short_name": "Daily Dare",
- "description": "Gym members: one challenge a day. One new challenge every day. Keep your streak alive.",
+ "description": "Everyone: one challenge a day. One new challenge every day. Keep your streak alive.",
  "id": "/play/daily-lab/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=daily-lab",
  "scope": "./",
@@ -28,12 +28,12 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait",
  "related_applications": [
   {
    "platform": "webapp",
    "url": "https://arenaproducts7.github.io/play/daily-lab/manifest.webmanifest",
    "id": "https://arenaproducts7.github.io/play/daily-lab/"
   }
- ]
+ ],
+ "orientation": "portrait"
 }
