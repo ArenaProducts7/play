@@ -137,7 +137,7 @@ const groups = [
   ["glowline","Glow Paddle","1 or 2 players: fast paddle game","Glow Paddle - 1 or 2 players","Slide, curve and smash in eight 3D arenas.","1.0 MB"],
   ["reflex-lab","Reflex Test","1 to 6 players: speed, aim and memory","Reflex Test - speed, aim and memory","120 quick levels, gamer drills, a new dare every day and live races with friends.","0.6 MB"]]],
  ["Fitness clubs", "Demos branded for Ironvale Athletic Club, a made-up gym.", [
-  ["focus-reps","Focus Gym","Adults: 6-minute focus workout","Focus Gym - 6-minute focus workout","Four short drills that adapt to you.","0.2 MB"],
+  ["focus-reps","Focus Gym","Daily mountain climb for your focus","Focus Gym - daily mountain climb","Stay focused to climb eight 3D peaks.","1.1 MB"],
   ["club-season","Gym Squads","Gym members: six-week team game","Gym Squads - six-week team game","Check in, back your squad and claim the town.","0.2 MB"]]],
  ["Reggae", "Photo and radio rights for these four games are not cleared yet.", [
   ["dub-blocks","Speaker Stack","Everyone: one-tap stacking","Speaker Stack - one-tap stacking","Tap to stack the speakers. How high can you go?","0.1 MB"],
@@ -157,9 +157,9 @@ const all = groups.flatMap(g => g[2]);
 const HIYA = ["chamelingo","Hiyalingo","Ages 5 to adult: 253 languages","","Hear it, say it, use it: words and phrases with sound, and a travel phrasebook."], APPS = WEB ? [HIYA] : [];
 const SHARED = ["lantern-isles", "chamelingo"];   // cards with a Share button (Zion, 26 Dec 2026); add a folder name to give another card one
 const shareBtn = (f, t) => SHARED.includes(f) ? `<button type="button" class="sh" data-s="${f}" data-n="${t}" aria-label="Share ${t}">Share</button>` : "";
-const ONLINE = ["ludo", "chess", "domino-yard", "reggae-tycoon", "phosphor-rally", "glowline", "original-zion", "glimbs", "reflex-lab", "chamelingo", "lantern-isles"];   // two people on two phones (shared-online/README.md); ?challenge=1 opens the page with the WhatsApp button
+const ONLINE = ["ludo", "chess", "domino-yard", "reggae-tycoon", "phosphor-rally", "glowline", "focus-reps", "original-zion", "glimbs", "reflex-lab", "chamelingo", "lantern-isles"];   // two people on two phones (shared-online/README.md); ?challenge=1 opens the page with the WhatsApp button
 const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waico"/></svg>', dare = f => `href="${WEB ? "" : SITE}${f}/?challenge=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'}`;
-const TURNS = ["chamelingo"];   // friends can also play their turn later
+const TURNS = ["chamelingo", "focus-reps"];   // friends can also play their turn later
 const SEATS = {"ludo": 4, "domino-yard": 4, "reggae-tycoon": 6, "lantern-isles": 6, "glimbs": 6, "reflex-lab": 6}, pals = f => SEATS[f] ? "friends" : "a friend";   // tables for more than two
 const dareBtn = (f, t) => ONLINE.includes(f) ? `<a class="wa" ${dare(f)} aria-label="Challenge ${pals(f)} at ${t} on WhatsApp">${WA}Challenge ${pals(f)}</a>` : "";
 document.getElementById("pick").innerHTML = ONLINE.map(f => { const g = [...all, HIYA].find(x => x[0] === f); return `<a ${dare(f)} aria-label="Challenge ${pals(f)} at ${g[1]}"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><span>${g[1]}<small>${TURNS.includes(f) ? "Any time" : (SEATS[f] ? "2 to " + SEATS[f] : 2) + " players"}</small></span></a>`; }).join("");
