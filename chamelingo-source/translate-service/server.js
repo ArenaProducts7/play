@@ -1,0 +1,33 @@
+// Hiyalingo's small translation service. It runs in the owner's own Google Cloud account as a service identity, so there is no key to keep or leak.
+// POST /t {q, from, to} -> {t, k}: k is a ticket to hear that exact sentence. POST /say {t, to, k} -> mp3. GET /hi wakes it up.
+const http = require("http"), crypto = require("crypto"), E = process.env;
+const ORIGINS = (E.ORIGINS || "https://arenaproducts7.github.io,https://hiyalingo.com,https://www.hiyalingo.com").split(","), SIGN = E.SIGN || crypto.randomBytes(24).toString("hex"), PROJECT = E.PROJECT || "";
+const DAY = +(E.DAY_CHARS || 15000), AMDAY = +(E.AM_DAY_CHARS || 3000), VOICE = new Set(["sw", "am", "ak"]);      // languages phones usually can't speak
+const LANGS = new Set("ab ace ach af sq alz am ar hy as awa ay az ban bm ba eu btx bts bbc be bem bn bew bho bik bs br bg bua yue ca ceb ny zh zh-TW cv co crh hr cs da din dv doi dov nl dz en eo et ee fj tl fi fr fr-CA fy ff gaa gl lg ka de el gn gu ht cnh ha haw he hil hi hmn hu hrx is ig ilo id ga it ja jv kn pam kk km cgg rw ktu gom ko kri ku ckb ky lo ltg la lv lij li ln lt lmo luo lb mk mai mak mg ms ms-Arab ml mt mi mr chm mni-Mtei min lus mn my nr new ne nso no nus oc or om pag pap ps fa pl pt pt-PT pa pa-Arab qu rom ro rn ru sm sg sa gd sr st crs shn sn scn szl sd si sk sl so es su sw ss sv tg ta tt te tet th ti ts tn tr tk ak uk ur ug uz vi cy xh yi yo yua zu".split(" "));
+const TR = E.TR_URL || "https://translation.googleapis.com/language/translate/v2", SP = E.SP_URL || "https://texttospeech.googleapis.com/v1/text:synthesize", MD = E.MD_URL || "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token";
+let day = "", used = 0, am = 0, ips = {}, token = null; const heard = new Map();
+const today = () => { const d = new Date(Date.now() - 8 * 36e5).toISOString().slice(0, 10); if (d !== day) { day = d; used = am = 0; ips = {}; } };      // Google's own daily limit also starts again at midnight in California
+async function auth() { if (token && token.end > Date.now()) return token.v; const r = await fetch(MD, { headers: { "Metadata-Flavor": "Google" } }), j = await r.json(); token = { v: j.access_token, end: Date.now() + (j.expires_in - 120) * 1000 }; return token.v; }
+const google = async (url, body) => { const r = await fetch(url, { method: "POST", signal: AbortSignal.timeout(12000), headers: { authorization: "Bearer " + await auth(), "content-type": "application/json", "x-goog-user-project": PROJECT }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({})); if (r.ok) return j; const m = j.error?.message || ""; console.error(r.status, m); throw r.status === 429 || r.status === 403 && /limit|quota/i.test(m) ? "full" : "google"; };
+const ticket = (t, to) => crypto.createHmac("sha256", SIGN).update(to + "|" + t).digest("base64url").slice(0, 32);
+// Google has no Twi voice, so its Swahili voice reads Twi from a respelling. It is a stand-in and the app says so.
+const twi = t => { const P = [["kyw", "chw"], ["ky", "ch"], ["gy", "j"], ["dw", "jw"], ["tw", "chw"], ["hw", "shw"], ["hy", "sh"], ["ɛ", "e"], ["ɔ", "o"]]; let s = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), o = ""; for (let i = 0; i < s.length;) { const p = P.find(p => s.startsWith(p[0], i)); o += p ? p[1] : s[i]; i += p ? p[0].length : 1; } return o; };
+const voice = (t, to) => to === "am" ? { input: { prompt: "Read this aloud in Amharic, clearly and calmly, at an easy pace.", text: t }, voice: { languageCode: "am-ET", name: "Kore", modelName: E.AM_MODEL || "gemini-2.5-flash-tts" }, audioConfig: { audioEncoding: "MP3" } } : { input: { text: to === "ak" ? twi(t) : t }, voice: { languageCode: "sw-KE", name: "sw-KE-Chirp3-HD-Kore" }, audioConfig: { audioEncoding: "MP3", speakingRate: .92 } };
+const server = http.createServer(async (q, r) => {
+  const o = q.headers.origin || "", good = ORIGINS.includes(o), send = (c, b, type = "application/json") => { r.writeHead(c, { ...(good ? { "access-control-allow-origin": o, "access-control-allow-methods": "POST, GET", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } : {}), vary: "origin", "content-type": type, "cache-control": "no-store" }); r.end(type === "application/json" ? JSON.stringify(b) : b); };
+  try {
+    if (q.method === "GET" && q.url === "/hi") return send(200, { ok: 1 }); if (!good) return send(403, { e: "origin" }); if (q.method === "OPTIONS") return send(204, ""); if (q.method !== "POST") return send(404, { e: "no" });
+    let s = ""; for await (const c of q) { s += c; if (s.length > 8000) return send(413, { e: "long" }); } let b; try { b = JSON.parse(s); } catch (e) { return send(400, { e: "bad" }); } if (!b || typeof b !== "object") return send(400, { e: "bad" });
+    today(); const ip = (q.headers["x-forwarded-for"] || "").split(",").pop().trim() || "?", me = ips[ip] ||= { n: 0, m: 0, at: 0 }; if (Date.now() - me.at > 60000) { me.at = Date.now(); me.m = 0; } if (++me.m > 40 || ++me.n > 600) return send(429, { e: "slow" });
+    if (q.url === "/t") {
+      const t = typeof b.q === "string" ? b.q.trim() : "", n = [...t].length; if (!t || !LANGS.has(b.from) || !LANGS.has(b.to) || b.from.split("-")[0] === b.to.split("-")[0]) return send(400, { e: "bad" }); if (n > 500) return send(413, { e: "long" }); if (used + n > DAY) return send(429, { e: "full" });
+      used += n; const j = await google(TR, { q: t, source: /^(fr|pt)-/.test(b.from) ? b.from.slice(0, 2) : b.from, target: b.to, format: "text" }), x = j.data.translations[0].translatedText; return send(200, { t: x, k: VOICE.has(b.to) ? ticket(x, b.to) : "" });
+    }
+    if (q.url === "/say") {      // only sentences this service has just translated, so nobody can use it as a free voice
+      const { t, to, k } = b, want = typeof t === "string" && VOICE.has(to) ? ticket(t, to) : ""; if (!want || typeof k !== "string" || k.length !== want.length || !crypto.timingSafeEqual(Buffer.from(k), Buffer.from(want))) return send(403, { e: "ticket" });
+      const id = to + "|" + t; if (!heard.has(id)) { const n = [...t].length; if (to === "am") { if (am + n > AMDAY) return send(429, { e: "full" }); am += n; } const p = google(SP, voice(t, to)).then(j => Buffer.from(j.audioContent, "base64")); heard.set(id, p); p.catch(() => heard.delete(id)); if (heard.size > 300) heard.delete(heard.keys().next().value); } return send(200, await heard.get(id), "audio/mpeg");
+    }
+    send(404, { e: "no" });
+  } catch (e) { if (!r.headersSent) send(e === "full" ? 429 : 502, { e: e === "full" ? "full" : "google" }); }
+});
+server.listen(+(E.PORT || 8080));
