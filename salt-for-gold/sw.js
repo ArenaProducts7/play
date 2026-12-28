@@ -1,9 +1,9 @@
 /* salt-for-gold offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'salt-for-gold-e8a7355e35';
-var FILE_VERSION = '794f27842c';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "96890f302b52", "./icon-192.png": "74b65eaae18b", "./icon-512.png": "abbde202588d", "./index.html": "e313050a81b5", "./manifest.webmanifest": "f20324044b7c"};
+var VERSION = 'salt-for-gold-85f034286b';
+var FILE_VERSION = 'f31e48f679';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "96890f302b52", "./icon-192.png": "74b65eaae18b", "./icon-512.png": "abbde202588d", "./index.html": "d64896d676eb", "./manifest.webmanifest": "f20324044b7c"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

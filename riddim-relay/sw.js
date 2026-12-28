@@ -1,9 +1,9 @@
 /* riddim-relay offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'riddim-relay-6ff48d6e52';
-var FILE_VERSION = 'c81ea7bb27';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "775b0ef7e2c9", "./icon-192.png": "f69ed9d88f58", "./icon-512.png": "3b78f9f62d4f", "./index.html": "e015a489fb99", "./manifest.webmanifest": "15c8e8db6180"};
+var VERSION = 'riddim-relay-8dfdb66bde';
+var FILE_VERSION = 'de4acca2a3';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "775b0ef7e2c9", "./icon-192.png": "f69ed9d88f58", "./icon-512.png": "3b78f9f62d4f", "./index.html": "46fc27dddf53", "./manifest.webmanifest": "15c8e8db6180"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

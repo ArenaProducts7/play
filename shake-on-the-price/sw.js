@@ -1,9 +1,9 @@
 /* shake-on-the-price offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'shake-on-the-price-62c205f142';
-var FILE_VERSION = '2c6af7edfc';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "5458d998540d", "./icon-192.png": "82c1d95eb480", "./icon-512.png": "6f51fbc77bdc", "./index.html": "6d8214cb816b", "./manifest.webmanifest": "b4d5e95d826e"};
+var VERSION = 'shake-on-the-price-9363f9db2d';
+var FILE_VERSION = 'a70ffd7832';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "5458d998540d", "./icon-192.png": "82c1d95eb480", "./icon-512.png": "6f51fbc77bdc", "./index.html": "038f5727e47c", "./manifest.webmanifest": "b4d5e95d826e"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

@@ -1,9 +1,9 @@
 /* trust-or-trick offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'trust-or-trick-7dd0a25fb6';
-var FILE_VERSION = 'fce0264618';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "60fa8d126bf1", "./icon-192.png": "23780e64b7d4", "./icon-512.png": "f4f732106103", "./index.html": "a64b1e871819", "./manifest.webmanifest": "63c268eba5a9"};
+var VERSION = 'trust-or-trick-74069755bd';
+var FILE_VERSION = 'c20144049f';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "60fa8d126bf1", "./icon-192.png": "23780e64b7d4", "./icon-512.png": "f4f732106103", "./index.html": "5fd1607168c8", "./manifest.webmanifest": "63c268eba5a9"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
