@@ -1,9 +1,9 @@
 /* daily-lab offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'daily-lab-18059ba3d4';
-var FILE_VERSION = '24ed86a046';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "4a0a12d8536f", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "7cdf1b657ace", "./icon-192.png": "73d180ee202f", "./icon-512.png": "062a67ef5478", "./index.html": "134268710314", "./manifest.webmanifest": "65115f1cccbc"};
+var VERSION = 'daily-lab-6af6bc3791';
+var FILE_VERSION = '07a05fdc27';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "37efcdfae7ec", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "7cdf1b657ace", "./icon-192.png": "1b481e2bc617", "./icon-512.png": "9bb64591b693", "./index.html": "d4843460a027", "./manifest.webmanifest": "65115f1cccbc"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

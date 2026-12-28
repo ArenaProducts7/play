@@ -1,9 +1,9 @@
 /* glowline offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'glowline-23d92bc2cf';
-var FILE_VERSION = '1fe12fcd05';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "3fbb32b3bbcd", "./icon-192.png": "5bc5d8b9c3dd", "./icon-512.png": "9bd83b7c26a4", "./index.html": "ebf8ccef5b38", "./manifest.webmanifest": "286f5585536c"};
+var VERSION = 'glowline-c19f52cae3';
+var FILE_VERSION = 'b701e74cb8';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "c668ec7fa304", "./icon-192.png": "7bd13ee2fe71", "./icon-512.png": "271bf8815c13", "./index.html": "1631913fc86d", "./manifest.webmanifest": "286f5585536c"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

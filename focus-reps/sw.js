@@ -1,9 +1,9 @@
 /* focus-reps offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'focus-reps-8b01580d3f';
-var FILE_VERSION = '4e63182ce9';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "55c42aadc9ef", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "7cdf1b657ace", "./icon-192.png": "4e5a8438f267", "./icon-512.png": "f76902acd480", "./index.html": "eb141f179951", "./manifest.webmanifest": "692d2b2a188b"};
+var VERSION = 'focus-reps-becda8555e';
+var FILE_VERSION = 'd1411dc37f';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "3faccaadfb71", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "7cdf1b657ace", "./icon-192.png": "a3ef2dd64fc8", "./icon-512.png": "da0a70817cb4", "./index.html": "4eb00e5cfeb3", "./manifest.webmanifest": "692d2b2a188b"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

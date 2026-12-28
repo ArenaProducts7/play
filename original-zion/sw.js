@@ -1,9 +1,9 @@
 /* original-zion offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'original-zion-23b93f2246';
-var FILE_VERSION = 'c0184a9e69';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "f4980443692d", "./icon-192.png": "64656db0eee7", "./icon-512.png": "c5c1644bcbb5", "./index.html": "caeaa1c18ce3", "./manifest.webmanifest": "4dae2c9d6678"};
+var VERSION = 'original-zion-fb2974ecf6';
+var FILE_VERSION = 'b3da1bf146';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "030ebd80f186", "./icon-192.png": "ccbe7eb5f6ad", "./icon-512.png": "e9bd7f3a70d5", "./index.html": "6dc583c29ac3", "./manifest.webmanifest": "4dae2c9d6678"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
