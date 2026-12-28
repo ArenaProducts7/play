@@ -10,7 +10,7 @@ const dkey = (o = 0) => { const d = new Date(); d.setDate(d.getDate() + o); retu
 const dayNo = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const ICON = Object.fromEntries(Object.entries({
   mute: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
-  play: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', ok: '<path d="M5 13l4.5 4.5L19 7"/>',
+  play: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/>', pad: '<path d="M7 7h10a5 5 0 015 5.500c-.2 3-1.500 5.500-3.500 5.500-1.700 0-2.300-2.500-4-2.500h-5C7.800 15.500 7.200 18 5.500 18 3.500 18 2.200 15.500 2 12.500A5 5 0 017 7z"/><path d="M8 9.700v3.600M6.200 11.500h3.600M15.500 10.200h.01M17.700 12.700h.01"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', ok: '<path d="M5 13l4.5 4.5L19 7"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>', learn: '<path d="M3 6c4-2 7-1 9 1 2-2 5-3 9-1v13c-4-2-7-1-9 1-2-2-5-3-9-1zM12 7v13"/>',
   talk: '<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/>', list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', chart: '<path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/>',
   back: '<path d="M15 5l-7 7 7 7"/>', again: '<path d="M17 2.500l3.500 3.500L17 9.500"/><path d="M3.500 11V9.500A3.500 3.500 0 017 6h13.500M7 21.500L3.500 18 7 14.500"/><path d="M20.500 13v1.500A3.500 3.500 0 0117 18H3.500"/>', skin: '<path d="M12 3a9 9 0 100 18c1.6 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 003-3c0-5.500-4-10-9-10z"/><path d="M7.500 11h.01M10.500 7.500h.01M15 7.800h.01" stroke-width="3.4"/>', star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/>', keys: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', note: '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.5"/><circle cx="16.500" cy="16" r="2.5"/>', big: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', flip: '<path d="M8 4v15M8 4L4 8M8 4l4 4M16 20V5M16 20l4-4M16 20l-4-4"/>', slow: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'
@@ -352,7 +352,7 @@ const cardFor = (id, g = G()) => showCard({ g, vn: !LG[g].v && LG[g].vn, t: tx(i
 
 /* ---------- screens ---------- */
 let screen = "home", leave = null, going = 0;
-const TABS = [["home", "Learn", "learn"], ["talk", "Translate", "talk"], ["book", "Phrases", "list"], ["prog", "Progress", "chart"]];
+const TABS = [["home", "Learn", "learn"], ["duel", "Play", "pad"], ["talk", "Translate", "talk"], ["book", "Phrases", "list"], ["prog", "Progress", "chart"]];
 function go(s, a) {
   if (s !== "duel") duelG = null; const me = ++going; if (P() && !["start", "who", "me"].includes(s) && !has(G())) {
     const g = G(); view.innerHTML = `<p class="boot">Opening ${LG[g].en}…</p>`; tabs.hidden = true; screen = ""; paint(g);
@@ -429,6 +429,7 @@ const SCREENS = {
     view.innerHTML = `<div class="wrap home stack"><div class="top row"><button class="pill" id="lg" aria-label="Change language, now ${lang().en}"><span ${attr()}>${lang().own}</span></button><span class="grow"></span>${st ? `<span class="pill" title="One missed day never breaks it">${st} day${st > 1 ? "s" : ""}</span>` : ""}${spk()}<button class="round ${muOn() ? "dk" : ""}" id="mu" aria-label="Background music, now ${muOn() ? "on" : "off"}">${ICON.note}</button><button class="round dk" id="who" aria-label="${esc(p.name)}: profile and results">${face(p.av)}</button></div>
 <div class="l stack">${p.name === "Me" ? `<button class="trip" id="nme"><span style="font-weight:800">Add your name and pick a character, so your results are saved to you</span></button>` : `<b class="hi">Hi, ${esc(p.name)}</b>`}<div class="hero"><button class="bub" id="gr" aria-label="Hear it"><b>${word(greet)}</b><span class="say">${esc(sayOf(greet))}</span></button><div>${cham()}</div></div>
 <button class="btn" id="go">${sv ? "Carry on with your lesson" : du.length >= 8 ? `Remember ${Math.min(du.length, dRev())} words` : nu ? (metAll().length ? "Keep going: " : "Start: ") + nu.n : du.length ? `Remember ${du.length} words` : "Mix it up"}</button>
+<button class="btn ac-wa" id="duel">${ArenaChallenge.label(p.kid ? "Play a friend" : "Challenge a friend", p.kid ? "" : `Best of 3 in ${lang().en}, sent on WhatsApp`)}</button>
 <button class="btn lt" id="fa">Fast learning: no limit</button>
 ${p.ls ? "" : `<button class="card mine idc" id="lq"><span class="face">${picOf("light bulb")}</span><span><b>How do you learn best?</b><br><span class="q">A quick quiz, about ${p.kid ? "one minute" : "two minutes"}</span></span></button>`}
 ${PUBLIC && p.g0 ? `<a class="trip" href="classic/" style="text-decoration:none"><span style="font-weight:800">Your earlier language is still here. Open the older lessons to carry on with it</span></a>` : ""}
@@ -438,7 +439,7 @@ ${td != null && td >= 0 ? `<button class="trip" id="tp"><b>${td}</b><span>day${t
 <div class="row" style="margin-top:14px;align-items:flex-start"><div class="grow"><b>Try it for real</b><p>${m[1]}: ${word(m[0])}</p><p class="say sm">${esc(sayOf(m[0]))}</p></div><button class="round" style="background:var(--soft)" id="mp" aria-label="Hear it">${ICON.play}</button></div><button class="txt" id="md" ${mDone ? "disabled" : ""}>${mDone ? "You did it today" : "I did it"}</button></div>${p.ck ? `<button class="card mine" id="pl"><b>Your plan</b><span class="q">${planShort()}</span></button>` : ""}</div>
 <div class="r stack"><div class="seg" role="group" aria-label="Choose a path"><button data-p="everyday" aria-pressed="${p.path === "everyday"}">Everyday</button><button data-p="travel" aria-pressed="${p.path === "travel"}">Travel</button></div>
 <div class="path" id="path">${nearUnits(us, nu).map(u => { const v = unitPct(u), all = unitMet(u) === u.items.length; return `<button class="unit ${u === nu ? "next" : ""}" data-u="${u.id}"><span class="pad" style="--v:${v}">${picOf(u.pic)}${all ? `<span class="tick">${ICON.ok}</span>` : ""}</span><span class="lab"><b>${u.n}</b><span class="q">Stage ${stageOf(u.id) + 1}. ${unitMet(u) ? `${unitMet(u)} of ${u.items.length} learned` : u.items.length + " to learn"}</span></span></button>`; }).join("")}</div>${us.length > 20 ? `<button class="btn lt" id="at">See all ${us.length} topics</button>` : ""}
-<h2>Play</h2><button class="card duelc" id="duel"><span>${picOf(p.kid ? "dog" : "@crown")}</span><b>${p.kid ? "Play a friend" : "Challenge a friend"}</b><span class="q">${p.kid ? "Play a word game, then see if your friend can beat you" : `Play a ${lang().en} round, send it on WhatsApp, see who wins`}</span></button><button class="card" id="catch" style="grid-template-columns:70px 1fr;align-items:center"><span style="grid-row:span 2">${picOf(DATA.fly)}</span><b>Tongue Catch</b><span class="q">${p.best ? `Your best is ${p.best}. Beat it in 60 seconds` : "Hear it, catch it. 60 seconds"}</span></button>
+<h2>Play</h2><button class="card" id="catch" style="grid-template-columns:70px 1fr;align-items:center"><span style="grid-row:span 2">${picOf(DATA.fly)}</span><b>Tongue Catch</b><span class="q">${p.best ? `Your best is ${p.best}. Beat it in 60 seconds` : "Hear it, catch it. 60 seconds"}</span></button>
 ${SCENES.length ? "<h2>Real conversations</h2>" : ""}<div class="cards">${SCENES.map((s, i) => !sceneOpen(s, nu) ? "" : `<button class="card" data-s="${i}">${picOf(s.pic)}<b>${s.n}</b><span class="q">${L().sc[s.id] ? "Done " + L().sc[s.id] + (L().sc[s.id] > 1 ? " times" : " time") : "About 2 minutes"}</span></button>`).join("")}</div>
 <p class="foot sm"><b class="brand">Hiyalingo</b><br><button class="txt" id="how">How this works</button> <a class="txt" href="https://arenaproducts7.github.io/play/" target="_blank" rel="noopener">More from 360 Arena</a>${PUBLIC ? '<br><a class="txt" href="classic/">Classes, homework and money converter</a>' : ""}</p></div></div>`;
     branch(); const ro = new ResizeObserver(branch); ro.observe($("#path")); leave = () => ro.disconnect();
@@ -588,7 +589,7 @@ function editWho() {
 function resultsOf(p) {      // everything this person has finished, newest first
   const out = [];
   for (const g in p.L) for (const x of p.L[g].t || []) out.push({ at: x.at, g, n: TESTS[x.t] + (x.t === "stage" && STAGES[x.s] ? ": " + STAGES[x.s].n : ""), v: `${x.ok} of ${x.n}` });
-  for (const x of p.log || []) out.push({ at: x.at, g: x.g, n: x.k === "ways" ? "How I learn best" : x.k === "talk" ? "Conversation: " + (SCENES.find(s => s.id === x.x)?.n || "") : x.k === "game" ? "Tongue Catch" : x.k === "duel" ? "Challenge: " + (DUEL[x.x]?.n || "") : x.k === "level" ? "Level check" : x.x && UNIT[x.x] ? "Lesson: " + UNIT[x.x].n : "Review", v: x.k === "ways" ? x.x : x.k === "game" ? x.ok + " caught" : x.k === "duel" ? x.ok + (x.n ? x.ok === 1 ? " star" : " stars" : " points") : x.n ? `${x.ok} of ${x.n}` : "Done" });
+  for (const x of p.log || []) out.push({ at: x.at, g: x.g, n: x.k === "ways" ? "How I learn best" : x.k === "talk" ? "Conversation: " + (SCENES.find(s => s.id === x.x)?.n || "") : x.k === "game" ? "Tongue Catch" : x.k === "duel" ? "Challenge: " + (x.x === "3" ? "Best of 3" : DUEL[x.x]?.n || "") : x.k === "level" ? "Level check" : x.x && UNIT[x.x] ? "Lesson: " + UNIT[x.x].n : "Review", v: x.k === "ways" ? x.x : x.k === "game" ? x.ok + " caught" : x.k === "duel" ? x.ok + (x.n ? x.ok === 1 ? " star" : " stars" : " points") : x.n ? `${x.ok} of ${x.n}` : "Done" });
   return out.sort((a, b) => b.at - a.at);
 }
 SCREENS.me = () => {
@@ -890,7 +891,9 @@ function carryOver() {
 }
 if (PUBLIC && /^#[pqh]=/.test(location.hash)) location.replace("classic/" + location.hash);      // class, homework and quiz links sent from the older app
 carryOver(); fixUp();
-function begin() { const d = duelArrive(); if (!d) return go(opening()); if (!d.bad) duelG = d.g; go("duel", d.bad ? d : { d }); }
+function begin() {
+  if (/[?&]challenge=1/.test(location.search)) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} if (!/^#duel=/.test(location.hash)) return go("duel"); }
+  const d = duelArrive(); if (!d) return go(opening()); if (!d.bad) duelG = d.g; go("duel", d.bad ? d : { d }); }
 addEventListener("hashchange", () => { if (/^#duel=/.test(location.hash)) begin(); }); begin();
 if (window.claude?.use) {       // extras when opened inside Claude: saved to the account, voices and free-text translation
   claude.use("tts").then(t => { TTS = t; if (t && screen === "book" && !layer.firstChild && !$("#q")?.value && !$("#c1")?.value && !view.scrollTop) go("book"); }).catch(() => {}); claude.use("sample").then(s => sample = s, seeing()).catch(() => {});
