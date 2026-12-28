@@ -1,9 +1,9 @@
 /* ludo offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'ludo-d115cb1955';
-var FILE_VERSION = '4c8d2fdf6f';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "0cbc4df865ba", "./icon-192.png": "a1e2f2204d44", "./icon-512.png": "4ff0ed0deebf", "./index.html": "12490b3dbd2c", "./manifest.webmanifest": "a73ffa976051"};
+var VERSION = 'ludo-56a66f1006';
+var FILE_VERSION = 'a4f465b123';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "0cbc4df865ba", "./icon-192.png": "a1e2f2204d44", "./icon-512.png": "4ff0ed0deebf", "./index.html": "6c38db9ee89f", "./manifest.webmanifest": "a73ffa976051"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
