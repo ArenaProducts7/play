@@ -80,7 +80,7 @@ async function play(id, slow, g = G()) {
   try {
     const it = ITEMS[id], v = vr(g), own = v && VT[v]?.times?.[id]; if (v && !own && VT[v]?.own?.includes(id)) return speak(tx(id, g), g, slow);      // said differently in this country
     const b = await load(own ? v : g, own ? "v" : it.u), t = own || LG[g].times[it.u][it.i], c = ac(); if (!c) return false;
-    hush(); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0, slow ? t[2] : t[0], slow ? t[3] : t[1]); playing = s;
+    hush(); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0, slow ? t[2] : t[0], slow ? t[3] - t[2] : t[1] - t[0]); playing = s;
     const len = slow ? t[3] - t[2] : t[1] - t[0]; return await new Promise(r => { s.done = r; s.onended = () => r(true); setTimeout(r, len * 1000 + 500, true); });
   } catch (e) { toast("The sound couldn’t load. Check your connection."); return false; }
 }

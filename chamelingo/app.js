@@ -145,7 +145,7 @@ async function play(id, slow, g = G()) {
   hush(); if (g === "en") return speak(en(id), "en"); if (!LG[g].v && !LG[g].times?.[ITEMS[id].u]) return speak(tx(id, g), g, slow);
   try {
     const it = ITEMS[id], au = it.au || it.u; if (!LG[g].times[au]) { const said = await speak(tx(id, g), g, slow); if (!said) toast("This device has no " + LG[g].en + " voice, and this topic isn’t recorded yet."); return said; } let b = await load(g, au), t = LG[g].times[au][it.i]; const c = ac(); if (!c) return false; if (slow && t.length < 4) { b = slowed(b, t[0], t[1]); t = [0, 0, 0, b.duration]; }
-    hush(); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0, slow ? t[2] : t[0], slow ? t[3] : t[1]); playing = s;
+    hush(); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0, slow ? t[2] : t[0], slow ? t[3] - t[2] : t[1] - t[0]); playing = s;
     const len = slow ? t[3] - t[2] : t[1] - t[0]; return await new Promise(r => { s.done = r; s.onended = () => { if (playing === s) playing = null; r(true); }; setTimeout(r, len * 1000 + 500, true); });
   } catch (e) { toast("The sound couldn’t load. Check your connection."); return false; }
 }
