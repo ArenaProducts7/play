@@ -1,9 +1,9 @@
 /* reflex-lab-gamer offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'reflex-lab-gamer-cf767893fd';
-var FILE_VERSION = 'be2ee3935e';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "f0d535a626e0", "./icon-192.png": "d13ab032aba7", "./icon-512.png": "02a32de4c175", "./index.html": "ba8fe4e1ad14", "./manifest.webmanifest": "e04564d4bb2f"};
+var VERSION = 'reflex-lab-gamer-f3f95950d5';
+var FILE_VERSION = 'c8922e56ba';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "f0d535a626e0", "./icon-192.png": "d13ab032aba7", "./icon-512.png": "02a32de4c175", "./index.html": "739528bcf861", "./manifest.webmanifest": "e04564d4bb2f"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

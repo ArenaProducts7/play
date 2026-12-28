@@ -1,9 +1,9 @@
 /* glowline offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'glowline-dbb4e3d71c';
-var FILE_VERSION = '8e25eea1ab';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "c668ec7fa304", "./fonts/18bbd1b51ef9.woff2": "e9d5216dd680", "./fonts/a4a694ae14e3.woff2": "9431e93fb6fb", "./fonts/fonts.css": "2b86e6f85785", "./icon-192.png": "7bd13ee2fe71", "./icon-512.png": "271bf8815c13", "./index.html": "4b97c3ace96b", "./manifest.webmanifest": "286f5585536c"};
+var VERSION = 'glowline-9283addd5d';
+var FILE_VERSION = 'f0ec667176';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "c668ec7fa304", "./fonts/18bbd1b51ef9.woff2": "e9d5216dd680", "./fonts/a4a694ae14e3.woff2": "9431e93fb6fb", "./fonts/fonts.css": "2b86e6f85785", "./icon-192.png": "7bd13ee2fe71", "./icon-512.png": "271bf8815c13", "./index.html": "a29bf4f41730", "./manifest.webmanifest": "286f5585536c"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
