@@ -1,5 +1,5 @@
 /* Challenge a friend: play a short round, send it on WhatsApp, and the friend plays the same words. Everything travels inside the link, so there is no server and nobody has to be online together. Loaded before app.js; uses its helpers when called. */
-const APPNAME = "Hollaloo";      // the only place this file names the app
+const APPNAME = "Hiyalingo";      // the only place this file names the app
 const DUELURL = "https://arenaproducts7.github.io/play/chamelingo/", DUELBOX = "chamelingo-duel-in";
 let duelG = null;            // the language of the round being played, when it isn't the one the player is learning
 const DUEL = {

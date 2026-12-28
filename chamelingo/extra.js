@@ -1,4 +1,4 @@
-/* Hollaloo: how a person learns, fast learning, photos and music. Loaded before app.js, which owns the words, sound, lessons and saving.
+/* Hiyalingo: how a person learns, fast learning, photos and music. Loaded before app.js, which owns the words, sound, lessons and saving.
    Per player: ls: { at, g, pref: { way: times chosen }, mem: { way: [right, asked] }, top: [ways] } from the learning quiz.
      xt: { f: [right, asked], o: [right, asked] }: first recall on a later day of words given extra practice in a favourite way (f) or another way (o).
      mu: { on, id }: background music. Per word: xw: f or o. xd: counted in xt already.

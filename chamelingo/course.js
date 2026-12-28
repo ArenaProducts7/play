@@ -1,4 +1,4 @@
-/* Hollaloo: the longer course, for languages that have one. Loaded before app.js, which owns the words, sound and lessons.
+/* Hiyalingo: the longer course, for languages that have one. Loaded before app.js, which owns the words, sound and lessons.
    course/course.json: stages, topics, English and conversations, the same for every language. course/<code>.json: that language's words and tips.
      units: { id, n: name, can, st: stage number from 0, pic, items: [[id, English, 1 for a whole sentence]] }. lines: extra conversation lines { id: English }.
      scenes: like SCENES in app.js, plus st. <code>.json: t: { id: [words, sound guide, note about where they say it differently] }, g: { topic: [tip title, tip] },

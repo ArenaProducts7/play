@@ -1,4 +1,4 @@
-/* Hollaloo: how the learner is doing. Loaded before app.js, which owns the words, sound, lessons and saving.
+/* Hiyalingo: how the learner is doing. Loaded before app.js, which owns the words, sound, lessons and saving.
    Good and bad days, the four tests, the syllabus and the Progress page.
    Saved per language, in L(): ra: last 30 first answers of a day, 1 or 0. late: [day, right] for words not practised for 7 days or more.
      sh: { day: words that stuck }. t: results { t: day|week|stage|mile, d, at, s: stage, n, ok, sk: { skill: [right, asked] }, rep, ids }. stg: { stage: day passed }. wk: day of the last weekly check.

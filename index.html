@@ -156,7 +156,7 @@ const inv = WEB && /[?&]i=([A-Za-z0-9]{4,12})(?=&|$)/.exec(location.search);   /
 const play = f => WEB ? f + "/" + (inv ? "?i=" + inv[1] : "") : "#play-" + f;
 const all = groups.flatMap(g => g[2]);
 // The language app is built outside offline-games and has no one-file download
-const APPS = WEB ? [["chamelingo","Hollaloo","Ages 5 to adult: 253 languages","","Hear it, say it, use it: words and phrases with sound, and a travel phrasebook."]] : [];
+const APPS = WEB ? [["chamelingo","Hiyalingo","Ages 5 to adult: 253 languages","","Hear it, say it, use it: words and phrases with sound, and a travel phrasebook."]] : [];
 const SHARED = ["lantern-isles", "chamelingo"];   // cards with a Share button (Zion, 26 Dec 2026); add a folder name to give another card one
 const shareBtn = (f, t) => SHARED.includes(f) ? `<button type="button" class="sh" data-s="${f}" data-n="${t}" aria-label="Share ${t}">Share</button>` : "";
 const ONLINE = ["ludo", "chess", "domino-yard", "reggae-tycoon", "phosphor-rally", "glowline", "original-zion"];   // two people on two phones (shared-online/README.md); ?challenge=1 opens the page with the WhatsApp button
