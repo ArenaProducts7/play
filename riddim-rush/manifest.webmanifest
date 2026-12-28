@@ -1,13 +1,13 @@
 {
  "name": "Reggae Run",
  "short_name": "Reggae Run",
- "description": "Everyone: swipe and dodge. Swipe the lanes and grab the records.",
+ "description": "Everyone: 3D crowd run and sound clash. Grow your crew through the gates, play your tunes and win the sound clash.",
  "id": "/play/riddim-rush/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=riddim-rush",
  "scope": "./",
  "display": "standalone",
- "background_color": "#111111",
- "theme_color": "#111111",
+ "background_color": "#0d1030",
+ "theme_color": "#0d1030",
  "icons": [
   {
    "src": "icon-192.png",
@@ -28,7 +28,6 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait",
  "related_applications": [
   {
    "platform": "webapp",
