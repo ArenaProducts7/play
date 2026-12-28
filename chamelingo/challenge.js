@@ -15,7 +15,9 @@
   function auto(o) { var u = navigator.userActivation; if (!u || !u.isActive) return false; whatsapp(o); return true; }
   function copy(o) { return (navigator.clipboard ? navigator.clipboard.writeText(full(o)) : Promise.reject()).then(function () { return "copied"; }, function () { sheet({ title: "Copy this message", body: full(o), pick: true, buttons: [["Done", null]] }); return "shown"; }); }
   function share(o) { if (!navigator.share) return copy(o); return navigator.share({ text: full(o) }).then(function () { return "shared"; }, function (e) { return e && e.name === "AbortError" ? "closed" : copy(o); }); }
-  function text(game) { return "I challenge you to a game of " + game + "! Tap the link and we play each other straight away:"; }
+  function text(game, seats) { return "I challenge you to a game of " + game + "! " + (seats > 2 ? "Up to " + seats + " of us can play. Tap the link to join my table:" : "Tap the link and we play each other straight away:"); }
+  /* words for a table with more than two seats: n people have a seat, of seats. top and small go on the button, line above it; full = hide the button */
+  function group(n, seats) { var left = Math.max(0, seats - n), W = ["no", "one", "two", "three", "four", "five"]; return { left: left, full: !left, top: n > 1 ? "Invite more friends" : "Send on WhatsApp", small: n > 1 ? (left === 1 ? "One seat" : W[left].charAt(0).toUpperCase() + W[left].slice(1) + " seats") + " left, same link" : "To a group, or to one friend after another", line: !left ? "Everyone is here. The table is full." : n > 1 ? n + " of " + seats + " seats taken." : left > 1 ? "Invite up to " + W[left] + " friends. One link works for all of them." : "Invite a friend." }; }
   function back(game) { return "I’m in " + game + " and ready to play you. Tap the link to come back to our game:"; }
   function label(t, small) { return ICON + "<span>" + t + (small ? "<small>" + small + "</small>" : "") + "</span>"; }
 
@@ -34,5 +36,5 @@
 
   function css() { if (document.getElementById("ac-css")) return; var s = document.createElement("style"); s.id = "ac-css"; s.textContent = ".ac-wa{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;background:#0b7a45!important;color:#fff!important;text-shadow:none!important}.ac-wa .ac-i{flex:none;width:30px;height:30px;fill:none}.ac-wa span{display:block;color:#fff;margin:0;text-align:left;font-size:inherit;opacity:1}.ac-wa small{display:block;color:#fff;opacity:1;margin-top:2px}.pr-btn.ac-wa span{font-weight:700}.pr-btn.ac-wa small{font-weight:400}"; document.head.appendChild(s); }
   if (document.head) css(); else addEventListener("DOMContentLoaded", css);
-  window.ArenaChallenge = { whatsapp: whatsapp, auto: auto, share: share, copy: copy, text: text, back: back, label: label, sheet: sheet, close: close, open: function () { return now; } };
+  window.ArenaChallenge = { whatsapp: whatsapp, auto: auto, share: share, copy: copy, text: text, group: group, back: back, label: label, sheet: sheet, close: close, open: function () { return now; } };
 })();

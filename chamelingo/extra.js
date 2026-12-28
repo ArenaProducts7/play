@@ -45,9 +45,9 @@ function learnq(a = {}) {
     const aud = w === "hear" || w === "say" && canHear() ? `<div class="aud"><button class="${w === "hear" ? "big" : ""}" data-a="0">${ICON.play}Hear it</button><button data-a="1">${ICON.slow}Slowly</button></div>` : "";
     mid.innerHTML = `<div class="word">${pic(id)}${w === "hear" ? "" : T}${w === "see" || w === "say" ? sayLine(id) : ""}<div>${esc(en(id))}</div>${aud}</div>`; mid.querySelectorAll("[data-a]").forEach(b => b.onclick = () => play(id, +b.dataset.a)); if (aud) play(id);
     if (w !== "write") return btn(w === "say" ? "I’ve said it" : "Next", next);
-    const want = graph(tx(id)).filter(c => /[\p{L}\p{M}\p{N}ー]/u.test(c)), tiles = shuffle(want.map((c, j) => [c, j])); let at = 0; btn("Next", next); $("#nx").disabled = true;
+    const want = letters(tx(id)), tiles = shuffle(want.map((c, j) => [c, j])); let at = 0; btn("Next", next); $("#nx").disabled = true;
     mid.insertAdjacentHTML("beforeend", `<div class="slot" id="sl" ${attr()} aria-live="polite"></div><div class="tiles" ${attr()}>${tiles.map(([c]) => `<button class="tile">${esc(c)}</button>`).join("")}</div>`);
-    $(".tiles", mid).onclick = e => { const b = e.target.closest(".tile"); if (!b || b.disabled) return; if (b.textContent !== want[at]) { blip(false); return; } b.disabled = true; b.classList.add("used"); at++; $("#sl").textContent = want.slice(0, at).join(""); if (at === want.length) { blip(true); $("#nx").disabled = false; $("#nx").focus({ preventScroll: true }); } };
+    $(".tiles", mid).onclick = e => { const b = e.target.closest(".tile"); if (!b || b.disabled) return; if (norm(b.textContent) !== norm(want[at])) { blip(false); return; } b.disabled = true; b.classList.add("used"); at++; $("#sl").textContent = want.slice(0, at).join(""); if (at === want.length) { blip(true); $("#nx").disabled = false; $("#nx").focus({ preventScroll: true }); } };
   }
   function prefs(i) {
     if (i >= Q.length) return test(0); const [q, o] = Q[i]; say(q); const prefFoot = () => { ft.innerHTML = `<button class="btn lt" id="sk">Skip this one</button>`; $("#sk").onclick = () => { done++; prefs(i + 1); }; }; prefFoot();
