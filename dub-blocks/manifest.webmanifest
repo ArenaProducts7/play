@@ -1,7 +1,7 @@
 {
  "name": "Speaker Stack",
  "short_name": "Speaker Stack",
- "description": "Everyone: one-tap stacking. One tap. How high can you stack the speakers?",
+ "description": "Everyone: 3D stacking on the beat. Stack the speakers on the beat and build the biggest sound system.",
  "id": "/play/dub-blocks/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=dub-blocks",
  "scope": "./",
@@ -28,7 +28,6 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait",
  "related_applications": [
   {
    "platform": "webapp",

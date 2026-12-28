@@ -17,9 +17,10 @@
   function lantern() { var f = js("lantern-isles-family-v1"); return { id: f.cur || "", s: (f.data && f.data[f.cur]) || {} }; }
   // each game's score, read from the progress it already saves on this device: [name, what the number is, how to read it]
   var GAMES = {
+    "riddim-relay": ["Riddim Relay", "Best solo score", function () { return js("riddim-relay-v1").best; }],
     "original-zion": ["Original Zion", "Medals earned", function () { return js("original-zion-v1").score; }],
     "ludo": ["Ludo Yard", "Games won", function () { return js("ludo-yard-v1").won; }],
-    "chess": ["Ras Chess", "Crowns", function () { return js("arena-chess-v1").crowns; }],
+    "chess": ["Original Zion Chess", "Crowns", function () { return js("arena-chess-v1").crowns; }],
     "reggae-tycoon": ["Reggae Tycoon", "Best Daily Tour", function () { return js("rt-daily").best; }],
     "domino-yard": ["Domino Yard", "Hands won", function () { return js("domino-yard-v1").handsWon; }],
     "lantern-isles": ["Count with Shyla", "Stars", function () { return lantern().s.stars; }],
