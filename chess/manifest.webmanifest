@@ -1,13 +1,13 @@
 {
- "name": "Ras Chess",
- "short_name": "Ras Chess",
- "description": "1 or 2 players: chess and draughts. Pick your empire and lead its army, on your own or against a friend anywhere.",
+ "name": "Original Zion Chess",
+ "short_name": "Original Zion Chess",
+ "description": "1 or 2 players: chess and draughts. Classic pieces or six great empires. Play the computer, or a friend anywhere.",
  "id": "/play/chess/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=chess",
  "scope": "./",
  "display": "standalone",
- "background_color": "#5A1410",
- "theme_color": "#5A1410",
+ "background_color": "#1A0F45",
+ "theme_color": "#1A0F45",
  "icons": [
   {
    "src": "icon-192.png",

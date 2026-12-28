@@ -1,7 +1,7 @@
 {
  "name": "Reggae Match",
  "short_name": "Reggae Match",
- "description": "Puzzle fans: match three. Match three, then build the biggest dance in the yard.",
+ "description": "Puzzle fans: 3D match three. Match three in bright 3D, then build the dance.",
  "id": "/play/sound-yard/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=sound-yard",
  "scope": "./",
@@ -28,7 +28,6 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait",
  "related_applications": [
   {
    "platform": "webapp",

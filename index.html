@@ -115,7 +115,7 @@ dt{font-weight:800;font-size:19px;color:var(--sun)}dd{margin:2px 0 0}footer a{co
 <div><dt>Updates</dt><dd>Installed games get new versions by themselves when you're online. If you're in the middle of a game, tap Update when you're ready. Your scores stay. A downloaded file can't change itself, so it shows a link when there's a newer one.</dd></div>
 <div><dt>Scores</dt><dd>Your progress stays where you play. On an iPhone, the installed game and Safari keep separate scores.</dd></div>
 <div class="web" id="lbn" hidden><dt>Leaderboards</dt><dd>Open a game and tap Scores to join with a nickname. It's optional. <a href="parents.html">For parents: what it saves and how to delete it</a>.</dd></div>
-<div><dt>What needs internet</dt><dd>Playing online with friends (Ludo Yard, Ras Chess, Reggae Tycoon, Domino Yard, Neon Tennis, Glow Paddle, and Original Zion) and radio (the reggae games). <span class="app">They are blocked when you play on this page, so use the public website.</span></dd></div>
+<div><dt>What needs internet</dt><dd>Playing online with friends (Ludo Yard, Original Zion Chess, Reggae Tycoon, Domino Yard, Neon Tennis, Glow Paddle, and Original Zion) and radio (the reggae games). <span class="app">They are blocked when you play on this page, so use the public website.</span></dd></div>
 <div class="app"><dt>Public website</dt><dd><a href="https://arenaproducts7.github.io/play/" target="_blank" rel="noopener">arenaproducts7.github.io/play</a> has the same games. Anyone can open it, with no Claude account.</dd></div>
 </dl>
 <p class="web" style="margin-top:26px"><a href="dashboard.html">Arena Agency Dashboard</a> (owner login)</p>
@@ -130,7 +130,7 @@ const groups = [
   ["glimbs","Body Quiz","Students: bones and muscles","Body Quiz - bones and muscles","Tap a glowing body and name each part.","3.1 MB"]]],
  ["Arcade", "", [
   ["ludo","Ludo Yard","1 to 4 players: two 3D Ludo games","Ludo Yard - 3D Ludo","Pick your country. Play classic, or Hustle with sums and coins.","1.4 MB"],
-  ["chess","Ras Chess","1 or 2 players: chess and draughts","Ras Chess - chess and draughts","Lead Rome, the Zulu, Kush and more. Learn with a coach, or play a friend online.","6.0 MB"],
+  ["chess","Original Zion Chess","1 or 2 players: chess and draughts","Original Zion Chess - chess and draughts","Classic pieces or six great empires. Learn with a coach, or play a friend online.","6.7 MB"],
   ["riddim-relay","Riddim Relay","1 to 8 players: pass the beat","Riddim Relay - pass the beat","Play a beat and send it. Your friend plays it back from memory, then adds the bass.","1.0 MB"],
   ["reggae-tycoon","Reggae Tycoon","1 to 6 players: reggae property game","Reggae Tycoon - property game","Buy the world’s reggae landmarks. Play friends anywhere.","1.1 MB"],
   ["domino-yard","Domino Yard","1 to 4 players: classic dominoes","Domino Yard - classic dominoes","Slam tiles against the computer, or online with friends.","1.3 MB"],
@@ -138,13 +138,13 @@ const groups = [
   ["glowline","Glow Paddle","1 or 2 players: fast paddle game","Glow Paddle - 1 or 2 players","Slide, curve and smash in eight 3D arenas.","1.0 MB"],
   ["reflex-lab","Reflex Test","1 to 6 players: speed, aim and memory","Reflex Test - speed, aim and memory","120 quick levels, gamer drills, a new dare every day and live races with friends.","0.6 MB"]]],
  ["Fitness clubs", "Demos branded for Ironvale Athletic Club, a made-up gym.", [
-  ["focus-reps","Focus Gym","Adults: 6-minute focus workout","Focus Gym - 6-minute focus workout","Four short drills that adapt to you.","0.2 MB"],
+  ["focus-reps","Focus Gym","Daily mountain climb for your focus","Focus Gym - daily mountain climb","Stay focused to climb eight 3D peaks.","1.1 MB"],
   ["club-season","Gym Squads","Gym members: six-week team game","Gym Squads - six-week team game","Check in, back your squad and claim the town.","0.2 MB"]]],
  ["Reggae", "Photo and radio rights for these four games are not cleared yet.", [
-  ["dub-blocks","Speaker Stack","Everyone: one-tap stacking","Speaker Stack - one-tap stacking","Tap to stack the speakers. How high can you go?","0.1 MB"],
-  ["sound-yard","Reggae Match","Puzzle fans: match three","Reggae Match - match-three puzzle","Win 15 story levels and build the yard dance.","0.3 MB"],
+  ["dub-blocks","Speaker Stack","Everyone: 3D stacking on the beat","Speaker Stack - 3D stacking","Stack the speakers on the beat. 40 nights and a new stack every day.","0.9 MB"],
+  ["sound-yard","Reggae Match","Puzzle fans: 3D match three","Reggae Match - 3D match three","60 nights, six dances to build and 45 cards to collect.","0.9 MB"],
   ["riddim-rush","Reggae Run","Everyone: 3D crowd run and sound clash","Reggae Run - 3D crowd run","Grow your crew through the gates, then win the sound clash.","0.7 MB"],
-  ["sound-man","Reggae Crew","Strategy fans: run a sound system","Reggae Crew - run a sound system","Pack the van, set up and win the clash.","0.1 MB"]]]
+  ["sound-man","Reggae Crew","Everyone: 3D sound clash","Reggae Crew - 3D sound clash","Drop the right tune on the beat and win the crowd.","0.9 MB"]]]
 ];
 const SITE = "https://arenaproducts7.github.io/play/";
 const WEB = document.documentElement.dataset.site === "web";   // true on the public website
@@ -158,9 +158,9 @@ const all = groups.flatMap(g => g[2]);
 const HIYA = ["chamelingo","Hiyalingo","Ages 5 to adult: 253 languages","","Hear it, say it, use it: words and phrases with sound, and a travel phrasebook."], APPS = WEB ? [HIYA] : [];
 const SHARED = ["lantern-isles", "chamelingo"];   // cards with a Share button (Zion, 26 Dec 2026); add a folder name to give another card one
 const shareBtn = (f, t) => SHARED.includes(f) ? `<button type="button" class="sh" data-s="${f}" data-n="${t}" aria-label="Share ${t}">Share</button>` : "";
-const ONLINE = ["riddim-relay", "ludo", "chess", "domino-yard", "reggae-tycoon", "phosphor-rally", "glowline", "original-zion", "glimbs", "reflex-lab", "chamelingo", "lantern-isles"];   // two people on two phones (shared-online/README.md); ?challenge=1 opens the page with the WhatsApp button
+const ONLINE = ["riddim-relay", "ludo", "chess", "domino-yard", "reggae-tycoon", "phosphor-rally", "glowline", "focus-reps", "original-zion", "glimbs", "reflex-lab", "chamelingo", "lantern-isles"];   // two people on two phones (shared-online/README.md); ?challenge=1 opens the page with the WhatsApp button
 const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waico"/></svg>', dare = f => `href="${WEB ? "" : SITE}${f}/?challenge=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'}`;
-const TURNS = ["riddim-relay", "chamelingo"];   // friends can also play their turn later
+const TURNS = ["riddim-relay", "chamelingo", "focus-reps"];   // friends can also play their turn later
 const SEATS = {"ludo": 4, "domino-yard": 4, "reggae-tycoon": 6, "lantern-isles": 6, "glimbs": 6, "reflex-lab": 6}, pals = f => SEATS[f] ? "friends" : "a friend";   // tables for more than two
 const dareBtn = (f, t) => ONLINE.includes(f) ? `<a class="wa" ${dare(f)} aria-label="Challenge ${pals(f)} at ${t} on WhatsApp">${WA}Challenge ${pals(f)}</a>` : "";
 document.getElementById("pick").innerHTML = ONLINE.map(f => { const g = [...all, HIYA].find(x => x[0] === f); return `<a ${dare(f)} aria-label="Challenge ${pals(f)} at ${g[1]}"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><span>${g[1]}<small>${TURNS.includes(f) ? "Any time" : (SEATS[f] ? "2 to " + SEATS[f] : 2) + " players"}</small></span></a>`; }).join("");
@@ -208,7 +208,7 @@ for (const b of document.querySelectorAll(".b>.pl")) b.style.backgroundImage = `
 {
   // Per-game share buttons were taken off the cards on 26 Dec 2026 at Zion's request.
   const $ = id => document.getElementById(id), hero = $("top"), ring = $("ring"), dial = $("dial");
-  const COLOR = {"riddim-relay":"#ff8f7d","original-zion":"#e9b949","ludo":"#8fb4ff","chess":"#ff8a5c","reggae-tycoon":"#5fd38a","domino-yard":"#ffb02e","chamelingo":"#ffa94d","lantern-isles":"#ffc928","glimbs":"#4fd8cc","phosphor-rally":"#ff9ccb","glowline":"#86cbff","focus-reps":"#76e0ae","reflex-lab":"#ff9180","club-season":"#ffb648","dub-blocks":"#ffd84f","sound-yard":"#93e06a","riddim-rush":"#ff8f87","sound-man":"#6fdc98"};
+  const COLOR = {"riddim-relay":"#ff8f7d","original-zion":"#e9b949","ludo":"#8fb4ff","chess":"#a884ff","reggae-tycoon":"#5fd38a","domino-yard":"#ffb02e","chamelingo":"#ffa94d","lantern-isles":"#ffc928","glimbs":"#4fd8cc","phosphor-rally":"#ff9ccb","glowline":"#86cbff","focus-reps":"#76e0ae","reflex-lab":"#ff9180","club-season":"#ffb648","dub-blocks":"#ffd84f","sound-yard":"#93e06a","riddim-rush":"#ff8f87","sound-man":"#6fdc98"};
   const games = [...all, ...APPS], n = games.length, calm = matchMedia("(prefers-reduced-motion:reduce)");
   ring.insertAdjacentHTML("beforeend", games.map(([f,t]) => `<a href="${f === "chamelingo" ? f + "/" : play(f)}" draggable="false" aria-label="Play ${t}"><img src="img/${f}.webp" alt="" width="288" height="288" draggable="false"></a>`).join(""));
   const els = [...ring.querySelectorAll("a")]; let pos = 0, front = -1, raf = 0, rx = 0, ry = 0;

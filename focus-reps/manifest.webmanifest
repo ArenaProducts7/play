@@ -1,7 +1,7 @@
 {
  "name": "Focus Gym",
  "short_name": "Focus Gym",
- "description": "Adults: 6-minute focus workout. Six minutes a day. Can you hold your focus?",
+ "description": "Daily mountain climb for your focus. Stay focused, climb the mountain.",
  "id": "/play/focus-reps/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=focus-reps",
  "scope": "./",
@@ -28,12 +28,12 @@
    "purpose": "maskable"
   }
  ],
- "orientation": "portrait",
  "related_applications": [
   {
    "platform": "webapp",
    "url": "https://arenaproducts7.github.io/play/focus-reps/manifest.webmanifest",
    "id": "https://arenaproducts7.github.io/play/focus-reps/"
   }
- ]
+ ],
+ "orientation": "portrait"
 }

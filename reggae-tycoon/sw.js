@@ -1,9 +1,9 @@
 /* reggae-tycoon offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'reggae-tycoon-2eb1a65805';
-var FILE_VERSION = '55d22db1f2';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "fa519573ab6f", "./icon-192.png": "35495cc9dc01", "./icon-512.png": "c91957c86247", "./index.html": "6f0394b64e54", "./manifest.webmanifest": "96fd64241fc8"};
+var VERSION = 'reggae-tycoon-b27ddf80e9';
+var FILE_VERSION = 'bae318a517';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "fa519573ab6f", "./icon-192.png": "35495cc9dc01", "./icon-512.png": "c91957c86247", "./index.html": "0ae090fb97b2", "./manifest.webmanifest": "96fd64241fc8"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
