@@ -1,9 +1,9 @@
 /* domino-yard offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'domino-yard-4dacd47ff2';
-var FILE_VERSION = 'aa2838d139';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "fa00956be1e6", "./icon-192.png": "8e21bd495fca", "./icon-512.png": "6cfccdd5002a", "./index.html": "ee78887cbe01", "./manifest.webmanifest": "6ae64c53cefd"};
+var VERSION = 'domino-yard-846a6f4480';
+var FILE_VERSION = '08e1338e07';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "fa00956be1e6", "./icon-192.png": "8e21bd495fca", "./icon-512.png": "6cfccdd5002a", "./index.html": "7c67d95942c4", "./manifest.webmanifest": "6ae64c53cefd"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
@@ -25,6 +25,10 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION && /^domino-yard-[0-9a-f]{10}$/.test(k); }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('notificationclick', function (e) {   // "your friend has joined": bring the game to the front (shared-online/challenge.js)
+  e.notification.close(); if (e.notification.data !== 'arena-room') return;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(function (l) { return l.length ? l[0].focus() : self.clients.openWindow('./'); }));
 });
 self.addEventListener('message', function (e) { if (e.data === 'arena-update') self.skipWaiting(); });
 function look(e) { if (e.tag === 'arena-update') e.waitUntil(self.registration.update().catch(function () {})); }

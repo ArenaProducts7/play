@@ -1,9 +1,9 @@
 /* reggae-tycoon offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'reggae-tycoon-9b2d7acbc3';
-var FILE_VERSION = '971ad5b313';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "fa519573ab6f", "./icon-192.png": "35495cc9dc01", "./icon-512.png": "c91957c86247", "./index.html": "0e69049b64f7", "./manifest.webmanifest": "96fd64241fc8"};
+var VERSION = 'reggae-tycoon-4a4caf82bb';
+var FILE_VERSION = '174bf67140';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "fa519573ab6f", "./icon-192.png": "35495cc9dc01", "./icon-512.png": "c91957c86247", "./index.html": "d8e1326cd09d", "./manifest.webmanifest": "96fd64241fc8"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
@@ -25,6 +25,10 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION && /^reggae-tycoon-[0-9a-f]{10}$/.test(k); }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('notificationclick', function (e) {   // "your friend has joined": bring the game to the front (shared-online/challenge.js)
+  e.notification.close(); if (e.notification.data !== 'arena-room') return;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(function (l) { return l.length ? l[0].focus() : self.clients.openWindow('./'); }));
 });
 self.addEventListener('message', function (e) { if (e.data === 'arena-update') self.skipWaiting(); });
 function look(e) { if (e.tag === 'arena-update') e.waitUntil(self.registration.update().catch(function () {})); }

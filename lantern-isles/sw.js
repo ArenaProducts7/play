@@ -1,9 +1,9 @@
 /* lantern-isles offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'lantern-isles-748a6988a2';
-var FILE_VERSION = '1db5cbcc9e';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "1621d216365d", "./fonts/503e7ed21f0e.woff2": "6e1c95801841", "./fonts/9abf3bd28dd2.woff2": "f9bdea41991c", "./fonts/f5fe334e558d.woff2": "8705b676ec79", "./fonts/ff573f5680f2.woff2": "7c80e80552d9", "./fonts/fonts.css": "bcc99f45dc35", "./icon-192.png": "4c3a0d075690", "./icon-512.png": "208a91a6c9a4", "./index.html": "a941b2e429f6", "./manifest.webmanifest": "7c099727f073"};
+var VERSION = 'lantern-isles-42f43812ce';
+var FILE_VERSION = 'dcce85a3b6';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "1621d216365d", "./fonts/503e7ed21f0e.woff2": "6e1c95801841", "./fonts/9abf3bd28dd2.woff2": "f9bdea41991c", "./fonts/f5fe334e558d.woff2": "8705b676ec79", "./fonts/ff573f5680f2.woff2": "7c80e80552d9", "./fonts/fonts.css": "bcc99f45dc35", "./icon-192.png": "4c3a0d075690", "./icon-512.png": "208a91a6c9a4", "./index.html": "1f1f65a516d8", "./manifest.webmanifest": "b639881d7ebb"};
 var EXTRA = {"./music/goldberg-01.mp3": "2d2fb84e7325", "./music/goldberg-03.mp3": "113d07fcbc00", "./music/goldberg-04.mp3": "98e8a4247689", "./music/goldberg-07.mp3": "e3121a101d43", "./music/goldberg-08.mp3": "1aa8b787be1d", "./music/goldberg-10.mp3": "d2084a3557bd", "./music/goldberg-12.mp3": "628916de0976", "./music/goldberg-13.mp3": "b1f2ce447275", "./music/goldberg-14.mp3": "2fcbc4388b8d", "./music/goldberg-16.mp3": "ea6646becfdd", "./music/goldberg-19.mp3": "f5f1a87662ce", "./music/goldberg-20.mp3": "6e7d2e960e7d", "./music/goldberg-22.mp3": "0f9fde681f0a", "./music/goldberg-25.mp3": "ceb515f75201", "./music/goldberg-30.mp3": "e8a6947a9f04", "./music/goldberg-31.mp3": "b5c33cffab2c", "./music/tracks.json": "19f1aa103c6a", "./vs/card.jpg": "8e3c3b2eb44c", "./vs/index.html": "2afd2af7efd1", "./vs/two.html": "446eee2a95b2", "./vs/two.jpg": "b5cf3a2460c0"};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
@@ -25,6 +25,10 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION && /^lantern-isles-[0-9a-f]{10}$/.test(k); }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('notificationclick', function (e) {   // "your friend has joined": bring the game to the front (shared-online/challenge.js)
+  e.notification.close(); if (e.notification.data !== 'arena-room') return;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(function (l) { return l.length ? l[0].focus() : self.clients.openWindow('./'); }));
 });
 self.addEventListener('message', function (e) { if (e.data === 'arena-update') self.skipWaiting(); });
 function look(e) { if (e.tag === 'arena-update') e.waitUntil(self.registration.update().catch(function () {})); }
