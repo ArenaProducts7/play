@@ -135,7 +135,7 @@ function pickMusic() {
 
 /* ---------- parts of the hands-free conversation, which is in conv.js ---------- */
 const pairNow = () => { const p = P(), g = LG[p.th] ? p.th : G(); return [!p.me || p.me === g || p.me !== "en" && !LG[p.me] ? g === "en" ? G() : "en" : p.me, g]; };
-const sayable = (r, t) => canSay(t) || r.id && LG[t]?.v || t !== "en" && !!recd(r.pb || r.id, t);
+const sayable = (r, t) => canSay(t) || cloudCan(r.t, t) || r.id && LG[t]?.v || t !== "en" && !!recd(r.pb || r.id, t);
 async function sayOut(r, t, slow) {      // true when a voice said it
   const rate = slow ? .6 : (P().pace || "slow") === "slow" ? .8 : .95, s = slow || (P().pace || "slow") === "slow";
   if (t !== "en" && recd(r.pb || r.id, t)) try { return await playRec(r.pb || r.id, slow, t); } catch (e) {}

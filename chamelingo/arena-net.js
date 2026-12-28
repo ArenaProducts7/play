@@ -41,7 +41,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   "use strict";
   var ICON = '<svg class="ac-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.300-4.3A8.600 8.600 0 1 1 8 19.300z"/><path d="M9 8.500c-.6 3 3.500 7 6.500 6.500l.5-1.800-2.100-1-1 .9c-1-.5-1.700-1.200-2.200-2.200l.9-1-1-2.100z" fill="currentColor" stroke-width="1"/></svg>';
   function full(o) { return o.text + (o.url ? "\n" + o.url : ""); }
-  function whatsapp(o) { var a = document.createElement("a"); a.href = "https://wa.me/?text=" + encodeURIComponent(full(o)); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
+  /* An invite to a live room (#room= in the link) also has to bring its sender back to the waiting room.
+     iPhone and iPad: the share sheet sends from inside WhatsApp's own small window, and closing it lands back in the game.
+     Android: WhatsApp opens on top. A web page can't close it, so a notification waits there: one tap comes back to the game. It is asked for once. */
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1, ASK = "arena-tell-v1", sent = 0;
+  function whatsapp(o) {
+    if (!/#room=/.test(o.url || "")) return open(o); sent = Date.now();
+    if (IOS && navigator.share) { navigator.share({ text: full(o) }).catch(function (e) { if (!e || e.name !== "AbortError") open(o); }); return; }
+    if (!canAsk()) return open(o);
+    sheet({ title: "Get a tap to come back?", body: "WhatsApp opens on top of the game. We can put a notification there: one tap brings you back to your game, and it tells you when your friend joins.", buttons: [["Yes, then open WhatsApp", function () { askTell().then(function () { open(o); }); }, 0, 0, 1], ["No, just open WhatsApp", function () { said(); open(o); }]] });
+  }
+  function said() { try { localStorage.setItem(ASK, "1"); } catch (e) {} }
+  function canTell() { return "Notification" in window && !!navigator.serviceWorker && !!navigator.serviceWorker.controller && navigator.maxTouchPoints > 0; }
+  function canAsk() { var a = 1; try { a = localStorage.getItem(ASK); } catch (e) {} return !a && canTell() && !IOS && Notification.permission === "default"; }
+  function askTell() { said(); try { return Promise.resolve(Notification.requestPermission()).catch(function () {}); } catch (e) { return Promise.resolve(); } }
+  /* a notification from this page itself (nothing is sent anywhere). Only while the page is out of sight */
+  function tell(title, body) { if (!document.hidden || !canTell() || Notification.permission !== "granted") return; navigator.serviceWorker.ready.then(function (r) { if (document.hidden) return r.showNotification(title, { body: body, tag: "arena-room", renotify: true, icon: "icon-192.png", data: "arena-room" }); }).catch(function () {}); }
+  function untell() { if (canTell()) navigator.serviceWorker.ready.then(function (r) { return r.getNotifications({ tag: "arena-room" }); }).then(function (l) { l.forEach(function (x) { x.close(); }); }).catch(function () {}); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) return untell(); if (Date.now() - sent < 8000) { sent = 0; tell("Your game is open and waiting", "Sent the invite? Tap here to go back to your game."); } });
+  function open(o) { var a = document.createElement("a"); a.href = "https://wa.me/?text=" + encodeURIComponent(full(o)); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
   /* After a short wait (making the room) the browser may no longer count this as the player's tap. Then nothing opens, and the green button on the screen does it. */
   function auto(o) { var u = navigator.userActivation; if (!u || !u.isActive) return false; whatsapp(o); return true; }
   function copy(o) { return (navigator.clipboard ? navigator.clipboard.writeText(full(o)) : Promise.reject()).then(function () { return "copied"; }, function () { sheet({ title: "Copy this message", body: full(o), pick: true, buttons: [["Done", null]] }); return "shown"; }); }
@@ -67,7 +85,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   function css() { if (document.getElementById("ac-css")) return; var s = document.createElement("style"); s.id = "ac-css"; s.textContent = ".ac-wa{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;background:#0b7a45!important;color:#fff!important;text-shadow:none!important}.ac-wa .ac-i{flex:none;width:30px;height:30px;fill:none}.ac-wa span{display:block;color:#fff;margin:0;text-align:left;font-size:inherit;opacity:1}.ac-wa small{display:block;color:#fff;opacity:1;margin-top:2px}.pr-btn.ac-wa span{font-weight:700}.pr-btn.ac-wa small{font-weight:400}"; document.head.appendChild(s); }
   if (document.head) css(); else addEventListener("DOMContentLoaded", css);
-  window.ArenaChallenge = { whatsapp: whatsapp, auto: auto, share: share, copy: copy, text: text, group: group, back: back, label: label, sheet: sheet, close: close, open: function () { return now; } };
+  window.ArenaChallenge = { whatsapp: whatsapp, auto: auto, share: share, tell: tell, copy: copy, text: text, group: group, back: back, label: label, sheet: sheet, close: close, open: function () { return now; } };
 })();
 
 /* Arena online rooms: 2 to 6 players, one invite link, one ordered list of events that everybody gets in the same order.
@@ -90,6 +108,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function goodName(s) { var m = /^([A-Z][a-z]+) ([A-Z][a-z]+) ([1-9]\d?)$/.exec(s || ""); return !!m && ADJ.indexOf(m[1]) >= 0 && ANI.indexOf(m[2]) >= 0; }
   function newName() { var n = ADJ[rnd(ADJ.length)] + " " + ANI[rnd(ANI.length)] + " " + (1 + rnd(99)); write(STORE + ":name", n); return n; }
   function name() { var n = read(STORE + ":name"); return goodName(n) ? n : newName(); }
+  /* a ready-made picture for each player, given by chance and changed with a tap. Never a photo. They travel in the room's list as {who: {f: number, n: nickname}} and reach the game as players[i].pic */
+  var PICS = "🦁 🐯 🐼 🦊 🐸 🐵 🦄 🐲 🦅 🐬 🐢 🦋 🐝 🐘 🦒 🦓 🐧 🦉 🐺 🐨 ⚽ 🎧 👑 🚀".split(" ");
+  function face() { var f = read(STORE + ":face"); if (typeof f !== "number" || !PICS[f]) { f = rnd(PICS.length); write(STORE + ":face", f); } return f; }
+  function dress(r, l) { l.forEach(function (p) { var w = r.who[p.seat]; if (w) { p.pic = PICS[w.f]; if (w.n) p.name = w.n; } }); return l; }
+  function pickFace(r) {      // the sheet behind "Change my picture"
+    var f = face(), s = ArenaChallenge.sheet({ title: "Your picture", body: "Your friend sees this and your nickname.", html: '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px">' + PICS.map(function (p, i) { return '<button type="button" data-f="' + i + '" aria-label="Picture ' + (i + 1) + '" aria-pressed="' + (i === f) + '" style="font-size:26px;min-height:52px;margin:0;padding:0' + (i === f ? ";border-color:#7fe3ad;background:#0b5a35" : "") + '">' + p + "</button>"; }).join("") + '</div><p id="nn" style="font-weight:700"></p>',
+      buttons: [["Another nickname", function () { newName(); show(); say(); }, 0, 1], ["Done", null, 0, 0, 1]] }), q = s.host.shadowRoot;
+    function show() { q.querySelector("#nn").textContent = name(); } function say() { if (r && !r.gone) { r.name = name(); r.send({ who: { f: face(), n: r.name } }).catch(function () {}); } }
+    show(); q.querySelector("#h").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (!b) return; write(STORE + ":face", +b.dataset.f); [].forEach.call(q.querySelectorAll("[data-f]"), function (x) { var on = x === b; x.setAttribute("aria-pressed", on); x.style.borderColor = on ? "#7fe3ad" : ""; x.style.background = on ? "#0b5a35" : ""; }); say(); });
+  }
   var OPEN = STORE + ":open";    // the room this tab is in, so a reload (or a phone that closed the page while its owner was in WhatsApp) goes straight back
   function mark(game, code) { try { if (code) sessionStorage.setItem(OPEN, game + ":" + code); else sessionStorage.removeItem(OPEN); } catch (e) {} }
   function marked() { try { var m = /^([a-z-]+):([a-z0-9]{6,10})$/.exec(sessionStorage.getItem(OPEN) || ""); return m && read(key(m[1], m[2])) ? m[2] : ""; } catch (e) { return ""; } }
@@ -115,7 +143,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function Room(o) {
     this.game = o.game; this.code = o.code; this.seats = o.seats || 2; this.seat = o.seat == null ? -1 : o.seat; this.host = 0; this.key = o.key; this.name = o.name;
     this.live = !!o.live; this.title = o.title || ""; this.done = false;   // done: the game sets it when a match is over, so nobody is asked to wait for a friend who has gone home
-    this.log = o.log || []; this.players = o.players || []; this.status = "connecting"; this.pending = o.pending || []; this.gone = false; this.L = null; this.told = 0; this.lob = null;   // lob: the waiting room (lobby.js): {m, end, go}
+    this.log = o.log || []; this.players = o.players || []; this.status = "connecting"; this.pending = o.pending || []; this.gone = false; this.L = null; this.told = 0; this.who = {}; this.lob = null;   // lob: the waiting room (lobby.js): {m, end, go}
     this.link = (location.protocol === "file:" ? SITE + o.game + "/" : location.origin + location.pathname) + "#room=" + o.code;
   }
   Room.prototype = {
@@ -140,9 +168,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     _say: function (k, v) { if (this.L && this.L[k]) this.L[k](v); if (k === "players" && this._lb) this._lb.tick(); },
     _wait: function (l, replay) { var o = this.lob; if (l.go) { if (o) o.go = true; else this.lob = { end: 0, go: true }; } else if (l.left > 0 && l.left <= 36e5 && !(o && o.until === l.until && o.left === l.left)) { var k = STORE + ":skew"; if (!replay && this.seat !== 0) write(k, Date.now() + l.left - l.until); this.lob = { m: l.m, until: l.until, left: l.left, end: l.until + (this.seat !== 0 && +read(k) || 0), go: !!(o && o.go) }; }   // skew: how far this device's clock is from the host's
       if (this._lb) this._lb.tick(); },
-    _tell: function (replay) { while (this.L && this.told < this.log.length) { var e = this.log[this.told++]; if (e.d && e.d.lobby) { if (e.seat === 0) this._wait(e.d.lobby, replay); } else if (this.L.event) this.L.event(e, !!replay); } },
+    _tell: function (replay) { while (this.L && this.told < this.log.length) { var e = this.log[this.told++]; if (e.d && e.d.lobby) { if (e.seat === 0) this._wait(e.d.lobby, replay); } else if (e.d && e.d.who) { var w = e.d.who; if (PICS[w.f]) { this.who[e.seat] = { f: w.f, n: goodName(w.n) ? w.n : "" }; this._seen(this.players.map(function (p) { return Object.assign({}, p); })); } } else if (this.L.event) this.L.event(e, !!replay); } },
     _state: function (s) { if (this.status !== s && !this.gone) { this.status = s; this._say("status", s); } },
-    _seen: function (list) { var a = JSON.stringify(list); if (a !== this._pl) { this._pl = a; this.players = list; this.save(); this._say("players", list); } },
+    _seen: function (list) { dress(this, list); var a = JSON.stringify(list); if (a !== this._pl) { this._pl = a; var was = this.players; if (this.seat === 0 && window.ArenaChallenge && list.some(function (p) { return p.seat && p.on && !was.some(function (q) { return q.seat === p.seat && q.on; }); })) ArenaChallenge.tell("Your friend has joined!", "Tap to play " + (this.title || "now") + "."); this.players = list; this.save(); this._say("players", list); } },
     _add: function (list) {      // events from the keeper of the list; ignores repeats, refuses gaps
       var r = this, was = r.log.length;
       list.forEach(function (e) { if (e.n === r.log.length) { r.log.push(e); if (e.seat === r.seat) for (var i = 0; i < r.pending.length; i++) if (r.pending[i].cid === e.cid) { var p = r.pending.splice(i, 1)[0]; if (p.ok) p.ok(e); break; } } });
@@ -179,10 +207,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   /* ---- waiting for a friend who isn't there ---- */
   function shut(r) { clearTimeout(r._pt); r._pt = 0; if (r._panel) { ArenaChallenge.close(r._panel); r._panel = null; } }
+  /* The friend must never be stuck looking at "waiting". A game says once what somebody can play alone and then send:
+       ArenaNet.alone = { label: "Play now, then send it", go: function () { ... } }     go() starts that round; the room has been left by then */
+  function alone(r) { var a = window.ArenaNet.alone; return a ? [a.label || "Play now, then send it", function () { r._panel = null; r.leave(true); a.go(); }, false, false, true] : null; }
   function panel(r, why, stop) {      // why: "first" = came by a link and nobody is there yet, "gone" = they were here
     if (r._panel || r.gone || r.done || !window.ArenaChallenge) return; var g = r.title || "the game", f = (r.players.filter(function (p) { return p.seat !== r.seat && !p.on; })[0] || {}).name || "Your friend";
-    r._panel = ArenaChallenge.sheet({ wait: true, title: why === "first" ? "Waiting for your friend" : f + " isn’t here right now", body: why === "first" ? "Their game isn’t open at the moment. Ask them to open it. Keep this page open and the game starts by itself." : "Ask them to come back. Keep this page open and you carry on where you were.",
-      buttons: [["Tell them on WhatsApp", function () { ArenaChallenge.whatsapp({ text: ArenaChallenge.back(g), url: r.link }); }, true], [why === "first" ? "Stop waiting" : "Leave the game", function () { r._panel = null; stop(); }]] });
+    r._panel = ArenaChallenge.sheet({ wait: true, title: why === "first" ? (window.ArenaNet.alone ? "Your friend’s phone isn’t answering" : "Waiting for your friend") : f + " isn’t here right now", body: why === "first" ? (window.ArenaNet.alone ? "You can play right now anyway, and send it to them on WhatsApp for their turn. We keep trying here, and the live game starts by itself if they answer." : "Their game isn’t open at the moment. Ask them to open it. Keep this page open and the game starts by itself.") : "Ask them to come back. Keep this page open and you carry on where you were.",
+      buttons: (why === "first" && alone(r) ? [alone(r)] : []).concat([["Tell them on WhatsApp", function () { ArenaChallenge.whatsapp({ text: ArenaChallenge.back(g), url: r.link }); }, true], [why === "first" ? "Stop waiting" : "Leave the game", function () { r._panel = null; stop(); }]]) });
   }
   function closed(r) { r._state("closed"); r.leave(true); }
 
@@ -200,7 +231,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     };
   }
   var OPT = { serialization: "raw", reliable: true };
-  function peer(id) { return id ? new window.Peer(id, CFG.peer || {}) : new window.Peer(CFG.peer || {}); }
+  // PeerJS's own list still names two relay servers that no longer exist (checked 2026-12-28), so phones whose networks can't reach each other never connect this way: see "alone" below, and the server.
+  var PEER = { config: { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }] } };
+  function peer(id) { return id ? new window.Peer(id, CFG.peer || PEER) : new window.Peer(CFG.peer || PEER); }
 
   function directHost(r, ready) {
     r.way = "direct"; r.keys = r.keys || [r.key]; r.seat = 0; var conns = [], p = null, beat = 0, retry = 0, made = false;
@@ -244,7 +277,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
     var hid = 0; function vis() {   // back from WhatsApp: a phone may have cut the line to the meeting place without telling the page
       if (document.hidden) { hid = Date.now(); return; } if (r.gone || !p || p.destroyed) return; var away = hid ? Date.now() - hid : 0; hid = 0;
-      if (p.disconnected) try { p.reconnect(); } catch (e) {} else if (away > 15000 && p.open) try { p.disconnect(); } catch (e) {}   // "disconnected" above joins again
+      if (p.disconnected) try { p.reconnect(); } catch (e) {} else if (away > 4000 && p.open) try { p.disconnect(); } catch (e) {}   // "disconnected" above joins again
     }
     document.addEventListener("visibilitychange", vis); addEventListener("online", vis);
     r._fast = function (d) { conns.forEach(function (c) { if (c && c.in) put(c, { t: "f", d: d, s: 0 }); }); };
@@ -255,7 +288,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   function directGuest(r, ready) {
     r.way = "direct"; var p = null, c = null, beat = 0, heard = 0, tries = 0, timer = 0, met = false, begun = Date.now();
-    function soon() { if (!r._pt && !r._panel) r._pt = setTimeout(function () { r._pt = 0; if (r.gone || r.status === "online") return; if (!met) return soon(); panel(r, ready || !r.log.length ? "first" : "gone", function () { if (ready) { ready.no(err("no_room")); ready = null; r.leave(true); } else closed(r); }); }, 6000); }
+    function soon() { if (!r._pt && !r._panel) r._pt = setTimeout(function () { r._pt = 0; if (r.gone || r.status === "online") return; if (!met) return soon(); panel(r, ready || !r.log.length ? "first" : "gone", function () { if (ready) { ready.no(err("no_room")); ready = null; r.leave(true); } else closed(r); }); }, 4500); }
     function lost() { if (r.gone) return; clearTimeout(timer); if (r.players[0] && r.players[0].on) r._seen(r.players.map(function (x) { return x.seat === r.seat ? x : { seat: x.seat, name: x.name, on: false }; })); r._state("reconnecting"); tries++;
       if (ready && (!met && tries > 4 || Date.now() - begun > 20 * 6e4)) { shut(r); ready.no(err(met ? "no_room" : "offline")); ready = null; r.leave(true); return; }
       soon();
@@ -285,7 +318,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     function vis() { if (!document.hidden && !r.gone && r.status === "reconnecting") { clearTimeout(timer); dial(); } }
     document.addEventListener("visibilitychange", vis); addEventListener("online", vis);
     r._stop = function () { document.removeEventListener("visibilitychange", vis); removeEventListener("online", vis); clearInterval(beat); clearTimeout(timer); if (p) p.destroy(); };
-    beat = setInterval(function () { if (r.gone) return; if (c && c.open) put(c, { t: "ping" }); if (c && Date.now() - heard > 13000) { var x = c; c = null; try { x.close(); } catch (e) {} lost(); } }, 3500);
+    beat = setInterval(function () { if (r.gone) return; if (c && c.open) put(c, { t: "ping" }); if (c && Date.now() - heard > (c.open ? 13000 : 8000)) { var x = c; c = null; try { x.close(); } catch (e) {} lost(); } }, 3500);
     soon(); dial(); return r;
   }
   function later(fn) { return new Promise(function (ok, no) { fn({ ok: ok, no: no }); }); }
@@ -300,7 +333,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       throw err(m === "direct" ? "no_strangers" : m);
     });
   }
-  function keep(r) { r.save(); mark(r.game, r.code); return r; }
+  function keep(r) { r.send({ who: { f: face() } }).catch(function () {}); r.save(); mark(r.game, r.code); return r; }
   function cleanCode(c) { return String(c || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
   function join(o) {
     var code = cleanCode(o.code), old = read(key(o.game, code)); if (old) return resume(o.game, code, o);
@@ -323,7 +356,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function saved(game) {
     try { return Object.keys(localStorage).filter(function (k) { return k.indexOf(STORE + ":" + game + ":") === 0; }).map(read).filter(function (o) { return o && Date.now() - o.at < 3 * 864e5; }).sort(function (a, b) { return b.at - a.at; }).map(function (o) { return { code: o.code, seat: o.seat, at: o.at, players: o.players || [] }; }); } catch (e) { return []; }
   }
-  window.ArenaNet = { mode: mode, create: create, quick: function (o) { return create({ game: o.game, seats: o.seats, name: o.name, quick: true }); }, join: join, resume: resume, saved: saved, name: name, newName: newName, goodName: goodName,
+  window.ArenaNet = { alone: null, pickFace: pickFace, face: function () { return PICS[face()]; }, mode: mode, create: create, quick: function (o) { return create({ game: o.game, seats: o.seats, name: o.name, quick: true }); }, join: join, resume: resume, saved: saved, name: name, newName: newName, goodName: goodName,
     forget: function (game, code) { drop(key(game, code)); }, linkCode: function () { var m = /[#&]room=([A-Za-z0-9]{6,10})/.exec(location.hash); return m ? m[1].toLowerCase() : marked(); },
     /* came from "Challenge a friend" on the 360 Arena page (?challenge=1): make a room at once. Answers true only the first time. */
     wantsChallenge: function () { if (!/[?&]challenge=1/.test(location.search)) return false; try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {} return true; } };
@@ -343,13 +376,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function css() {
     if (document.getElementById("lb-css")) return; var s = document.createElement("style"); s.id = "lb-css";
     s.textContent = ".lb{--a:var(--lb-main,#ffd21f);--ai:var(--lb-main-ink,#160a33);--l:var(--lb-line,color-mix(in srgb,currentColor 35%,transparent));--p:var(--lb-panel,color-mix(in srgb,currentColor 11%,transparent));color:var(--lb-ink,inherit);text-align:left}.lb *{box-sizing:border-box}.lb-t{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:var(--p)}.lb-c{font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;min-width:2.5em;letter-spacing:0}.lb-s{font-size:17px;line-height:1.3;flex:1}.lb-bar{height:6px;border-radius:3px;background:var(--l);margin-top:8px;overflow:hidden}.lb-bar i{display:block;height:100%;width:100%;background:var(--a);transform-origin:0 0}.lb-m{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px}.lb-m span{flex:1}.lb button.lb-n{min-width:54px;min-height:46px;padding:0 10px;margin:0;border-radius:12px;border:2px solid var(--l);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.lb button.lb-n[aria-pressed=true]{background:var(--a);color:var(--ai);border-color:var(--a)}" +
-      ".lb h2{margin:0 0 12px}.lb ul{list-style:none;margin:14px 0;padding:0}.lb li{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 14px;border-bottom:1px solid var(--l);font-size:18px}.lb li b{flex:1}.lb li::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--l)}.lb li.in::before{background:#25c26a;border-color:#25c26a}.lb button.lb-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:10px 0 0;padding:8px 16px;border-radius:14px;border:2px solid var(--l);background:transparent;color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.lb button.lb-go{background:var(--a);color:var(--ai);border-color:var(--a)}.lb p{margin:12px 0 0;font-size:16px;line-height:1.4}.lb [hidden]{display:none!important}.lb-k{font-size:20px;user-select:text;-webkit-user-select:text}";
+      ".lb h2{margin:0 0 12px}.lb ul{list-style:none;margin:14px 0;padding:0}.lb li{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 14px;border-bottom:1px solid var(--l);font-size:18px}.lb li b{flex:1}.lb li.in i{border-color:#25c26a}.lb button.lb-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:10px 0 0;padding:8px 16px;border-radius:14px;border:2px solid var(--l);background:transparent;color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.lb button.lb-go{background:var(--a);color:var(--ai);border-color:var(--a)}.lb p{margin:12px 0 0;font-size:16px;line-height:1.4}.lb-w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:14px 0 4px}.lb-w>span{font-weight:700}.lb-p{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;text-align:center;font-size:15px;line-height:1.2;font-weight:700}.lb-p i,.lb li i{display:flex;align-items:center;justify-content:center;font-style:normal;border-radius:50%;background:var(--p);border:3px solid var(--l)}.lb-p i{width:76px;height:76px;font-size:42px}.lb-p.on i{border-color:#25c26a}.lb li i{width:42px;height:42px;font-size:24px;border-width:2px;flex:none}.lb-w.many .lb-p{width:72px;font-size:13px}.lb-w.many i{width:56px;height:56px;font-size:30px}.lb button.lb-f{display:block;margin:4px auto 0;min-height:44px;padding:0 14px;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}.lb [hidden]{display:none!important}.lb-k{font-size:20px;user-select:text;-webkit-user-select:text}";
     document.head.appendChild(s);
   }
+  function l0go(l) { return !!(l && l.go); }
   function here(room) { return room.players.filter(function (p) { return p && p.on; }); }
 
+  /* The game starts the moment a friend joins (Zion, 2026-12-28). Friends of a bigger table who come after that take a computer's seat, or come in at the next question.
+     o.away (true for games played in turns): also start while the host is still in WhatsApp. Games where everybody plays at the same second wait for the host to look, and the host gets a notification. */
   /* o: minutes (5), choices ([3, 5, 10]), min (2: how few can start), bots (true: computers fill empty seats),
-        start(players, why) on the host's device only, once: everybody is in ("full"), time is up ("time") or the host pressed Start now ("now"). Leave it out if the game starts by itself.
+        start(players, why) on the host's device only, once: a friend has joined ("joined", or "full" when every seat is taken), time is up ("time") or the host pressed Start now ("now"). Leave it out if the game starts by itself.
         nobody(more) on the host's device, when time is up and nobody has come; more(minutes) gives extra time. Without it the clock offers more time itself.
         change() after anything changes. */
   function clock(room, o) {
@@ -358,6 +394,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     var root = el("div", "lb"), top = el("div", "lb-t"), num = el("b", "lb-c"), say = el("span", "lb-s"), bar = el("div", "lb-bar"), fill = el("i"), row = el("div", "lb-m"), bs = [];
     num.setAttribute("role", "timer"); say.setAttribute("aria-live", "polite"); top.append(num, say); bar.append(fill); root.append(top, bar, row); row.append(el("span", "", "Time to join"));
     picks.forEach(function (m) { var b = btn("lb-n", m + " min", function () { set(m); }); b.setAttribute("aria-label", m + " minutes to join"); bs.push([m, b]); row.append(b); });
+    var solo = btn("lb-b lb-go", "", function () { var a = ArenaNet.alone; close(); room.leave(true); a.go(); }); solo.hidden = true; root.append(solo);
+    var who = el("div", "lb-w"), chg = btn("lb-f", "Change my picture", function () { ArenaNet.pickFace(room); }), whoSig = ""; if (!o.list) root.prepend(who, chg);
+    function faces() { var l = [], i, s; for (i = 0; i < room.seats; i++) l.push(room.players[i] || null); s = JSON.stringify(l); if (s === whoSig) return; whoSig = s; who.textContent = ""; who.className = "lb-w" + (room.seats > 2 ? " many" : "");
+      l.forEach(function (p, i) { if (i === 1 && room.seats === 2) who.append(el("span", "", "against")); var d = el("div", "lb-p" + (p && p.on ? " on" : "")); d.append(el("i", "", p ? p.pic || "🙂" : "?"), el("b", "", p ? (i === room.seat ? "You" : p.name) : room.seats > 2 ? "Free" : "Your friend")); who.append(d); }); }
     function set(m) { told = false; soon = 0; tell({ m: m, left: m * 60000 }); paint(); }
     function tell(x) { x.until = Date.now() + x.left; room.lob = { m: x.m, end: x.until, until: x.until }; room.send({ lobby: x }).catch(function () {}); }
     function go(why) { if (shut || done || !room.lob || room.lob.go) return; done = true; room.lob.go = true; room.send({ lobby: { go: 1 } }).catch(function () {}); begin(why); }
@@ -365,20 +405,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     function step() {
       if (shut || done) return; var l = room.lob, h = here(room), n = Date.now(); if (host && o.start && l && l.go) return begin("full");   // reloaded in the moment between the two
       if (host && l && h.length !== was) { var up = h.length > was && was >= 0; was = h.length; if (up && l.end > n) tell({ m: l.m, left: l.end - n }); }   // was first: sending can come straight back here. A new phone hears how long is left, whatever its own clock says
-      if (h.length >= room.seats) all0 = all0 || n; else all0 = 0;
-      if (host && l && !l.go && !document.hidden) {   // never start a game its host is not looking at: they may still be in WhatsApp
-        if (o.start && h.length >= room.seats) { soon = soon || n + 2500; if (n >= soon) return go("full"); }
+      if (h.length >= min) all0 = all0 || n; else all0 = 0;
+      if (host && l && !l.go && (!document.hidden || o.away)) {
+        if (o.start && h.length >= min) { soon = soon || n + 700; if (n >= soon) return go(h.length >= room.seats ? "full" : "joined"); }   // a moment for the friend's own first words (their name and character) to arrive
         else { soon = 0; if (l.end <= n) { if (o.start && h.length >= min) return go("time"); if (h.length < min && !told) { told = true; if (o.nobody) o.nobody(set); } } }
       }
       paint(); if (l && l.go && !host) close();
     }
     function paint() {
-      var l = room.lob, h = here(room).length, left = l ? Math.max(0, l.end - Date.now()) : 0, s = Math.ceil(left / 1000), full = h >= room.seats, free = room.seats - h; if (!l) { root.hidden = true; return; } root.hidden = false;
+      if (!o.list) faces();
+      var l = room.lob, h = here(room).length, left = l ? Math.max(0, l.end - Date.now()) : 0, s = Math.ceil(left / 1000), full = h >= min, late = full && !host && !l0go(l) && Date.now() - all0 > 3500, free = room.seats - h; if (!l) { root.hidden = true; return; } root.hidden = false;
       put(num, Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2)); fill.style.transform = "scaleX(" + (l.m ? Math.min(1, left / l.m / 60000) : 0).toFixed(3) + ")";
-      put(say, full ? (Date.now() - all0 > 7000 && !host ? "Everyone is here. The game starts when the person who invited you is back." : "Everyone is here. Starting now.") : l.go ? "Starting now."
-        : s ? "to join. " + (h < 2 ? (room.seats > 2 ? "Nobody else is here yet." : "Your friend isn’t here yet.") : h + " of " + room.seats + " are here." + (host ? "" : " The game starts when everyone is in or time is up."))
+      put(say, full ? (late ? "You are in. Your friend is on another screen. The game starts the second they look." : "Your friend is here. Starting now.") : l.go ? "Starting now."
+        : s ? "to join. " + (h < 2 ? (room.seats > 2 ? "The game starts as soon as one friend joins. The others can still come in after that." : "The game starts as soon as your friend joins.") : h + " of " + room.seats + " are here." + (host ? "" : " The game starts when everyone is in or time is up."))
         : h < min ? (host ? "Time is up and nobody has joined. Give them more time below, or send it again." : "Time is up. Waiting for more people.") : "Time is up. " + (host ? "Starting now." : "The game starts when the person who invited you is back."));
       row.hidden = !host || full || !!l.go; bs.forEach(function (b) { var on = String(l.m === b[0] && s > 0); if (b[1].getAttribute("aria-pressed") !== on) b[1].setAttribute("aria-pressed", on); });
+      var al = window.ArenaNet && ArenaNet.alone; solo.hidden = !(late && al); if (al) put(solo, al.label || "Play now, then send it");
       me.left = left; me.here = h; me.free = free; if (o.change) o.change(me);
     }
     function close() { if (shut) return; shut = true; clearInterval(iv); document.removeEventListener("visibilitychange", step); if (room._lb === me) room._lb = null; }
@@ -390,16 +432,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   /* everything clock() takes, and: box (your element), title, code (false hides it), leave() when somebody presses Leave */
   function open(room, o) {
     css(); var host = room.seat === room.host, root = el("div", "lb"), h2 = el("h2", "", o.title || (host ? "Your game" : "You are in")), ul = el("ul"), inv = btn("lb-b ac-wa", "", function () { C.whatsapp(room.invite()); }), oth = btn("lb-b", "Another app, or copy the link", function () { C.share(room.invite()).then(function (x) { if (x === "copied") { put(oth, "Copied. Paste it to your friends"); setTimeout(function () { put(oth, "Another app, or copy the link"); }, 2500); } }); });
-    var go = btn("lb-b lb-go", "Start now", function () { k.now(); }), note = el("p"), code = el("p", "", "Or read out the code: "), bye = btn("lb-b", "Leave", function () { k.close(); root.remove(); room.leave(true); if (o.leave) o.leave(); }), last = "", k;
+    var go = btn("lb-b lb-go", "Start now", function () { k.now(); }), note = el("p"), code = el("p", "", "Or read out the code: "), chg = btn("lb-f", "Change my picture", function () { ArenaNet.pickFace(room); }), bye = btn("lb-b", "Leave", function () { k.close(); root.remove(); room.leave(true); if (o.leave) o.leave(); }), last = "", k;
     code.append(el("b", "lb-k", room.code)); if (o.code === false) code.hidden = true;
     function draw() {
       var n = room.players.filter(Boolean).length, g = C.group(n, room.seats), sig = JSON.stringify([room.players, k.here, room.seats]); if (sig === last) return; last = sig;
       inv.hidden = oth.hidden = g.full; code.hidden = g.full || o.code === false; inv.innerHTML = C.label(room.seats > 2 ? g.top : "Send on WhatsApp", room.seats > 2 ? g.small : "Pick your friend and press send"); ul.textContent = "";
-      for (var i = 0; i < room.seats; i++) { var p = room.players[i], li = el("li", p && p.on ? "in" : ""); li.append(el("b", "", p ? p.name + (i === room.seat ? " (you)" : "") : "Free"), el("span", "", p ? (p.on ? "Here" : "Away") : o.bots ? "Friend or computer" : "")); ul.append(li); }
-      go.hidden = !host || !o.start || k.here < (o.min || 2) || k.here >= room.seats; var e = room.seats - k.here; put(note, (o.bots && e ? W[e] + (e === 1 ? " computer fills the empty seat. " : " computers fill the empty seats. ") : "") + "Keep this page open while you wait.");
+      for (var i = 0; i < room.seats; i++) { var p = room.players[i], li = el("li", p && p.on ? "in" : ""); li.append(el("i", "", p ? p.pic || "🙂" : "?"), el("b", "", p ? p.name + (i === room.seat ? " (you)" : "") : "Free"), el("span", "", p ? (p.on ? "Here" : "Away") : o.bots ? "Friend or computer" : "")); ul.append(li); }
+      go.hidden = !host || !o.start || k.here < (o.min || 2); var e = room.seats - k.here; put(note, (o.bots && e ? W[e] + (e === 1 ? " computer fills the empty seat. " : " computers fill the empty seats. ") : "") + "Keep this page open while you wait.");
     }
-    var q = Object.assign({}, o); q.change = function (me) { k = k || me; draw(); if (o.change) o.change(me); }; if (o.start) q.start = function (p, why) { root.remove(); o.start(p, why); };
-    k = clock(room, q); root.append(h2, k.el, ul, inv, oth, code, go, note, bye); k.el.classList.remove("lb"); draw(); (o.box || document.body).append(root);
+    var q = Object.assign({ list: true }, o); q.change = function (me) { k = k || me; draw(); if (o.change) o.change(me); }; if (o.start) q.start = function (p, why) { root.remove(); o.start(p, why); };
+    k = clock(room, q); root.append(h2, k.el, ul, chg, inv, oth, code, go, note, bye); k.el.classList.remove("lb"); draw(); (o.box || document.body).append(root);
     return { el: root, set: k.set, now: k.now, close: function () { k.close(); root.remove(); } };
   }
   window.ArenaLobby = { open: open, clock: clock };

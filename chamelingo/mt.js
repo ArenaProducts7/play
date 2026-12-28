@@ -37,8 +37,26 @@ async function mtTranslate(text, a, b) {
 const mtIn = {}, mtLate = (p, ms) => Promise.race([p, new Promise((_, n) => setTimeout(n, ms, new Error("late")))]), mtOpt = (a, b) => ({ sourceLanguage: mtBase(a), targetLanguage: mtBase(b) });
 const mtBuilt = async (a, b) => { if (!window.Translator) return "unavailable"; try { return await mtLate(Translator.availability(mtOpt(a, b)), 4000); } catch (e) { return "unavailable"; } };
 const mtMake = (a, b, step) => mtIn[a + ">" + b] ||= Translator.create({ ...mtOpt(a, b), monitor: m => m.addEventListener("downloadprogress", e => step?.(e.loaded)) }).catch(e => { delete mtIn[a + ">" + b]; throw e; });
+/* Google, through our own small service (its source is chamelingo-source/translate-service). No key is kept here. An empty address turns it off. Not for children's profiles.
+   When Google can't be reached or the day's free amount is gone, the phone's own translator takes over where there is one. */
+const CLOUD = { url: "", langs: new Set("ab ace ach af sq alz am ar hy as awa ay az ban bm ba eu btx bts bbc be bem bn bew bho bik bs br bg bua yue ca ceb ny zh zh-TW cv co crh hr cs da din dv doi dov nl dz en eo et ee fj tl fi fr fr-CA fy ff gaa gl lg ka de el gn gu ht cnh ha haw he hil hi hmn hu hrx is ig ilo id ga it ja jv kn pam kk km cgg rw ktu gom ko kri ku ckb ky lo ltg la lv lij li ln lt lmo luo lb mk mai mak mg ms ms-Arab ml mt mi mr chm mni-Mtei min lus mn my nr new ne nso no nus oc or om pag pap ps fa pl pt pt-PT pa pa-Arab qu rom ro rn ru sm sg sa gd sr st crs shn sn scn szl sd si sk sl so es su sw ss sv tg ta tt te tet th ti ts tn tr tk ak uk ur ug uz vi cy xh yi yo yua zu".split(" ")) }, cloudKey = new Map();      // "language|sentence": the ticket to hear it, then its sound
+const cloudCode = g => ({ "es-CO": "es", "en-AU": "en" })[g] || g, cloudPair = (a, b) => { a = cloudCode(a); b = cloudCode(b); return !!CLOUD.url && !window.claude && !P()?.kid && a.split("-")[0] !== b.split("-")[0] && CLOUD.langs.has(a) && CLOUD.langs.has(b); };
+async function cloudAsk(path, body) {
+  const no = (say, stop) => Object.assign(new Error("cloud"), { cloud: 1, say, stop }); let r; try { r = await fetch(CLOUD.url + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout?.(25000) }); } catch (e) { throw no("No connection to the translator. Check your signal, then try again."); }
+  if (r.ok) return r; const e = (await r.json().catch(() => ({}))).e; throw e === "full" ? no("Today’s free translations are used up. Ready-made phrases still work, and it starts again tomorrow.", 1) : e === "slow" ? no("That’s a lot at once. Wait a minute, then try again.", 1) : e === "long" ? no("That’s too long. Say it in shorter pieces.") : no("The translator didn’t answer. Try again.");
+}
+async function cloudText(text, a, b) { const to = cloudCode(b), j = await (await cloudAsk("/t", { q: text, from: cloudCode(a), to })).json(); if (j.k) { if (cloudKey.size > 200) cloudKey.clear(); cloudKey.set(to + "|" + j.t, { k: j.k }); } return j.t; }
+const cloudWarm = (t, g) => { const x = cloudKey.get(cloudCode(g) + "|" + t); if (x) x.b ||= cloudFetch(t, g, x); };
+const cloudFetch = (t, g, x) => { const p = cloudAsk("/say", { t, to: cloudCode(g), k: x.k }).then(r => r.arrayBuffer()).then(b => new Promise((y, n) => ac().decodeAudioData(b, y, n))); p.catch(() => { x.b = null; }); return p; };      // fetched as soon as the words show, so Play is quick
+const cloudCan = (t, g) => cloudKey.has(cloudCode(g) + "|" + t);
+async function cloudSay(text, g, slow) {      // true when it was heard. Only sentences the service has just translated
+  const x = cloudKey.get(cloudCode(g) + "|" + text), c = ac(); if (!x || !c) return false; const my = ++recNo; x.b ||= cloudFetch(text, g, x);
+  let b; try { b = await x.b; } catch (e) { return false; } if (my !== recNo) return true; if (slow) b = slowed(b, 0, b.duration); if (c.state !== "running") await Promise.race([c.resume(), new Promise(r => setTimeout(r, 600))]).catch(() => {});
+  const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(); playing = s; return new Promise(r => { s.done = r; s.onended = () => { if (playing === s) playing = null; r(true); }; setTimeout(r, b.duration * 1000 + 500, true); });
+}
 /* What this phone can do with free speech in these two languages: "claude", "ready", "get" (after a download) or "none". how: "in" (built in) or "own". mb: what we would download. */
-async function mtState(a, b) {
+async function mtState(a, b) { const o = await mtOwn(a, b); return o.s !== "claude" && cloudPair(a, b) ? { s: "ready", how: "cloud", own: o } : o; }
+async function mtOwn(a, b) {
   if (window.claude) for (let i = 0; i < 20 && !sample; i++) await new Promise(r => setTimeout(r, 150)); if (sample) return { s: "claude" }; const x = await Promise.all([mtBuilt(a, b), mtBuilt(b, a)]); if (x.every(v => v === "available")) return { s: "ready", how: "in" };
   if (mtPair(a, b)) { const m = await mtMissing(a, b); if (!m.length) return { s: "ready", how: "own" }; if (x.includes("unavailable")) return { s: "get", how: "own", mb: Math.round(m.reduce((s, k) => s + mtNeed(k), 0) / 1e6) }; }
   return x.includes("unavailable") ? { s: "none" } : { s: "get", how: "in" };
@@ -47,8 +65,9 @@ async function mtGet(st, a, b, step) {      // call it straight from a tap: the 
   if (st.how === "in") try { const p = [0, 0], up = i => v => { p[i] = v; step?.((p[0] + p[1]) / 2); }; await mtLate(Promise.all([mtMake(a, b, up(0)), mtMake(b, a, up(1))]), 240000); return true; } catch (e) { if (!mtPair(a, b)) throw e; }
   await mtFetch(a, b, step); await mtWorker(a, b).ready; return true;
 }
-const mtWarm = (a, b) => mtState(a, b).then(st => { if (st.s === "ready") return st.how === "in" ? Promise.all([mtMake(a, b), mtMake(b, a)]) : mtWorker(a, b).ready; }).catch(() => {});
-async function mtText(text, a, b) {      // the translation, or null when this phone can't
+const mtWarm = (a, b) => mtState(a, b).then(st => { if (st.how === "cloud") { fetch(CLOUD.url + "/hi", { mode: "no-cors" }).catch(() => {}); st = st.own; } if (st.s === "ready") return st.how === "in" ? Promise.all([mtMake(a, b), mtMake(b, a)]) : mtWorker(a, b).ready; }).catch(() => {});
+async function mtText(text, a, b, own) {      // the translation, or null when this phone can't
+  if (!own && cloudPair(a, b)) try { return await cloudText(text, a, b); } catch (e) { const t = await mtText(text, a, b, 1).catch(() => null); if (t) return t; throw e; }
   const v = await mtBuilt(a, b); if (v === "available") try { return await mtLate((await mtLate(mtMake(a, b), 8000)).translate(mtTidy(text, mtBase(a))), 10000); } catch (e) {}
   if (!mtPair(a, b) || (await mtMissing(a, b)).length) return null; return mtTranslate(text, a, b);
 }
