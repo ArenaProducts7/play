@@ -227,6 +227,13 @@ label.f{display:grid;gap:6px;font-weight:800}
 .lst{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:6px;justify-content:center}.lst li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:20px;background:var(--w);min-width:0;font-variant-numeric:tabular-nums}.lst li.me{outline:3px solid var(--p)}.lst li.off{opacity:.45}.lst .face{width:30px;height:30px;flex:none}.lst b{font-size:15px}@media(max-width:430px){.lst li:nth-child(n+5):not(.me){display:none}}
 .lw{font-size:15px;min-height:1.4em;margin:2px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+/* the first word, and checking by people who speak the language */
+.fw .sheet{text-align:center;align-items:stretch}.fwd{display:grid;gap:2px;justify-items:center}.fwd b{font-size:clamp(40px,13vw,64px);line-height:1.15;overflow-wrap:anywhere}.fwd .say{font-size:20px}
+.fw .btn .ic,.fw .btn svg{vertical-align:-.2em}.fwy{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;text-align:left}.fwy .cham{width:104px}.fw .ring{height:clamp(230px,36vh,340px)}
+.nc .chips{flex-wrap:wrap}.nc .word{text-align:center}
+@media(orientation:landscape) and (max-height:560px){.wrap.fw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px;align-items:center;max-width:900px}.fw .ring{height:min(300px,78vh);grid-row:1/span 3}}
+#fh{display:inline-flex;align-items:center;gap:8px;justify-self:center;align-self:center}#fh svg{flex:none}.nc .sheet h2+.sug{margin-top:10px}
+
 /* 3D characters */
 .av{display:block;width:100%;aspect-ratio:1;background-image:url(img/cast.webp),linear-gradient(var(--a),var(--b));background-size:800% 600%,100% 100%;background-position:var(--x) var(--y),0 0;background-repeat:no-repeat}
 .face .pic{width:70%;margin:0!important}.round.dk{padding:0}.card.pl .face{width:92px;height:92px}.idl .face{width:76px;height:76px}
