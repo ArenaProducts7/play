@@ -234,6 +234,14 @@ label.f{display:grid;gap:6px;font-weight:800}
 @media(orientation:landscape) and (max-height:560px){.wrap.fw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px;align-items:center;max-width:900px}.fw .ring{height:min(300px,78vh);grid-row:1/span 3}}
 #fh{display:inline-flex;align-items:center;gap:8px;justify-self:center;align-self:center}#fh svg{flex:none}.nc .sheet h2+.sug{margin-top:10px}
 
+/* two people, one phone */
+.half{cursor:pointer;gap:6px}.half .who{background:none;color:inherit;border:0;padding:4px 0;min-height:44px;width:100%;text-align:start}.half .big{flex:1}.half .big.soft{opacity:.62}
+.hbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}.hbar button{min-height:54px;border-radius:18px;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);color:var(--d)}.half.them .hbar button{background:rgba(255,255,255,.18);color:inherit}.hbar button:disabled{opacity:.4}.hbar svg{width:24px;height:24px;flex:none}
+.conv .cbar{grid-template-columns:1fr 1.6fr}.conv.nomic{grid-template-rows:auto auto minmax(150px,1fr) minmax(150px,1fr) auto auto;height:auto;min-height:100%}.appw .btn{text-align:center;text-decoration:none}.nomic .cbar{display:none}
+@media (max-height:500px){.conv .hbar button{min-height:44px}.conv.nomic{grid-template-rows:auto auto minmax(150px,1fr) auto auto}.conv.nomic>.appw{grid-column:1/-1}}
+
+.nomic.going .appw{padding:10px 14px}.nomic.going .appw>:not(#aw):not(#ac){display:none}.nomic.going .appw #ac{display:none}.nomic.going .appw .btn{margin:0;min-height:48px;font-size:16px}.nomic #cq{position:sticky;bottom:8px;z-index:2}
+
 /* 3D characters */
 .av{display:block;width:100%;aspect-ratio:1;background-image:url(img/cast.webp),linear-gradient(var(--a),var(--b));background-size:800% 600%,100% 100%;background-position:var(--x) var(--y),0 0;background-repeat:no-repeat}
 .face .pic{width:70%;margin:0!important}.round.dk{padding:0}.card.pl .face{width:92px;height:92px}.idl .face{width:76px;height:76px}
