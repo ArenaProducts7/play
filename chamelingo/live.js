@@ -88,7 +88,7 @@ function liveWho() {      // first time here: name and character, then into the 
   const read = bindWho($("#mf"), k => { trySkin = HOMELOOK(k); paint(v.set.g); return avSet(k)[0][0]; });
   $("#mf").onsubmit = e => { e.preventDefault(); const x = read(); if (!x) return; const p = newPlayer(x.name, v.set.g); Object.assign(p, x); p.skin = HOMELOOK(x.kid); trySkin = null; S.players.push(p); S.cur = S.players.length - 1; save(); if (LV === v) liveDraw(); else go("home"); };
 }
-const liveSeat = (s, r) => `<li><span class="face">${picOf(LV.hi[s].a)}</span><span class="grow"><b class="${s === LV.room.seat ? "dw1" : ""}">${liveName(s)}</b></span>${r}</li>`;
+const liveSeat = (s, r) => `<li>${face(LV.hi[s].a)}<span class="grow"><b class="${s === LV.room.seat ? "dw1" : ""}">${liveName(s)}</b></span>${r}</li>`;
 function liveLobby() {
   const v = LV, r = v.room, host = r.seat === 0, on = liveOn(), n = on.length, kid = P().kid, again = v.set.now, none = host && v.none && n < 2, ids = duelIds(v.set), y = view.scrollTop, keep = $("#lv") && screen === "duel";
   if (!keep) new Set(ids.map(id => ITEMS[id].u)).forEach(u => load(G(), u).catch(() => {}));
@@ -108,7 +108,7 @@ function livePlay(key) {      // three, two, one, then the round
 }
 function liveStrip() {      // everybody's score, moving while they play
   const v = LV, o = $("#ls"); if (!v || !o) return; const at = s => liveSum(s) + (liveDone(s) ? 0 : v.prog[s]?.i === v.rd ? v.prog[s].s : 0), on = liveOn();
-  o.innerHTML = liveOrder().filter(s => on.includes(s) || v.sc[s]).sort((a, b) => at(b) - at(a)).map(s => `<li class="${s === v.room.seat ? "me" : ""} ${on.includes(s) ? "" : "off"}"><span class="face">${picOf(v.hi[s].a)}</span><b>${at(s)}</b><span class="sr">${liveName(s)}</span></li>`).join("");
+  o.innerHTML = liveOrder().filter(s => on.includes(s) || v.sc[s]).sort((a, b) => at(b) - at(a)).map(s => `<li class="${s === v.room.seat ? "me" : ""} ${on.includes(s) ? "" : "off"}">${face(v.hi[s].a)}<b>${at(s)}</b><span class="sr">${liveName(s)}</span></li>`).join("");
 }
 function liveGap() {      // between rounds
   const v = LV, i = v.rd, me = v.room.seat, on = liveOn(), wait = on.filter(s => !(liveDone(s) || s === me)), last = i === v.set.r.length - 1, sum = s => liveSum(s) + (s === me && !liveDone(me) ? v.did === v.m + "|" + i && v.mine?.s || 0 : 0), rd = s => v.sc[s]?.[i]?.s ?? (s === me && v.did === v.m + "|" + i ? v.mine.s : null), o = liveOrder().sort((a, b) => sum(b) - sum(a));
