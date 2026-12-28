@@ -1,0 +1,38 @@
+{
+ "name": "Where Words Were Born",
+ "short_name": "Where Words Were Born",
+ "description": "Everyone: where words come from. Drop a pin where a word was born, then watch it sail to English.",
+ "id": "/play/words-born/",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=words-born",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b3550",
+ "theme_color": "#0b3550",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/words-born/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/words-born/"
+  }
+ ]
+}
