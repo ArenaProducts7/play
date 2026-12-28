@@ -201,14 +201,14 @@ function hold(code, onPart) {            // listen while a button is held. done:
   o.done = new Promise((y, n) => {
     if (micOff) return n("off"); if (listening) { try { listening.abort(); } catch (e) {} }
     try { r = new SR(); } catch (e) { micOff = true; return n("off"); }
-    hush(); r.lang = code; r.continuous = true; r.interimResults = true; r.maxAlternatives = 4; listening = r; let segs = [];
-    r.onresult = e => { text = part = ""; segs = Array.from(e.results, x => Array.from(x)); for (const x of e.results) if (x.isFinal) text += x[0].transcript + " "; else part += x[0].transcript; onPart((text + part).trim()); if (tap && text.trim() && !part) r.stop(); };
+    hush(); r.lang = code; r.continuous = true; r.interimResults = true; r.maxAlternatives = 4; listening = r; let segs = [], rest;
+    r.onresult = e => { const h = heardOf(e.results); segs = h.kept.map(x => Array.from(x)); text = h.full; part = ""; onPart(text); clearTimeout(rest); if (text) rest = setTimeout(() => { if (tap) try { r.stop(); } catch (e) {} }, h.part || !segs.some(x => x[0].confidence > 0) ? 1800 : 900); };
     r.onerror = e => { if (e.error === "language-not-supported") cantHear.add(code); if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error)) { if (e.error !== "language-not-supported") micOff = true; n("off"); } };
-    r.onend = () => { clearTimeout(end); if (listening === r) listening = null; const t = (text + part).trim(); if (!t) return n("none"); const seen = new Set([norm(t)]), alts = []; for (let k = 1; k < 4; k++) for (let j = segs.length; j--;) { const a = segs.map((x, i) => (x[i === j ? k : 0] || x[0]).transcript.trim()).join(" ").trim(), q = norm(a); if (q && !seen.has(q)) { seen.add(q); alts.push(a); } } const cs = segs.map(x => x[0].confidence).filter(x => x > 0); y({ t, alts: alts.slice(0, 3), sure: !cs.length || Math.min(...cs) >= .5 }); };
+    r.onend = () => { clearTimeout(end); clearTimeout(rest); if (listening === r) listening = null; const t = (text + part).trim(); if (!t) return n("none"); const seen = new Set([norm(t)]), alts = []; for (let k = 1; k < 4; k++) for (let j = segs.length; j--;) { const a = heardOnce(segs.map((x, i) => (x[i === j ? k : 0] || x[0]).transcript.trim()).join(" ").trim()), q = norm(a); if (q && !seen.has(q)) { seen.add(q); alts.push(a); } } const cs = segs.map(x => x[0].confidence).filter(x => x > 0); y({ t, alts: alts.slice(0, 3), sure: !cs.length || Math.min(...cs) >= .5 }); };
     try { r.start(); } catch (e) { n("none"); }
     end = setTimeout(() => { try { r.stop(); } catch (e) {} }, 45000);
   });
-  o.go = t => { tap = t; if (!r) return; const stop = () => { try { r.stop(); } catch (e) {} }; if (!t) setTimeout(stop, 350); else if (text.trim() && !part) stop(); clearTimeout(end); end = setTimeout(() => { if (listening === r) { listening = null; try { r.abort(); } catch (e) {} r.onend(); } }, t ? 15000 : 2500); };
+  o.go = t => { tap = t; if (!r) return; const stop = () => { try { r.stop(); } catch (e) {} }; if (!t) setTimeout(stop, 350); else if (text.trim()) setTimeout(stop, 900); clearTimeout(end); end = setTimeout(() => { if (listening === r) { listening = null; try { r.abort(); } catch (e) {} r.onend(); } }, t ? 15000 : 2500); };
   return o;
 }
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "").normalize("NFC").replace(/[\p{P}\p{S}\p{Cf}\s]/gu, "").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه");

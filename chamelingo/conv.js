@@ -39,7 +39,7 @@ function convo() {
     if (!SR) return n("off"); const c = code(w); if (!canHearSide(c)) return n("lang"); let r, text = "", part = "", conf = [], t, bad = ""; try { r = new SR(); } catch (e) { return n("off"); }
     r.lang = c; r.interimResults = true; r.continuous = !/Android/i.test(navigator.userAgent); r.maxAlternatives = 1; listening = r; const stop = () => { try { r.stop(); } catch (e) {} }, guard = setTimeout(() => { try { r.abort(); } catch (e) {} fin(); }, 40000);
     let ended = false; const fin = () => { if (ended) return; ended = true; clearTimeout(t); clearTimeout(guard); if (listening === r) listening = null; const s = (text + part).trim(); bad ? n(bad) : s ? y({ t: s, sure: !conf.length || Math.min(...conf) >= .4 }) : n("none"); };
-    r.onresult = e => { text = part = ""; conf = []; for (const x of e.results) if (x.isFinal) { text += x[0].transcript + " "; if (x[0].confidence > 0) conf.push(x[0].confidence); } else part += x[0].transcript; onPart((text + part).trim()); clearTimeout(t); t = setTimeout(() => { stop(); setTimeout(fin, 1500); }, part ? 2200 : 1300); };
+    r.onresult = e => { const h = heardOf(e.results); conf = h.kept.map(x => x[0].confidence).filter(x => x > 0); text = h.full; part = ""; const more = h.part || !conf.length; onPart(text); clearTimeout(t); t = setTimeout(() => { stop(); setTimeout(fin, 1500); }, more ? 2200 : 1300); };
     r.onerror = e => { if (e.error === "language-not-supported") { cantHear.add(c); bad = "lang"; } else if (/not-allowed|service-not-allowed|audio-capture/.test(e.error)) bad = worked ? "tap" : "off"; else if (e.error === "network") bad = "net"; }; r.onend = fin;
     const stuck = setTimeout(() => { bad = "tap"; try { r.abort(); } catch (e) {} fin(); }, 20000); r.onstart = r.onaudiostart = () => clearTimeout(stuck);      // some iPhones don't restart on their own; long enough for a first permission prompt
     try { r.start(); } catch (e) { bad = "tap"; fin(); }
@@ -81,4 +81,25 @@ function convo() {
   const hid = () => { if (document.hidden && box.dataset.m !== "off") pause("Stopped while the screen was away. Tap Start to carry on."); }; document.addEventListener("visibilitychange", hid);
   leave = () => { run++; drafts++; document.removeEventListener("visibilitychange", hid); if (wake) wake.release().catch(() => {}); wake = null; };
   if (micOff) { box.classList.add("nomic"); box.children[0].insertAdjacentHTML("afterend", appWay(me, g)); bindApp(me, g); rest(); } else start();
+}
+
+/* Joining what the browser heard. Chrome on Android sends one sentence as a growing list ("hi", "hi where", "hi where is the ..."), each marked finished,
+   so adding them up repeats the words. A newer version of the same words replaces the older one; new words are added; a deliberate "no no" stays. */
+const heardWords = s => s.trim().split(/\s+/).filter(Boolean), heardKey = w => norm(w) || w;
+function heardOnce(s) {      // the same growing repeat inside one piece of text
+  let w = heardWords(s), k = w.map(heardKey); const at = (i, n) => k.slice(0, n).every((x, j) => x === k[i + j]);
+  const cut = () => { for (let n = Math.floor(k.length / 2); n > 1; n--) if (at(n, n)) return n; return k.length > 4 && k[0] === k[1] && (() => { const q = k.slice(1); for (let n = Math.floor(q.length / 2); n > 1; n--) if (q.slice(0, n).every((x, j) => x === q[n + j])) return true; return false; })() ? 1 : 0; };
+  for (let n; n = cut();) { w = w.slice(n); k = k.slice(n); } return w.join(" ");
+}
+function heardOf(results) {      // { text: finished words, part: words still changing, kept: the entries that count }
+  let L = []; const phone = /Android/i.test(navigator.userAgent), all = a => a.map(x => x.t).join(" ");
+  for (const x of Array.from(results)) {
+    let t = (x[0]?.transcript || "").trim(); const n = norm(t); if (!n) continue; const k = heardWords(t).map(heardKey), e = { t, x, end: x.isFinal };
+    const newer = a => { const s = all(a), m = norm(s); if (n.startsWith(m)) return 1; if (m.startsWith(n)) return -1; const q = heardWords(s).map(heardKey), z = Math.min(q.length, k.length); let c = 0; while (c < z && q[c] === k[c]) c++; return c >= (phone ? 1 : 3) && c >= z * .5 ? 1 : 0; };
+    let how = 0; for (let i = 0; i < L.length && !how; i++) { how = newer(L.slice(i)); if (how > 0) L = L.slice(0, i); }
+    if (how < 0) { if (x.isFinal) L[L.length - 1].end = true; continue; }
+    if (L.length && !how) { const q = heardWords(all(L)).map(heardKey); for (let m = Math.min(q.length, k.length); m >= (phone ? 2 : 3); m--) if (q.slice(-m).every((v, j) => v === k[j])) { e.t = t = heardWords(t).slice(m).join(" "); break; } if (!t) continue; }
+    L.push(e);
+  }
+  const done = L.filter(x => x.end), rest = L.filter(x => !x.end); return { text: heardOnce(all(done)), part: all(rest), full: heardOnce(all(L)), kept: L.map(x => x.x) };
 }
