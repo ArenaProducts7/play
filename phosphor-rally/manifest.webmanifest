@@ -1,7 +1,7 @@
 {
  "name": "Neon Tennis",
  "short_name": "Neon Tennis",
- "description": "1 or 2 players: tennis. Retro tennis that glows. Time it, aim it, win it.",
+ "description": "1 or 2 players: tennis. Swipe to hit. Eight rivals, eight arenas.",
  "id": "/play/phosphor-rally/",
  "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=phosphor-rally",
  "scope": "./",
@@ -35,5 +35,5 @@
    "id": "https://arenaproducts7.github.io/play/phosphor-rally/"
   }
  ],
- "orientation": "landscape"
+ "orientation": "portrait"
 }
