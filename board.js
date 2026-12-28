@@ -17,6 +17,7 @@
   function lantern() { var f = js("lantern-isles-family-v1"); return { id: f.cur || "", s: (f.data && f.data[f.cur]) || {} }; }
   // each game's score, read from the progress it already saves on this device: [name, what the number is, how to read it]
   var GAMES = {
+    "riddim-relay": ["Riddim Relay", "Best solo score", function () { return js("riddim-relay-v1").best; }],
     "original-zion": ["Original Zion", "Medals earned", function () { return js("original-zion-v1").score; }],
     "ludo": ["Ludo Yard", "Games won", function () { return js("ludo-yard-v1").won; }],
     "chess": ["Ras Chess", "Crowns", function () { return js("arena-chess-v1").crowns; }],
@@ -26,10 +27,10 @@
     "glimbs": ["Body Quiz", "XP", function () { return js("glimbs-v1").xp; }],
     "phosphor-rally": ["Neon Tennis", "Wins", function () { return js("phosphor-rally-v1").wins; }],
     "glowline": ["Glow Paddle", "XP", function () { return js("glowline-v1").xp; }],
-    "reflex-lab-gamer": ["Gamer Reflex", "Stars", function () { return sum(js("reflexlab.gamer.v1").stars); }],
+    "reflex-lab-gamer": ["Gamer Reflex", "Stars", function () { return sum((js("reflex.one.v1").stars ? js("reflex.one.v1") : js("reflexlab.gamer.v1")).stars); }],
     "focus-reps": ["Focus Gym", "Best daily score", function () { return top(js("ironvale-focus-reps-v1").days, "score"); }],
-    "reflex-lab": ["Reflex Test", "Stars", function () { return sum(js("reflexlab.ironvale.v1").stars); }],
-    "daily-lab": ["Daily Dare", "Best daily score", function () { return top(js("dailylab.ironvale.v1").daily, "score"); }],
+    "reflex-lab": ["Reflex Test", "Stars", function () { return sum((js("reflex.one.v1").stars ? js("reflex.one.v1") : js("reflexlab.ironvale.v1")).stars); }],
+    "daily-lab": ["Daily Dare", "Best daily score", function () { return top((js("reflex.one.v1").daily ? js("reflex.one.v1") : js("dailylab.ironvale.v1")).daily, "score"); }],
     "club-season": ["Gym Squads", "Best reflex round", function () { return top(js("clubseason.ironvale.v1").reflex, "score"); }],
     "dub-blocks": ["Speaker Stack", "Best score", num("dubblocks_best_all")],
     "sound-yard": ["Reggae Match", "Best daily game", num("soundyard_daily_best_all")],

@@ -1,0 +1,38 @@
+{
+ "name": "Riddim Relay",
+ "short_name": "Riddim Relay",
+ "description": "1 to 8 players: pass the beat. Play the beat back from memory, add your part and pass it on.",
+ "id": "/play/riddim-relay/",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=riddim-relay",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0a2a22",
+ "theme_color": "#0a2a22",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/riddim-relay/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/riddim-relay/"
+  }
+ ]
+}
