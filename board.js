@@ -17,6 +17,7 @@
   function lantern() { var f = js("lantern-isles-family-v1"); return { id: f.cur || "", s: (f.data && f.data[f.cur]) || {} }; }
   // each game's score, read from the progress it already saves on this device: [name, what the number is, how to read it]
   var GAMES = {
+    "trust-or-trick": ["Trust or Trick", "Best quick web", function () { return js("trust-or-trick-v1").best; }],
     "anchor-leg": ["Anchor Leg", "Season stars", function () { return js("anchor-leg-v1").score; }],
     "riddim-relay": ["Riddim Relay", "Best solo score", function () { return js("riddim-relay-v1").best; }],
     "original-zion": ["Original Zion", "Medals earned", function () { return js("original-zion-v1").score; }],
