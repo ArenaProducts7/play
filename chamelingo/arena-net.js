@@ -119,8 +119,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     show(); q.querySelector("#h").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (!b) return; write(STORE + ":face", +b.dataset.f); [].forEach.call(q.querySelectorAll("[data-f]"), function (x) { var on = x === b; x.setAttribute("aria-pressed", on); x.style.borderColor = on ? "#7fe3ad" : ""; x.style.background = on ? "#0b5a35" : ""; }); say(); });
   }
   var OPEN = STORE + ":open";    // the room this tab is in, so a reload (or a phone that closed the page while its owner was in WhatsApp) goes straight back
-  function mark(game, code) { try { if (code) sessionStorage.setItem(OPEN, game + ":" + code); else sessionStorage.removeItem(OPEN); } catch (e) {} }
-  function marked() { try { var m = /^([a-z-]+):([a-z0-9]{6,10})$/.exec(sessionStorage.getItem(OPEN) || ""); return m && read(key(m[1], m[2])) ? m[2] : ""; } catch (e) { return ""; } }
+  function mark(game, code) { try { if (code) sessionStorage.setItem(OPEN, game + ":" + code + "@" + location.pathname); else sessionStorage.removeItem(OPEN); } catch (e) {} }
+  // the games share one site: another game's room, or an old room when a new challenge was asked for, must not open here
+  function marked() { try { var m = /^([a-z-]+):([a-z0-9]{6,10})@(.*)$/.exec(sessionStorage.getItem(OPEN) || ""); return m && m[3] === location.pathname && !/[?&]challenge=1/.test(location.search) && read(key(m[1], m[2])) ? m[2] : ""; } catch (e) { return ""; } }
   function key(game, code) { return STORE + ":" + game + ":" + code; }
   function err(why) { var e = new Error(why); e.why = why; return e; }
 
@@ -137,9 +138,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
 
   // Games that move many times a second need the straight line between the two browsers, even when the server is there.
-  function way(live) { return mode().then(function (m) { return live && m === "server" && window.Peer && window.RTCPeerConnection ? "direct" : m; }); }
+  function way(live) { return mode().then(function (m) { if (live && m === "server") m = "direct"; return m === "direct" && !(window.Peer && window.RTCPeerConnection) ? "off" : m; }); }
 
   /* ---- a room ---- */
+  var nudged = false; document.addEventListener("visibilitychange", function () { if (!document.hidden) nudged = false; });
   function Room(o) {
     this.game = o.game; this.code = o.code; this.seats = o.seats || 2; this.seat = o.seat == null ? -1 : o.seat; this.host = 0; this.key = o.key; this.name = o.name;
     this.live = !!o.live; this.title = o.title || ""; this.done = false;   // done: the game sets it when a match is over, so nobody is asked to wait for a friend who has gone home
@@ -168,9 +170,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     _say: function (k, v) { if (this.L && this.L[k]) this.L[k](v); if (k === "players" && this._lb) this._lb.tick(); },
     _wait: function (l, replay) { var o = this.lob; if (l.go) { if (o) o.go = true; else this.lob = { end: 0, go: true }; } else if (l.left > 0 && l.left <= 36e5 && !(o && o.until === l.until && o.left === l.left)) { var k = STORE + ":skew"; if (!replay && this.seat !== 0) write(k, Date.now() + l.left - l.until); this.lob = { m: l.m, until: l.until, left: l.left, end: l.until + (this.seat !== 0 && +read(k) || 0), go: !!(o && o.go) }; }   // skew: how far this device's clock is from the host's
       if (this._lb) this._lb.tick(); },
-    _tell: function (replay) { while (this.L && this.told < this.log.length) { var e = this.log[this.told++]; if (e.d && e.d.lobby) { if (e.seat === 0) this._wait(e.d.lobby, replay); } else if (e.d && e.d.who) { var w = e.d.who; if (PICS[w.f]) { this.who[e.seat] = { f: w.f, n: goodName(w.n) ? w.n : "" }; this._seen(this.players.map(function (p) { return Object.assign({}, p); })); } } else if (this.L.event) this.L.event(e, !!replay); } },
+    _tell: function (replay) { while (this.L && this.told < this.log.length) { var e = this.log[this.told++]; if (e.d && e.d.lobby) { if (e.seat === 0) this._wait(e.d.lobby, replay); } else if (e.d && e.d.who) { var w = e.d.who; if (PICS[w.f]) { this.who[e.seat] = { f: w.f, n: goodName(w.n) ? w.n : "" }; this._seen(this.players.map(function (p) { return Object.assign({}, p); })); } } else { if (this.L.event) this.L.event(e, !!replay); if (!replay && e.seat !== this.seat) this._nudge(); } } },
+    /* the player is in another app and a friend has done something: one notification, once each time the page goes out of sight */
+    _nudge: function () { var r = this; if (!document.hidden || nudged || r.done || r._lb || !r._in || Date.now() - r._in < 6000) return; nudged = true; setTimeout(function () { if (document.hidden && !r.gone && !r.done) ArenaChallenge.tell(r.seats > 2 ? "Your friends are playing" : "Your friend has made a move", "Tap to go back to " + (r.title || "your game") + "."); }, 1200); },
     _state: function (s) { if (this.status !== s && !this.gone) { this.status = s; this._say("status", s); } },
-    _seen: function (list) { dress(this, list); var a = JSON.stringify(list); if (a !== this._pl) { this._pl = a; var was = this.players; if (this.seat === 0 && window.ArenaChallenge && list.some(function (p) { return p.seat && p.on && !was.some(function (q) { return q.seat === p.seat && q.on; }); })) ArenaChallenge.tell("Your friend has joined!", "Tap to play " + (this.title || "now") + "."); this.players = list; this.save(); this._say("players", list); } },
+    _seen: function (list) { dress(this, list); var me = this.seat; if (!this._in && list.some(function (p) { return p.seat !== me && p.on; })) this._in = Date.now(); var a = JSON.stringify(list); if (a !== this._pl) { this._pl = a; var was = this.players; if (this.seat === 0 && window.ArenaChallenge && list.some(function (p) { return p.seat && p.on && !was.some(function (q) { return q.seat === p.seat && q.on; }); })) ArenaChallenge.tell("Your friend has joined!", "Tap to play " + (this.title || "now") + "."); this.players = list; this.save(); this._say("players", list); } },
     _add: function (list) {      // events from the keeper of the list; ignores repeats, refuses gaps
       var r = this, was = r.log.length;
       list.forEach(function (e) { if (e.n === r.log.length) { r.log.push(e); if (e.seat === r.seat) for (var i = 0; i < r.pending.length; i++) if (r.pending[i].cid === e.cid) { var p = r.pending.splice(i, 1)[0]; if (p.ok) p.ok(e); break; } } });
@@ -342,6 +346,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       tidy(o.game, 4);
       if (m === "server") return call("gb_room_join", { p_code: code, p_game: o.game, p_key: k, p_name: n }).then(function (x) { return keep(server(new Room({ game: o.game, code: code, seats: x.seats, seat: x.seat, key: k, name: n, title: o.title, live: o.live }))); });
       if (m === "direct") return later(function (rd) { directGuest(new Room({ game: o.game, code: code, key: k, name: n, title: o.title, live: o.live }), rd); }).then(keep);
+      if (m === "off" && window.ArenaNet.alone) { var a = window.ArenaNet.alone; ArenaChallenge.sheet({ title: "This browser can’t play live", body: "Open the invitation in Chrome or Safari to play live. Or play here now, and send your go to your friend on WhatsApp.", buttons: [[a.label || "Play now, then send it", function () { a.go(); }, 0, 0, 1], ["Close", null]] }); }
       throw err(m);
     });
   }
@@ -364,6 +369,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   addEventListener("hashchange", function () { if (/[#&]room=[A-Za-z0-9]{6,10}/.test(location.hash)) location.reload(); });
 })();
 
+/* The lobby in a small window that stays on top of WhatsApp, a video or any other app (picture-in-picture).
+   A web page can't jump to the front by itself. This window can stay in front, and says it the moment the friend is in; its own button comes back to the game.
+   It shows only words, a clock and ready-made pictures. Drawn here on a canvas; nothing is recorded or sent. lobby.js uses it; games don't have to do anything.
+   ArenaFloat.can()            whether this browser has such a window
+   ArenaFloat.ready(paint)     get it ready (a browser opens it only straight from a tap, so it can't be made then). paint() answers {big, line, pics, go}
+   ArenaFloat.open()           from a tap. Answers true or false
+   ArenaFloat.done(line)       the game has started: say so until the player looks, then close
+   ArenaFloat.close() */
+(function () {
+  "use strict";
+  var v = null, c, x, say = null, iv = 0, end = null, on = false;
+  function can() { return !!(document.pictureInPictureEnabled && window.HTMLVideoElement && HTMLVideoElement.prototype.requestPictureInPicture && HTMLCanvasElement.prototype.captureStream); }
+  function fit(t, size, w, bold) { do { x.font = (bold ? "800 " : "600 ") + size + "px system-ui,-apple-system,Roboto,sans-serif"; size -= 2; } while (size > 16 && x.measureText(t).width > w); x.fillText(t, 240, x._y); }
+  function draw() {
+    if (!v) return; var s = end || say && say(); if (!s) return; var hot = s.go, blink = hot && Math.floor(Date.now() / 1000) % 2;
+    x.fillStyle = hot ? blink ? "#25c26a" : "#ffd21f" : "#160a33"; x.fillRect(0, 0, 480, 270); x.fillStyle = hot ? "#0d0620" : "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
+    if (s.pics && s.pics.length) { x.font = "56px system-ui,'Noto Color Emoji','Apple Color Emoji',sans-serif"; x.fillText(s.pics.slice(0, 6).join("  "), 240, 58); }
+    x._y = 140; fit(s.big, 78, 440, true); x._y = 218; fit(s.line, 34, 450, false);
+  }
+  function ready(paint) {
+    say = paint; end = null; if (!can()) return false; if (v) { draw(); return true; }
+    c = document.createElement("canvas"); c.width = 480; c.height = 270; x = c.getContext("2d"); v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"; draw();
+    try { v.srcObject = c.captureStream(4); } catch (e) { v = null; return false; }
+    v.addEventListener("enterpictureinpicture", function () { on = true; }); v.addEventListener("leavepictureinpicture", function () { on = false; if (end) close(); });
+    document.body.appendChild(v); var p = v.play(); if (p) p.catch(function () {}); draw(); iv = setInterval(draw, 500); return true;
+  }
+  function open() { if (!v) return Promise.resolve(false); draw(); var p = v.play(); if (p) p.catch(function () {}); try { return v.requestPictureInPicture().then(function () { return on = true; }, function () { return false; }); } catch (e) { return Promise.resolve(false); } }
+  function done(line, pics) { if (!v || !on || !document.hidden) return close(); end = { big: "Your friend is here!", line: line || "Go back to the game to play", pics: pics, go: true }; draw(); }
+  function close() { clearInterval(iv); var w = v; v = null; say = end = null; if (!w) return; if (document.pictureInPictureElement === w) document.exitPictureInPicture().catch(function () {}); on = false; try { w.srcObject.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} w.remove(); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && end) close(); });
+  window.ArenaFloat = { can: can, ready: ready, open: open, done: done, close: close, on: function () { return on; } };
+})();
+
 /* The waiting room: some minutes to accept the invite, a countdown everybody sees, who has joined, and a start by itself. Works with any ArenaNet room.
    ArenaLobby.open(room, {box, ...}) draws a whole waiting room inside your element. ArenaLobby.clock(room, {...}) gives only the countdown (.el), for a game with its own page.
    The time and the start travel in the room's list as {lobby: ...}; arena-net.src.js keeps those events away from the game. See README.md. */
@@ -376,7 +415,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function css() {
     if (document.getElementById("lb-css")) return; var s = document.createElement("style"); s.id = "lb-css";
     s.textContent = ".lb{--a:var(--lb-main,#ffd21f);--ai:var(--lb-main-ink,#160a33);--l:var(--lb-line,color-mix(in srgb,currentColor 35%,transparent));--p:var(--lb-panel,color-mix(in srgb,currentColor 11%,transparent));color:var(--lb-ink,inherit);text-align:left}.lb *{box-sizing:border-box}.lb-t{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:var(--p)}.lb-c{font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;min-width:2.5em;letter-spacing:0}.lb-s{font-size:17px;line-height:1.3;flex:1}.lb-bar{height:6px;border-radius:3px;background:var(--l);margin-top:8px;overflow:hidden}.lb-bar i{display:block;height:100%;width:100%;background:var(--a);transform-origin:0 0}.lb-m{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px}.lb-m span{flex:1}.lb button.lb-n{min-width:54px;min-height:46px;padding:0 10px;margin:0;border-radius:12px;border:2px solid var(--l);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.lb button.lb-n[aria-pressed=true]{background:var(--a);color:var(--ai);border-color:var(--a)}" +
-      ".lb h2{margin:0 0 12px}.lb ul{list-style:none;margin:14px 0;padding:0}.lb li{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 14px;border-bottom:1px solid var(--l);font-size:18px}.lb li b{flex:1}.lb li.in i{border-color:#25c26a}.lb button.lb-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:10px 0 0;padding:8px 16px;border-radius:14px;border:2px solid var(--l);background:transparent;color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.lb button.lb-go{background:var(--a);color:var(--ai);border-color:var(--a)}.lb p{margin:12px 0 0;font-size:16px;line-height:1.4}.lb-w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:14px 0 4px}.lb-w>span{font-weight:700}.lb-p{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;text-align:center;font-size:15px;line-height:1.2;font-weight:700}.lb-p i,.lb li i{display:flex;align-items:center;justify-content:center;font-style:normal;border-radius:50%;background:var(--p);border:3px solid var(--l)}.lb-p i{width:76px;height:76px;font-size:42px}.lb-p.on i{border-color:#25c26a}.lb li i{width:42px;height:42px;font-size:24px;border-width:2px;flex:none}.lb-w.many .lb-p{width:72px;font-size:13px}.lb-w.many i{width:56px;height:56px;font-size:30px}.lb button.lb-f{display:block;margin:4px auto 0;min-height:44px;padding:0 14px;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}.lb [hidden]{display:none!important}.lb-k{font-size:20px;user-select:text;-webkit-user-select:text}";
+      ".lb h2{margin:0 0 12px}.lb ul{list-style:none;margin:14px 0;padding:0}.lb li{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 14px;border-bottom:1px solid var(--l);font-size:18px}.lb li b{flex:1}.lb li.in i{border-color:#25c26a}.lb button.lb-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:10px 0 0;padding:8px 16px;border-radius:14px;border:2px solid var(--l);background:transparent;color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.lb button.lb-go{background:var(--a);color:var(--ai);border-color:var(--a)}.lb p{margin:12px 0 0;font-size:16px;line-height:1.4}.lb-w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:14px 0 4px}.lb-w>span{font-weight:700}.lb-p{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;text-align:center;font-size:15px;line-height:1.2;font-weight:700}.lb-p i,.lb li i{display:flex;align-items:center;justify-content:center;font-style:normal;border-radius:50%;background:var(--p);border:3px solid var(--l)}.lb-p i{width:76px;height:76px;font-size:42px}.lb-p.on i{border-color:#25c26a}.lb li i{width:42px;height:42px;font-size:24px;border-width:2px;flex:none}.lb-w.many .lb-p{width:72px;font-size:13px}.lb-w.many i{width:56px;height:56px;font-size:30px}.lb button.lb-f{display:block;margin:4px auto 0;min-height:44px;padding:0 14px;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}.lb [hidden]{display:none!important}.lb button.lb-pip span,.lb button.lb-pip small{display:block;text-align:center}.lb button.lb-pip{flex-direction:column}.lb button.lb-pip small{font-size:15px;font-weight:400;line-height:1.3;margin-top:2px}.lb-k{font-size:20px;user-select:text;-webkit-user-select:text}";
     document.head.appendChild(s);
   }
   function l0go(l) { return !!(l && l.go); }
@@ -395,13 +434,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     num.setAttribute("role", "timer"); say.setAttribute("aria-live", "polite"); top.append(num, say); bar.append(fill); root.append(top, bar, row); row.append(el("span", "", "Time to join"));
     picks.forEach(function (m) { var b = btn("lb-n", m + " min", function () { set(m); }); b.setAttribute("aria-label", m + " minutes to join"); bs.push([m, b]); row.append(b); });
     var solo = btn("lb-b lb-go", "", function () { var a = ArenaNet.alone; close(); room.leave(true); a.go(); }); solo.hidden = true; root.append(solo);
+    var fl = window.ArenaFloat, small = btn("lb-b lb-pip", "", function () { fl.open().then(function (y) { if (y) put(sub, "It stays on top while you use WhatsApp or anything else."); else small.hidden = true; }); }), sub = el("small", "", "It stays on top of other apps and tells you when your friend is in"); small.append(el("span", "", "Shrink to a small window"), sub);
+    small.hidden = !(fl && fl.ready(function () { var h = here(room), l = room.lob, s = l ? Math.max(0, Math.ceil((l.end - Date.now()) / 1000)) : 0, up = h.length >= min; return { big: up ? "Your friend is here!" : Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2), line: up ? "Go back to the game to play" : s ? "Waiting for " + (room.seats > 2 ? "your friends" : "your friend") : "Time is up. Go back to the game", pics: h.map(function (p) { return p.pic || "🙂"; }), go: up }; })); root.append(small);
     var who = el("div", "lb-w"), chg = btn("lb-f", "Change my picture", function () { ArenaNet.pickFace(room); }), whoSig = ""; if (!o.list) root.prepend(who, chg);
     function faces() { var l = [], i, s; for (i = 0; i < room.seats; i++) l.push(room.players[i] || null); s = JSON.stringify(l); if (s === whoSig) return; whoSig = s; who.textContent = ""; who.className = "lb-w" + (room.seats > 2 ? " many" : "");
       l.forEach(function (p, i) { if (i === 1 && room.seats === 2) who.append(el("span", "", "against")); var d = el("div", "lb-p" + (p && p.on ? " on" : "")); d.append(el("i", "", p ? p.pic || "🙂" : "?"), el("b", "", p ? (i === room.seat ? "You" : p.name) : room.seats > 2 ? "Free" : "Your friend")); who.append(d); }); }
     function set(m) { told = false; soon = 0; tell({ m: m, left: m * 60000 }); paint(); }
     function tell(x) { x.until = Date.now() + x.left; room.lob = { m: x.m, end: x.until, until: x.until }; room.send({ lobby: x }).catch(function () {}); }
     function go(why) { if (shut || done || !room.lob || room.lob.go) return; done = true; room.lob.go = true; room.send({ lobby: { go: 1 } }).catch(function () {}); begin(why); }
-    function begin(why) { var f = o.start; close(); f(here(room), why); }
+    function begin(why) { var f = o.start; close(true); f(here(room), why); }
     function step() {
       if (shut || done) return; var l = room.lob, h = here(room), n = Date.now(); if (host && o.start && l && l.go) return begin("full");   // reloaded in the moment between the two
       if (host && l && h.length !== was) { var up = h.length > was && was >= 0; was = h.length; if (up && l.end > n) tell({ m: l.m, left: l.end - n }); }   // was first: sending can come straight back here. A new phone hears how long is left, whatever its own clock says
@@ -410,7 +451,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         if (o.start && h.length >= min) { soon = soon || n + 700; if (n >= soon) return go(h.length >= room.seats ? "full" : "joined"); }   // a moment for the friend's own first words (their name and character) to arrive
         else { soon = 0; if (l.end <= n) { if (o.start && h.length >= min) return go("time"); if (h.length < min && !told) { told = true; if (o.nobody) o.nobody(set); } } }
       }
-      paint(); if (l && l.go && !host) close();
+      paint(); if (l && l.go && !host) close(true);
     }
     function paint() {
       if (!o.list) faces();
@@ -423,7 +464,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       var al = window.ArenaNet && ArenaNet.alone; solo.hidden = !(late && al); if (al) put(solo, al.label || "Play now, then send it");
       me.left = left; me.here = h; me.free = free; if (o.change) o.change(me);
     }
-    function close() { if (shut) return; shut = true; clearInterval(iv); document.removeEventListener("visibilitychange", step); if (room._lb === me) room._lb = null; }
+    function close(started) { if (shut) return; shut = true; if (fl) { if (started === true || here(room).length >= min) fl.done("Go back to the game to play", here(room).map(function (p) { return p.pic || "🙂"; })); else fl.close(); } clearInterval(iv); document.removeEventListener("visibilitychange", step); if (room._lb === me) room._lb = null; }
     var me = { el: root, set: set, now: function () { if (host && o.start) go("now"); }, close: close, tick: step, left: 0, here: 0, free: 0 }; room._lb = me;
     if (host && !room.lob) tell({ m: o.minutes || 5, left: (o.minutes || 5) * 60000 });
     was = here(room).length; document.addEventListener("visibilitychange", step); iv = setInterval(function () { if (room.gone) return close(); step(); }, 250); paint(); return me;
