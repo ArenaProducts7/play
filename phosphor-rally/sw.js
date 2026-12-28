@@ -1,9 +1,9 @@
 /* phosphor-rally offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'phosphor-rally-f1f706a513';
-var FILE_VERSION = 'a780089a7c';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "175a4d355b06", "./fonts/30e89d55ff06.woff2": "baec0774bd9d", "./fonts/524d4ffd0e6d.woff2": "fc7c96a0093c", "./fonts/52e80799f258.woff2": "5caab76bc2eb", "./fonts/9b154aeb6d06.woff2": "0e3ce6fc3e72", "./fonts/9b4460b85462.woff2": "da898ea68c65", "./fonts/e88e2a430ff8.woff2": "6c16226e78c4", "./fonts/fonts.css": "7a0f24bc5096", "./icon-192.png": "b550d35221f3", "./icon-512.png": "0224fd5a808c", "./index.html": "9c3c94554791", "./manifest.webmanifest": "fc6f47bf86a6"};
+var VERSION = 'phosphor-rally-307047627d';
+var FILE_VERSION = 'd6e746368f';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "175a4d355b06", "./fonts/30e89d55ff06.woff2": "baec0774bd9d", "./fonts/524d4ffd0e6d.woff2": "fc7c96a0093c", "./fonts/52e80799f258.woff2": "5caab76bc2eb", "./fonts/9b154aeb6d06.woff2": "0e3ce6fc3e72", "./fonts/9b4460b85462.woff2": "da898ea68c65", "./fonts/e88e2a430ff8.woff2": "6c16226e78c4", "./fonts/fonts.css": "7a0f24bc5096", "./icon-192.png": "b550d35221f3", "./icon-512.png": "0224fd5a808c", "./index.html": "1bdc2f987195", "./manifest.webmanifest": "fc6f47bf86a6"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

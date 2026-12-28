@@ -1,9 +1,9 @@
 /* dub-blocks offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'dub-blocks-c3b2d33ac3';
-var FILE_VERSION = '91d24a2f8c';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "0fb9a521f5f4", "./icon-192.png": "df210734c295", "./icon-512.png": "f91e79c0e704", "./index.html": "410ec16ed712", "./manifest.webmanifest": "d2ea8593147d"};
+var VERSION = 'dub-blocks-a63635467d';
+var FILE_VERSION = 'bba387d317';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "0fb9a521f5f4", "./icon-192.png": "df210734c295", "./icon-512.png": "f91e79c0e704", "./index.html": "cc21408bf957", "./manifest.webmanifest": "d2ea8593147d"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

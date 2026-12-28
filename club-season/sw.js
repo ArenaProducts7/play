@@ -1,9 +1,9 @@
 /* club-season offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'club-season-5d44f35fb3';
-var FILE_VERSION = 'aeb4b59e02';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "b823217f82d2", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "bd528da23658", "./icon-192.png": "27ab47d5e0ee", "./icon-512.png": "ecb06ec2b9ad", "./index.html": "7dc70b4aea81", "./manifest.webmanifest": "2e1d43412d73"};
+var VERSION = 'club-season-7a3cf80427';
+var FILE_VERSION = '0503609712';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "b823217f82d2", "./fonts/4c517c74d508.woff2": "976726bf86c1", "./fonts/58ee1998cb8c.woff2": "28abf67173d1", "./fonts/59b5f94f8cb5.woff2": "761ec6189de0", "./fonts/8a3351e100da.woff2": "331a22b5f4b7", "./fonts/fonts.css": "bd528da23658", "./icon-192.png": "27ab47d5e0ee", "./icon-512.png": "ecb06ec2b9ad", "./index.html": "4912c739018e", "./manifest.webmanifest": "2e1d43412d73"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

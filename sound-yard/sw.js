@@ -1,9 +1,9 @@
 /* sound-yard offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'sound-yard-d5d3bfd353';
-var FILE_VERSION = '0faa73b5a7';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "a989f1c63b0b", "./icon-192.png": "96e384d08af0", "./icon-512.png": "091df5167387", "./index.html": "9ac52b87c6ec", "./manifest.webmanifest": "133e35ba66d6"};
+var VERSION = 'sound-yard-750acbca4a';
+var FILE_VERSION = 'c2eb8b00d2';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "a989f1c63b0b", "./icon-192.png": "96e384d08af0", "./icon-512.png": "091df5167387", "./index.html": "096f80fe6188", "./manifest.webmanifest": "133e35ba66d6"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
