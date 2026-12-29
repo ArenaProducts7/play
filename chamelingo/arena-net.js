@@ -192,11 +192,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
        call()   asks the database, and is the only one that counts
        line()   one open connection (Supabase Realtime) that says "something new" the moment it happens, so nobody waits for the next look. Without it we just look more often
        fast()   for tennis and the like: straight from browser to browser when the networks allow it, otherwise over the line. r.slow says it is the line: send less often then */
-  function call(fn, b) {
+  /* An answer that is empty, cut short or not ours counts as no answer. Making and joining ask once more with the same key: the seat is already ours if the first try got through */
+  function good(fn, j) { return !!j && (fn === "gb_room_sync" ? Array.isArray(j.events) && Array.isArray(j.players) && j.seats > 0 : typeof j.code === "string" && j.seat >= 0 && j.seats > 0); }
+  function call(fn, b, second) {
     try { b.p_device = window.ArenaGate && ArenaGate.token && ArenaGate.token() || null; } catch (e) { b.p_device = null; }
     var stop = window.AbortController && new AbortController(), t = setTimeout(function () { if (stop) stop.abort(); }, 9000);
     return fetch(HOST.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: HOST.key }, body: JSON.stringify(b), credentials: "omit", referrerPolicy: "no-referrer", signal: stop ? stop.signal : undefined })
-      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { clearTimeout(t); if (!r.ok) throw err(j && /^[a-z_]{3,20}$/.test(j.message) ? j.message : "offline"); return j; }); }, function () { clearTimeout(t); throw err("offline"); });
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { clearTimeout(t); if (!r.ok) throw err(j && /^[a-z_]{3,20}$/.test(j.message) ? j.message : "offline"); if (good(fn, j)) return j; if (second || fn === "gb_room_sync") throw err("offline"); return call(fn, b, true); }); }, function () { clearTimeout(t); throw err("offline"); });
   }
   function line(r, got, up) {
     var ws = null, ok = false, gone = false, ref = 1, beat = 0, again = 0, fails = 0, heard = 0, topic = "realtime:room-" + r.code;
@@ -263,9 +265,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       clearTimeout(timer); if (r.gone) return; if (busy) { again = true; return; } busy = true; again = false;
       var out = r.pending.slice(0, 8).map(function (p) { return { cid: p.cid, d: p.d }; });
       call("gb_room_sync", { p_code: r.code, p_key: r.key, p_after: r.log.length, p_send: out }).then(function (x) {
-        busy = false; fails = 0; if (r.gone) return; if (x.events.length) last = Date.now();
+        busy = false; fails = 0; if (r.gone) return; clearTimeout(timer); timer = setTimeout(go, 3000);   // set first: a slip in a game's own code below must not end the looking
+        if (x.events.length) last = Date.now();
         if (out.length) L.say({ k: "n", n: r.log.length + x.events.length });
-        r.seats = x.seats; r._state("online"); seats = x.players; show(); if (!r.gone) r._add(x.events); if (r.gone) return; watch(); timer = setTimeout(go, again || x.more || r.pending.length ? 20 : wait());
+        r.seats = x.seats; r._state("online"); seats = x.players; show(); if (!r.gone) r._add(x.events); if (r.gone) return; watch(); clearTimeout(timer); timer = setTimeout(go, again || x.more || r.pending.length ? 20 : wait());
       }, function (e) {
         busy = false; if (r.gone) return;
         if (e.why === "no_room" || e.why === "not_in_room" || e.why === "room_full_up") { r._state("closed"); return; }
