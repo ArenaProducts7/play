@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# pretend gcloud. $S = state folder. Other projects exist and must never be named.
+echo "$*" >> $S/log; a="$*"
+case "$a" in
+"config get-value account"*) echo me@example.com;;
+"config set"*) echo BAD >> $S/bad;;
+"projects list"*) cat $S/proj 2>/dev/null;;
+"billing accounts list"*) [ -e $S/open ] && echo 000-AAA; exit 0;;
+"projects create"*) [ -e $S/noproj ] && exit 1; echo $3 > $S/proj;;
+"billing projects describe"*billingEnabled*) [ -e $S/linked ] && echo True || echo False;;
+"billing projects describe"*) [ -e $S/linked ] && echo 000-AAA;;
+"billing projects link"*) [ -e $S/nolink ] && exit 1; touch $S/linked;;
+"projects describe"*) echo 4242;;
+"iam service-accounts describe"*) [ -e $S/sa ];;
+"iam service-accounts create"*) touch $S/sa;;
+"firestore databases describe"*) [ -e $S/db ];;
+"firestore databases create"*) [ -e $S/db1 ] && touch $S/db || { touch $S/db1; exit 1; };;
+"run deploy"*) echo "$a" | grep -o 'CODE=[^ ]*' | cut -c6- | base64 -d > $S/server.js; touch $S/run;;
+"run services describe"*) echo http://localhost:9402;;
+"billing budgets list"*) cat $S/bud 2>/dev/null;;
+"billing budgets create"*) echo b1 > $S/bud;;
+"auth print-access-token"*) echo tk;;
+"services enable"*|"projects add-iam"*) ;;
+*) echo "UNKNOWN $a" >> $S/bad; exit 1;;
+esac
