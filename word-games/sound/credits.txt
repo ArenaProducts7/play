@@ -1,0 +1,9 @@
+Voice credits for Hiyalingo word games
+
+The computer voices for Swahili, Yoruba, Twi, Gujarati, Punjabi, Urdu, Tamil, Telugu, Kannada, Marathi, Nepali, Hausa, Shona,
+Oromo, Lingala, Ewe, Ndebele, Kikuyu and Haitian Creole come from the VITS-OpenBible models by multilingual-tts
+(https://huggingface.co/multilingual-tts), trained on Biblica Open Bible recordings and shared under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Hiyalingo made single words with them, trimmed them and evened the volume.
+Those recordings are shared under the same licence.
+
+The other computer voices are Supertonic 3 by Supertone (https://huggingface.co/Supertone/supertonic-3), under the OpenRAIL licence.
