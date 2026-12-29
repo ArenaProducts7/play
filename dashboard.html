@@ -101,9 +101,12 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
     post("/auth/v1/token?grant_type=password", { email: $("em").value.trim(), password: $("pw").value }).then(function (j) { keep(j.access_token); $("pw").value = ""; load(); }, function (x) { $("lm").textContent = x.message === "offline" ? "Can’t reach Supabase. The project may be paused: open your Supabase dashboard and resume it." : "Wrong email or password."; });
   };
   $("out").onclick = function () { post("/auth/v1/logout", {}, true).catch(function () {}); signin("Signed out."); }; $("ref").onclick = function () { load(); };
-  function load(note) { return rpc("gb_owner_report").then(function (d) { D = d; return known(); }).then(function () { $("login").hidden = true; $("app").hidden = false; $("am").textContent = note || ""; draw(); students(); }).catch(fail); }
+  function load(note) { return rpc("gb_owner_report").then(function (d) { D = d; return known(); }).then(function () { shown(); $("login").hidden = true; $("app").hidden = false; $("am").textContent = note || ""; draw(); students(); }).catch(fail); }
   // games.json lists what is on the site. A game the database doesn't know yet is added, so it can be watched and locked.
   var ON = null;
+  // One game, three front doors: 360 Arena lists it once, so all three carry its name here. MOVED: games that now live on their own website.
+  var SHOW = { "reflex-lab-gamer": "Mind & Reflex Trainer: Gamer", "daily-lab": "Mind & Reflex Trainer: Daily Dare" }, MOVED = { chamelingo: "Moved to hiyalingo.com. Visits there aren’t counted here, and the lock doesn’t reach it" };
+  function shown() { D.games.forEach(function (g) { g.name = SHOW[g.slug] || g.name; }); D.games.sort(function (a, b) { return a.name.localeCompare(b.name); }); }
   function known() {
     if (X.games) { ON = X.games; return; }
     return (ON ? Promise.resolve(ON) : fetch("games.json", { cache: "no-cache" }).then(function (r) { return r.json(); })).then(function (l) {
@@ -157,6 +160,7 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
     D.games.slice().sort(function (a, b) { return (by[b.slug] || 0) - (by[a.slug] || 0) || total(b.slug, wk, "v") - total(a.slug, wk, "v") || a.name.localeCompare(b.name); }).forEach(function (g) {
       var tr = document.createElement("tr"), b = document.createElement("b"), l = D.locks[g.slug] || { mode: "open", "in": 0 }, s = document.createElement("select"), a = document.createElement("div"), c; b.textContent = g.name; a.className = "acts"; tr.dataset.g = g.slug;
       c = cell(tr, b); if (ON && !ON.some(function (x) { return x.slug === g.slug; })) { var n = document.createElement("div"); n.className = "soft"; n.textContent = "Not on the site yet"; c.appendChild(n); }
+      else if (MOVED[g.slug]) { var mv = document.createElement("div"); mv.className = "soft"; mv.textContent = MOVED[g.slug] + "."; c.appendChild(mv); }
       else { var t = TEST[g.slug], pr = D.problems.filter(function (q) { return q.g === g.slug; }).reduce(function (k, q) { return k + q.n; }, 0), h = document.createElement("div"); h.className = t && t !== "ok" || pr ? "no" : "ok"; h.textContent = t && t !== "ok" ? "\u26A0 Not opening properly" : pr ? "\u26A0 " + pr + (pr === 1 ? " problem" : " problems") + " reported" : t ? "\u2713 Working" : "\u2713 No problems reported"; c.appendChild(h); }
       cell(tr, by[g.slug] || 0, "r", "", "Playing now"); cell(tr, total(g.slug, D.today, "v"), "r", "", "Visits today"); cell(tr, total(g.slug, wk, "v"), "r", "", "Visits, 7 days"); cell(tr, mins(total(g.slug, wk, "s")), "r", "", "Played, 7 days"); var k = D.back[g.slug]; cell(tr, k ? Math.round(100 * k.b / k.k) + "% (" + k.b + " of " + k.k + ")" : "Nobody yet", "r back", "", "Came back");
       [["open", "Open to everyone"], ["password", "Needs a password"], ["closed", "Closed"]].forEach(function (o) { var x = document.createElement("option"); x.value = o[0]; x.textContent = o[1]; s.appendChild(x); }); s.value = l.mode; s.setAttribute("aria-label", "Who can play " + g.name);
