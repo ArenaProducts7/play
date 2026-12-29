@@ -50,6 +50,8 @@ button:disabled{opacity:.45;cursor:default}
 #drive span{width:100%;padding:44px 18px 14px;background:linear-gradient(#0b145000,#0b1450e6 45%)}
 #drive b{display:block;font:700 clamp(24px,4vw,32px)/1.1 Lexend,system-ui}#drive small{font-size:17px;font-weight:700}
 #race .row{margin-top:16px;align-items:center;justify-content:space-between}#race .row button{border-width:2px;font-size:15px}
+#class{margin-top:26px}#class h2{font-size:22px}#class ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+#class li button{width:100%;padding:0;overflow:hidden;display:grid;grid-template-columns:116px 1fr;align-items:center;gap:14px;text-align:start}#class img{display:block;width:116px;height:84px;object-fit:cover}#class b{display:block}#class small{display:block;font-size:15px;font-weight:500;line-height:1.3;padding:0 10px 2px 0}
 #own{margin-top:22px;font-size:15px}
 .play{background:var(--brand);color:#fff;min-height:510px;display:flex;flex-direction:column}
 .play .top{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:15px}
@@ -64,7 +66,7 @@ button:disabled{opacity:.45;cursor:default}
 .right{background:#b9f5d3!important;border-color:#063d25}.wrong{background:#ffc9d6!important;border-color:#7a0b2b}
 .sel{background:var(--sun)}.gone{visibility:hidden}
 .play:has(.end){text-align:center}
-.end .pals{width:190px;margin:0 auto 8px}.big{font:700 52px/1 Lexend,system-ui}
+.end .pals{width:190px;margin:0 auto 8px}.end .big{font:700 52px/1 Lexend,system-ui}
 .miss{list-style:none;padding:12px 14px;margin:12px 0;background:#fff;color:var(--ink);border-radius:14px;text-align:start}
 .me form{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.me input{flex:1 1 150px;max-width:220px;font-size:22px;letter-spacing:.12em;text-transform:uppercase}
 .me{padding-bottom:18px;margin-bottom:18px;border-bottom:3px solid var(--ink)}
@@ -87,7 +89,7 @@ footer{background:var(--ink);color:#fff;padding:22px max(5vw,16px);font-size:15p
 <p class="hint" id="note"></p>
 </section>
 <section class="card" id="shelf" hidden aria-label="All games"></section>
-<div id="side"><div id="race" hidden><button type="button" id="drive"><span><b>Word Rally</b><small id="dsay" role="status"></small></span></button><div class="row"><label class="chk"><input type="checkbox" id="rsnd" checked><span>Sound in the race</span></label><button type="button" id="rlite"></button></div></div><section class="card play" id="play" aria-label="The game"></section><p id="own"><b>Hiyalingo hasn’t checked these words.</b> They were typed by whoever made this game, and no native speaker has checked them for us. Ask the person who sent it if something looks wrong.<span id="snd"></span></p></div>
+<div id="side"><div id="race" hidden><button type="button" id="drive"><span><b>Word Rally</b><small id="dsay" role="status"></small></span></button><div class="row"><label class="chk"><input type="checkbox" id="rsnd" checked><span>Sound in the games</span></label><button type="button" id="rlite"></button></div></div><section class="card play" id="play" aria-label="The game"></section><div id="class" hidden><h2>Play as a class</h2><p class="hint" id="csay" role="status"></p><ul></ul></div><p id="own"><b>Hiyalingo hasn’t checked these words.</b> They were typed by whoever made this game, and no native speaker has checked them for us. Ask the person who sent it if something looks wrong.<span id="snd"></span></p></div>
 </div></main>
 <footer><div class="in" id="foot">Hiyalingo, part of 360 Arena. The words travel inside the link. This page doesn’t send names or scores to us. The name on a game is typed by its maker, so it isn’t proof of who made it.</div></footer>
 <script>
@@ -173,30 +175,37 @@ function end(st){weak=st.miss;head(st,st.tot);const d=el('div','end'),l=el('div'
 const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 let look='k',racing=false,up=null,AC=null;const clip=new Map,plain=()=>store('arena-graphics')==='lite';
 const html=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bdi=t=>'<bdi>'+html(t)+'</bdi>';
-function raceReady(){$('race').hidden=false;$('drive').style.backgroundImage='url(rally/rally-'+look+'.webp)';$('dsay').textContent='Race with these words'+(kid?'. Your teacher sees your quiz score, not the race.':'');$('rlite').textContent=plain()?'Use full 3D pictures':'Jumpy? Use simpler pictures'}
+function raceReady(){$('race').hidden=false;$('drive').style.backgroundImage='url(rally/rally-'+look+'.webp)';$('dsay').textContent='Race with these words'+(kid?'. Your teacher sees your quiz score, not the race.':'');$('rlite').textContent=plain()?'Use full 3D pictures':'Jumpy? Use simpler pictures';
+  $('csay').textContent='For a teacher with one big screen. No pupil devices needed.';$('class').hidden=!G.l}
+// The class games need the language's name for their instructions, so a list without one only has the race
+for(const[k,n,t]of[['tug','Tug of War','Two halves of the class pull one rope'],['storm','Beat the Storm','Small groups build one bridge together'],['act','Act It Out','One acts, the team shouts the word']]){const l=el('li'),b=el('button'),i=el('img'),w=el('span'),h=el('small',0,t);b.type='button';b.dataset.k=k;i.src='rally/class-'+k+'.webp';i.alt='';i.loading='lazy';w.append(el('b',0,n),h);b.append(i,w);b.onclick=()=>open3d(k,b,$('csay'));l.append(b);$('class').querySelector('ul').append(l)}
 $('rsnd').checked=store('hiyalingo-race-sound')!=='off';$('rsnd').onchange=()=>store('hiyalingo-race-sound',$('rsnd').checked?'on':'off');
 $('rlite').onclick=()=>{store('arena-graphics',plain()?'auto':'lite');location.reload()};
 const no3d=()=>{const q=(/[?&]graphics=(lite|3d)/.exec(location.search)||[])[1]||store('arena-graphics');let g=null;try{g=document.createElement('canvas').getContext('webgl2')}catch(e){}if(!g||q==='lite')return true;
   const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):''),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return q!=='3d'&&/swiftshader|llvmpipe|software|basic render/i.test(n)};
 const add=u=>new Promise((y,n)=>{const s=el('script');s.src=u;s.onload=y;s.onerror=()=>{s.remove();n(new Error(u))};document.head.append(s)});
-const load=()=>up||(up=(async()=>{if(no3d())await add('rally/lite.min.js?v=5c0d9000');await add('rally/rally3d.min.js?v=668c55a6')})().catch(e=>{up=null;throw e}));
+const load=()=>up||(up=(async()=>{if(no3d())await add('rally/lite.min.js?v=5c0d9000');await add('rally/rally3d.min.js?v=536c1b80')})().catch(e=>{up=null;throw e}));
 async function clips(g){for(const[w]of g.p){const i=g.l&&sid(g.l,w);if(!i||!SND.has(i)||clip.has(i))continue;try{const q=await fetch('sound/'+i+'.mp3');if(q.ok)clip.set(i,await AC.decodeAudioData(await q.arrayBuffer()))}catch(e){}}}
 function sing(w){const k=can(w);if(k==='d')return hear(w);const c=k&&clip.get(sid(G.l,w));if(!c||!AC)return;const s=AC.createBufferSource();s.buffer=c;s.connect(AC.destination);s.start()}
-$('drive').onclick=async()=>{if(racing||!G)return;racing=true;quiet();const g=G,loud=$('rsnd').checked,say=t=>{$('dsay').textContent=t};
+$('drive').onclick=()=>open3d('race',$('drive'),$('dsay'));
+async function open3d(kind,btn,line){if(racing||!G)return;racing=true;quiet();const g=G,loud=$('rsnd').checked,say=t=>{line.textContent=t};
   if(loud){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume().catch(()=>{})}catch(e){}if(AC)clips(g);if(SS&&voice(g.l))SS.speak(new SpeechSynthesisUtterance(''))}
-  say('Getting the cars ready…');try{await load()}catch(e){racing=false;return say('The race didn’t load. Check your signal and tap again.')}
+  say(kind==='race'?'Getting the cars ready…':'Getting the game ready…');try{await load()}catch(e){racing=false;return say('It didn’t load. Check your signal and tap again.')}
   if(G!==g){racing=false;return raceReady()}
   let save={};try{save=JSON.parse(store('hiyalingo-race'))||{}}catch(e){}
   const P=g.p,all=P.map((_,i)=>i),tight=/^(zh|yue|ja|th|lo|km)$/.test(CODE[g.l.toLowerCase().trim()]||''),opt=(i,f)=>({t:P[i][f],rtl:/[\u0590-\u08ff\ufb1d-\ufefc]/.test(P[i][f]),nosp:!f&&tight});
   const first=mix(weak.map(x=>P.indexOf(x)).filter(i=>i>=0)),again=[];let q=[...first,...mix(all.filter(i=>!first.includes(i)))],n=0;const main=document.querySelectorAll('header,main,footer'),off=v=>main.forEach(x=>{x.inert=v});
-  const out=()=>{racing=false;off(false);store('hiyalingo-race',JSON.stringify(save));raceReady();$('drive').focus({preventScroll:true})};
-  off(true);try{WORDRALLY.race({kid:look==='k',secs:90,save,boosts:2,paints:2,font:getComputedStyle(document.body).fontFamily,ac:loud&&AC?()=>AC:undefined,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,back:'Done',signs:P,
+  const out=()=>{racing=false;off(false);store('hiyalingo-race',JSON.stringify(save));raceReady();btn.focus({preventScroll:true})};
+  const base={kid:look==='k',font:getComputedStyle(document.body).fontFamily,ac:loud&&AC?()=>AC:undefined,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,signs:P,
     ask(){n++;const k=again.findIndex(x=>x.at<=n);if(k<0&&!q.length)q=mix(all);const i=k<0?q.shift():again.splice(k,1)[0].i,f=n%3?1:0,o=mix([i,...mix(all.filter(j=>j!==i)).slice(0,2)]);
       return{id:i,f,q:f?'<b>'+bdi(P[i][0])+'</b><small>What does it mean?</small>':bdi(P[i][1])+'<small>Find it'+(g.l?' in '+html(g.l):'')+'</small>',a:o.indexOf(i),say:bdi(P[i][0])+' = '+bdi(P[i][1]),opts:o.map(j=>opt(j,f)),play:loud&&f?()=>sing(P[i][0]):undefined}},
-    heard(ok,x){if(loud&&!x.f)sing(P[x.id][0]);if(!ok)again.push({i:x.id,at:n+3})},
-    review:m=>m.length?'<p>Words to practise</p><ul class="ry-words">'+m.slice(0,4).map(i=>'<li><b>'+bdi(P[i][0])+'</b><span>'+bdi(P[i][1])+'</span></li>').join('')+'</ul>':'',
-    onSave(){store('hiyalingo-race',JSON.stringify(save))},
-    onEnd(r){if(r.asked)weak=r.missed.map(i=>P[i]);out()}})}catch(e){out();$('dsay').textContent='The race can’t run on this device. The quiz below works.'}};
+    heard(ok,x){if(kind==='race'&&loud&&!x.f)sing(P[x.id][0]);if(!ok)again.push({i:x.id,at:n+3})},
+    review:m=>m.length?(kind==='race'?'<p>Words to practise</p>':'')+'<ul class="ry-words">'+m.slice(0,kind==='race'?4:6).map(i=>'<li><b>'+bdi(P[i][0])+'</b><span>'+bdi(P[i][1])+'</span></li>').join('')+'</ul>':'',
+    onEnd(r){if(r.asked)weak=r.missed.map(i=>P[i]).filter(Boolean);out()}};
+  // Before the answer is shown, only a word that is already on the screen may be said
+  const said=(i,x,open)=>{if(open||kind==='tug'&&x&&x.f)sing(P[i][0])};
+  off(true);try{if(kind==='race')WORDRALLY.race({...base,secs:90,save,boosts:2,paints:2,back:'Done',onSave(){store('hiyalingo-race',JSON.stringify(save))}});
+    else WORDRALLY.party(kind,{...base,lang:g.l,back:'Finish',play:loud&&P.some(x=>can(x[0]))?said:undefined})}catch(e){out();say('This device can’t run it. The quiz below works.')}}
 // Results for the teacher: only on a school page with "results":true, and only after a pupil's code is typed or scanned.
 // Sends the code, the game's fingerprint, the score and which list lines were missed. Never a name or typed text.
 let kid=null;
@@ -249,7 +258,7 @@ else{
   const keep=()=>{try{localStorage.setItem('hiyalingo-wordgame',JSON.stringify({w:$('who').value,l:$('lang').value,c,t:$('list').value,k:$('ok').checked}))}catch(e){}};
   function upd(save=true){[...$('cols').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===c));const{r,g}=get();
     const e=r.bad[0]||(r.good.length<4?'Add '+(4-r.good.length)+' more to make a game.':'');say(e||r.good.length+' words ready.',!!r.bad.length);$('copy').disabled=!!e;
-    if(!e)start(g);else{run++;$('race').hidden=true;box.textContent='';box.style.setProperty('--brand',COL[c]);box.append(el('h2',0,'Your game appears here'),el('p',0,e))}keep()}
+    if(!e)start(g);else{run++;$('race').hidden=$('class').hidden=true;box.textContent='';box.style.setProperty('--brand',COL[c]);box.append(el('h2',0,'Your game appears here'),el('p',0,e))}keep()}
   const put=o=>{$('who').value=o.w;$('lang').value=o.l;$('list').value=o.t;$('ok').checked=!!o.k;c=COL[o.c]?o.c:0;upd()};
   const now=()=>({w:$('who').value,l:$('lang').value,t:$('list').value,k:$('ok').checked,c});
   $('eg').onclick=e=>{const i=e.target.dataset.e;if(i==null)return;const n=now();if(n.t.trim()&&!EG.some(x=>x.t===n.t)){old=n;$('undo').hidden=false}put(EG[i])};
