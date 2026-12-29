@@ -13,7 +13,7 @@ const planKey = t => String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 async function planAsk(key) {      // no answer, or not a proper one: nothing changes
   const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
   try {
-    const r = await fetch(PLANURL + "api/app" + (key ? "?key=" + encodeURIComponent(key) : ""), { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: c.signal }), j = r.ok ? await r.json() : null;
+    const r = await fetch(PLANURL + "api/app", { ...(key ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ key }) } : {}), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: c.signal }), j = r.ok ? await r.json() : null;
     if (!j || typeof j.locks !== "object" || !j.locks) return null;
     return { locks: Object.fromEntries(Object.keys(PLANFOR).map(k => [k, j.locks[k] === true])), plan: typeof j.plan === "string" ? j.plan : null, until: /^\d{4}-\d\d-\d\d/.test(j.until) ? j.until.slice(0, 10) : null };
   } catch (e) { return null; } finally { clearTimeout(t); }
@@ -46,7 +46,8 @@ function planBox(first = "") {      // where a paying customer types the key fro
     if (!a) m.textContent = "Couldn’t check it just now. See if you’re online, then try again."; else if (!a.plan) m.textContent = "That key isn’t on an active plan. Check it against your account page."; else { planPut({ ...a, key: k, at: Date.now() }); shut(); planBox(); }
   };
 }
-addEventListener("load", () => {      // app.hiyalingo.com/?key=... from the account page fills the box in
-  const q = new URLSearchParams(location.search), k = planKey(q.get("key")); if (q.has("key")) { q.delete("key"); try { history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash); } catch (e) {} }
-  planFresh(); if (PUBLIC && k.length === 24 && k !== planGot().key) setTimeout(() => { if (!P()?.kid) { if (planGot().key) planPut({ ...planGot(), key: "" }); planBox(k); } }, 900);
-});
+function planLink() {      // app.hiyalingo.com/#key=... from the account page fills the box in. After the #, a key never reaches a server; ?key= is the first way, still understood
+  const q = new URLSearchParams(location.search), h = /^#key=([\w-]+)/.exec(location.hash), k = planKey(h ? h[1] : q.get("key")); if (h || q.has("key")) { q.delete("key"); const rest = q.toString(); try { history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + (h ? "" : location.hash)); } catch (e) {} }
+  if (PUBLIC && k.length === 24 && k !== planGot().key) setTimeout(() => { if (!P()?.kid) { if (planGot().key) planPut({ ...planGot(), key: "" }); planBox(k); } }, 900);
+}
+addEventListener("load", () => { planLink(); planFresh(); }); addEventListener("hashchange", planLink);
