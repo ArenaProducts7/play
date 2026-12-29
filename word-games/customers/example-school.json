@@ -1,0 +1,86 @@
+{
+ "games": [
+  {
+   "t": "First words",
+   "l": "Swahili",
+   "p": [
+    [
+     "maji",
+     "water"
+    ],
+    [
+     "chakula",
+     "food"
+    ],
+    [
+     "nyumba",
+     "house"
+    ],
+    [
+     "kitabu",
+     "book"
+    ],
+    [
+     "mama",
+     "mother"
+    ],
+    [
+     "rafiki",
+     "friend"
+    ],
+    [
+     "shule",
+     "school"
+    ],
+    [
+     "asante",
+     "thank you"
+    ]
+   ],
+   "k": false
+  },
+  {
+   "t": "Counting to eight",
+   "l": "Swahili",
+   "p": [
+    [
+     "moja",
+     "one"
+    ],
+    [
+     "mbili",
+     "two"
+    ],
+    [
+     "tatu",
+     "three"
+    ],
+    [
+     "nne",
+     "four"
+    ],
+    [
+     "tano",
+     "five"
+    ],
+    [
+     "sita",
+     "six"
+    ],
+    [
+     "saba",
+     "seven"
+    ],
+    [
+     "nane",
+     "eight"
+    ]
+   ],
+   "k": false
+  }
+ ],
+ "w": "Greenhill Saturday School",
+ "l": "Swahili",
+ "c": 3,
+ "demo": true
+}
