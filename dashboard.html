@@ -39,7 +39,7 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
 <div id="app" hidden>
  <div class="bar" style="justify-content:space-between"><p id="sum" style="margin:0"></p><button type="button" id="ref">Refresh</button><button type="button" id="out">Sign out</button></div><p class="msg" id="am" role="status"></p>
  <div class="now"><b id="nn">0</b><div><strong id="nt"></strong><p class="soft" id="ns"></p></div></div><ul id="lv"></ul>
- <nav aria-label="On this page"><a href="#h5">Games and locks</a><a href="#h8">Problems</a><a href="#h6">Over time</a><a href="#h7">Recent visits</a><a href="#h1">Passwords</a><a href="#h2">Devices</a><a href="#h3">Players</a><a href="#h4">Share links</a></nav>
+ <nav aria-label="On this page"><a href="#h5">Games and locks</a><a href="#h8">Problems</a><a href="#h6">Over time</a><a href="#h10">Countries</a><a href="#h7">Recent visits</a><a href="#h1">Passwords</a><a href="#h2">Devices</a><a href="#h3">Players</a><a href="#h4">Share links</a></nav>
  <h2 id="h5">Games and locks</h2><p class="soft">Every game starts open. Choose “Needs a password” and people have to type it before that game opens. Choose “Closed” and nobody can play it. A change reaches people who are already playing within about a minute.</p>
  <div class="made" id="gd" hidden><p>Password for <b id="gdn"></b>:</p><code id="gdp"></code><p style="margin-top:8px">Make a note of it now. It’s stored scrambled, so nobody can show it to you again.</p><div class="bar"><button type="button" class="main" id="gdw">Send on WhatsApp</button><button type="button" id="gdx">Done</button></div></div>
  <div class="scroll"><table><thead><tr><th>Game</th><th class="r">Playing now</th><th class="r">Visits today</th><th class="r">Visits, 7 days</th><th class="r">Time played, 7 days</th><th class="r">Came back</th><th>Who can play</th></tr></thead><tbody id="gl"></tbody></table></div>
@@ -50,9 +50,11 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
  <div class="bar"><div><label for="cr">Show</label><select id="cr"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option></select></div><div><label for="cg">Game</label><select id="cg"></select></div><div><label for="cm">Count</label><select id="cm"><option value="v">Visits</option><option value="s">Minutes played</option></select></div></div>
  <div class="chart"><h3 id="ct"></h3><p class="soft" id="cs" style="margin:0"></p><div id="cv"></div><div id="tip" hidden></div></div>
  <details><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Day</th><th class="r">Visits</th><th class="r">Minutes played</th></tr></thead><tbody id="cb"></tbody></table></div></details>
+ <h2 id="h10">Countries</h2><p class="soft">Where visits came from in the last 30 days. It’s a best guess from the internet connection, so it can be wrong, for example when someone uses a VPN. We save the country only, never the address.</p>
+ <div class="scroll"><table><thead><tr><th>Country</th><th class="r">Visits today</th><th class="r">Visits, 7 days</th><th class="r">Visits, 30 days</th></tr></thead><tbody id="pc2"></tbody></table></div>
  <h2 id="h7">Recent visits</h2><p class="soft">Visits from devices that typed a password or picked a nickname, kept for 30 days. Everyone else is counted in the totals above but not listed, because we don’t save anything about them.</p>
  <div class="bar"><div><label for="vg">Game</label><select id="vg"></select></div><div><label for="vd">Who</label><select id="vd"></select></div></div>
- <div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>Game</th><th class="r">Played for</th></tr></thead><tbody id="vt"></tbody></table></div><button type="button" id="vm" hidden style="margin-top:10px">Show more</button>
+ <div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>Game</th><th>Country</th><th class="r">Played for</th></tr></thead><tbody id="vt"></tbody></table></div><button type="button" id="vm" hidden style="margin-top:10px">Show more</button>
  <h2 id="h1">Password for the whole site</h2><p class="soft">This is separate from the lock on each game. Any password below that’s on lets people in to the site. Make one for each group, such as family or a school club, and you’ll see which one each device used. Capitals and spaces don’t matter.</p>
  <div class="gate" id="gt"><div><strong id="gs"></strong><p id="gn"></p></div><button type="button" class="sw" id="sw" role="switch" aria-label="Ask for a password"></button></div>
  <form id="pf"><div class="bar"><div><label for="pl1">Who is it for?</label><input id="pl1" maxlength="40" required placeholder="Family and friends"></div><div><label for="pp">Password</label><input id="pp" maxlength="60" required autocomplete="off" autocapitalize="none" spellcheck="false"></div><button type="button" id="ps">Suggest another</button><button class="main" id="pb">Save password</button><button type="button" id="pc" hidden>Cancel</button></div><p class="msg" id="pm" role="status"></p></form>
@@ -137,20 +139,30 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
         sure("Delete", "Delete link?", function () { rpc("gb_owner_delete_invite", { p_code: i.code }).then(function () { load("Link deleted. Players who joined from it are kept."); }, fail); }));
       cell(tr, a, "act"); tb.appendChild(tr);
     });
-    live(); problems(); chart(); visits(); gate(); passes(); devices(); players();
+    live(); problems(); chart(); lands(); visits(); gate(); passes(); devices(); players();
   }
   // ---- who is playing, the lock on each game, and the history
   function gname(s) { var g = D.games.filter(function (x) { return x.slug === s; })[0]; return g ? g.name : s; }
   function who(id) { var n = D.players.filter(function (q) { return q.device === id; }).map(function (q) { return q.n; }); return n.length ? n.join(", ") : device(id); }
+  var LN = null; try { LN = new Intl.DisplayNames(["en-GB"], { type: "region" }); } catch (e) {}
+  function land(c) { if (!c) return "Not known"; if (c === "T1") return "Hidden (Tor)"; try { return LN ? LN.of(c) : c; } catch (e) { return c; } }
+  function lands() {
+    var tb = $("pc2"), wk = days(7)[0], by = {}; tb.textContent = "";
+    function add(c, d, v) { var x = by[c] = by[c] || [0, 0, 0]; x[2] += v; if (d >= wk) x[1] += v; if (d === D.today) x[0] += v; }
+    (D.places || []).forEach(function (p) { add(p.c, p.d, p.v); }); D.plays.forEach(function (p) { add("", p.d, p.v); }); (D.places || []).forEach(function (p) { add("", p.d, -p.v); });
+    var L = Object.keys(by).filter(function (c) { return by[c][2] > 0; }).sort(function (a, b) { return !a - !b || by[b][2] - by[a][2]; });
+    if (!L.length) cell(tb.appendChild(document.createElement("tr")), "No visits yet.").colSpan = 4;
+    L.forEach(function (c) { var tr = document.createElement("tr"), b = document.createElement("b"); b.textContent = land(c); cell(tr, b); ["Visits today", "Visits, 7 days", "Visits, 30 days"].forEach(function (l, i) { cell(tr, by[c][i].toLocaleString("en-GB"), "r", "", l); }); tb.appendChild(tr); });
+  }
   function mins(s) { var m = Math.round(s / 60); return m < 1 ? (s > 0 ? "Under 1 min" : "0 min") : m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : ""); }
   function clock(d) { return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
   function live() {
     var L = D.live, ul = $("lv"), by = {}, guests = {}; ul.textContent = ""; $("nn").textContent = L.length;
     $("nt").textContent = L.length === 1 ? "person playing now" : "people playing now"; $("ns").textContent = "Checked at " + clock(new Date()) + ". Updates by itself while this page is open.";
-    L.forEach(function (v) { by[v.g] = (by[v.g] || 0) + 1; if (!v.d) guests[v.g] = (guests[v.g] || 0) + 1; });
+    L.forEach(function (v) { by[v.g] = (by[v.g] || 0) + 1; if (!v.d) { var gk = v.g + "|" + (v.c || ""); guests[gk] = (guests[gk] || 0) + 1; } });
     function row(a, b) { var li = document.createElement("li"), x = document.createElement("b"), y = document.createElement("span"); x.className = "on"; x.textContent = a; y.textContent = b; li.append(x, y); ul.appendChild(li); }
-    L.filter(function (v) { return v.d; }).forEach(function (v) { var k = who(v.d); row(k, gname(v.g) + ", since " + clock(new Date(v.at)) + (k === device(v.d) ? "" : ". " + device(v.d))); });
-    Object.keys(guests).forEach(function (g) { row(guests[g] + (guests[g] === 1 ? " guest" : " guests"), gname(g) + ". No password or nickname yet"); });
+    L.filter(function (v) { return v.d; }).forEach(function (v) { var k = who(v.d); row(k, gname(v.g) + ", " + land(v.c).replace("Not known", "country not known") + ", since " + clock(new Date(v.at)) + (k === device(v.d) ? "" : ". " + device(v.d))); });
+    Object.keys(guests).forEach(function (k) { var g = k.split("|"); row(guests[k] + (guests[k] === 1 ? " guest" : " guests"), gname(g[0]) + ", " + land(g[1]).replace("Not known", "country not known") + ". No password or nickname yet"); });
     games(by);
   }
   function days(n) { var a = [], t = Date.parse(D.today + "T00:00:00Z"); while (n--) a.push(new Date(t - n * 864e5).toISOString().slice(0, 10)); return a; }
@@ -236,8 +248,8 @@ dialog{background:var(--bg);color:var(--ink);border:2px solid var(--line);border
   function visits() {
     var seen = {}, opt = []; D.visits.forEach(function (v) { if (!seen[v.d]) { seen[v.d] = 1; opt.push([v.d, who(v.d)]); } }); fill($("vd"), [["", "Everyone"]].concat(opt));
     var g = $("vg").value, w = $("vd").value, L = D.visits.filter(function (v) { return (!g || v.g === g) && (!w || v.d === w); }), tb = $("vt"); tb.textContent = "";
-    if (!L.length) cell(tb.appendChild(document.createElement("tr")), "No visits here yet.").colSpan = 4;
-    L.slice(0, many).forEach(function (v) { var tr = document.createElement("tr"), b = document.createElement("b"), t = new Date(v.at), k = who(v.d); b.textContent = k; b.style.whiteSpace = "normal"; cell(tr, t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + ", " + clock(t), "dy", "", "When"); cell(tr, b); cell(tr, gname(v.g), "", "", "Game"); cell(tr, mins(v.s) === "0 min" ? "Under 1 min" : mins(v.s), "r", "", "Played for"); tb.appendChild(tr); });
+    if (!L.length) cell(tb.appendChild(document.createElement("tr")), "No visits here yet.").colSpan = 5;
+    L.slice(0, many).forEach(function (v) { var tr = document.createElement("tr"), b = document.createElement("b"), t = new Date(v.at), k = who(v.d); b.textContent = k; b.style.whiteSpace = "normal"; cell(tr, t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + ", " + clock(t), "dy", "", "When"); cell(tr, b); cell(tr, gname(v.g), "", "", "Game"); cell(tr, land(v.c), "", "", "Country"); cell(tr, mins(v.s) === "0 min" ? "Under 1 min" : mins(v.s), "r", "", "Played for"); tb.appendChild(tr); });
     $("vm").hidden = L.length <= many;
   }
   $("vg").onchange = $("vd").onchange = function () { many = first; visits(); }; $("vm").onclick = function () { many += 50; visits(); };

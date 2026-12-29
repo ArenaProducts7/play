@@ -158,7 +158,7 @@
   function grownup() {
     var b = open.view("Ask a grown-up"), y = el("input"), c = el("input"), l1 = el("label", "", "Grown-up: the year you were born"), l2 = el("label", "ck");
     y.type = "text"; y.inputMode = "numeric"; y.maxLength = 4; y.autocomplete = "off"; y.id = "y"; l1.htmlFor = "y"; c.type = "checkbox";
-    add(b, para("A parent or guardian needs to say yes before a child under 13 joins."), facts(["Other players see a made-up nickname and a score. Nothing else.", "We save the nickname, best scores, the invite code from the link, and the days they joined and last played.", "We also save a random ID for this device and its type, like iPhone, so nobody else can use the nickname, and which games it opens, when and for how long. That history is deleted after 30 days.", "There’s no chat, no adverts and no messages.", "You can delete it all from this screen at any time."]),
+    add(b, para("A parent or guardian needs to say yes before a child under 13 joins."), facts(["Other players see a made-up nickname and a score. Nothing else.", "We save the nickname, best scores, the invite code from the link, and the days they joined and last played.", "We also save a random ID for this device and its type, like iPhone, so nobody else can use the nickname, and which games it opens, when, for how long and from which country. That history is deleted after 30 days.", "There’s no chat, no adverts and no messages.", "You can delete it all from this screen at any time."]),
       add(el("p"), link("Read the full note for parents", "../parents.html")), l1, y, add(l2, c, el("span", "", "I’m this child’s parent or guardian, and I agree to them joining.")),
       btn("Continue", "p", function () {
         var n = new Date().getFullYear() - (+y.value || 0);
@@ -188,7 +188,7 @@
       }, function (e) { if (!on(o)) return; go.disabled = false; if (e.message === "taken" && !input) names(); o.msg(why(e)); });
     });
     add(b, grid, btn("Show me different ones", "", names), lc, code, go);
-    if (!S.child) add(b, para("By joining you agree to your nickname and best scores showing on the leaderboard. We also save your invite code, the days you joined and last played, and a random ID for this device and its type, so nobody else can use your nickname. You can delete it all at any time.", "n"));
+    if (!S.child) add(b, para("By joining you agree to your nickname and best scores showing on the leaderboard. We also save your invite code, the days you joined and last played, a random ID for this device and its type, and the country you play from. The ID is there so nobody else can use your nickname. You can delete it all at any time.", "n"));
     if (!S.child) b.lastChild.style.margin = "12px 0 0";
     names();
   }

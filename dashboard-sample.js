@@ -7,9 +7,9 @@
   var dev = kinds.map(function (k, i) { return { id: "a" + (3 + i) + "f" + i + "0000-0000-4000-8000-00000000000" + i, kind: k, "in": i !== 6, pass: i % 3 ? "p1" : "p2", first: day(26 - i * 2), last: day(i > 5 ? i : 0), mins: 12 + r(150) }; });
   var plays = [], visits = [], back = {};
   for (var d = 29; d >= 0; d--) G.forEach(function (g, i) { var v = r(5) + (i % 4 === 0 ? 3 : 0) + (d % 7 < 2 ? 3 : 0) - 1; if (v > 0) plays.push({ d: day(d), g: g.slug, v: v, s: v * (120 + r(500)) }); });
-  for (var k = 0; k < 60; k++) visits.push({ g: G[r(16)].slug, d: dev[r(8)].id, at: new Date(now - k * 9e6 - r(5e6)).toISOString(), s: 40 + r(1500) });
+  for (var k = 0; k < 60; k++) visits.push({ g: G[r(16)].slug, d: dev[r(8)].id, at: new Date(now - k * 9e6 - r(5e6)).toISOString(), s: 40 + r(1500), c: ["GB", "GB", "JM", "US"][k % 4] });
   G.forEach(function (g) { var n = 2 + r(7); back[g.slug] = { k: n, b: r(n + 1), s: 200 }; });
-  var D = { today: day(0), games: G, back: back, plays: plays, visits: visits, devices: dev, gate: { need: true, on: true },
+  var D = { today: day(0), games: G, back: back, plays: plays, visits: visits, places: plays.map(function (p, i) { return { d: p.d, c: ["GB", "GB", "JM", "US"][i % 4], v: p.v }; }), devices: dev, gate: { need: true, on: true },
     live: [{ g: "domino-yard", d: dev[0].id, at: new Date(now - 11 * 6e4).toISOString() }, { g: "riddim-rush", d: dev[1].id, at: new Date(now - 4 * 6e4).toISOString() }, { g: "chamelingo", d: dev[3].id, at: new Date(now - 26 * 6e4).toISOString() }],
     locks: { "sound-man": { mode: "password", has: true, changed: day(3), "in": 2 } }, problems: [],
     passwords: [{ id: "p1", label: "Everyone", on: true, changed: day(20) }, { id: "p2", label: "Family", on: true, changed: day(9) }], invites: [{ code: "k7m2qx", label: "WhatsApp family group", made: day(12) }],
