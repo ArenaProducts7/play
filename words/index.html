@@ -176,15 +176,15 @@ const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorag
 let look='k',racing=false,up=null,AC=null;const clip=new Map,plain=()=>store('arena-graphics')==='lite';
 const html=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bdi=t=>'<bdi>'+html(t)+'</bdi>';
 function raceReady(){$('race').hidden=false;$('drive').style.backgroundImage='url(rally/rally-'+look+'.webp)';$('dsay').textContent='Race with these words'+(kid?'. Your teacher sees your quiz score, not the race.':'');$('rlite').textContent=plain()?'Use full 3D pictures':'Jumpy? Use simpler pictures';
-  $('csay').textContent='For a teacher with one big screen. No pupil devices needed.';$('class').hidden=!G.l}
-// The class games need the language's name for their instructions, so a list without one only has the race
+  $('csay').textContent='For a teacher with one big screen. No pupil devices needed.';$('class').hidden=false}
+// The class games: one big screen, no pupil devices
 for(const[k,n,t]of[['tug','Tug of War','Two halves of the class pull one rope'],['storm','Beat the Storm','Small groups build one bridge together'],['act','Act It Out','One acts, the team shouts the word']]){const l=el('li'),b=el('button'),i=el('img'),w=el('span'),h=el('small',0,t);b.type='button';b.dataset.k=k;i.src='rally/class-'+k+'.webp';i.alt='';i.loading='lazy';w.append(el('b',0,n),h);b.append(i,w);b.onclick=()=>open3d(k,b,$('csay'));l.append(b);$('class').querySelector('ul').append(l)}
 $('rsnd').checked=store('hiyalingo-race-sound')!=='off';$('rsnd').onchange=()=>store('hiyalingo-race-sound',$('rsnd').checked?'on':'off');
 $('rlite').onclick=()=>{store('arena-graphics',plain()?'auto':'lite');location.reload()};
 const no3d=()=>{const q=(/[?&]graphics=(lite|3d)/.exec(location.search)||[])[1]||store('arena-graphics');let g=null;try{g=document.createElement('canvas').getContext('webgl2')}catch(e){}if(!g||q==='lite')return true;
   const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):''),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return q!=='3d'&&/swiftshader|llvmpipe|software|basic render/i.test(n)};
 const add=u=>new Promise((y,n)=>{const s=el('script');s.src=u;s.onload=y;s.onerror=()=>{s.remove();n(new Error(u))};document.head.append(s)});
-const load=()=>up||(up=(async()=>{if(no3d())await add('rally/lite.min.js?v=5c0d9000');await add('rally/rally3d.min.js?v=536c1b80')})().catch(e=>{up=null;throw e}));
+const load=()=>up||(up=(async()=>{if(no3d())await add('rally/lite.min.js?v=5c0d9000');await add('rally/rally3d.min.js?v=4f11b39b')})().catch(e=>{up=null;throw e}));
 async function clips(g){for(const[w]of g.p){const i=g.l&&sid(g.l,w);if(!i||!SND.has(i)||clip.has(i))continue;try{const q=await fetch('sound/'+i+'.mp3');if(q.ok)clip.set(i,await AC.decodeAudioData(await q.arrayBuffer()))}catch(e){}}}
 function sing(w){const k=can(w);if(k==='d')return hear(w);const c=k&&clip.get(sid(G.l,w));if(!c||!AC)return;const s=AC.createBufferSource();s.buffer=c;s.connect(AC.destination);s.start()}
 $('drive').onclick=()=>open3d('race',$('drive'),$('dsay'));
