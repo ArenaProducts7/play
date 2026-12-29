@@ -161,4 +161,6 @@ body{background:var(--bg);color:var(--ink)}
 .avs[data-t=c] :not([data-g=c])[data-g]{display:none}.avs:not([data-t=c]) [data-g=c]{display:none}#avt [hidden]{display:none}#avt button{font-size:15px;padding:4px 2px}
 [data-skin=evening] .avs{grid-template-columns:repeat(4,minmax(0,1fr))}[data-skin=evening] .avs button{border-radius:14px}[data-skin=evening] .pop{border-radius:0 0 68px 68px}[data-skin=evening] #avp b{font-weight:600;font-size:21px}
 
+:root:not([data-skin=evening]) .ring .logo .wm{display:none}
+
 @media (max-width:350px){:root[data-skin=evening] #view .talk .row>h1{font-size:20px!important;letter-spacing:-.02em}}
