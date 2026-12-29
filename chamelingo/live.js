@@ -3,7 +3,7 @@
 let LV = null;
 const LIVEGAME = "chamelingo", LIVEGAP = 8, LIVELAST = 40, LIVECAP = 180, LIVEWARM = 90;      // seconds: between rounds, to finish once somebody has, for a whole round, and for the warm-up of somebody new to the language
 const liveCode = () => /[#&]room=([A-Za-z0-9]{6,10})/.exec(location.hash)?.[1].toLowerCase() || "";
-const liveBack = () => { try { return /^chamelingo:([a-z0-9]{6,10})$/.exec(sessionStorage.getItem("arena-net-v1:open") || "")?.[1] || ""; } catch (e) { return ""; } };      // this tab was in a room when the page was reloaded, or closed by the phone while its owner was in WhatsApp
+const liveBack = () => { try { return /^chamelingo:([a-z0-9]{6,10})(?:@.*)?$/.exec(sessionStorage.getItem("arena-net-v1:open") || "")?.[1] || ""; } catch (e) { return ""; } };      // this tab was in a room when the page was reloaded, or closed by the phone while its owner was in WhatsApp
 const liveNet = () => window.ArenaNet ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "arena-net.js" + VER; s.onload = () => { ArenaNet.alone = { label: "Play now, then send it", go: liveAlone }; ok(); }; s.onerror = no; document.head.append(s); });
 const liveClean = x => { const d = duelUnpack(duelPack({ ...x, o: [0, 0, 0], a: { n: "x" } })); return d && { q: d.q, g: d.g, k: d.k, r: d.r }; };
 const liveName = s => s === LV.room.seat ? "You" : esc(LV.hi[s]?.n || LV.room.players[s]?.name || "Player " + (s + 1));
@@ -38,11 +38,12 @@ const liveHi = () => LV.room.send({ t: "hi", n: duelNick(), a: P().av, ...(LV.ro
 const liveWarm = () => liveOn().filter(s => LV.hi[s].w);
 
 async function liveJoin(code) {      // came by the link, or the page was reloaded in the middle
-  tabs.hidden = true; screen = "duel"; const stale = ++going, lg = /[#&]g=([\w-]{2,12})/.exec(location.hash)?.[1]; if (LG[lg]?.h) liveG = lg; view.innerHTML = `<div class="wrap stack" style="padding-top:80px;text-align:center"><h1>Joining the game…</h1><p>Finding your friend’s phone.</p><button class="btn lt" id="h">Stop</button></div>`; let off = false; $("#h").onclick = () => { off = true; liveClear(); go(P() ? "duel" : "start"); };
-  const no = (h, t) => { liveClear(); if (off || stale !== going) return; view.innerHTML = `<div class="wrap stack"><h1 style="padding-top:20px">${h}</h1><p>${t}</p><button class="btn" id="al">Play now, then send it</button><button class="btn lt" id="h">${P() ? "Back" : `Go to ${APPNAME}`}</button></div>`; $("#al").onclick = liveAlone; $("#h").onclick = () => go(P() ? "duel" : "start"); };
+  tabs.hidden = true; screen = "duel"; const stale = ++going, lg = /[#&]g=([\w-]{2,12})/.exec(location.hash)?.[1]; if (LG[lg]?.h) liveG = lg; view.innerHTML = `<div class="wrap stack" style="padding-top:80px;text-align:center"><h1>Joining the game…</h1><p>Finding your friend’s phone.</p><button class="btn lt" id="h">Stop</button></div>`; let off = false; $("#h").onclick = () => { off = true; liveForget(); go(P() ? "duel" : "start"); };
+  const no = (h, t) => { liveForget(); if (off || stale !== going) return; view.innerHTML = `<div class="wrap stack"><h1 style="padding-top:20px">${h}</h1><p>${t}</p><button class="btn" id="al">Play now, then send it</button><button class="btn lt" id="h">${P() ? "Back" : `Go to ${APPNAME}`}</button></div>`; $("#al").onclick = liveAlone; $("#h").onclick = () => go(P() ? "duel" : "start"); };
   try { await liveNet(); const room = await ArenaNet.join({ game: LIVEGAME, code, title: APPNAME }); if (off || stale !== going) return room.leave(); liveOpen(room); }
   catch (e) { const w = e?.why; w === "full" ? no("This game is full", "Everyone’s place is taken. Ask your friend to start another one.") : w === "no_room" || w === "closed" ? no("This game has finished", "The room is closed. Ask your friend for a new link.") : no("Couldn’t join just now", "Check that you’re online and that your friend still has the game open, then tap the link again."); }
 }
+const liveForget = () => { liveClear(); try { sessionStorage.removeItem("arena-net-v1:open"); } catch (e) {} };      // a room that is over, or was given up, is not opened again by a reload
 const liveClear = () => { if (liveCode()) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} };
 
 function liveOpen(room) {

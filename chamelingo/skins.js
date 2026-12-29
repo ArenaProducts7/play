@@ -1,6 +1,6 @@
 /* The scenery behind each look, drawn to fit any width. scenery(skin, w, h) returns an SVG. */
 "use strict";
-const SKINS = [["wall", "Street Art", "Paint and colour, for everyone", "#3B1C86"], ["city", "City Nights", "Neon signs, for adults", "#0A1440"], ["school", "Classroom", "Chalk and pencils, for children", "#1D5A4F"], ["forest", "Rainforest", "Lingo’s old home", "#14906A"], ["pass", "Boarding Pass", "For travellers", "#4FB0F2"], ["night", "After Dark", "City lights, for adults", "#1A1240"], ["toy", "Toybox", "For children", "#FF8CC6"], ["studio", "Studio", "Clean, no distractions", "#EDF0F5"]];
+const SKINS = [["evening", "Evening", "Calm and clear, for adults", "#0B1450"], ["wall", "Street Art", "Paint and colour, for everyone", "#3B1C86"], ["city", "City Nights", "Neon signs, for adults", "#0A1440"], ["school", "Classroom", "Chalk and pencils, for children", "#1D5A4F"], ["forest", "Rainforest", "Lingo’s old home", "#14906A"], ["pass", "Boarding Pass", "For travellers", "#4FB0F2"], ["night", "After Dark", "City lights, for adults", "#1A1240"], ["toy", "Toybox", "For children", "#FF8CC6"], ["studio", "Studio", "Clean, no distractions", "#EDF0F5"]];
 const scenery = (() => {
   const g = (x, y, r, s, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${s}</g>`;
   const blade = (l, w, c, rib) => `<path d="M0 0C${l * .25} ${-w} ${l * .75} ${-w * .9} ${l} 0C${l * .75} ${w * .9} ${l * .25} ${w} 0 0Z" fill="${c}"/><path d="M4 0H${l * .9}" stroke="${rib}" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -12,6 +12,7 @@ const scenery = (() => {
   const star = (x, y, r, c, st = "") => `<path transform="translate(${x} ${y}) scale(${r})" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="${c}" ${st}/>`;
   const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const D = {
+    evening: w => `<circle cx="${w * .9}" cy="64" r="150" fill="#101A5C"/><path d="M${w * .9 - 112} 164l-34 52 66-26z" fill="#101A5C"/>`,
     forest: w => `<circle cx="${w * .6}" cy="96" r="150" fill="#FFE27A" opacity=".13"/><circle cx="${w * .6}" cy="96" r="96" fill="#FFE27A" opacity=".2"/><circle cx="${w * .6}" cy="96" r="54" fill="#FFD75E"/>
 <path d="M0 250C${w * .2} 170 ${w * .36} 230 ${w * .52} 206S${w * .86} 160 ${w} 214V400H0Z" fill="#0D7A5D" opacity=".75"/><path d="M0 306C${w * .22} 250 ${w * .4} 300 ${w * .62} 268S${w * .9} 250 ${w} 284V400H0Z" fill="#095C4A" opacity=".7"/>
 ${g(-14, 72, 24, frond("#1FA36F", "#0C6A4C", 170))}${g(-20, -6, 38, split("#0A5B47", "#0F7A5C"), .92)}${g(w + 14, 40, 152, split("#2BB673", "#0F7A5C"), .8)}${g(w + 8, 176, 196, frond("#0F8A62", "#095C4A", 150))}${g(-12, 262, -12, split("#29AE70", "#0F7A5C"), .52)}${g(w + 14, 290, 200, split("#1C9A68", "#0B6A53"), .5)}${g(26, 214, 10, bloom("#FF5C8D", "#FFD75E"), .95)}${g(w - 26, 136, 40, bloom("#FF8A4C", "#FFE9A8"), .8)}`,

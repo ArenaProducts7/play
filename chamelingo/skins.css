@@ -113,3 +113,52 @@ body{background:var(--bg);color:var(--ink)}
 .rnow p{background:var(--seg);color:var(--segi);border-radius:22px;padding:9px 16px;text-shadow:none;max-width:72%;line-height:1.25}
 @media(max-aspect-ratio:1/1){#bd::after{opacity:.46}[data-skin=wall] #bd::after{opacity:.2}.dim #bd::after{opacity:.68}.ring .logo{width:74%}}
 [data-skin=school] h1{font-size:44px}[data-skin=school] .ask h2{font-size:30px}[data-skin=city] .ask h2{font-size:19px}[data-skin=wall] .ask h2{font-size:20px}
+
+/* ---------- Evening: the look for grown-ups. Midnight, one calm teal, a person instead of a mascot. Coral and marigold only as small touches ---------- */
+@font-face{font-family:'Lexend';font-weight:100 900;font-display:swap;src:url(fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EA0-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Lexend';font-weight:100 900;font-display:swap;src:url(fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+[data-skin=evening]{color-scheme:dark;--bg:#0B1450;--ink:#EFFCFA;--w:#141E63;--d:#EFFCFA;--p:#2BDCC6;--pi:#06122E;--btn:#00C9B1;--bi:#06122E;--bs:transparent;--dk:#080E3B;--dki:#EFFCFA;--f:#FFC42E;--soft:#202C7C;--mid:#5A67B4;--quiet:#B9C3EC;--branch:transparent;--trail:transparent;--seg:#080E3B;--segi:#EFFCFA;--r:16px;--disp:Lexend,"Albert Sans",system-ui,sans-serif;--hw:600;--hs:.86;--ring:#2BDCC6;--ovb:#0F1859;--ok:#4FDFA0;--okbg:#0E4650;--no:#FF8DA0;--nobg:#51204F}
+[data-skin=evening] :is(h1,h2,h3){letter-spacing:-.015em;line-height:1.18}[data-skin=evening] :is(.card b,.unit .lab b,.li b,.hi,.op){font-weight:600}
+[data-skin=evening] .btn{font-family:var(--disp);font-weight:600;font-size:17px;border-radius:14px;box-shadow:none;transition:background .15s}[data-skin=evening] .btn:active{transform:none;box-shadow:none;background:#00AF9B}
+[data-skin=evening] .btn.lt{background:transparent;border:1.5px solid var(--mid);box-shadow:none}[data-skin=evening] .btn.lt:active{background:var(--soft)}
+[data-skin=evening] .btn.ac-wa{background:var(--w)!important;box-shadow:none!important}[data-skin=evening] .btn.ac-wa .ac-i{color:#4FDF8F}[data-skin=evening] .btn.ac-wa small{color:var(--quiet);font-weight:400;font-family:var(--body)}
+[data-skin=evening] :is(.pill,.round){background:var(--w)}[data-skin=evening] .round.dk{background:var(--soft)}[data-skin=evening] .pill{font-weight:600}
+[data-skin=evening] #tabs{background:#080E3B}[data-skin=evening] #tabs button{color:#B9C3EC;font-weight:500;border-radius:0}[data-skin=evening] #tabs button[aria-current=page]{background:none;color:#2BDCC6;font-weight:600;box-shadow:inset 0 3px 0 #2BDCC6}
+[data-skin=evening] .seg [aria-pressed=true]{background:var(--soft);color:#fff}[data-skin=evening] .seg button{font-weight:600}
+[data-skin=evening] .trip{background:var(--w);color:var(--d)}[data-skin=evening] .bar{height:8px}[data-skin=evening] .bar i{background:#00C9B1}
+[data-skin=evening] :is(.tile,.mic){box-shadow:none}[data-skin=evening] .in{border-width:1.5px}[data-skin=evening] .langs button{border-width:2px}[data-skin=evening] .langs button b{font-weight:600}[data-skin=evening] .langs button[aria-pressed=true]{border-color:var(--p)}
+[data-skin=evening] :is(.card,.sheet) .btn.ac-wa{background:var(--soft)!important}
+[data-skin=evening] .lgs .pill.on{background:#00C9B1;color:#06122E!important}
+/* the person who teaches: five pictures in a row, like Lingo's */
+.cham.gd{-webkit-mask:none;mask:none;animation:none}.cham.gd::before,.cham.gd i{background-image:url(img/guide.webp)}.cham.gd::after{display:none}.cham.gd[data-m]{animation:none}
+.cham.gd i{animation:blink 5.4s infinite}
+[data-skin=evening] .hero:has(.gd){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:end;background:radial-gradient(circle at 74% 62%,#25378F 0,#25378F 33%,#141E63 33.4%);border-radius:24px;overflow:hidden;min-height:232px;padding:0!important;margin:4px 0 2px}
+[data-skin=evening] .hero:has(.gd) .bub{background:none;border:0;border-radius:0;color:var(--d);text-align:left;justify-self:start;align-self:center;padding:20px 0 20px 22px;max-width:100%;overflow-wrap:anywhere}[data-skin=evening] .hero:has(.gd) .bub::after{display:none}
+[data-skin=evening] .hero:has(.gd) .bub b{font:600 clamp(25px,8.6vw,42px)/1.14 var(--disp);letter-spacing:-.02em;margin-bottom:6px}[data-skin=evening] .hero:has(.gd) .bub .say{color:var(--p)}
+[data-skin=evening] .hero .cham.gd,[data-skin=evening] .wrap.me .hero .cham.gd{width:118%;max-width:300px;margin:12px 0 0 -16%}
+[data-skin=evening] .hero:has(.gd)>div:only-child{grid-column:2}
+[data-skin=evening] .ask{gap:14px;margin:12px 0}[data-skin=evening] .ask .cham.gd{width:72px;height:72px;margin:0;border-radius:50%;overflow:hidden;background:#25378F}[data-skin=evening] .ask .cham.gd::before,[data-skin=evening] .ask .cham.gd i{inset:0 -14% -28%}[data-skin=evening] .ask h2{font-size:21px;font-weight:500}
+[data-skin=evening] .fwy .cham.gd{border-radius:50%;overflow:hidden;background:#25378F}
+/* answers: words first, with a small picture beside them */
+[data-skin=evening] .ops{grid-template-columns:minmax(0,1fr);gap:10px}[data-skin=evening] .op{grid-template-columns:auto 1fr;justify-items:start;gap:16px;text-align:left;padding:11px 18px;min-height:68px;border:1.5px solid transparent;font:600 18px/1.3 var(--disp)}[data-skin=evening] .op .sm{font-size:18px}[data-skin=evening] .op>:only-child{grid-column:1/-1}
+[data-skin=evening] .op .pic{width:42px}[data-skin=evening] .op .pic.num{--n:27px}[data-skin=evening] .ops.one .op{grid-template-columns:1fr}[data-skin=evening] .word .pic{width:min(24vw,13vh,104px)}[data-skin=evening] .word .pic.num{--n:64px}[data-skin=evening] .tt{font-family:var(--disp);font-weight:600;letter-spacing:-.02em}
+[data-skin=evening] .op.good{border-color:var(--ok)}[data-skin=evening] .op.bad{border-color:var(--no)}[data-skin=evening] .fb.ok{color:var(--d)}[data-skin=evening] .fb.no{color:var(--d)}
+/* topics: a list to read down, not a trail to hop along */
+[data-skin=evening] .path{gap:10px}[data-skin=evening] .path>svg{display:none}[data-skin=evening] .unit,[data-skin=evening] .unit:nth-of-type(even){flex-direction:row;text-align:left;min-height:0;background:var(--w);border-radius:16px;padding:12px 14px}[data-skin=evening] .unit .lab{background:none!important;color:var(--d);border:0;padding:0;max-width:none;flex:1}[data-skin=evening] .unit .pad{width:56px;height:56px;background:conic-gradient(#00C9B1 calc(var(--v)*1%),#33409A 0)}[data-skin=evening] .unit .pad::before{inset:4px;background:#E3EAFB}[data-skin=evening] .unit .pic{width:32px}[data-skin=evening] .unit .pic.num{--n:19px}[data-skin=evening] .unit .tick{width:24px;height:24px;background:#00C9B1;color:#06122E;border-width:2px}[data-skin=evening] .unit .tick .ic{width:13px;height:13px}
+[data-skin=evening] .unit.next{box-shadow:inset 0 0 0 1.5px var(--p)}[data-skin=evening] .unit.next .lab .q{color:var(--quiet)}
+[data-skin=evening] .card .pic{width:44px}[data-skin=evening] .li .pic{width:34px}
+/* the opening */
+.wm,.grp{display:none}[data-skin=evening] .ring .logo img:not(.wm){display:none}[data-skin=evening] .ring .logo{position:absolute;inset:8px 0 auto;width:auto;transform:none;filter:none;text-align:center;z-index:0}[data-skin=evening] .ring .logo .wm{display:block;width:min(196px,52vw);height:auto;margin:0 auto}
+[data-skin=evening] .ring{height:clamp(330px,48vh,400px);overflow:hidden}[data-skin=evening] .grp{display:block;position:absolute;left:50%;bottom:0;width:min(88%,400px);aspect-ratio:960/620;transform:translateX(-50%);background:url(img/group.webp) 50% 100%/100% no-repeat;z-index:5;pointer-events:none;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+[data-skin=evening] .hi1{border:0;border-radius:18px;box-shadow:none;background:#25378F;color:#EFFCFA;top:58%;height:calc(var(--sz)*.5);margin-top:calc(var(--sz)*-.25)}[data-skin=evening] .hi1::after{border:7px solid transparent;border-top:9px solid #25378F;border-left-color:#25378F;bottom:-9px}[data-skin=evening] .hi1.on{background:#00C9B1;color:#06122E}[data-skin=evening] .hi1.on::after{border-top-color:#00C9B1;border-left-color:#00C9B1}[data-skin=evening] .hi1 b{font-family:var(--disp),"Noto Sans JP","Noto Sans Arabic","Noto Sans Devanagari",sans-serif;font-weight:600}
+[data-skin=evening] .rnow p{background:none}[data-skin=evening] .me>h1{font-size:29px}
+[data-skin=evening] .pickp button{border:2px solid var(--mid)!important;border-radius:16px}.pickp button:first-child{background:url(img/group.webp) 50% 12%/118% no-repeat,#25378F!important}[data-skin=evening] .pickp span{font-size:17px;font-family:var(--disp);font-weight:600}
+@media(min-width:700px){[data-skin=evening] .hero:has(.gd) .bub b{font-size:44px}[data-skin=evening] .hero .cham.gd{max-width:340px}}
+@media(max-height:480px){[data-skin=evening] .ask .cham.gd{width:52px;height:52px}[data-skin=evening] .op{min-height:52px;padding:7px 14px}[data-skin=evening] .ops{grid-template-columns:repeat(2,minmax(0,1fr))}[data-skin=evening] .ring{height:300px}}
+@media(prefers-reduced-motion:reduce){.cham.gd i{animation:none!important;opacity:0}}
+/* the classic characters */
+.av.cl{background-image:url(img/classic.webp),linear-gradient(var(--a),var(--b));background-size:400% 800%,100% 100%}.pop .av.cl{background-image:url(img/classic.webp);background-size:400% 800%}.av.pp{background-image:url(img/people.webp),linear-gradient(var(--a),var(--b));background-size:400% 400%,100% 100%}.pop .av.pp{background-image:url(img/people.webp);background-size:400% 400%}
+.avs[data-t=c] :not([data-g=c])[data-g]{display:none}.avs:not([data-t=c]) [data-g=c]{display:none}#avt [hidden]{display:none}#avt button{font-size:15px;padding:4px 2px}
+[data-skin=evening] .avs{grid-template-columns:repeat(4,minmax(0,1fr))}[data-skin=evening] .avs button{border-radius:14px}[data-skin=evening] .pop{border-radius:0 0 68px 68px}[data-skin=evening] #avp b{font-weight:600;font-size:21px}
+
+@media (max-width:350px){:root[data-skin=evening] #view .talk .row>h1{font-size:20px!important;letter-spacing:-.02em}}
