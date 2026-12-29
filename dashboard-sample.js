@@ -11,7 +11,7 @@
   G.forEach(function (g) { var n = 2 + r(7); back[g.slug] = { k: n, b: r(n + 1), s: 200 }; });
   var D = { today: day(0), games: G, back: back, plays: plays, visits: visits, devices: dev, gate: { need: true, on: true },
     live: [{ g: "domino-yard", d: dev[0].id, at: new Date(now - 11 * 6e4).toISOString() }, { g: "riddim-rush", d: dev[1].id, at: new Date(now - 4 * 6e4).toISOString() }, { g: "chamelingo", d: dev[3].id, at: new Date(now - 26 * 6e4).toISOString() }],
-    locks: { "sound-man": { mode: "password", has: true, changed: day(3), "in": 2 } }, problems: [{ g: "glowline", w: "Example fault: a picture didn’t load", n: 2, last: new Date(now - 864e5).toISOString() }],
+    locks: { "sound-man": { mode: "password", has: true, changed: day(3), "in": 2 } }, problems: [],
     passwords: [{ id: "p1", label: "Everyone", on: true, changed: day(20) }, { id: "p2", label: "Family", on: true, changed: day(9) }], invites: [{ code: "k7m2qx", label: "WhatsApp family group", made: day(12) }],
     players: names.map(function (n, i) { var s = {}; s[G[i * 2 + 1].slug] = 40 + r(900); s[G[i + 4].slug] = 40 + r(900); return { id: "n" + i, n: n, code: i % 2 ? "k7m2qx" : null, device: dev[i].id, joined: day(24 - i * 3), last: day(i), scores: s }; }) };
   function drop(a, f) { for (var i = a.length; i--;) if (f(a[i])) a.splice(i, 1); }

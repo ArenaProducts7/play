@@ -61,8 +61,9 @@
   }
   // "this game is on screen", about once a minute
   var visit = "", beatAt = 0, timer = 0;
+  var robot = navigator.webdriver && !/\/\/localhost/.test(url);   // our own automatic tests are never counted as visits or problems
   function beat() {
-    if (document.visibilityState !== "visible" || G.locked) return; var t = Date.now(); if (t - beatAt < 50000) return;
+    if (robot || document.visibilityState !== "visible" || G.locked) return; var t = Date.now(); if (t - beatAt < 50000) return;
     if (!visit || t - beatAt > 9e5) visit = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
     beatAt = t;
     call("gb_beat", { p_visit: visit, p_game: G.game, p_device: token() }).then(function (r) {
@@ -70,7 +71,7 @@
     }, function () {});
   }
   // faults the game hit, at most five from one visit
-  var told = 0; function tell(m) { if (G.game && told++ < 5) call("gb_problem", { p_game: G.game, p_what: m }).catch(function () {}); }
+  var told = 0; function tell(m) { if (G.game && !robot && told++ < 5) call("gb_problem", { p_game: G.game, p_what: m }).catch(function () {}); }
   // #arena-check in the address: the dashboard is trying the game, so don't count it
   function watch() { if (timer || !G.game || location.hash === "#arena-check") return; G.fault = tell; G.errs.forEach(tell); timer = setInterval(beat, 60000); document.addEventListener("visibilitychange", beat); beat(); }
   var host = null, msg = null, input = null, wrong = 0, down = false, mode = "", name = "";
