@@ -193,7 +193,7 @@ async function openShelf(id,code){const fail=()=>{$('title').textContent='This p
   const gs=o.games.map(g=>{const t=clean(g.t||'').slice(0,50),d=dec(enc({w,l:g.l||o.l,c,p:g.p,k:g.k}));if(d&&o.results===true)d.gid=gid(t,d.p);return d&&!unsafe(t,1)?{t,d}:null}).filter(Boolean).reverse();if(!gs.length)return fail();
   shelf=gs;document.body.classList.add('solo');$('foot').textContent='Hiyalingo, part of 360 Arena. This page doesn’t send names or scores to us.';document.body.style.setProperty('--brand',COL[c]);$('maker').hidden=true;$('title').textContent=w;$('title').dir='auto';document.title=w+' | Hiyalingo';$('sub').textContent=(o.demo?'Example page. ':'')+'Pick a game to play.';
   const S=$('shelf');if(/^[a-z0-9-]+\.(png|webp|jpg)$/.test(o.logo||'')){const i=el('img');i.src='customers/'+o.logo;i.alt=w+' logo';S.append(i)}
-  if(o.results===true){S.append(codeBox(id,code));$('foot').textContent='Hiyalingo, part of 360 Arena. If you use a code from your teacher, your scores and missed words go to your teacher’s page under your number, not your name.'}
+  if(o.results===true){S.append(codeBox(id,code));$('foot').textContent='Hiyalingo, part of 360 Arena. If you use a code from your teacher, your scores and missed words go to your teacher’s page under your number. Your teacher may add your first name and the first letter of your surname.'}
   S.append(el('h2',0,gs.length===1?'1 game':gs.length+' games'));const u=el('ul');S.append(u);
   const back=el('button',0,'All games');back.id='back';back.type='button';$('side').prepend(back);
   const list=()=>{run++;quiet();S.hidden=false;$('side').hidden=true;scrollTo(0,0)};back.onclick=()=>{list();u.querySelector('button').focus({preventScroll:true})};
