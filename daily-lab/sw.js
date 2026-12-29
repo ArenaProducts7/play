@@ -1,9 +1,9 @@
 /* daily-lab offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'daily-lab-d80bd535d9';
-var FILE_VERSION = 'b2f1f4e15a';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "37efcdfae7ec", "./icon-192.png": "1b481e2bc617", "./icon-512.png": "9bb64591b693", "./index.html": "b5d23fa84723", "./manifest.webmanifest": "131b530b6f1a"};
+var VERSION = 'daily-lab-8c6f566459';
+var FILE_VERSION = 'f4516d148a';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "37efcdfae7ec", "./icon-192.png": "1b481e2bc617", "./icon-512.png": "9bb64591b693", "./index.html": "e52653078800", "./manifest.webmanifest": "131b530b6f1a"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

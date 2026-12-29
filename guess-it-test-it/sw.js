@@ -1,9 +1,9 @@
 /* guess-it-test-it offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'guess-it-test-it-95ebe3760c';
-var FILE_VERSION = 'ecb3857550';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "d66d163bcf01", "./icon-192.png": "f249bc49630e", "./icon-512.png": "02068e48ee29", "./index.html": "7d1f81caab9f", "./manifest.webmanifest": "d8c8d91223fb"};
+var VERSION = 'guess-it-test-it-c501ad3034';
+var FILE_VERSION = 'ce1dbd7cfc';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "d66d163bcf01", "./icon-192.png": "f249bc49630e", "./icon-512.png": "02068e48ee29", "./index.html": "8a4f0b00f31f", "./manifest.webmanifest": "d8c8d91223fb"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

@@ -1,9 +1,9 @@
 /* spell-it-back offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'spell-it-back-49494e06cf';
-var FILE_VERSION = '811b04b686';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "40ab09beb9d1", "./icon-192.png": "f0ab9dccfaea", "./icon-512.png": "faa915d22554", "./index.html": "24417515d19e", "./manifest.webmanifest": "c358cc332658", "./voice/pack-00.bin": "91df7fb4242c", "./voice/pack-01.bin": "3ce7c17b2f79", "./voice/pack-02.bin": "9169c576d646", "./voice/pack-03.bin": "2fddd81ef08a", "./voice/pack-04.bin": "b65c41e0118e", "./voice/pack-05.bin": "1b4b8c77d884", "./voice/pack-06.bin": "c8c5b7b683f8", "./voice/pack-07.bin": "1cb6e99a3d3d", "./voice/pack-08.bin": "77593ed39ca6"};
+var VERSION = 'spell-it-back-2ac26a68a7';
+var FILE_VERSION = '1ff2d56ac1';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "40ab09beb9d1", "./icon-192.png": "f0ab9dccfaea", "./icon-512.png": "faa915d22554", "./index.html": "1df2f226b017", "./manifest.webmanifest": "c358cc332658", "./voice/pack-00.bin": "91df7fb4242c", "./voice/pack-01.bin": "3ce7c17b2f79", "./voice/pack-02.bin": "9169c576d646", "./voice/pack-03.bin": "2fddd81ef08a", "./voice/pack-04.bin": "b65c41e0118e", "./voice/pack-05.bin": "1b4b8c77d884", "./voice/pack-06.bin": "c8c5b7b683f8", "./voice/pack-07.bin": "1cb6e99a3d3d", "./voice/pack-08.bin": "77593ed39ca6"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
