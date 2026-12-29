@@ -1,9 +1,9 @@
 /* anchor-leg offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'anchor-leg-5728b0d1bd';
+var VERSION = 'anchor-leg-dd04384667';
 var FILE_VERSION = '4d5a9b53cf';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "8c27525c5b7c", "./icon-192.png": "2a5d672a00b6", "./icon-512.png": "f96de2ccfe14", "./index.html": "44e2f6c38fe3", "./manifest.webmanifest": "e50035d4efff"};
+var FILES = {"./apple-touch-icon.png": "8c27525c5b7c", "./icon-192.png": "2a5d672a00b6", "./icon-512.png": "f96de2ccfe14", "./index.html": "3b227cbbd62d", "./manifest.webmanifest": "e50035d4efff"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }

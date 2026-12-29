@@ -44,11 +44,11 @@
 
   function check() { return call("gb_gate", { p_device: token(), p_game: G.game || null }).then(answer, function () {
     var d = load(), was = (d.g || {})[G.game]; if (!G.locked) return;
-    if ((d.in || d.need === false) && was !== "password" && was !== "closed") { G.open(); return; }   // only this game's lock is unknown
-    down = true; show(was === "closed" ? "closed" : d.in || d.need === false ? "game" : "site"); say("Can’t reach the games right now. Check your internet, then press Go."); }); }
+    if ((d.in || d.need === false || G.invited) && was !== "password" && was !== "closed") { G.open(); return; }   // only this game's lock is unknown
+    down = true; show(was === "closed" ? "closed" : d.in || d.need === false || G.invited ? "game" : "site"); say("Can’t reach the games right now. Check your internet, then press Go."); }); }
   function answer(r) {
     down = false; var d = load(); d.need = r.need; d.in = r.in; if (G.game) { d.g = d.g || {}; d.g[G.game] = r.game; } save(); name = r.name || name;
-    if (r.need && !r.in) show("site"); else if (r.game === "password") show("game"); else if (r.game === "closed") show("closed"); else { pass(); if (r.locks) cards(r.locks); }
+    if (r.need && !r.in && !G.invited) show("site"); else if (r.game === "password") show("game"); else if (r.game === "closed") show("closed"); else { pass(); if (r.locks) cards(r.locks); }
   }
   // the home page: say which games are locked, and leave out their downloads, which would go round the lock
   function cards(L) {
@@ -66,7 +66,7 @@
     if (!visit || t - beatAt > 9e5) visit = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
     beatAt = t;
     call("gb_beat", { p_visit: visit, p_game: G.game, p_device: token() }).then(function (r) {
-      if (r.need && !r.in || r.game === "password" || r.game === "closed") { var d = load(); d.need = r.need; d.in = r.in; d.g = d.g || {}; d.g[G.game] = r.game; save(); location.reload(); }   // locked while playing: start again behind the lock, with the music off
+      if (r.need && !r.in && !G.invited || r.game === "password" || r.game === "closed") { var d = load(); d.need = r.need; d.in = r.in; d.g = d.g || {}; d.g[G.game] = r.game; save(); location.reload(); }   // locked while playing: start again behind the lock, with the music off
     }, function () {});
   }
   // faults the game hit, at most five from one visit
@@ -109,7 +109,7 @@
         if (x.ok || x.why === "closed") { return check(); }
         if (x.why === "busy") { say("Too many wrong tries just now. Try again in an hour."); return; }
         wrong++; say(wrong < 3 ? "That’s not it. Check the spelling and try again." : "Still not right. Ask the person who sent you the link."); input.select(); input.focus();
-      }).catch(function (e) { b.disabled = false; if (e.message === "signed_out") { check(); return; } say("Can’t reach the games right now. Check your internet, then press Go."); });
+      }).catch(function (e) { b.disabled = false; if (e.message === "signed_out") { G.invited = false; try { sessionStorage.removeItem("arena-invited"); } catch (x) {} check(); return; } say("Can’t reach the games right now. Check your internet, then press Go."); });
     };
     document.documentElement.appendChild(host); (m === "closed" ? b : input).focus({ preventScroll: true });
   }

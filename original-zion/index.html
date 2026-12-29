@@ -1,8 +1,9 @@
 <!DOCTYPE html> <html lang="en"><head><meta charset="utf-8"><script data-gate-boot>(function () {
 var B = "../", R = document.documentElement, g = {}, G, S = B ? location.pathname.replace(/[^\/]*$/, "").split("/").slice(-2)[0] : "", siteOk, was;   // S: the game, which is the name of its folder
 try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
-siteOk = g.in || g.need === false; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
-G = window.__gate = { base: B, game: S, locked: false, errs: [],
+var inv = false; try { inv = !!S && (/^#[a-z]+=./.test(location.hash) || sessionStorage.getItem("arena-invited") === S); if (inv) sessionStorage.setItem("arena-invited", S); } catch (e) {}
+siteOk = g.in || g.need === false || inv; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
+G = window.__gate = { base: B, game: S, invited: inv, locked: false, errs: [],
 lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
 open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
 var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);

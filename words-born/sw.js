@@ -1,9 +1,9 @@
 /* words-born offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'words-born-11ffe0cba6';
+var VERSION = 'words-born-f1807ef1f4';
 var FILE_VERSION = '1e4be34dd4';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "f377b13d3803", "./icon-192.png": "a474944d363d", "./icon-512.png": "9abfc6bb54d4", "./index.html": "20e3d83f9d5f", "./manifest.webmanifest": "35aae53265aa"};
+var FILES = {"./apple-touch-icon.png": "f377b13d3803", "./icon-192.png": "a474944d363d", "./icon-512.png": "9abfc6bb54d4", "./index.html": "5b3a69634de4", "./manifest.webmanifest": "35aae53265aa"};
 var EXTRA = {};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
