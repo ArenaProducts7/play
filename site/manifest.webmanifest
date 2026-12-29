@@ -1,0 +1,29 @@
+{
+ "name": "Hiyalingo",
+ "short_name": "Hiyalingo",
+ "description": "Learn words and phrases in 253 languages and get by abroad.",
+ "id": "/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0B1450",
+ "theme_color": "#0B1450",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

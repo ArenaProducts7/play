@@ -387,7 +387,7 @@ const mission = () => { const m = MISSIONS.filter(x => have(x[0])); return m[day
 const yay = () => have("good") ? "good" : "thanks";
 
 /* The opening: hellos turn round the name. Drag or spin the ring, tap one to hear it. */
-const RING = `<div class="ring" id="ring" role="group" aria-label="Hello in different languages"><h1 class="logo"><img src="img/logo.webp" alt="Hiyalingo" width="1000" height="195"><img class="wm" src="img/logo-wave.svg" alt="" width="1096" height="244"></h1><i class="grp"></i></div><div class="rnow"><p id="rn" role="status">Tap a hello to hear it</p><button type="button" class="pill" id="spin">Spin</button></div>`;
+const RING = `<div class="ring" id="ring" role="group" aria-label="Hello in different languages"><h1 class="logo"><img src="img/logo.webp" alt="Hiyalingo" width="1000" height="217"><img class="wm" src="img/logo-friends.svg" alt="" width="1175" height="255"></h1><i class="grp"></i></div><div class="rnow"><p id="rn" role="status">Tap a hello to hear it</p><button type="button" class="pill" id="spin">Spin</button></div>`;
 function helloRing(skip, pick) {
   const ring = $("#ring"), gs = ["es", "ja", "sw", "fr", "hi", "it", "ar", "pt", "ko", "zh", "yo", "de"].filter(x => x !== skip && LG[x] && canHear(x)).slice(0, innerWidth < 700 ? 9 : 11), n = gs.length, C = ["#FFD21F", "#FF6FAE", "#2BD9D3", "#A6EE2C", "#FF9A3D", "#B79BFF"];
   ring.insertAdjacentHTML("beforeend", gs.map((x, i) => `<button type="button" class="hi1" data-h1="${x}" style="--c:${C[i % 6]}" aria-label="Hear hello in ${LG[x].en}"><b ${attr(x)} style="--k:${Math.min(1, 5.2 / [...LG[x].h[0]].reduce((a, c) => a + (c > "\u2E80" ? 1.75 : 1), 0))}">${esc(LG[x].h[0])}</b></button>`).join(""));
