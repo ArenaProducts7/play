@@ -66,22 +66,63 @@ addEventListener("online", check); document.addEventListener("visibilitychange",
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();</script>
-<title>Hiyalingo</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hiyalingo has moved</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3B1C86">
-<meta name="description" content="Hear it, say it, use it. Words and phrases in 253 languages, with sound, a travel phrasebook and games. Free.">
-<link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css?v=53"><link rel="stylesheet" href="skins.css?v=53">
-<meta property="og:type" content="website"><meta property="og:title" content="Hiyalingo: learn 253 languages"><meta property="og:description" content="Hear it, say it, use it. Words and phrases in 253 languages, with sound, a travel phrasebook and games. Free."><meta property="og:url" content="https://arenaproducts7.github.io/play/chamelingo/"><meta property="og:image" content="https://arenaproducts7.github.io/play/chamelingo/share.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://arenaproducts7.github.io/play/chamelingo/">
-</head><body>
-<div id="bd" aria-hidden="true"></div><div id="app"><main id="view"><p class="boot">Opening Hiyalingo…</p></main><nav id="tabs" aria-label="Main" hidden></nav></div>
-<div id="layer"></div>
-<svg id="tongue" aria-hidden="true"><path/><circle r="11"/></svg>
-<div id="toast" role="status"></div>
-<script src="data.js?v=53"></script><script src="skins.js?v=53"></script>
-<script src="game-music.js?v=53"></script><script src="checks.js?v=53"></script><script src="course.js?v=53"></script><script src="extra.js?v=53"></script><script src="challenge.js?v=53"></script><script src="pad.js?v=53"></script><script src="duel.js?v=53"></script><script src="phrlearn.js?v=53"></script><script src="mt.js?v=53"></script><script src="conv.js?v=53"></script><script src="first.js?v=53"></script><script src="live.js?v=53"></script><script src="app.js?v=53"></script>
-<script src="install.js" defer></script>
-</body></html>
+<link rel="canonical" href="https://app.hiyalingo.com/"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Hiyalingo: learn 253 languages"><meta property="og:description" content="Hear it, say it, use it. Words and phrases in 253 languages, with sound, a travel phrasebook and games. Free."><meta property="og:url" content="https://app.hiyalingo.com/"><meta property="og:image" content="https://app.hiyalingo.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<noscript><meta http-equiv="refresh" content="0;url=https://app.hiyalingo.com/"></noscript>
+<style>@font-face{font-family:Albert;src:url(fonts/albert-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:#2A1259}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font:600 18px/1.5 Albert,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#160A33}
+main{width:100%;max-width:480px;background:#FFF6DC;border:4px solid #160A33;border-radius:26px;padding:26px 22px;box-shadow:0 8px 0 #160A33}
+img{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 18px}h1{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:800;text-wrap:balance}h2{font-size:20px;margin:26px 0 6px}p{margin:0 0 14px}ol{margin:0 0 14px;padding-left:24px}li{margin:0 0 8px}
+.b{display:block;width:100%;min-height:56px;padding:14px 18px;margin:0 0 12px;border:3px solid #160A33;border-radius:16px;background:#fff;color:#160A33;font:800 18px/1.3 Albert,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer}.go{background:#FFD21F}
+textarea{display:block;width:100%;min-height:92px;margin:0 0 12px;padding:12px;border:3px solid #160A33;border-radius:14px;font:500 16px/1.4 Albert,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#160A33}:focus-visible{outline:4px solid #B3005E;outline-offset:3px}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.rec audio{flex:1 1 200px;height:44px}.rec a{color:inherit;font-weight:800;padding:10px 4px}.msg{min-height:27px}</style></head><body><main id="m" hidden>
+<img src="img/logo.webp" width="1000" height="195" alt="Hiyalingo">
+<h1>Hiyalingo has a new home</h1>
+<p id="why">Your progress comes with you.</p>
+<div id="ios" hidden><ol><li>Tap <b>Copy my progress</b>.</li><li>Open Safari and go to <b>app.hiyalingo.com</b></li><li>Tap Share, then <b>Add to Home Screen</b>.</li><li>Open the new icon, tap <b>Bring my progress</b> and paste.</li></ol><button class="b go" id="cp">Copy my progress</button></div>
+<a class="b go" id="go" href="https://app.hiyalingo.com/">Open the new home</a>
+<p id="inst" hidden>Then install it from there and remove this old one.</p><p class="msg" id="msg" role="status"></p>
+<section id="recs" hidden><h2>Your voice recordings</h2><p>These stay at this address. Save any you want to keep.</p><div id="rl"></div></section>
+</main><script>
+window.__gate = window.__gate || { errs: [] };      // so the dashboard's "Test every game" sees a page that works
+/* Shared by the two pages: turns saved progress into text that fits in a link, and back. Only names starting "chamelingo" are carried. */
+var MINE = /^chamelingo[\w-]*$/, OWN = /^chamelingo-(moved|duel-in)$/;      // OWN: notes about this device, not progress
+function b64(u) { var s = ""; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unb64(t) { return Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), function (c) { return c.charCodeAt(0); }); }
+async function through(u, T, max) {
+  var r = new Blob([u]).stream().pipeThrough(new T("deflate-raw")).getReader(), out = [], n = 0, x;
+  while (!(x = await r.read()).done) { n += x.value.length; if (max && n > max) throw Error("too big"); out.push(x.value); }
+  return new Uint8Array(await new Blob(out).arrayBuffer());
+}
+function saved() { var k = {}, n = 0; try { for (var i = 0; i < localStorage.length; i++) { var a = localStorage.key(i); if (MINE.test(a) && !OWN.test(a)) { k[a] = localStorage.getItem(a); n++; } } } catch (e) {} return n ? k : null; }
+function learners(text) { try { var p = JSON.parse(text).players; return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+async function pack(k) { var u = new TextEncoder().encode(JSON.stringify({ v: 1, k: k })); try { return "z" + b64(await through(u, CompressionStream)); } catch (e) { return "r" + b64(u); } }
+async function unpack(t) { var u = unb64(t.slice(1)); if (t[0] === "z") u = await through(u, DecompressionStream, 2e7); var d = JSON.parse(new TextDecoder().decode(u)); if (!d || d.v !== 1 || !d.k || typeof d.k !== "object") throw Error("not ours"); return d.k; }
+(function () {
+var NEW = "https://app.hiyalingo.com/", SUB = "", $ = function (i) { return document.getElementById(i); }, L = location;
+var ios = navigator.standalone === true, app = ios || matchMedia("(display-mode: standalone)").matches;
+if (L.hash === "#arena-check") { $("m").hidden = false; return; }
+var rest = SUB + (L.search + L.hash).replace(/([?&])stay(?=&|$)/, "$1").replace(/[?&]$/, "");
+function recordings() { return new Promise(function (y) {      // the voice diary, if there is one. Looking must not create an empty one
+  if (!window.indexedDB) return y([]); var r = indexedDB.open("chamelingo"), t = setTimeout(function () { y([]); }, 1500);
+  r.onupgradeneeded = function () { r.transaction.abort(); }; r.onerror = function (e) { e.preventDefault(); clearTimeout(t); y([]); };
+  r.onsuccess = function () { try { var g = r.result.transaction("rec").objectStore("rec").getAll(); g.onsuccess = function () { clearTimeout(t); y(g.result.filter(function (x) { return x && x.blob; })); }; g.onerror = function () { y([]); }; } catch (e) { y([]); } }; }); }
+(async function () {
+  var k = saved(), link = NEW + rest, code = "";
+  if (k) { code = NEW + "move.html#m=" + await pack(k); link = code + (rest ? "&to=" + encodeURIComponent(rest) : ""); }
+  var rs = await recordings();
+  if (!app && !rs.length && !/[?&]stay\b/.test(L.search)) { L.replace(link); return; }
+  $("go").href = link; $("m").hidden = false;
+  if (!k) $("why").textContent = "It’s the same app at a new address.";
+  if (app && !ios) { $("inst").hidden = false; $("go").target = "_blank"; }
+  if (ios) { if (k) { $("ios").hidden = false; $("go").hidden = true; } else { $("why").textContent = "Open Safari, go to " + "app.hiyalingo.com" + " and add it to your home screen from there."; $("go").target = "_blank"; } }
+  if (!navigator.onLine) $("msg").textContent = "You’re offline. Connect to the internet to open the new home.";
+  $("cp").onclick = async function () { try { await navigator.clipboard.writeText(code); $("msg").textContent = "Copied. Now open Safari."; } catch (e) { var t = document.createElement("textarea"); t.readOnly = true; t.value = code; $("ios").append(t); t.select(); $("msg").textContent = "Press and hold the text, then tap Copy."; } };
+  if (rs.length) { $("recs").hidden = false; rs.forEach(function (x, i) { var d = document.createElement("div"), a = document.createElement("audio"), s = document.createElement("a"), u = URL.createObjectURL(x.blob), t = new Date(x.at).toISOString().slice(0, 10); d.className = "rec"; a.controls = true; a.src = u; s.href = u; s.download = "recording-" + (i + 1) + "-" + t + (/mp4|aac/.test(x.blob.type) ? ".m4a" : ".webm"); s.textContent = "Save"; s.setAttribute("aria-label", "Save the recording from " + t); d.append(a, s); $("rl").append(d); }); }
+})();
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+})();
+</script></body></html>

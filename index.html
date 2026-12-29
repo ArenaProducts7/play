@@ -162,19 +162,21 @@ const PHONE = WEB && (/Android|iPhone|iPad|iPod/.test(UA) || (/Mac/.test(navigat
 const file = f => (WEB ? "downloads/" : "games/") + f + "-offline.html";
 const inv = WEB && /[?&]i=([A-Za-z0-9]{4,12})(?=&|$)/.exec(location.search);   // invite code from a share link: pass it on to the game
 const play = f => WEB ? f + "/" + (inv ? "?i=" + inv[1] : "") : "#play-" + f;
+const HERE = (() => { try { return !!(localStorage.getItem("chamelingo-1") || localStorage.getItem("chamelingo-classic-1")); } catch (e) { return false; } })();   // Hiyalingo progress saved at this address: go through chamelingo/, which takes it to the new home
+const at = f => f === "chamelingo" && !HERE ? "https://app.hiyalingo.com/" : f + "/";
 const all = groups.flatMap(g => g[2]);
 // The language app is built outside offline-games and has no one-file download
 const HIYA = ["chamelingo","Hiyalingo","Ages 5 to adult: 253 languages","","Hear it, say it, use it: words and phrases with sound, and a travel phrasebook."], APPS = WEB ? [HIYA] : [];
 const SHARED = ["lantern-isles", "chamelingo"];   // cards with a Share button (Zion, 26 Dec 2026); add a folder name to give another card one
 const shareBtn = (f, t) => SHARED.includes(f) ? `<button type="button" class="sh" data-s="${f}" data-n="${t}" aria-label="Share ${t}">Share</button>` : "";
 const ONLINE = ["spell-it-back", "guess-it-test-it", "salt-for-gold", "shake-on-the-price", "words-born", "trust-or-trick", "anchor-leg", "riddim-relay", "ludo", "chess", "domino-yard", "reggae-tycoon", "phosphor-rally", "glowline", "focus-reps", "original-zion", "glimbs", "reflex-lab", "chamelingo", "lantern-isles"];   // two people on two phones (shared-online/README.md); ?challenge=1 opens the page with the WhatsApp button
-const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waico"/></svg>', dare = f => `href="${WEB ? "" : SITE}${f}/?challenge=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'}`;
+const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waico"/></svg>', dare = f => `href="${f === "chamelingo" ? at(f) : (WEB ? "" : SITE) + f + "/"}?challenge=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'}`;
 const TURNS = ["spell-it-back", "guess-it-test-it", "salt-for-gold", "shake-on-the-price", "words-born", "trust-or-trick", "anchor-leg", "riddim-relay", "chamelingo", "focus-reps"];   // friends can also play their turn later
 const SEATS = {"anchor-leg": 4, "ludo": 4, "domino-yard": 4, "reggae-tycoon": 6, "lantern-isles": 6, "glimbs": 6, "reflex-lab": 6}, pals = f => SEATS[f] ? "friends" : "a friend";   // tables for more than two
 const dareBtn = (f, t) => ONLINE.includes(f) ? `<a class="wa" ${dare(f)} aria-label="Challenge ${pals(f)} at ${t} on WhatsApp">${WA}Challenge ${pals(f)}</a>` : "";
 document.getElementById("pick").innerHTML = ONLINE.map(f => { const g = [...all, HIYA].find(x => x[0] === f); return `<a ${dare(f)} aria-label="Challenge ${pals(f)} at ${g[1]}"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><span>${g[1]}<small>${TURNS.includes(f) ? "Any time" : (SEATS[f] ? "2 to " + SEATS[f] : 2) + " players"}</small></span></a>`; }).join("");
 const top_ = (f, t, who, d) => `<li id="${f}"><div class="t"><img src="img/${f}.webp" alt="" width="288" height="288" loading="lazy"><div><h3>${t} <span>(${who})</span></h3><p>${d}</p></div></div>`;
-const app = ([f,t,who,,d]) => `${top_(f,t,who,d)}<div class="b"><a class="pl" href="${f}/" aria-label="Open ${t}">Open now</a><a href="${f}/?install=1" aria-label="Install ${t}">Install</a>${shareBtn(f,t)}${dareBtn(f,t)}</div><div class="b2"><a href="${f}/?install=1" aria-label="Download ${t} to this device">Download</a></div><div class="m" role="status"></div></li>`;
+const app = ([f,t,who,,d]) => `${top_(f,t,who,d)}<div class="b"><a class="pl" href="${at(f)}" aria-label="Open ${t}">Open now</a><a href="${at(f)}?install=1" aria-label="Install ${t}">Install</a>${shareBtn(f,t)}${dareBtn(f,t)}</div><div class="b2"><a href="${at(f)}?install=1" aria-label="Download ${t} to this device">Download</a></div><div class="m" role="status"></div></li>`;
 document.getElementById("list").innerHTML = groups.map(([name,note,games],i) => `<section><div class="hd"><img src="img/wall-s-${["brain","stick","cup","boom"][i]}.webp" alt="" width="300" height="300" loading="lazy"><div><h2 class="art" data-a="${name}"><span>${name}</span></h2>${note ? `<p>${note}</p>` : ""}</div></div><ul>${i ? "" : APPS.map(app).join("")}${games.map(([f,t,who,fn,d,mb]) =>
  `${top_(f,t,who,d)}
  <div class="b"><a class="pl" href="${play(f)}" aria-label="Play ${t} now">Play now</a><a href="${WEB ? "" : SITE}${f}/?install=1${inv ? "&i=" + inv[1] : ""}"${WEB ? "" : ' target="_blank" rel="noopener"'} aria-label="Install ${t}">Install</a>${shareBtn(f,t)}${dareBtn(f,t)}</div>
@@ -219,7 +221,7 @@ for (const b of document.querySelectorAll(".b>.pl")) b.style.backgroundImage = `
   const $ = id => document.getElementById(id), hero = $("top"), ring = $("ring"), dial = $("dial");
   const COLOR = {"spell-it-back":"#5fd39a","guess-it-test-it":"#ffd23f","salt-for-gold":"#f7a93b","shake-on-the-price":"#ffc02e","words-born":"#ff8a6b","trust-or-trick":"#ffb21a","anchor-leg":"#6cc5ff","riddim-relay":"#ff8f7d","original-zion":"#e9b949","ludo":"#8fb4ff","chess":"#a884ff","reggae-tycoon":"#5fd38a","domino-yard":"#ffb02e","chamelingo":"#ffa94d","lantern-isles":"#ffc928","glimbs":"#4fd8cc","phosphor-rally":"#ff9ccb","glowline":"#86cbff","focus-reps":"#76e0ae","reflex-lab":"#ff9180","club-season":"#ffb648","dub-blocks":"#ffd84f","sound-yard":"#93e06a","riddim-rush":"#ff8f87","sound-man":"#6fdc98"};
   const games = [...all, ...APPS], n = games.length, calm = matchMedia("(prefers-reduced-motion:reduce)");
-  ring.insertAdjacentHTML("beforeend", games.map(([f,t]) => `<a href="${f === "chamelingo" ? f + "/" : play(f)}" draggable="false" aria-label="Play ${t}"><img src="img/${f}.webp" alt="" width="288" height="288" draggable="false"></a>`).join(""));
+  ring.insertAdjacentHTML("beforeend", games.map(([f,t]) => `<a href="${f === "chamelingo" ? at(f) : play(f)}" draggable="false" aria-label="Play ${t}"><img src="img/${f}.webp" alt="" width="288" height="288" draggable="false"></a>`).join(""));
   const els = [...ring.querySelectorAll("a")]; let pos = 0, front = -1, raf = 0, rx = 0, ry = 0;
   const mod = i => ((i % n) + n) % n;
   const measure = () => { rx = dial.offsetWidth / 2; ry = parseFloat(getComputedStyle(ring).height) / 2 - els[0].offsetWidth * .66; };
@@ -269,7 +271,7 @@ for (const b of document.querySelectorAll(".b>.pl")) b.style.backgroundImage = `
 // Share one game's own address: the phone's share sheet, or copy it where there is none
 document.getElementById("list").addEventListener("click", async e => {
   const b = e.target.closest("button[data-s]"); if (!b) return;
-  const box = b.closest("li").querySelector(".m"), t = b.dataset.n, url = SITE + b.dataset.s + "/" + (b.dataset.s === "chamelingo" ? "?challenge=1" : inv ? "?i=" + inv[1] : "");
+  const box = b.closest("li").querySelector(".m"), t = b.dataset.n, url = (b.dataset.s === "chamelingo" ? "https://app.hiyalingo.com/" : SITE + b.dataset.s + "/") + (b.dataset.s === "chamelingo" ? "?challenge=1" : inv ? "?i=" + inv[1] : "");
   if (navigator.share) try { return await navigator.share({title: t, text: b.dataset.s === "chamelingo" ? "Learn a language with me on Hiyalingo, then challenge me to a word game:" : `Try ${t}:`, url}); } catch (err) { if (err.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(url); box.textContent = "Link copied. Paste it anywhere to share " + t + "."; }
   catch { const a = document.createElement("b"); a.textContent = url; box.replaceChildren("Copy this link: ", a); }
