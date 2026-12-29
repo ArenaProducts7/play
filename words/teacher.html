@@ -25,29 +25,35 @@ td button{min-height:40px;padding:6px 12px}
 .low{color:var(--low);font-weight:800}.low+i b,.pc.lo b{background:var(--low)}
 .words{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.words li{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .words small{display:block;color:var(--soft);font-size:15px}
-dialog{border:3px solid var(--ink);border-radius:20px;padding:20px;max-width:640px;width:calc(100% - 24px);color:var(--ink)}dialog::backdrop{background:#180a3399}dialog>*+*{margin-top:14px}
+dialog{border:3px solid var(--ink);border-radius:20px;padding:20px;max-width:640px;width:calc(100% - 24px);color:var(--ink)}dialog::backdrop{background:#180a3399}dialog>*+*{margin-top:14px}.names{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.names input{width:100%}
 .code{font:800 20px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;white-space:nowrap}
 #cards{display:none}
 @media(max-width:640px){.pc i{display:none}th,td{padding:9px 6px}.opt{display:none}}
 @media print{@page{size:A4;margin:10mm}body{background:#fff}header,main,dialog{display:none!important}
  #cards{display:grid;grid-template-columns:1fr 1fr;gap:0}.slip{border:1px dashed #777;padding:5mm;height:54mm;display:grid;grid-template-columns:36mm 1fr;gap:5mm;align-items:center;break-inside:avoid}
- .slip svg{width:36mm;height:36mm;display:block}.slip p{font-size:10pt;line-height:1.3;overflow-wrap:anywhere}.slip .code{font-size:20pt;margin:1.5mm 0}}
+ .slip svg{width:36mm;height:36mm;display:block}.slip p{font-size:10pt;line-height:1.25;overflow-wrap:anywhere}.slip .nm{font-size:13pt;max-height:2.5em;overflow:hidden}.slip .to{font-size:8.5pt}.slip .code{font-size:19pt;margin:1.5mm 0}}
 </style></head><body>
 <header><div class="in"><h1 id="title">Class results</h1><p id="sub"></p></div></header>
 <main><div class="in">
 <section class="card" id="login" hidden><h2>Open your class</h2><p id="lmsg">Use the private link we sent you, or paste your class key here.</p>
 <form class="row" id="lf"><input type="text" id="key" aria-label="Class key" autocomplete="off" spellcheck="false" style="flex:1 1 260px"><button class="go">Open my class</button></form></section>
+<div id="sch" hidden><section class="card"><h2>Classes</h2><p id="ssum"></p><div class="scroll"><table><thead><tr><th>Class</th><th class="num">Pupils</th><th class="num">Played this week</th><th></th></tr></thead><tbody id="ct"></tbody></table></div>
+<p class="hint">You can see how many pupils played, but not who or how they did. That’s on each teacher’s own page.</p></section>
+<section class="card" style="margin-top:20px"><h2>Add classes</h2><form id="af"><label for="cl">One class on each line, with how many pupils</label><textarea id="cl" rows="5" spellcheck="false" placeholder="3B, 28&#10;4A, 30" style="display:block;width:100%;margin:8px 0 12px;font:600 16px/1.5 Albert,system-ui,sans-serif;border:2px solid #7a6d92;border-radius:10px;padding:10px"></textarea><button class="go">Add them</button></form>
+<p id="smsg" role="status"></p><div id="links"></div></section>
+<section class="card" style="margin-top:20px"><h2>Your link</h2><p class="hint">Keep this page’s link for the person in charge only. It can replace any teacher’s link, which opens that class.</p><div class="row"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="stay2" style="width:24px;height:24px"> Keep this page open on this computer</label><button id="out2">Close and forget on this computer</button></div></section></div>
 <div id="app" hidden>
-<section class="card"><div class="row" style="justify-content:space-between"><h2>Pupils</h2><div class="row"><label for="per">Show</label><select id="per"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="999" selected>Everything</option></select></div></div>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Pupils</h2><div class="row"><label for="ord">Order</label><select id="ord"><option value="n">Pupil number</option><option value="a">Name, A to Z</option><option value="low">Lowest score first</option></select><label for="per">Show</label><select id="per"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="999" selected>Everything</option></select></div></div>
 <p id="sum"></p><div class="scroll"><table><thead><tr><th>Pupil</th><th class="num">Games</th><th>Right</th><th class="opt">Last played</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="hint">“Right” is out of every question answered in that time. Under 60% is shown in red, after at least 2 games. It’s a guide to who to look at first, not a mark. Pupils can play again as often as they like, and someone could play with another pupil’s code.</p></section>
 <section class="card" style="margin-top:20px"><h2>Words to go over together</h2><div id="hard"></div></section>
-<section class="card" style="margin-top:20px"><h2>Games</h2><div class="scroll"><table><thead><tr><th>Game</th><th class="num">Pupils who played</th><th>Right</th></tr></thead><tbody id="gt"></tbody></table></div></section>
+<section class="card" style="margin-top:20px"><h2>Games</h2><div class="scroll"><table><thead><tr><th>Game</th><th class="num">Pupils who played</th><th>Right</th><th></th></tr></thead><tbody id="gt"></tbody></table></div></section>
 <section class="card" style="margin-top:20px"><h2>Manage the class</h2>
-<div class="row"><button id="print" class="go">Print the code cards</button><button id="csv">Download a spreadsheet</button><button id="add">Add a pupil</button></div>
-<p class="hint">Each card has one pupil’s number and code. Keep your own list of which number is which child. Hiyalingo never sees it.</p>
+<form class="row" id="cf"><label for="cn">Class name</label><input type="text" id="cn" maxlength="30" autocomplete="off" style="flex:0 1 220px"><button>Save</button></form><p class="hint">For example 3B. Pupils see it when they use their code. Each class has its own private link and its own cards.</p>
+<div class="row"><button id="nms" class="go">Pupils’ names</button><button id="print">Print the code cards</button><button id="csv">Download a spreadsheet</button><button id="add">Add a pupil</button></div>
+<p class="hint">Each card has one pupil’s number and code. It has their name too, once you’ve added names.</p>
 <div class="row"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="stay" style="width:24px;height:24px"> Keep this class open on this computer</label><button id="out">Close and forget on this computer</button></div>
-<p class="hint">Leave the box empty on a shared computer. Any names you type are kept only in this browser. They’re never sent to Hiyalingo, and closing the class here erases them.</p>
+<p class="hint">Leave the box empty on a shared computer. Names are scrambled before they’re saved, and only your private link can read them, so Hiyalingo can’t. Keep the link safe: anyone who has it can see the names and results, and if you lose it the names have to be typed again.</p>
 <p id="msg" role="status"></p><button id="del" class="danger">Delete the whole class</button></section>
 </div></div></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="cards" aria-hidden="true"></div>
@@ -2354,16 +2360,22 @@ var qrcode = function() {
 
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
-const SK='hiyalingo-class-key',NK='hiyalingo-class-names';
+const SK='hiyalingo-class-key';
 const store=(k,v,both)=>{for(const s of[sessionStorage,localStorage])try{if(v==null)s.removeItem(k);else if(s===sessionStorage||both)s.setItem(k,v);else s.removeItem(k)}catch(e){}};
 const load=k=>{for(const s of[sessionStorage,localStorage])try{const v=s.getItem(k);if(v)return v}catch(e){}return null};
-let key='',C=null,GAMES=[],names={},stay=false;
-const api=window.DEMO_API||(async(o)=>{try{const q=await fetch('/api/class',{method:o?'POST':'GET',cache:'no-store',credentials:'omit',headers:{authorization:'Bearer '+key,...(o?{'content-type':'application/json'}:{})},body:o?JSON.stringify(o):undefined});return{s:q.status,o:await q.json()}}catch(e){return{s:0,o:{}}}});
+let mode='k',key='',secret='',cantRead=false,C=null,GAMES=[],names={},stay=false;
+const api=window.DEMO_API||(async(o)=>{try{const q=await fetch(mode==='s'?'/api/school':'/api/class',{method:o?'POST':'GET',cache:'no-store',credentials:'omit',headers:{authorization:'Bearer '+key,...(o?{'content-type':'application/json'}:{})},body:o?JSON.stringify(o):undefined});return{s:q.status,o:await q.json()}}catch(e){return{s:0,o:{}}}});
 const getSchool=window.DEMO_SCHOOL||(async s=>{try{const q=await fetch('/customers/'+s+'.json',{cache:'no-cache'});return q.ok?await q.json():null}catch(e){return null}});
 // Must match the word game page exactly, so a result finds its game. If the words were changed since, the score still counts but its words aren't shown.
 const clean=s=>String(s).replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,'').trim();
 const gid=(t,p)=>{const x=JSON.stringify([t,p]);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16).padStart(14,'0')};
+// Pupils' names are scrambled here (AES-GCM) before they're saved. The secret is the second half of the teacher's link and is never sent.
+const b64=u=>{let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const nameKey=async use=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hiyalingo-'+use+'-v1:'+secret)),'AES-GCM',false,['encrypt','decrypt']);
+const lock=window.DEMO_API?async o=>JSON.stringify(o):async(o,use='names')=>{if(!Object.keys(o).length)return'';const iv=crypto.getRandomValues(new Uint8Array(12));return'v1.'+b64(iv)+'.'+b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await nameKey(use),new TextEncoder().encode(JSON.stringify(o)))))};
+const unlock=window.DEMO_API?async s=>JSON.parse(s||'{}'):async(s,use='names')=>{if(!s)return{};const[,i,t]=s.split('.');const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(i)},await nameKey(use),un64(t))));return o&&typeof o==='object'?o:{}};
+const readNames=async s=>{names={};cantRead=false;try{const o=secret||window.DEMO_API?await unlock(s):{};if(!secret&&!window.DEMO_API&&s)cantRead=true;for(const p of C.pupils)if(typeof o[p.n]==='string')names[p.n]=o[p.n].slice(0,30)}catch(e){cantRead=true}};
 const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const who=n=>names[n]?names[n]+' ('+n+')':'Pupil '+n;
 const sum=a=>{const s=a.reduce((x,y)=>x+y.score,0),t=a.reduce((x,y)=>x+y.total,0);return t?Math.round(100*s/t):null};
@@ -2373,24 +2385,47 @@ const inTime=()=>{const d=+$('per').value;const f=new Date(Date.now()-(d-1)*864e
 const missed=a=>{const m=new Map;for(const y of a){const g=GAMES.find(g=>g.id===y.game);if(g)for(const i of y.missed)if(g.p[i]){const k=g.id+':'+i,o=m.get(k)||{w:g.p[i],n:0,who:new Set};o.n++;o.who.add(y.n);m.set(k,o)}}return[...m.values()]};
 const wordList=(a,f)=>{const u=el('ul','words');a.forEach(x=>{const l=el('li');const b=el('b',0,x.w[0]+' = '+x.w[1]);b.dir='auto';l.append(b,el('small',0,f(x)));u.append(l)});return u};
 const times=n=>n===1?'once':n===2?'twice':n+' times';
-function draw(){const P=inTime();$('title').textContent=C.name;
+const order=P=>{const o=$('ord').value,L=C.pupils.slice();if(o==='a')L.sort((x,y)=>(names[x.n]?0:1)-(names[y.n]?0:1)||(names[x.n]||'').localeCompare(names[y.n]||'')||x.n-y.n);
+  if(o==='low'){const v=new Map(L.map(p=>[p.n,sum(P.filter(y=>y.n===p.n))??101]));L.sort((x,y)=>v.get(x.n)-v.get(y.n)||x.n-y.n)}return L};
+function draw(){const P=inTime();$('title').textContent=C.name;if(document.activeElement!==$('cn'))$('cn').value=C.name;
   $('sub').textContent=(C.schoolName||C.school)+(C.demo?'. Example class with made-up pupils and scores':'')+'. '+(C.ends<new Date().toISOString().slice(0,10)?'This class finished on '+date(C.ends)+'. Its results are deleted 30 days after that.':'Runs until '+date(C.ends)+'.');
   const act=new Set(P.map(y=>y.n)).size;$('sum').textContent=C.pupils.length?act+' of '+C.pupils.length+' pupils have played'+(+$('per').value<900?' in this time.':'.'):'No pupils yet. Add one below.';
-  const T=$('tb');T.textContent='';for(const p of C.pupils){const a=P.filter(y=>y.n===p.n);
+  const T=$('tb');T.textContent='';for(const p of order(P)){const a=P.filter(y=>y.n===p.n);
     const b=btn('See more',()=>detail(p.n));b.setAttribute('aria-label','See more about '+who(p.n));T.append(tr(el('b',0,who(p.n)),[String(a.length),'num'],pct(sum(a),a.length),[a.length?date(a[a.length-1].day):'Not yet','opt'],[b,'num']))}
   const H=$('hard');H.textContent='';const m=missed(P).sort((x,y)=>y.who.size-x.who.size||y.n-x.n).slice(0,9);
   H.append(m.length?wordList(m,x=>'Missed by '+x.who.size+(x.who.size===1?' pupil':' pupils')):el('p',0,P.length?'No missed words in this time.':'Words your pupils miss will appear here.'));
-  const g=$('gt');g.textContent='';for(const x of GAMES){const a=P.filter(y=>y.game===x.id);const t=el('b',0,x.t);t.dir='auto';g.append(tr(t,[String(new Set(a.map(y=>y.n)).size),'num'],pct(sum(a),0)))}
+  const g=$('gt');g.textContent='';for(const x of GAMES){const a=P.filter(y=>y.game===x.id);const t=el('b',0,x.t);t.dir='auto';g.append(tr(t,[String(new Set(a.map(y=>y.n)).size),'num'],pct(sum(a),0),[btn('See who',()=>gameWho(x)),'num']))}
   const old=P.filter(y=>!GAMES.some(x=>x.id===y.game));if(old.length)g.append(tr('Games changed since they were played',[String(new Set(old.map(y=>y.n)).size),'num'],pct(sum(old),0)))}
 const dlg=$('dlg');
 function open(title,...x){dlg.textContent='';const h=el('h2',0,title);h.id='dt';dlg.append(h,...x);if(!dlg.open)dlg.showModal()}
 function sure(title,text,yes,f){open(title,el('p',0,text),row(btn(yes,async e=>{e.target.disabled=true;await f()},'danger'),btn('Cancel',()=>dlg.close())))}
 const row=(...x)=>{const r=el('div','row');r.append(...x);return r};
 const say=t=>{$('msg').textContent=t};
-async function act(o,done){const a=await api(o);dlg.close();if(a.s!==200){say(a.s===401?'This class key no longer works.':a.o.error==='full'?'A class can have up to 40 pupils.':a.o.error==='ended'?'This class has finished, so you can’t add pupils.':'That didn’t work. Check your signal and try again.');$('msg').scrollIntoView({block:'center'});return}await done(a.o);if(C)draw()}
+async function act(o,done){const a=await api(o);dlg.close();if(a.s!==200){say(a.s===401?'This class key no longer works.':a.o.error==='full'?'A class can have up to 40 pupils.':a.o.error==='school full'?'Your school has used all the pupil places it paid for.':a.o.error==='ended'?'This class has finished, so you can’t add pupils.':'That didn’t work. Check your signal and try again.');$('msg').scrollIntoView({block:'center'});return}await done(a.o);if(C)draw()}
+ // one game: every pupil by name, with their best score and how often they played
+function gameWho(g){const P=inTime().filter(y=>y.game===g.id),t=el('table'),h=el('tr');h.append(el('th',0,'Pupil'),el('th',0,'Best score'),el('th','num','Times played'));t.append(h);
+  for(const p of order(P)){const a=P.filter(y=>y.n===p.n),b=a.length?a.reduce((x,y)=>y.score/y.total>x.score/x.total?y:x):null;t.append(tr(el('b',0,who(p.n)),b?b.score+' / '+b.total:'Not yet',[String(a.length),'num']))}
+  const s=el('div','scroll');s.append(t);const d=+$('per').value;open(g.t,el('p',0,new Set(P.map(y=>y.n)).size+' of '+C.pupils.length+' pupils have played it'+(d<900?' in the last '+d+' days.':'.')),s,row(btn('Close',()=>dlg.close(),'go')))}
+// Names are read afresh before saving, so two teachers with the same link don't wipe each other's changes.
+async function saveNames(change){const a=await api();if(a.s!==200)return a.s;const was=names;C.pupils=a.o.pupils;C.plays=a.o.plays;await readNames(a.o.names);if(cantRead){names=was;return-1}
+  for(const[n,v]of Object.entries(change)){if(v)names[n]=v;else delete names[n]}const r=await api({do:'names',names:await lock(names)});if(r.s!==200)names=was;return r.s}
+const nameTip='Type a first name and the first letter of the surname, like Ben S. If you type or paste a whole surname, it’s shortened to one letter.';
+const noNames=()=>open('This link can’t open the names',el('p',0,'It’s missing its second half, or the names were saved with a different link. Use the whole link we sent you. If you’ve lost it, ask us for a new one, and type the names again.'),row(btn('Close',()=>dlg.close(),'go')));
+// Keeps a first name and one letter of the surname: "Ben Smith" and "Smith, Ben" both become "Ben S".
+const letter=w=>{try{return[...new Intl.Segmenter().segment(w)][0].segment}catch(e){return[...w][0]}};
+const cleanName=v=>{let s=clean(v).replace(/\s+/g,' ');const c=s.match(/^([^,]+),\s*(.+)$/);if(c)s=c[2]+' '+c[1];const w=s.split(' ');if(w.length<2)return s.slice(0,30);const l=letter(w.pop());return w.join(' ').slice(0,27)+' '+l.toLocaleUpperCase()};
+const twins=L=>{const m=new Map;for(const x of L)if(x)m.set(x.toLocaleLowerCase(),(m.get(x.toLocaleLowerCase())||0)+1);return L.filter((x,i)=>x&&m.get(x.toLocaleLowerCase())>1&&L.findIndex(y=>y.toLocaleLowerCase()===x.toLocaleLowerCase())===i)};
+function nameList(){if(cantRead||!secret&&!window.DEMO_API)return noNames();
+  const g=el('div','names'),rows=[];const add=(n,v)=>{const l=el('label',0,n?'Pupil '+n:'New pupil'),i=el('input');i.type='text';i.maxLength=30;i.autocomplete='off';i.spellcheck=false;i.value=v||'';i.onchange=()=>{i.value=cleanName(i.value);check()};i.id='nm'+rows.length;l.htmlFor=i.id;const at=rows.length;rows.push({n,i});
+    i.onpaste=e=>{const L=(e.clipboardData.getData('text')||'').split(/\r?\n/).map(cleanName);while(L.length&&!L[L.length-1])L.pop();if(L.length<2)return;e.preventDefault();const max=40-at;const over=L.length>max;L.slice(0,max).forEach((x,k)=>{if(!rows[at+k])add(0,'');rows[at+k].i.value=x});say2.textContent=over?'A class can have up to 40 pupils, so some names were left out.':L.length+' names filled in. Check them, then save.';check()};g.append(l,i)};
+  const same=el('p','hint');const check=()=>{const d=twins(rows.map(r=>cleanName(r.i.value)));same.textContent=d.length?'More than one pupil is called '+d.join(', ')+'. That’s fine: their pupil numbers tell them apart. You could also type a longer first name.':''};const say2=el('p','hint');say2.setAttribute('role','status');C.pupils.forEach(p=>add(p.n,names[p.n]));if(!C.pupils.length)add(0,'');check();
+  open('Pupils’ names',el('p',0,nameTip+' You can paste a whole list: copy it, one name on each line, and paste it into the first box.'),g,same,say2,row(btn('Save the names',async e=>{const b=e.target;b.disabled=true;say2.textContent='Saving…';const ch={};
+    for(const r of rows){const v=cleanName(r.i.value);if(!r.n){if(!v)continue;const a=await api({do:'add'});if(a.s!==200){say2.textContent='Not every new pupil could be added. '+(a.o.error==='full'?'A class can have up to 40.':a.o.error==='school full'?'Your school has used all the pupil places it paid for.':'Check your signal and press Save again.');b.disabled=false;return}r.n=a.o.n;C.pupils.push(a.o)}
+      if(v!==(names[r.n]||''))ch[r.n]=v}
+    const s=await saveNames(ch);if(s===200){dlg.close();draw();say('Names saved.')}else if(s===-1)noNames();else{say2.textContent='The names weren’t saved. Check your signal and press Save again.';b.disabled=false}},'go'),btn('Cancel',()=>{dlg.close();draw()})))}
 function detail(n){const p=C.pupils.find(x=>x.n===n),a=C.plays.filter(y=>y.n===n);
-  const nm=el('input');nm.type='text';nm.maxLength=40;nm.value=names[n]||'';nm.id='nm';nm.autocomplete='off';const l=el('label',0,'Name on your screen only');l.htmlFor='nm';
-  const s=btn('Save',()=>{const v=clean(nm.value);if(v)names[n]=v;else delete names[n];keep();draw();detail(n)});
+  const nm=el('input');nm.type='text';nm.maxLength=30;nm.value=names[n]||'';nm.id='nm';nm.autocomplete='off';const l=el('label',0,'Name');l.htmlFor='nm';
+  const s=btn('Save',async()=>{if(cantRead||!secret&&!window.DEMO_API)return noNames();s.disabled=true;const r=await saveNames({[n]:cleanName(nm.value)});if(r===200){draw();detail(n)}else if(r===-1)noNames();else{s.disabled=false;s.textContent='Not saved. Try again'}});
   const m=missed(a).sort((x,y)=>y.n-x.n).slice(0,12);
   const t=el('table'),h=el('tr');h.append(el('th',0,'Game'),el('th',0,'Score'),el('th',0,'Date'));t.append(h);a.slice(-10).reverse().forEach(y=>{const g=GAMES.find(g=>g.id===y.game);const x=el('span',0,g?g.t:'A game changed since');x.dir='auto';t.append(tr(x,y.score+' / '+y.total,date(y.day)))});
   const c=el('span','code',p.code.slice(0,3)+' '+p.code.slice(3));
@@ -2398,29 +2433,52 @@ function detail(n){const p=C.pupils.find(x=>x.n===n),a=C.plays.filter(y=>y.n===n
     ...(a.length?[el('h3',0,a.length>10?'Last 10 games':'Games'),t]:[]),
     row(btn('New code',()=>sure('Give '+who(n)+' a new code?','The old code stops working straight away. Their results stay.','Give a new code',()=>act({do:'newcode',n},o=>{p.code=o.code;say(who(n)+' has a new code. Print the cards again, or copy it from their page.')}))),
       btn('Delete results',()=>sure('Delete all results for '+who(n)+'?','This can’t be undone. Their code keeps working.','Delete results',()=>act({do:'clear',n},()=>{C.plays=C.plays.filter(y=>y.n!==n);say('Results deleted.')})),'danger'),
-      btn('Remove pupil',()=>sure('Remove '+who(n)+'?','Their results are deleted and their code stops working. This can’t be undone.','Remove pupil',()=>act({do:'remove',n},()=>{C.plays=C.plays.filter(y=>y.n!==n);C.pupils=C.pupils.filter(x=>x.n!==n);delete names[n];keep();say('Pupil removed.')})),'danger'),btn('Close',()=>dlg.close(),'go')))}
-const keep=()=>{store(SK,key,stay);store(NK,Object.keys(names).length?JSON.stringify(names):null,stay)};
-const forget=()=>{store(SK,null);store(NK,null);names={};key='';C=null;stay=false;$('stay').checked=false};
-const login=m=>{$('app').hidden=true;$('login').hidden=false;$('title').textContent='Class results';$('sub').textContent='';$('key').value='';if(m)$('lmsg').textContent=m};
-async function openClass(k){const nk=(k.includes('#k=')?k.split('#k=')[1]:k).toUpperCase().replace(/[^A-Z0-9]/g,'');if(key!==nk){names={}}key=nk;const a=await api();
+      btn('Remove pupil',()=>sure('Remove '+who(n)+'?','Their results are deleted and their code stops working. This can’t be undone.','Remove pupil',async()=>{if(names[n]&&await saveNames({[n]:''})!==200){dlg.close();return say('That didn’t work. Check your signal and try again.')}await act({do:'remove',n},()=>{C.plays=C.plays.filter(y=>y.n!==n);C.pupils=C.pupils.filter(x=>x.n!==n);delete names[n];say('Pupil removed.')})}),'danger'),btn('Close',()=>dlg.close(),'go')))}
+const keep=()=>store(SK,(mode==='s'?'#s=':'')+key+(secret?'-'+secret:''),stay);
+const forget=()=>{store(SK,null);names={};key=secret='';C=null;stay=false;mode='k';$('stay').checked=$('stay2').checked=false};
+const login=m=>{$('app').hidden=$('sch').hidden=true;$('login').hidden=false;$('title').textContent='Class results';$('sub').textContent='';$('key').value='';if(m)$('lmsg').textContent=m};
+async function openClass(k){mode=k.includes('#s=')?'s':'k';[key,secret='']=(/#[ks]=/.test(k)?k.split(/#[ks]=/)[1]:k).toUpperCase().replace(/[^A-Z0-9-]/g,'').split('-');const a=await api();
   if(a.s===401){forget();return login('That key doesn’t open a class. Check you copied the whole link.')}
   if(a.s!==200)return login(a.s===429?'Too many tries. Wait a minute, then try again.':'We couldn’t reach your class. Check your signal and try again.');
-  C=a.o;const s=await getSchool(C.school);if(s){C.schoolName=clean(s.w||'');C.demo=!!s.demo;GAMES=(s.games||[]).map(g=>{const t=clean(g.t||'').slice(0,50),p=g.p.map(x=>[clean(String(x[0]).replace(/[=\n]/g,' ')),clean(String(x[1]).replace(/\n/g,' '))]);return{t:t||'Game',p,id:gid(t,p)}}).reverse()}
-  keep();$('login').hidden=true;$('app').hidden=false;draw()}
-$('per').onchange=draw;$('lf').onsubmit=e=>{e.preventDefault();openClass($('key').value)};
-$('stay').onchange=e=>{stay=e.target.checked;keep()};$('out').onclick=()=>{forget();login('Closed. This computer has forgotten the class and any names you typed.')};
-$('add').onclick=()=>act({do:'add'},o=>{C.pupils.push(o);say('Pupil '+o.n+' added. Print the cards to get their code.')});
+  if(mode==='s')return openSchool(a.o);C=a.o;const s=await getSchool(C.school);if(s){C.schoolName=clean(s.w||'');C.demo=!!s.demo;GAMES=(s.games||[]).map(g=>{const t=clean(g.t||'').slice(0,50),p=g.p.map(x=>[clean(String(x[0]).replace(/[=\n]/g,' ')),clean(String(x[1]).replace(/\n/g,' '))]);return{t:t||'Game',p,id:gid(t,p)}}).reverse()}
+  await readNames(C.names);keep();$('login').hidden=true;$('app').hidden=false;draw();if(cantRead)say('This link can’t open the pupils’ names. Use the whole link we sent you.')}
+$('per').onchange=$('ord').onchange=draw;$('lf').onsubmit=e=>{e.preventDefault();openClass($('key').value)};
+// The school lead's page. Teachers' keys are made here in the browser: the server only gets a fingerprint of each one.
+let SC=null;const LAB='BCDFGHJKMNPQRTVWXZ2346789',rnd=n=>{let s='';while(s.length<n)for(const b of crypto.getRandomValues(new Uint8Array(32)))if(b<250&&s.length<n)s+=LAB[b%25];return s};
+const print256=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const ssay=t=>{$('smsg').textContent=t};
+const newLink=async old=>{const k=rnd(24),s=old||rnd(26);return{link:location.origin+'/teacher#k='+k+'-'+s,hash:await print256(k),wrap:await lock({s},'class')}};
+async function openSchool(o){SC=o;const s=await getSchool(o.school);SC.title=s?clean(s.w||''):o.school;keep();$('login').hidden=true;$('sch').hidden=false;drawSchool()}
+async function again(){const a=await api();if(a.s===200){const t=SC.title;SC=a.o;SC.title=t}drawSchool()}
+function drawSchool(){$('title').textContent=SC.title;const n=SC.classes.reduce((x,c)=>x+c.pupils,0),over=SC.ends<new Date().toISOString().slice(0,10);$('sub').textContent='Whole school. '+(over?'This finished on '+date(SC.ends)+'. Everything is deleted 30 days after that.':'Runs until '+date(SC.ends)+'.');
+  $('ssum').textContent=SC.classes.length?SC.classes.length+(SC.classes.length===1?' class':' classes')+' and '+n+' of '+SC.max+' pupils.':'No classes yet. Add the first ones below. You have room for '+SC.max+' pupils.';
+  const T=$('ct');T.textContent='';for(const c of SC.classes){const b=el('b',0,c.name);b.dir='auto';const r=btn('Replace link',()=>relink(c)),d=btn('Remove',()=>sure('Remove '+c.name+'?','All its pupils, names, codes and results are deleted, and the teacher’s link stops working. This can’t be undone.','Remove the class',async()=>{const a=await api({do:'removeclass',id:c.id});dlg.close();ssay(a.s===200?c.name+' has been removed.':'That didn’t work. Check your signal and try again.');again()}),'danger');r.setAttribute('aria-label','Replace the link for '+c.name);d.setAttribute('aria-label','Remove '+c.name);
+    const w=el('div','row');w.style.justifyContent='flex-end';w.append(r,d);T.append(tr(b,[String(c.pupils),'num'],[String(c.played),'num'],w))}}
+function showLinks(L){const w=$('links');w.textContent='';if(!L.length)return;const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select the link and copy it'});
+  w.append(el('h3',0,'Teachers’ private links'),el('p',0,'Copy these now: they’re shown only once. Send each teacher their own link privately, for example by school email. If one is lost, press Replace link.'));
+  const u=el('ul','words');u.style.gridTemplateColumns='minmax(0,1fr)';for(const x of L){const l=el('li'),t=el('p','hint',x.link),b=btn('Copy '+x.name,()=>copy(x.link,b));t.style.overflowWrap='anywhere';l.append(el('b',0,x.name),t,b);u.append(l)}w.append(u);
+  if(L.length>1){const b=btn('Copy all of them',()=>copy(L.map(x=>x.name+': '+x.link).join('\n'),b));b.style.marginTop='12px';w.append(b)}w.scrollIntoView({block:'center'})}
+function relink(c){sure('Replace the link for '+c.name+'?','The old link stops working straight away. Pupils’ names, codes and results stay. Do this if a teacher leaves, or the link is lost or shared.','Replace the link',async()=>{let s='';try{s=(await unlock(c.wrap,'class')).s||''}catch(e){}
+  const go=async()=>{const x=await newLink(s),a=await api({do:'relink',id:c.id,hash:x.hash,wrap:x.wrap});dlg.close();if(a.s!==200)return ssay('The link wasn’t replaced. Check your signal and try again.');ssay('');showLinks([{name:c.name,link:x.link}]);again()};
+  if(s)return go();sure('The names can’t be carried over','Your own link was replaced, so it can’t unlock '+c.name+'’s names. The teacher would have to type them again. Codes and results stay.','Replace it anyway',go)})}
+$('af').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button'),L=[],bad=[];
+  $('cl').value.split('\n').forEach(x=>{const t=clean(x).replace(/\s+/g,' ');if(!t)return;const m=t.match(/^(.*?)(?:\s*[,;:\t]\s*|\s+)(\d{1,3})(?: pupils)?$/),n=m?+m[2]:0,name=m?m[1].trim():'';if(!m||!name||n<1||n>40||!/^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} '’&()-]{0,29}$/u.test(name))bad.push(t);else L.push({name,n})});
+  if(bad.length)return ssay('Please check “'+bad[0]+'”. Write the class, a comma, then 1 to 40 pupils, like 3B, 28.');if(!L.length)return ssay('Type at least one class first.');
+  b.disabled=true;const done=[];let stop='';for(const x of L){ssay('Adding '+x.name+'…');const k=await newLink(),a=await api({do:'addclass',name:x.name,pupils:x.n,hash:k.hash,wrap:k.wrap});if(a.s===200){done.push({name:x.name,link:k.link});x.ok=1}else{stop=a.o.error==='same name'?'There’s already a class called '+x.name+'.':a.o.error==='full'?x.name+' would take the school over its '+SC.max+' pupils. Ask us about a bigger size.':a.o.error==='ended'?'The school’s year has finished.':x.name+' wasn’t added. Check your signal and try again.';break}}
+  $('cl').value=L.filter(x=>!x.ok).map(x=>x.name+', '+x.n).join('\n');b.disabled=false;await again();if(done.length)showLinks(done);ssay((done.length?done.length+(done.length===1?' class':' classes')+' added. ':'')+stop)};
+$('stay2').onchange=e=>{stay=e.target.checked;keep()};$('out2').onclick=()=>{forget();SC=null;$('links').textContent='';login('Closed. This computer has forgotten the school’s page.')};
+$('stay').onchange=e=>{stay=e.target.checked;keep()};$('out').onclick=()=>{forget();login('Closed. This computer has forgotten the class.')};
+$('nms').onclick=nameList;$('cf').onsubmit=e=>{e.preventDefault();const v=clean($('cn').value).replace(/\s+/g,' ');if(!/^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} '’&()-]{0,29}$/u.test(v))return say('Use letters and numbers for the class name, like 3B.');act({do:'rename',name:v},()=>{C.name=v;say('The class is now called '+v+'.')})};$('add').onclick=()=>act({do:'add'},o=>{C.pupils.push(o);say('Pupil '+o.n+' added. Print the cards to get their code.')});
 $('del').onclick=()=>sure('Delete the whole class?','Every pupil number, code and result is deleted, for you and everyone who uses this link. This can’t be undone. Download a spreadsheet first if you need a copy.','Delete the class',()=>act({do:'deleteclass'},()=>{forget();login('The class and all its results have been deleted.')}));
 $('print').onclick=()=>{if(window.DEMO_API)return demoCard();const w=$('cards');w.textContent='';for(const p of C.pupils){const s=el('div','slip'),q=el('div'),u=(window.DEMO_ORIGIN||location.origin)+'/#c='+C.school+'&k='+p.code;const r=qrcode(0,'M');r.addData(u);r.make();q.innerHTML=r.createSvgTag({cellSize:4,margin:8,scalable:true});
-    const t=el('div');t.append(el('p',0,(C.schoolName||C.school)+', '+C.name),el('p','code',p.code.slice(0,3)+' '+p.code.slice(3)),el('p',0,'Pupil '+p.n+'. Scan to play, or go to '+u.split('&')[0].replace('https://','')+' and type your code.'),el('p',0,'Keep your code to yourself.'));s.append(q,t);w.append(s)}print()};
+    const t=el('div');if(names[p.n]){const b=el('p',0,names[p.n]);b.dir='auto';b.style.fontWeight='800';b.className='nm';t.append(b)}t.append(el('p',0,C.name+', pupil '+p.n),el('p','code',p.code.slice(0,3)+' '+p.code.slice(3)),el('p','to','Scan to play. Or go to '+u.split('&')[0].replace('https://','')+' and type your code. Keep it to yourself.'));s.append(q,t);w.append(s)}print()};
 $('csv').onclick=()=>{if(window.DEMO_API)return say('In the real version this downloads every game played, ready for Excel or Google Sheets.');const f=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
-  const L=[['Pupil number','Name (from this computer)','Date','Game','Score','Out of','Words missed']];for(const y of C.plays){const g=GAMES.find(g=>g.id===y.game);L.push([y.n,names[y.n]||'',y.day,g?g.t:'A game changed since',y.score,y.total,g?y.missed.map(i=>g.p[i]?g.p[i][0]:'').join('; '):''])}
+  const L=[['Pupil number','Name','Date','Game','Score','Out of','Words missed']];for(const y of C.plays){const g=GAMES.find(g=>g.id===y.game);L.push([y.n,names[y.n]||'',y.day,g?g.t:'A game changed since',y.score,y.total,g?y.missed.map(i=>g.p[i]?g.p[i][0]:'').join('; '):''])}
   const b=new Blob(['\ufeff'+L.map(r=>r.map(f).join(',')).join('\r\n')],{type:'text/csv'}),a=el('a');a.href=URL.createObjectURL(b);a.download=C.school+'-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
-function demoCard(){const p=C.pupils[0],q=el('div'),r=qrcode(0,'M');r.addData('https://words.hiyalingo.com/');r.make();q.innerHTML=r.createSvgTag({cellSize:4,margin:8,scalable:true});q.style.maxWidth='170px';open('Code cards',el('p',0,'In the real version this prints a card like this for every pupil, 10 to a page.'),q,el('span','code',p.code.slice(0,3)+' '+p.code.slice(3)),el('p',0,'Pupil '+p.n+'. Scan to play, or type your code. Keep your code to yourself.'),row(btn('Close',()=>dlg.close(),'go')))}
-const h=(location.hash.match(/^#k=([A-Za-z0-9]{24})$/)||[])[1];if(h)history.replaceState(null,'',location.pathname);
-try{stay=!!localStorage.getItem(SK);if(h&&h!==load(SK)){stay=false;store(NK,null)}}catch(e){}$('stay').checked=stay;
-const k0=h||load(SK);if(window.DEMO_API)openClass('DEMO');else if(k0){const nn=load(NK);openClassWith(k0,nn)}else login();
-async function openClassWith(k,nn){key=k.toUpperCase();try{names=JSON.parse(nn||'{}')||{}}catch(e){names={}}await openClass(k)}
-addEventListener('hashchange',()=>{if(/^#k=/.test(location.hash))location.reload()});
+function demoCard(){const p=C.pupils[0],q=el('div'),r=qrcode(0,'M');r.addData('https://words.hiyalingo.com/');r.make();q.innerHTML=r.createSvgTag({cellSize:4,margin:8,scalable:true});q.style.maxWidth='170px';open('Code cards',el('p',0,'In the real version this prints a card like this for every pupil, 10 to a page.'),q,el('span','code',p.code.slice(0,3)+' '+p.code.slice(3)),el('p',0,who(p.n)+', '+C.name+'. Scan to play, or type your code. Keep it to yourself.'),row(btn('Close',()=>dlg.close(),'go')))}
+const h=(location.hash.match(/^#(?:k=|(?=s=))((?:s=)?[A-Za-z0-9]{24}(?:-[A-Za-z0-9]{26})?)$/)||[])[1]?.replace(/^s=/,'#s=');if(h)history.replaceState(null,'',location.pathname);
+try{stay=!!localStorage.getItem(SK);if(h&&h!==load(SK))stay=false}catch(e){}$('stay').checked=$('stay2').checked=stay;
+const k0=h||load(SK);if(window.DEMO_API)openClass('DEMO');else if(k0)openClass(k0);else login();
+addEventListener('hashchange',()=>{if(/^#[ks]=/.test(location.hash))location.reload()});
 }
 </script></body></html>
