@@ -17,6 +17,7 @@
   function lantern() { var f = js("lantern-isles-family-v1"); return { id: f.cur || "", s: (f.data && f.data[f.cur]) || {} }; }
   // each game's score, read from the progress it already saves on this device: [name, what the number is, how to read it]
   var GAMES = {
+    "guess-it-test-it": ["Guess It, Test It", "Best science fair", function () { return js("guess-it-test-it-v1").top; }],
     "salt-for-gold": ["Salt for Gold", "Best trade journey", function () { return js("salt-for-gold-v1").top; }],
     "shake-on-the-price": ["Shake on the Price", "Best market day", function () { return js("shake-on-the-price-v1").best; }],
     "words-born": ["Where Words Were Born", "Best five words", function () { return js("words-born-v1").best; }],

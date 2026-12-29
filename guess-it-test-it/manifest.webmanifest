@@ -1,0 +1,38 @@
+{
+ "name": "Guess It, Test It",
+ "short_name": "Guess It, Test It",
+ "description": "Everyone, 5 to adult: 30 science experiments. Physics, chemistry, biology, Earth and space, and psychology. Guess what happens, test it yourself, then find out why.",
+ "id": "/play/guess-it-test-it/",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=guess-it-test-it",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14213d",
+ "theme_color": "#14213d",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/guess-it-test-it/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/guess-it-test-it/"
+  }
+ ]
+}
