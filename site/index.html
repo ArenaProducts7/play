@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script data-gate-boot>(function () {
+var B = "./", R = document.documentElement, g = {}, G, S = "chamelingo", siteOk, was;   // S: the game, which is the name of its folder
+try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
+var inv = false; try { inv = !!S && (/^#[a-z]+=./.test(location.hash) || sessionStorage.getItem("arena-invited") === S); if (inv) sessionStorage.setItem("arena-invited", S); } catch (e) {}
+siteOk = g.in || g.need === false || inv; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
+G = window.__gate = { base: B, game: S, invited: inv, locked: false, errs: [],
+lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
+open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
+var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
+if (!siteOk || S && was !== "open" && was !== "in") G.lock();
+if (siteOk && !was) setTimeout(function () { if (G.locked && !document.getElementById("arena-gate")) G.open(); }, 4000);
+function fault(m) { m = String(m || "").slice(0, 160); if (!m || G.errs.indexOf(m) >= 0 || G.errs.length > 9 || /ResizeObserver loop|Failed to fetch|Load failed|NetworkError/.test(m)) return; G.errs.push(m); if (G.fault) G.fault(m); }
+function ours(u) { return !u || u.replace(/^blob:/, "").indexOf(location.origin) === 0; }
+addEventListener("error", function (e) {
+var t = e.target, u = t && t !== window && (t.currentSrc || t.src || t.href);
+if (e.message) { if (ours(e.filename) && e.message !== "Script error.") fault(e.message + " (line " + (e.lineno || 0) + ")"); }
+else if (u && ours(u) && !/^(data|blob):/.test(u) && navigator.onLine) fault("Didn’t load: " + u.split(/[?#]/)[0].split("/").slice(-2).join("/"));
+}, true);
+addEventListener("unhandledrejection", function (e) { var r = e.reason || {}; if (!/^(AbortError|NotAllowedError|NotSupportedError)$/.test(r.name) && r.message !== "offline") fault(r.message || r); });
+["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (ev) {
+addEventListener(ev, function (e) { if (G.locked && !(e.target && e.target.id === "arena-gate")) e.stopImmediatePropagation(); }, true); });
+function add(src, ok, no) { var s = document.createElement("script"); s.src = B + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }
+function miss() { if ((siteOk || !g.need) && was !== "password" && was !== "closed") { G.open(); return; } late(); }   // no internet and a password is needed: say so
+function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
+d.textContent = was === "closed" ? "This game was closed last time. Connect to the internet to see if it’s open again." : "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
+add("board-config.js", function () { add("gate.js", null, miss); }, miss);
+})();</script><script data-update-kit>(function () {
+if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || window.claude || /(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(location.hostname)) return;
+var SW = navigator.serviceWorker, t0 = Date.now(), href = location.href, had = !!SW.controller, touched = false, busy = false, reg = null, bar = null, later = false, last = 0, KEY = "arena-updated";
+["pointerdown", "keydown", "touchstart"].forEach(function (e) { addEventListener(e, function () { touched = true; }, true); });
+function mem(v) { try { if (v === undefined) return sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, v); } catch (e) {} return null; }
+function plain() { var u = new URL(href), ok = !u.hash; u.searchParams.forEach(function (v, k) { if (!/^(utm_\w+|install|i)$/.test(k)) ok = false; }); return ok; }
+function reload() { mem(Date.now()); if (!touched && href.split("#")[0] !== location.href.split("#")[0]) location.replace(href); else location.reload(); }   // href first: a link such as ?install=1 must still do its job after the switch
+function apply() { if (busy) return; busy = true; var w = reg && reg.waiting; if (!w) { reload(); return; } w.postMessage("arena-update"); setTimeout(reload, 4000); }
+function pill(text, btn) {
+var h = document.createElement("div"); h.className = "upd-host"; h.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:2147483645;height:0;touch-action:auto";
+["keydown", "keyup", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (e) { h.addEventListener(e, function (x) { x.stopPropagation(); }); });
+var r = h.attachShadow({ mode: "open" });
+r.innerHTML = '<style>div{box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);margin:calc(10px + env(safe-area-inset-top)) auto 0;display:flex;align-items:center;gap:6px;background:#160a33;color:#fff6dc;border:2px solid #fff6dc;border-radius:16px;padding:6px 6px 6px 16px;font:600 16px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.45)}button{min-height:44px;border:0;border-radius:11px;font:inherit;cursor:pointer}.u{background:#ffd21f;color:#160a33;font-weight:800;padding:0 18px;margin-left:6px}.x{width:44px;background:none;color:inherit;font-size:19px}:focus-visible{outline:3px solid #12d6d0;outline-offset:2px}</style><div role="status"><span></span></div>';
+var d = r.querySelector("div"); r.querySelector("span").textContent = text;
+if (btn) { var u = document.createElement("button"); u.className = "u"; u.textContent = "Update"; u.onclick = function () { u.textContent = "Updating…"; apply(); }; var x = document.createElement("button"); x.className = "x"; x.setAttribute("aria-label", "Later"); x.textContent = "✕"; x.onclick = function () { later = true; h.remove(); }; d.append(u, x); }
+else d.style.padding = "11px 18px";
+(document.body || document.documentElement).appendChild(h); return h;
+}
+function ready() {
+if (busy || later || bar) return;
+if (window.__gate && window.__gate.locked) { setTimeout(ready, 250); return; }   // the password check is still running, or someone is typing the password
+if (!touched && plain() && Date.now() - t0 < 12000 && Date.now() - (+mem() || 0) > 60000) { apply(); return; }
+bar = pill("New version ready", true);
+}
+function watch(w) { if (!w) return; function s() { if (w.state === "installed" && SW.controller && reg.waiting === w) ready(); } w.addEventListener("statechange", s); s(); }
+function check() {
+if (!reg) return; if (reg.waiting && SW.controller) ready();
+if (!navigator.onLine) { if (reg.sync) reg.sync.register("arena-update").catch(function () {}); return; }   // no signal: the phone checks by itself when it is back
+if (Date.now() - last < 60000) return; last = Date.now(); reg.update().catch(function () {});
+}
+SW.addEventListener("controllerchange", function () { if (!had) { had = true; return; } if (busy) reload(); else ready(); });
+function start() {
+if (mem() && Date.now() - mem() < 15000) { var h = pill("Updated to the newest version"); setTimeout(function () { h.remove(); }, 2600); }
+SW.register("sw.js").then(function (r) {
+reg = r; if (r.waiting && SW.controller) ready(); watch(r.installing); r.addEventListener("updatefound", function () { watch(r.installing); }); check();
+if (r.periodicSync && navigator.permissions) navigator.permissions.query({ name: "periodic-background-sync" }).then(function (p) { if (p.state === "granted") return r.periodicSync.register("arena-update", { minInterval: 12 * 36e5 }); }).catch(function () {});
+}).catch(function () {});
+addEventListener("online", check); document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); }); setInterval(function () { if (!document.hidden) check(); }, 30 * 6e4);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();</script>
+<title>Hiyalingo</title><script>window.BIG = "https://files.hiyalingo.com/";</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B1C86">
+<meta name="description" content="Hear it, say it, use it. Words and phrases in 253 languages, with sound, a travel phrasebook and games. Free.">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css?v=52"><link rel="stylesheet" href="skins.css?v=52">
+<meta property="og:type" content="website"><meta property="og:title" content="Hiyalingo: learn 253 languages"><meta property="og:description" content="Hear it, say it, use it. Words and phrases in 253 languages, with sound, a travel phrasebook and games. Free."><meta property="og:url" content="https://app.hiyalingo.com/"><meta property="og:image" content="https://app.hiyalingo.com/share.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://app.hiyalingo.com/">
+</head><body>
+<div id="bd" aria-hidden="true"></div><div id="app"><main id="view"><p class="boot">Opening Hiyalingo…</p></main><nav id="tabs" aria-label="Main" hidden></nav></div>
+<div id="layer"></div>
+<svg id="tongue" aria-hidden="true"><path/><circle r="11"/></svg>
+<div id="toast" role="status"></div>
+<script src="data.js?v=52"></script><script src="skins.js?v=52"></script>
+<script src="game-music.js?v=52"></script><script src="checks.js?v=52"></script><script src="course.js?v=52"></script><script src="extra.js?v=52"></script><script src="challenge.js?v=52"></script><script src="pad.js?v=52"></script><script src="duel.js?v=52"></script><script src="mt.js?v=52"></script><script src="conv.js?v=52"></script><script src="first.js?v=52"></script><script src="live.js?v=52"></script><script src="app.js?v=52"></script>
+<script src="install.js" defer></script>
+<script data-bring>(function () {      // iPhones keep a home-screen app's progress apart from Safari's, so a new icon starts empty: offer to bring progress over
+  if (navigator.standalone !== true) return; var n = 0; try { n = JSON.parse(localStorage.getItem("chamelingo-1")).players.length; } catch (e) {} if (n) return;
+  var a = document.createElement("a"); a.href = "move.html"; a.id = "bring"; a.textContent = "Used Hiyalingo before? Bring my progress";
+  a.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;padding:14px 18px;border-radius:16px;background:#FFD21F;color:#160A33;border:3px solid #160A33;font:800 17px/1.3 system-ui,sans-serif;text-align:center;text-decoration:none";
+  document.body.appendChild(a); var t = setInterval(function () { try { if (JSON.parse(localStorage.getItem("chamelingo-1")).players.length) { a.remove(); clearInterval(t); } } catch (e) {} }, 1500);
+})();</script>
+</body></html>
