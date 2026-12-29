@@ -126,19 +126,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function err(why) { var e = new Error(why); e.why = why; return e; }
 
   /* ---- which way to connect ---- */
-  var chosen = null;
-  function script(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  // The meeting place: Zion's Supabase project "360 Arena" (London). This key is the publishable one, meant to be public. A secret or service_role key must never be here.
+  // It only runs three functions: make a room, join a room, send and fetch moves (rooms.sql). The site password and board-config.js have nothing to do with it.
+  var HOST = CFG.server || { url: "https://tcmkuyfdlxprmsrligok.supabase.co", key: "sb_publishable_xqAE5Yrl7RAfh93VTRd3wg_E3ONrVUk" };
+  function rtc() { return !!(window.Peer && window.RTCPeerConnection); }
   function mode() {
     if (CFG.mode) return Promise.resolve(CFG.mode);
-    if (chosen) return chosen;
-    if (location.protocol === "file:" || /(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(location.hostname)) return chosen = Promise.resolve("website");   // copies that can't play online: send people to the public site
-    return chosen = Promise.resolve().then(function () { if (!window.BOARD_CONFIG) return script("../board-config.js"); })
-      .then(function () { var c = window.BOARD_CONFIG || {}; if (!window.ArenaGate && c.url && c.key) return script("../gate.js"); }).catch(function () {})
-      .then(function () { if (window.ArenaGate && ArenaGate.ready) return "server"; return window.Peer && window.RTCPeerConnection ? "direct" : "off"; });
+    if (location.protocol === "file:" || /(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$/.test(location.hostname)) return Promise.resolve("website");   // copies that can't play online: send people to the public site
+    return Promise.resolve(HOST.url ? "server" : "direct");
   }
-
-  // Games that move many times a second need the straight line between the two browsers, even when the server is there.
-  function way(live) { return mode().then(function (m) { if (live && m === "server") m = "direct"; return m === "direct" && !(window.Peer && window.RTCPeerConnection) ? "off" : m; }); }
+  function way() { return mode().then(function (m) { return m === "direct" && !rtc() ? "off" : m; }); }
+  // What games are told. "server" makes them offer "Play somebody new" (strangers). Children play, so that stays off until Zion says yes: quick: true in HOST.
+  function shown() { return way().then(function (m) { return m === "server" && !HOST.quick ? "direct" : m; }); }
 
   /* ---- a room ---- */
   var nudged = false; document.addEventListener("visibilitychange", function () { if (!document.hidden) nudged = false; });
@@ -188,24 +187,96 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     } catch (e) {}
   }
 
-  /* ---- server: the owner's Supabase ---- */
-  function call(fn, b) { b.p_device = ArenaGate.token(); return ArenaGate.call(fn, b).catch(function (e) { if (e.message === "signed_out") ArenaGate.ask(); throw err(e.message); }); }
+  /* ---- server: the owner's Supabase ----
+     The list of events is kept there, so it doesn't matter which networks the phones are on or whether one of them is asleep. Three ways to talk:
+       call()   asks the database, and is the only one that counts
+       line()   one open connection (Supabase Realtime) that says "something new" the moment it happens, so nobody waits for the next look. Without it we just look more often
+       fast()   for tennis and the like: straight from browser to browser when the networks allow it, otherwise over the line. r.slow says it is the line: send less often then */
+  function call(fn, b) {
+    try { b.p_device = window.ArenaGate && ArenaGate.token && ArenaGate.token() || null; } catch (e) { b.p_device = null; }
+    var stop = window.AbortController && new AbortController(), t = setTimeout(function () { if (stop) stop.abort(); }, 9000);
+    return fetch(HOST.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: HOST.key }, body: JSON.stringify(b), credentials: "omit", referrerPolicy: "no-referrer", signal: stop ? stop.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { clearTimeout(t); if (!r.ok) throw err(j && /^[a-z_]{3,20}$/.test(j.message) ? j.message : "offline"); return j; }); }, function () { clearTimeout(t); throw err("offline"); });
+  }
+  function line(r, got, up) {
+    var ws = null, ok = false, gone = false, ref = 1, beat = 0, again = 0, fails = 0, heard = 0, topic = "realtime:room-" + r.code;
+    function raw(event, payload, t) { try { ws.send(JSON.stringify({ topic: t || topic, event: event, payload: payload, ref: String(++ref), join_ref: t ? undefined : "1" })); } catch (e) {} }
+    function open() {
+      if (gone || !window.WebSocket) return; clearTimeout(again); var me; try { me = ws = new WebSocket(HOST.url.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(HOST.key) + "&vsn=1.0.0"); } catch (e) { return; }
+      heard = Date.now();
+      me.onopen = function () { me.send(JSON.stringify({ topic: topic, event: "phx_join", payload: { config: { broadcast: { ack: false, self: false }, presence: { enabled: false }, private: false } }, ref: "1", join_ref: "1" })); };
+      me.onmessage = function (m) {
+        if (me !== ws) return; heard = Date.now(); var d; try { d = JSON.parse(m.data); } catch (e) { return; }
+        if (d.topic === topic && d.event === "phx_reply" && d.ref === "1") { if (d.payload && d.payload.status === "ok") { ok = true; fails = 0; up(); } else me.close(); }
+        else if (d.topic === topic && d.event === "broadcast") { d = d.payload && d.payload.payload; if (d && typeof d === "object" && d.s !== r.seat && d.s >= 0 && d.s < 6) got(d); }
+        else if (d.topic === topic && (d.event === "phx_error" || d.event === "phx_close")) me.close();
+      };
+      me.onclose = function () { if (me !== ws) return; ok = false; ws = null; fails++; if (!gone) again = setTimeout(open, Math.min(15000, 400 * Math.pow(2, fails))); };
+    }
+    beat = setInterval(function () { if (!ws) return; if (Date.now() - heard > 45000) { var x = ws; x.onclose = null; ws = null; ok = false; try { x.close(); } catch (e) {} open(); return; } if (ws.readyState === 1) raw("heartbeat", {}, "phoenix"); }, 20000); open();
+    return { say: function (d) { if (!ok || !ws || ws.readyState !== 1) return false; d.s = r.seat; raw("broadcast", { type: "broadcast", event: "a", payload: d }); return true; }, up: function () { return ok; },
+      wake: function () { if (!ws && !gone) { fails = 0; open(); } else if (ok && Date.now() - heard > 25000) { var x = ws; x.onclose = null; ws = null; ok = false; try { x.close(); } catch (e) {} open(); } },
+      stop: function () { gone = true; clearInterval(beat); clearTimeout(again); if (ws) { var x = ws; ws = null; try { x.close(); } catch (e) {} } } };
+  }
+  /* two players of a fast game, browser to browser. Seat 0 calls, seat 1 answers; the words to find each other go over the line */
+  function straight(r, L, fast) {
+    var pc = null, dc = null, id = 0, tries = 0, timer = 0;
+    function drop() { clearTimeout(timer); var x = pc; pc = dc = null; r.slow = true; if (x) try { x.close(); } catch (e) {} }
+    function make() { drop(); var me = pc = new RTCPeerConnection((CFG.peer || PEER).config); me.onconnectionstatechange = function () { if (me === pc && (me.connectionState === "failed" || me.connectionState === "disconnected" || me.connectionState === "closed")) { drop(); if (r.seat === 0) again(); } }; return me; }
+    function use(me, c) { c.onopen = function () { if (me === pc) { dc = c; r.slow = false; tries = 0; clearTimeout(timer); } }; c.onclose = function () { if (me === pc) { dc = null; r.slow = true; } }; c.onmessage = function (m) { var d; try { d = JSON.parse(m.data); } catch (e) { return; } if (d && typeof d === "object") fast(d, 1 - r.seat); }; }
+    function ready(me) { return new Promise(function (ok) { if (me.iceGatheringState === "complete") return ok(); me.onicegatheringstatechange = function () { if (me.iceGatheringState === "complete") ok(); }; setTimeout(ok, 1200); }); }   // all the addresses in one message
+    function again() { clearTimeout(timer); if (!r.gone && tries < 4) timer = setTimeout(offer, 1500 + 3000 * tries); }
+    function offer() { if (r.gone || !rtc()) return; tries++; var me = make(), n = ++id; use(me, me.createDataChannel("fast")); me.createOffer().then(function (o) { return me.setLocalDescription(o); }).then(function () { return ready(me); }).then(function () { if (me === pc) { L.say({ k: "offer", id: n, d: me.localDescription.sdp }); timer = setTimeout(function () { if (me === pc && !dc) { drop(); again(); } }, 8000); } }).catch(function () {}); }
+    return { offer: function () { tries = 0; offer(); }, stop: drop, send: function (d) { if (!dc || dc.readyState !== "open") return false; try { dc.send(JSON.stringify(d)); return true; } catch (e) { return false; } },
+      got: function (m) {
+        if (!rtc() || typeof m.d !== "string") return;
+        if (m.k === "offer" && r.seat === 1) { var me = make(); me.ondatachannel = function (e) { use(me, e.channel); }; me.setRemoteDescription({ type: "offer", sdp: m.d }).then(function () { return me.createAnswer(); }).then(function (a) { return me.setLocalDescription(a); }).then(function () { return ready(me); }).then(function () { if (me === pc) L.say({ k: "answer", id: m.id, d: me.localDescription.sdp }); }).catch(function () {}); }
+        else if (m.k === "answer" && r.seat === 0 && pc && m.id === id && pc.signalingState === "have-local-offer") pc.setRemoteDescription({ type: "answer", sdp: m.d }).catch(function () {});
+      } };
+  }
   function server(r) {
-    var timer = 0, busy = false, again = false, last = Date.now(), fails = 0; r.way = "server";
-    function wait() { var q = Date.now() - last; return document.hidden ? 5000 : q < 6e4 ? 1000 : q < 3e5 ? 2500 : 5000; }
+    var timer = 0, busy = false, again = false, last = Date.now(), fails = 0, begun = Date.now(), alive = {}, L, S = null, offAt = 0; r.way = "server"; r.slow = true;
+    function wait() { var q = Date.now() - last; if (L.up()) return 5000; return document.hidden ? 5000 : q < 6e4 ? 1000 : q < 3e5 ? 2500 : 5000; }
+    function fast(d, s) { if (r.L && r.L.fast) r.L.fast(d, s); }
+    /* In a fast game a friend only counts as here once we have heard them on the line: the game's first words go that way and would be lost before it.
+       The host goes first: its "yo" names who it can see (o), and a guest sees the host only once it is on that list. So the host is ready when the guest's first words arrive */
+    var seats = [], shownAs = "", sees = false; function yo() { L.say({ k: "yo", n: r.log.length, o: r.players.filter(function (p) { return p.on; }).map(function (p) { return p.seat; }) }); }
+    function show() { var l = seats.map(function (p) { return r.live && p.seat !== r.seat ? { seat: p.seat, name: p.name, on: !!alive[p.seat] && Date.now() - alive[p.seat] < 14000 && (p.seat > 0 || sees) } : p; }), k = JSON.stringify(l); if (k !== shownAs && l.length) { shownAs = k; r._seen(l); if (r.live && r.seat === 0) yo(); } }
+    function other() { return r.players.filter(function (p) { return p.seat !== r.seat; })[0]; }
+    /* Nobody waits for ever. A guest whose host doesn't answer, and either player of a two-person fast game, is told. A game played by turns just waits: the moves are kept */
+    function watch() {
+      if (r.gone || r.done) return shut(r); var guest = r.seat > 0, p = guest ? r.players[0] : r.seats === 2 && other(); if (!p) return;
+      var first = guest && !alive[0], ok = alive[p.seat] && Date.now() - alive[p.seat] < 14000 || p.on && !(first && L.up() && Date.now() - begun > 4000);
+      if (ok) { offAt = 0; return shut(r); } offAt = offAt || Date.now();
+      if (!r._panel && (first && guest && r.log.filter(function (e) { return e.seat === 0 && !(e.d && (e.d.who || e.d.lobby)); }).length < 1 || r.live && r._in) && (first ? Date.now() - begun > 4500 : Date.now() - offAt > 3000)) panel(r, first ? "first" : "gone", function () { closed(r); });
+    }
+    function got(m) {
+      alive[m.s] = m.k === "bye" ? 0 : Date.now(); if (m.s === 0 && m.k === "yo" && Array.isArray(m.o)) sees = m.o.indexOf(r.seat) >= 0; if (r.live && m.k !== "f") { if (seats.some(function (p) { return p.seat === m.s; })) show(); else go(); } if (m.k === "n") { if (!(m.n <= r.log.length)) go(); }
+      else if (m.k === "hi") { yo(); go(); if (S && r.seat === 0) S.offer(); }
+      else if (m.k === "yo") { if (m.n > r.log.length) go(); }
+      else if (m.k === "f") fast(m.d, m.s);
+      else if (S) S.got(m);
+      watch();
+    }
+    L = line(r, got, function () { L.say({ k: "hi" }); go(); }); if (r.live && r.seats === 2) S = straight(r, L, fast);
     function go() {
       clearTimeout(timer); if (r.gone) return; if (busy) { again = true; return; } busy = true; again = false;
       var out = r.pending.slice(0, 8).map(function (p) { return { cid: p.cid, d: p.d }; });
       call("gb_room_sync", { p_code: r.code, p_key: r.key, p_after: r.log.length, p_send: out }).then(function (x) {
         busy = false; fails = 0; if (r.gone) return; if (x.events.length) last = Date.now();
-        r.seats = x.seats; r._state("online"); r._seen(x.players); r._add(x.events); timer = setTimeout(go, again || x.more || r.pending.length ? 30 : wait());
+        if (out.length) L.say({ k: "n", n: r.log.length + x.events.length });
+        r.seats = x.seats; r._state("online"); seats = x.players; show(); if (!r.gone) r._add(x.events); if (r.gone) return; watch(); timer = setTimeout(go, again || x.more || r.pending.length ? 20 : wait());
       }, function (e) {
         busy = false; if (r.gone) return;
         if (e.why === "no_room" || e.why === "not_in_room" || e.why === "room_full_up") { r._state("closed"); return; }
         fails++; r._state("reconnecting"); timer = setTimeout(go, Math.min(8000, 1000 * fails));
       });
     }
-    r._push = go; r._stop = function () { clearTimeout(timer); }; r._vis = function () { if (!document.hidden) go(); }; document.addEventListener("visibilitychange", r._vis); addEventListener("online", r._vis);
+    var tick = setInterval(function () { if (!r.gone) { yo(); if (r.live) show(); watch(); } }, 5000), t2 = setInterval(watch, 700); setTimeout(function () { clearInterval(t2); }, 30000);
+    r._fast = function (d) { if (!(S && S.send(d))) L.say({ k: "f", d: d }); };
+    r._push = go; r._vis = function () { if (!document.hidden && !r.gone) { L.wake(); go(); } };
+    r._stop = function () { clearTimeout(timer); clearInterval(tick); clearInterval(t2); L.say({ k: "bye" }); L.stop(); if (S) S.stop(); document.removeEventListener("visibilitychange", r._vis); removeEventListener("online", r._vis); };
+    document.addEventListener("visibilitychange", r._vis); addEventListener("online", r._vis);
     go(); return r;
   }
 
@@ -328,12 +399,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function later(fn) { return new Promise(function (ok, no) { fn({ ok: ok, no: no }); }); }
 
   /* ---- what games call ---- */
+  /* If the server can't be reached the old way (browser to browser) still works on many networks. Those rooms get a 9-letter code, so a friend's phone knows which way to go. */
   function create(o) {
     var k = word(32), n = o.name && goodName(o.name) ? o.name : name(), seats = Math.min(6, Math.max(2, o.seats || 2));
-    return way(o.live).then(function (m) {
+    function direct(len) { return later(function (rd) { directHost(new Room({ game: o.game, code: word(len), seats: seats, seat: 0, key: k, name: n, title: o.title, live: o.live }), rd); }).then(keep); }
+    return way().then(function (m) {
       tidy(o.game, 4);
-      if (m === "server") return call(o.quick ? "gb_room_quick" : "gb_room_make", { p_game: o.game, p_seats: seats, p_key: k, p_name: n }).then(function (x) { return keep(server(new Room({ game: o.game, code: x.code, seats: seats, seat: x.seat, key: k, name: n, title: o.title, live: o.live }))); });
-      if (m === "direct" && !o.quick) return later(function (rd) { directHost(new Room({ game: o.game, code: word(8), seats: seats, seat: 0, key: k, name: n, title: o.title, live: o.live }), rd); }).then(keep);
+      if (m === "server") return call(o.quick ? "gb_room_quick" : "gb_room_make", { p_game: o.game, p_seats: seats, p_key: k, p_name: n }).then(function (x) { return keep(server(new Room({ game: o.game, code: x.code, seats: seats, seat: x.seat, key: k, name: n, title: o.title, live: o.live }))); }, function (e) { if (o.quick || !rtc() || e.why === "game_locked") throw e; return direct(9); });
+      if (m === "direct" && !o.quick) return direct(8);
       throw err(m === "direct" ? "no_strangers" : m);
     });
   }
@@ -342,10 +415,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function join(o) {
     var code = cleanCode(o.code), old = read(key(o.game, code)); if (old) return resume(o.game, code, o);
     var k = word(32), n = o.name && goodName(o.name) ? o.name : name(); if (!/^[a-z0-9]{6,10}$/.test(code)) return Promise.reject(err("no_room"));
-    return way(o.live).then(function (m) {
-      tidy(o.game, 4);
-      if (m === "server") return call("gb_room_join", { p_code: code, p_game: o.game, p_key: k, p_name: n }).then(function (x) { return keep(server(new Room({ game: o.game, code: code, seats: x.seats, seat: x.seat, key: k, name: n, title: o.title, live: o.live }))); });
-      if (m === "direct") return later(function (rd) { directGuest(new Room({ game: o.game, code: code, key: k, name: n, title: o.title, live: o.live }), rd); }).then(keep);
+    function direct() { return later(function (rd) { directGuest(new Room({ game: o.game, code: code, key: k, name: n, title: o.title, live: o.live }), rd); }).then(keep); }
+    return way().then(function (m) {
+      tidy(o.game, 4); if (m === "server" && code.length === 9) m = rtc() ? "direct" : "off";
+      if (m === "server") return call("gb_room_join", { p_code: code, p_game: o.game, p_key: k, p_name: n }).then(function (x) { return keep(server(new Room({ game: o.game, code: code, seats: x.seats, seat: x.seat, key: k, name: n, title: o.title, live: o.live }))); }, function (e) { if (e.why !== "no_room" || !rtc()) throw e; return direct(); });   // not on the server: the host may still have last week's copy of the game
+      if (m === "direct") return direct();
       if (m === "off" && window.ArenaNet.alone) { var a = window.ArenaNet.alone; ArenaChallenge.sheet({ title: "This browser can’t play live", body: "Open the invitation in Chrome or Safari to play live. Or play here now, and send your go to your friend on WhatsApp.", buttons: [[a.label || "Play now, then send it", function () { a.go(); }, 0, 0, 1], ["Close", null]] }); }
       throw err(m);
     });
@@ -353,15 +427,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function resume(game, code, more) {     // answers straight away, with everything this device already knows
     var o = read(key(game, cleanCode(code))); if (!o) return Promise.reject(err("no_room"));
     if (more && more.title) o.title = more.title;
-    return way(o.live).then(function (m) {
-      if (m !== o.way) throw err(m === "website" || m === "off" ? m : "no_room"); var r = new Room(o); r.keys = o.keys; mark(game, r.code); if (o.way === "direct") r.players = r.players.map(function (x) { return { seat: x.seat, name: x.name, on: x.seat === r.seat }; });   // nobody is there until they answer
-      if (m === "server") return server(r); return o.seat === 0 ? directHost(r) : directGuest(r);
+    return way().then(function (m) {
+      if (m === "server" && o.way === "direct" && rtc()) m = "direct"; if (m !== o.way) throw err(m === "website" || m === "off" ? m : "no_room"); var r = new Room(o); r.keys = o.keys; mark(game, r.code); if (o.way === "direct") r.players = r.players.map(function (x) { return { seat: x.seat, name: x.name, on: x.seat === r.seat }; });   // nobody is there until they answer
+      if (o.way === "server") return server(r); return o.seat === 0 ? directHost(r) : directGuest(r);
     });
   }
   function saved(game) {
     try { return Object.keys(localStorage).filter(function (k) { return k.indexOf(STORE + ":" + game + ":") === 0; }).map(read).filter(function (o) { return o && Date.now() - o.at < 3 * 864e5; }).sort(function (a, b) { return b.at - a.at; }).map(function (o) { return { code: o.code, seat: o.seat, at: o.at, players: o.players || [] }; }); } catch (e) { return []; }
   }
-  window.ArenaNet = { alone: null, pickFace: pickFace, face: function () { return PICS[face()]; }, mode: mode, create: create, quick: function (o) { return create({ game: o.game, seats: o.seats, name: o.name, quick: true }); }, join: join, resume: resume, saved: saved, name: name, newName: newName, goodName: goodName,
+  window.ArenaNet = { alone: null, pickFace: pickFace, face: function () { return PICS[face()]; }, mode: shown, create: create, quick: function (o) { return create({ game: o.game, seats: o.seats, name: o.name, quick: true }); }, join: join, resume: resume, saved: saved, name: name, newName: newName, goodName: goodName,
     forget: function (game, code) { drop(key(game, code)); }, linkCode: function () { var m = /[#&]room=([A-Za-z0-9]{6,10})/.exec(location.hash); return m ? m[1].toLowerCase() : marked(); },
     /* came from "Challenge a friend" on the 360 Arena page (?challenge=1): make a room at once. Answers true only the first time. */
     wantsChallenge: function () { if (!/[?&]challenge=1/.test(location.search)) return false; try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {} return true; } };

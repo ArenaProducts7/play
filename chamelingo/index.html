@@ -2,8 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><script data-gate-boot>(function () {
 var B = "../", R = document.documentElement, g = {}, G, S = B ? location.pathname.replace(/[^\/]*$/, "").split("/").slice(-2)[0] : "", siteOk, was;   // S: the game, which is the name of its folder
 try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
-siteOk = g.in || g.need === false; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
-G = window.__gate = { base: B, game: S, locked: false, errs: [],
+var inv = false; try { inv = !!S && (/^#[a-z]+=./.test(location.hash) || sessionStorage.getItem("arena-invited") === S); if (inv) sessionStorage.setItem("arena-invited", S); } catch (e) {}
+siteOk = g.in || g.need === false || inv; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
+G = window.__gate = { base: B, game: S, invited: inv, locked: false, errs: [],
 lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
 open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
 var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
@@ -72,7 +73,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css?v=51"><link rel="stylesheet" href="skins.css?v=51">
+<link rel="stylesheet" href="app.css?v=52"><link rel="stylesheet" href="skins.css?v=52">
 <meta property="og:type" content="website"><meta property="og:title" content="Hiyalingo: learn 253 languages"><meta property="og:description" content="Hear it, say it, use it. Words and phrases in 253 languages, with sound, a travel phrasebook and games. Free."><meta property="og:url" content="https://arenaproducts7.github.io/play/chamelingo/"><meta property="og:image" content="https://arenaproducts7.github.io/play/chamelingo/share.jpg?v=4"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arenaproducts7.github.io/play/chamelingo/">
 </head><body>
@@ -80,7 +81,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 <div id="layer"></div>
 <svg id="tongue" aria-hidden="true"><path/><circle r="11"/></svg>
 <div id="toast" role="status"></div>
-<script src="data.js?v=51"></script><script src="skins.js?v=51"></script>
-<script src="game-music.js?v=51"></script><script src="checks.js?v=51"></script><script src="course.js?v=51"></script><script src="extra.js?v=51"></script><script src="challenge.js?v=51"></script><script src="pad.js?v=51"></script><script src="duel.js?v=51"></script><script src="mt.js?v=51"></script><script src="conv.js?v=51"></script><script src="first.js?v=51"></script><script src="live.js?v=51"></script><script src="app.js?v=51"></script>
+<script src="data.js?v=52"></script><script src="skins.js?v=52"></script>
+<script src="game-music.js?v=52"></script><script src="checks.js?v=52"></script><script src="course.js?v=52"></script><script src="extra.js?v=52"></script><script src="challenge.js?v=52"></script><script src="pad.js?v=52"></script><script src="duel.js?v=52"></script><script src="mt.js?v=52"></script><script src="conv.js?v=52"></script><script src="first.js?v=52"></script><script src="live.js?v=52"></script><script src="app.js?v=52"></script>
 <script src="install.js" defer></script>
 </body></html>
