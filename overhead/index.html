@@ -1,7 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script data-gate-boot>(function () {
+var B = "../", R = document.documentElement, g = {}, G, S = B ? location.pathname.replace(/[^\/]*$/, "").split("/").slice(-2)[0] : "", siteOk, was;   // S: the game, which is the name of its folder
+try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
+var inv = false; try { inv = !!S && (/^#[a-z]+=./.test(location.hash) || sessionStorage.getItem("arena-invited") === S); if (inv) sessionStorage.setItem("arena-invited", S); } catch (e) {}
+siteOk = g.in || g.need === false || inv; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
+G = window.__gate = { base: B, game: S, invited: inv, locked: false, errs: [],
+lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
+open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
+var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
+if (!siteOk || S && was !== "open" && was !== "in") G.lock();
+if (siteOk && !was) setTimeout(function () { if (G.locked && !document.getElementById("arena-gate")) G.open(); }, 4000);
+function fault(m) { m = String(m || "").slice(0, 160); if (!m || G.errs.indexOf(m) >= 0 || G.errs.length > 9 || /ResizeObserver loop|Failed to fetch|Load failed|NetworkError/.test(m)) return; G.errs.push(m); if (G.fault) G.fault(m); }
+function ours(u) { return !u || u.replace(/^blob:/, "").indexOf(location.origin) === 0; }
+addEventListener("error", function (e) {
+var t = e.target, u = t && t !== window && (t.currentSrc || t.src || t.href);
+if (e.message) { if (ours(e.filename) && e.message !== "Script error.") fault(e.message + " (line " + (e.lineno || 0) + ")"); }
+else if (u && ours(u) && !/^(data|blob):/.test(u) && navigator.onLine) fault("Didn’t load: " + u.split(/[?#]/)[0].split("/").slice(-2).join("/"));
+}, true);
+addEventListener("unhandledrejection", function (e) { var r = e.reason || {}; if (!/^(AbortError|NotAllowedError|NotSupportedError)$/.test(r.name) && r.message !== "offline") fault(r.message || r); });
+["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (ev) {
+addEventListener(ev, function (e) { if (G.locked && !(e.target && e.target.id === "arena-gate")) e.stopImmediatePropagation(); }, true); });
+function add(src, ok, no) { var s = document.createElement("script"); s.src = B + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }
+function miss() { if ((siteOk || !g.need) && was !== "password" && was !== "closed") { G.open(); return; } late(); }   // no internet and a password is needed: say so
+function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
+d.textContent = was === "closed" ? "This game was closed last time. Connect to the internet to see if it’s open again." : "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
+add("board-config.js", function () { add("gate.js", null, miss); }, miss);
+})();</script>
 <title>Overhead</title>
 <meta name="description" content="Show a photo or video on a wall with a box and a magnifying glass, or use your phone as an overhead camera.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -26,14 +52,27 @@ button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 #start svg{width:100%;max-height:26vh}
 h1{font-size:40px;line-height:1.05;margin:0}
 p{margin:0}
-#go{background:var(--lamp);color:#2b2100;font-weight:700;font-size:20px;padding:16px;border-radius:14px}
-#go:disabled{opacity:.6}
-#pick{background:none;border:2px solid var(--lamp);color:var(--lamp);font-weight:700;font-size:20px;padding:14px;border-radius:14px}
+#tv,#join{background:var(--lamp);color:#2b2100;font-weight:700;font-size:20px;padding:16px;border-radius:14px}
+#go:disabled,#join:disabled{opacity:.6}
+#pick,#go,#shade{background:none;border:2px solid var(--lamp);color:var(--lamp);font-weight:700;font-size:20px;padding:14px;border-radius:14px}
+#link{background:#0a2c33;border-radius:16px;padding:16px;display:grid;gap:12px}
+#link ol{margin:0;padding-left:1.3em}#link b{overflow-wrap:anywhere;color:var(--lamp)}
+#num{width:100%;font:700 30px/1.2 system-ui,sans-serif;letter-spacing:.2em;text-align:center;padding:12px;border:0;border-radius:12px;background:var(--paper);color:#1c2b2f}
+#on{background:#0a2c33;border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+#leave{background:none;text-decoration:underline;min-height:44px;padding:0 10px}
+#top{position:absolute;left:calc(8px + var(--l));top:calc(10px + var(--t));display:flex;gap:6px}
+#top button{height:56px;padding:0 14px;background:#0f3d47e8;border-radius:18px;font-size:15px}
+#trace{position:fixed;inset:0;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#shape{position:absolute;left:0;top:0;width:100%;height:calc(100% - 150px - var(--b));object-fit:contain}
+#tracebar{bottom:calc(10px + var(--b));width:min(520px,calc(100% - 16px));flex-wrap:wrap}
+#tracebar label{flex:1 1 100%;display:flex;align-items:center;gap:12px;padding:4px 10px;font-size:15px}#dark{flex:1;height:44px;accent-color:var(--lamp)}
+#tracebar button{flex:1;height:50px;background:none;border-radius:13px;font-size:15px;padding:0}#tracebar [aria-pressed=true]{background:var(--lamp);color:#2b2100}
+#send{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 h2{font-size:20px;margin:6px 0 -8px}
 #wall{position:fixed;inset:0;background:#000;overflow:hidden}
 #wall img,#wall video{position:absolute;left:50%;top:50%;object-fit:contain}
 #wallbar{bottom:calc(10px + var(--b));width:min(520px,calc(100% - 16px));z-index:1}
-#wallbar button{flex:1;min-width:0;height:54px;background:none;border-radius:13px;font-size:15px;padding:0}
+#wallbar button{flex:1;min-width:0;height:54px;background:none;border-radius:13px;font-size:14px;padding:0}
 #walltip{position:absolute;left:50%;top:calc(14px + var(--t));transform:translateX(-50%);width:max-content;max-width:90%;background:var(--paper);color:#1c2b2f;padding:10px 14px;border-radius:12px;z-index:1;text-align:center}
 #err{background:var(--paper);color:#7a1418;padding:12px 14px;border-radius:10px}
 ul{margin:0;padding-left:1.2em}li+li{margin-top:6px}
@@ -56,8 +95,7 @@ ul{margin:0;padding-left:1.2em}li+li{margin-top:6px}
 #zoom{left:auto;right:calc(8px + var(--r));transform:none;top:calc(10px + var(--t))}
 #zoom button{height:44px;min-width:44px;background:none;border-radius:12px;font-size:20px}
 #zoom #fit{font-size:15px;min-width:54px}
-#cam{position:absolute;left:calc(8px + var(--l));top:calc(10px + var(--t));height:56px;padding:0 14px;background:#0f3d47e8;border-radius:18px;font-size:15px}
-#toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:var(--paper);color:#1c2b2f;padding:12px 16px;border-radius:12px;width:max-content;max-width:86%;text-align:center;pointer-events:none}
+#toast{z-index:3;position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);background:var(--paper);color:#1c2b2f;padding:12px 16px;border-radius:12px;width:max-content;max-width:86%;text-align:center;pointer-events:none}
 @media(max-height:480px){#pens{bottom:calc(84px + var(--b))}#bar button{height:50px}#start{justify-content:flex-start}}
 </style>
 </head>
@@ -76,11 +114,28 @@ ul{margin:0;padding-left:1.2em}li+li{margin-top:6px}
  </svg>
  <h1>Overhead</h1>
  <p>Show a page on a bigger screen, or a photo or video on a wall.</p>
- <button id="pick">Show on a wall</button>
- <button id="go">Camera for a TV or laptop</button>
+ <button id="tv">Connect a TV or laptop</button>
+ <form id="link" hidden novalidate>
+  <ol><li>On the TV or laptop, open its web browser and go to <b>arenaproducts7.github.io/play/tv</b></li><li>Type the 6 numbers it shows.</li></ol>
+  <input id="num" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="The 6 numbers on the big screen" placeholder="000000">
+  <button id="join">Connect</button>
+  <p id="said" role="status" hidden></p>
+ </form>
+ <div id="on" hidden><span>Connected to your big screen</span><button id="leave">Disconnect</button></div>
+ <button id="pick">Photo or video on a wall</button>
+ <button id="shade">Flash picture, no magnifying glass</button>
+ <button id="go">Camera</button>
  <input id="file" type="file" accept="image/*,video/*" hidden>
+ <input id="tfile" type="file" accept="image/*" hidden>
  <p id="err" role="alert" hidden></p>
- <h2>On a wall</h2>
+ <h2>Flash on a wall, no magnifying glass</h2>
+ <ul>
+  <li>You need clear plastic, such as a food bag or a plastic wallet, a black marker and a dark room.</li>
+  <li>Pick a photo. The app turns it into bold black shapes. Lay the plastic on the screen and trace them.</li>
+  <li>Tap Light, then hold the plastic a hand’s width in front of the flash, 1 metre from a wall. Your drawing appears big on the wall.</li>
+  <li>It shows shapes and see-through marker colours. It can’t show videos or full photos.</li>
+ </ul>
+ <h2>Photos and videos on a wall</h2>
  <ul>
   <li>You need a box, a magnifying glass and a very dark room.</li>
   <li>Cut a hole in one end of the box and tape the magnifying glass over it.</li>
@@ -89,22 +144,27 @@ ul{margin:0;padding-left:1.2em}li+li{margin-top:6px}
  </ul>
  <h2>On a TV or laptop</h2>
  <ul>
-  <li>Prop the phone flat above your page, on a stack of books or a stand.</li>
-  <li>iPhone to TV: open Control Centre, then Screen Mirroring.</li>
-  <li>Android to TV: swipe down, then Cast or Smart View.</li>
+  <li>Tap Connect a TV or laptop. Then pick a photo, a video or the camera.</li>
+  <li>A laptop is the surest choice. Some TV browsers are too old: then use Screen Mirroring (iPhone) or Cast (Android) in your phone’s own settings.</li>
+  <li>For the camera, prop the phone flat above your page on a stack of books or a stand.</li>
  </ul>
- <p>The camera picture stays on your phone unless you mirror, save or share it.</p>
+ <p>The camera picture goes only to the screen you connect. We don’t store it.</p>
 </main>
 
 <div id="wall" hidden>
  <p id="walltip">Turn brightness to full, then tap the picture to hide the buttons.</p>
- <div class="panel" id="wallbar"><button id="wsmall">Smaller</button><button id="wbig">Bigger</button><button id="wflip">Flip</button><button id="wturn">Turn</button><button id="wclose">Close</button></div>
+ <div class="panel" id="wallbar"><button id="wplay">Pause</button><button id="wsmall">Smaller</button><button id="wbig">Bigger</button><button id="wflip">Flip</button><button id="wturn">Turn</button><button id="wclose">Close</button></div>
+</div>
+
+<div id="trace" hidden>
+ <canvas id="shape" role="img" aria-label="Your photo as black shapes to trace"></canvas>
+ <div class="panel" id="tracebar"><label for="dark">Less black<input id="dark" type="range" min="20" max="235">More</label><button id="swap">Swap black</button><button id="tlight" aria-pressed="false">Light</button><button id="tclose">Close</button></div>
 </div>
 
 <div id="app" hidden>
  <div id="stage"><div id="world"><video id="video" playsinline muted autoplay></video><canvas id="still" hidden></canvas><canvas id="ink"></canvas></div><div id="dot" hidden></div></div>
  <div id="ui">
-  <button id="cam" hidden>Change camera</button>
+  <div id="top"><button id="back">Back</button><button id="cam" hidden>Change camera</button></div>
   <div class="panel" id="zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-label="Reset zoom">1×</button><button id="in" aria-label="Zoom in">+</button></div>
   <div class="panel" id="pens" hidden>
    <button data-c="#e5484d" style="--c:#e5484d" aria-label="Red pen"></button>
@@ -121,9 +181,12 @@ ul{margin:0;padding-left:1.2em}li+li{margin-top:6px}
    <button id="hide"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Hide</button>
   </div>
  </div>
- <div id="toast" role="status" hidden></div>
-</div>
+ </div>
+<div id="toast" role="status" hidden></div>
 
+<canvas id="send" width="1280" height="720" aria-hidden="true" hidden></canvas>
+
+<script src="link.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -220,6 +283,11 @@ $('go').onclick = async () => {
   }
   $('go').disabled = false;
 };
+$('back').onclick = () => {
+  stream?.getTracks().forEach(t => t.stop()); stream = null; torch = false; video.srcObject = null;
+  if (frozen) unfreeze();
+  strokes = []; redraw(); $('app').hidden = true; $('start').hidden = false;
+};
 $('cam').onclick = async () => {
   const old = track.getSettings().deviceId;
   const next = cams[(cams.findIndex(c => c.deviceId === old) + 1) % cams.length];
@@ -293,9 +361,9 @@ function line(s, from = 1) {
 function redraw() { g.clearRect(0, 0, W, H); strokes.forEach(s => line(s)); }
 
 /* ---------- fingers: one draws or moves the picture, two pinch ---------- */
-const fingers = new Map(); let lastTap = 0, gap = 0, mid, pinched = false;
+let dotAt = [0, 0]; const fingers = new Map(); let lastTap = 0, gap = 0, mid, pinched = false;
 const two = () => { const [a, b] = [...fingers.values()]; return [Math.hypot(a.x - b.x, a.y - b.y), { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }]; };
-const point = p => { $('dot').hidden = false; $('dot').style.left = p.x + 'px'; $('dot').style.top = p.y + 'px'; };
+const point = p => { dotAt = toPicture(p.x, p.y); $('dot').hidden = false; $('dot').style.left = p.x + 'px'; $('dot').style.top = p.y + 'px'; };
 stage.onpointerdown = e => {
   try { stage.setPointerCapture(e.pointerId); } catch {}
   const p = { x: e.clientX, y: e.clientY };
@@ -336,7 +404,7 @@ pens();
 
 /* ---------- wall: a lens turns the picture upside down, so it starts flipped top to bottom.
    Seen on the wall from the phone's side, that puts pictures and writing the right way round. ---------- */
-let media, flip = true, wturn = 0, wsize = 1;
+let media, linked = false, flip = true, wturn = 0, wsize = 1;
 const showWall = () => {
   if (!media) return;
   const [w, h] = wturn % 2 ? [innerHeight, innerWidth] : [innerWidth, innerHeight];
@@ -344,10 +412,11 @@ const showWall = () => {
   media.style.transform = `translate(-50%,-50%) scaleY(${flip ? -1 : 1}) rotate(${wturn * 90}deg) scale(${wsize})`;
 };
 const closeWall = () => {
-  if (media) { URL.revokeObjectURL(media.src); media.remove(); media = null; }
-  $('wall').hidden = true; $('start').hidden = false; wake?.release?.().catch(() => {});
+  media?.pause?.();
+  if (media) { URL.revokeObjectURL(media.src); media.remove(); media = null; hint(); }
+  $('wall').hidden = true; $('start').hidden = false; if (!linked) wake?.release?.().catch(() => {});
 };
-$('pick').onclick = () => { $('file').value = ''; $('file').click(); };
+$('pick').onclick = () => { audio?.resume(); $('file').value = ''; $('file').click(); };
 $('file').onchange = () => {
   const f = $('file').files[0]; if (!f) return;
   $('err').hidden = true;
@@ -356,7 +425,9 @@ $('file').onchange = () => {
   else media.alt = '';
   media.onerror = () => { closeWall(); $('err').textContent = 'This phone’s browser can’t open that file. Try a JPG photo or an MP4 video.'; $('err').hidden = false; $('err').scrollIntoView({ block: 'center' }); };
   media.src = URL.createObjectURL(f);
-  flip = true; wturn = 0; wsize = 1;
+  flip = !linked; wturn = 0; wsize = 1; soundOut(); hint();
+  $('wplay').hidden = !media.play; $('wplay').textContent = 'Pause';
+  $('walltip').textContent = linked ? 'This is on your big screen. Tap the picture to hide the buttons.' : 'Turn brightness to full, then tap the picture to hide the buttons.';
   $('wall').prepend(media); $('start').hidden = true; $('wall').hidden = false; $('wallbar').hidden = $('walltip').hidden = false;
   showWall(); keepAwake();
   if (media.play) media.play().catch(() => { if (media) { media.muted = true; media.play().catch(() => {}); } });
@@ -367,6 +438,108 @@ $('wbig').onclick = () => { wsize = Math.min(3, wsize * 1.15); showWall(); };
 $('wflip').onclick = () => { flip = !flip; showWall(); };
 $('wturn').onclick = () => { wturn = (wturn + 1) % 4; showWall(); };
 $('wclose').onclick = closeWall;
+$('wplay').onclick = () => { if (media.paused) media.play().catch(() => {}); else media.pause(); $('wplay').textContent = media.paused ? 'Play' : 'Pause'; };
+
+/* ---------- flash picture: the flash is one small light, so a drawing on clear plastic throws a sharp enough shadow without a lens ---------- */
+let grey = null, inverse = false, lamp = null;
+function shape() {
+  const c = $('shape'), im = new ImageData(c.width, c.height), cut = +$('dark').value;
+  for (let i = 0; i < grey.length; i++) { const v = (grey[i] < cut) !== inverse ? 0 : 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+  c.getContext('2d').putImageData(im, 0, 0);
+}
+const lampOff = () => { lamp?.getTracks().forEach(t => t.stop()); lamp = null; press('tlight', false); };
+$('shade').onclick = () => { $('tfile').value = ''; $('tfile').click(); };
+$('tfile').onchange = async () => {
+  const f = $('tfile').files[0]; if (!f) return;
+  $('err').hidden = true;
+  const img = new Image(), url = URL.createObjectURL(f);
+  try {
+    img.src = url; await img.decode();
+    const c = $('shape'), x = c.getContext('2d', { willReadFrequently: true }), k = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.filter = 'blur(2px)'; x.drawImage(img, 0, 0, c.width, c.height); x.filter = 'none';
+    const d = x.getImageData(0, 0, c.width, c.height).data; grey = new Uint8Array(d.length / 4); let sum = 0;
+    for (let i = 0; i < grey.length; i++) sum += grey[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+    inverse = false; $('dark').value = Math.round(sum / grey.length * .85); shape();
+    $('start').hidden = true; $('trace').hidden = false; keepAwake(); toast('Lay clear plastic on the screen and trace the black shapes.', 5000);
+  } catch { $('err').textContent = 'This phone’s browser can’t open that photo. Try a JPG or PNG.'; $('err').hidden = false; $('err').scrollIntoView({ block: 'center' }); }
+  URL.revokeObjectURL(url);
+};
+$('dark').oninput = shape;
+$('swap').onclick = () => { inverse = !inverse; shape(); };
+$('tlight').onclick = async () => {
+  if (lamp) return lampOff();
+  try {
+    lamp = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+    const t = lamp.getVideoTracks()[0]; if (t.getCapabilities && !t.getCapabilities().torch) throw 0;
+    await t.applyConstraints({ advanced: [{ torch: true }] }); press('tlight', true);
+    toast('Hold the plastic a hand’s width in front of the flash, facing a wall.', 5000);
+  } catch { lampOff(); toast('This browser can’t switch on the flash. Use your phone’s own torch button instead. It works just as well.', 6000); }
+};
+$('tclose').onclick = () => { lampOff(); $('trace').hidden = true; $('start').hidden = false; if (!linked) wake?.release?.().catch(() => {}); };
+
+/* ---------- big screen: everything shown is drawn on one hidden canvas, and that is what gets sent ---------- */
+const out = $('send'), o = out.getContext('2d');
+let audio, speaker, call = null, drawing2 = false;
+function soundOut() {   // a video's sound goes to the big screen while connected, and to the phone otherwise
+  if (!audio || !media?.play) return;
+  try {
+    media.wire ||= audio.createMediaElementSource(media);
+    media.wire.disconnect(); media.wire.connect(linked ? speaker : audio.destination);
+  } catch {}
+}
+const hint = () => { const t = call && out.sending; if (t) t.contentHint = media?.play ? 'motion' : 'detail'; };
+function paint() {
+  if (!call) { drawing2 = false; return; }
+  requestAnimationFrame(paint);
+  const X = out.width, Y = out.height;
+  o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = '#000'; o.fillRect(0, 0, X, Y);
+  if (media) {
+    const w = media.videoWidth || media.naturalWidth, h = media.videoHeight || media.naturalHeight; if (!w) return;
+    const k = (wturn % 2 ? Math.min(X / h, Y / w) : Math.min(X / w, Y / h)) * wsize;
+    o.translate(X / 2, Y / 2); o.scale(1, flip ? -1 : 1); o.rotate(wturn * Math.PI / 2); o.scale(k, k);
+    try { o.drawImage(media, -w / 2, -h / 2, w, h); } catch {}
+  } else if (!$('app').hidden && W) {
+    const [w, h] = turn % 2 ? [H, W] : [W, H], fit = Math.min(X / w, Y / h), pan = fit * zoom / scale();
+    o.translate(X / 2 + px * pan, Y / 2 + py * pan); o.rotate(turn * Math.PI / 2); o.scale(fit * zoom, fit * zoom); o.translate(-W / 2, -H / 2);
+    o.drawImage(frozen ? still : video, 0, 0, W, H); o.drawImage(ink, 0, 0);
+    if (!$('dot').hidden) { o.fillStyle = '#ff2436'; o.strokeStyle = '#fff'; o.lineWidth = 4 / fit / zoom; o.beginPath(); o.arc(...dotAt, 13 / fit / zoom, 0, 7); o.fill(); o.stroke(); }
+  } else {
+    o.fillStyle = '#0f3d47'; o.fillRect(0, 0, X, Y); o.fillStyle = '#ffe08a'; o.textAlign = 'center'; o.font = '700 64px system-ui,sans-serif'; o.fillText('Your phone is connected', X / 2, 340);
+    o.fillStyle = '#fffaf0'; o.font = '36px system-ui,sans-serif'; o.fillText('Pick a photo, a video or the camera on the phone.', X / 2, 410);
+  }
+}
+function linkState(on) {
+  linked = on; $('on').hidden = !on; $('tv').hidden = on; $('link').hidden = true; $('join').disabled = false; $('said').hidden = true;
+  $('pick').textContent = on ? 'Photo or video on the big screen' : 'Photo or video on a wall';
+  soundOut();
+}
+const said = t => { $('said').textContent = t; $('said').hidden = false; };
+$('tv').onclick = () => { $('link').hidden = !$('link').hidden; if (!$('link').hidden) $('num').focus(); };
+$('link').onsubmit = e => {
+  e.preventDefault();
+  const code = $('num').value.replace(/\D/g, '');
+  if (code.length !== 6) return said('Type all 6 numbers from the big screen.');
+  if (!window.OverheadLink?.works || !out.captureStream) return said('This browser can’t send to a screen. Try the newest Safari or Chrome.');
+  $('num').blur(); $('join').disabled = true; said('Connecting…');
+  try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); speaker ||= audio.createMediaStreamDestination(); } catch {}
+  out.hidden = false;
+  const send = out.captureStream(30); out.sending = send.getVideoTracks()[0]; speaker?.stream.getAudioTracks().forEach(t => send.addTrack(t));
+  const end = () => { call = null; out.hidden = true; send.getVideoTracks().forEach(t => t.stop()); linkState(false); };
+  call = OverheadLink.phone(code, send, {
+    joined() { linkState(true); keepAwake(); toast('Connected to your big screen.'); },
+    lost() { end(); $('link').hidden = false; said('The big screen was lost. Tap Connect to join it again.'); toast('The big screen was lost. Go back and connect again.', 6000); },
+    failed(why) {
+      end(); $('link').hidden = false;
+      said({ offline: 'No internet on this phone. Check it, then tap Connect.', nobody: 'No screen has that code. Check the numbers, and keep the page open on the big screen.',
+        busy: 'Another phone is using that screen.', blocked: 'Found the screen, but your network stopped the picture. Put both on the same Wi-Fi, not a guest network, and switch off any VPN.' }[why]);
+    }
+  });
+  hint();
+  if (!drawing2) { drawing2 = true; paint(); }
+};
+$('leave').onclick = () => { call?.stop(); call = null; out.hidden = true; linkState(false); };
+linkState(false);
 addEventListener('resize', showWall);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

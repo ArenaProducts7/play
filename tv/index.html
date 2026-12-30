@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overhead big screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../overhead/icon-192.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0f3d47;color:#fffaf0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#wait{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vmin}
+h1{margin:0;font-size:5vmin;font-weight:700}
+#code{margin:3vmin 0;font-size:24vmin;line-height:1;font-weight:800;color:#ffe08a;font-variant-numeric:tabular-nums;white-space:nowrap}
+#code span{margin-left:.25em}
+p{margin:0;font-size:max(17px,3.6vmin);line-height:1.4;max-width:36em}
+#state{margin-top:3vmin;color:#a9d3dc}
+video{position:fixed;left:0;top:0;width:100%;height:100%;background:#000;object-fit:contain}
+#sound{position:fixed;left:50%;bottom:5vmin;transform:translateX(-50%);border:0;border-radius:14px;padding:16px 26px;font:700 22px system-ui,Arial,sans-serif;background:#ffe08a;color:#2b2100;cursor:pointer}
+@media(orientation:portrait){#code{font-size:21vw}h1{font-size:7vw}}
+</style>
+</head>
+<body>
+<div id="wait">
+ <h1>Type this code on your phone</h1>
+ <div id="code" aria-live="polite"></div>
+ <p>In Overhead on the phone, tap “Connect a TV or laptop”. Keep both on the same Wi-Fi.</p>
+ <p id="state" role="status">Getting ready…</p>
+</div>
+<video id="v" playsinline autoplay hidden></video>
+<button id="sound" hidden>Turn on sound</button>
+<script src="../board-config.js"></script>
+<script src="../overhead/link.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, v = $('v');
+  if (!window.OverheadLink || !OverheadLink.works) { $('state').textContent = 'This browser is too old to receive the picture. Use a laptop, or your phone’s own Screen Mirroring or Cast.'; $('code').hidden = true; return; }
+  var n = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+  $('code').textContent = n.slice(0, 3); var s = document.createElement('span'); s.textContent = n.slice(3); $('code').appendChild(s);
+  function play() {
+    v.muted = false; $('sound').hidden = true;
+    var p = v.play(); if (!p) return;
+    p.catch(function (e) { if (e.name !== 'NotAllowedError') return; v.muted = true; v.play().catch(function () {}); $('sound').hidden = false; $('sound').focus(); });
+  }
+  $('sound').onclick = function () { play(); };
+  document.addEventListener('click', function () { var d = document.documentElement; if (!v.hidden && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(function () {}); });
+  function awake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
+  awake(); document.addEventListener('visibilitychange', function () { if (!document.hidden) awake(); });
+  OverheadLink.screen(n, {
+    stream: function (m) { if (v.srcObject !== m) v.srcObject = m; v.hidden = false; $('wait').hidden = true; play(); },
+    lost: function () { v.srcObject = null; v.hidden = $('sound').hidden = true; $('wait').hidden = false; $('state').textContent = 'The phone has left. You can use the same code again.'; },
+    state: function (up) { $('state').textContent = up ? 'Ready for your phone' : 'No internet. Trying again…'; }
+  });
+})();
+</script>
+</body>
+</html>
