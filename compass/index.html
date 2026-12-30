@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script data-gate-boot>(function () {
+var B = "../", R = document.documentElement, g = {}, G, S = B ? location.pathname.replace(/[^\/]*$/, "").split("/").slice(-2)[0] : "", siteOk, was;   // S: the game, which is the name of its folder
+try { g = JSON.parse(localStorage.getItem("arena-gate-v1")) || {}; } catch (e) {}
+var inv = false; try { inv = !!S && (/^#[a-z]+=./.test(location.hash) || sessionStorage.getItem("arena-invited") === S); if (inv) sessionStorage.setItem("arena-invited", S); } catch (e) {}
+siteOk = g.in || g.need === false || inv; was = (g.g || {})[S];   // open, in, password or closed; nothing if this game was never opened here
+G = window.__gate = { base: B, game: S, invited: inv, locked: false, errs: [],
+lock: function () { G.locked = true; R.setAttribute("data-gate", ""); },
+open: function () { G.locked = false; R.removeAttribute("data-gate"); } };
+var st = document.createElement("style"); st.textContent = "html[data-gate]{background:#ffc928!important}html[data-gate] body{opacity:0!important;pointer-events:none!important}"; document.head.appendChild(st);
+if (!siteOk || S && was !== "open" && was !== "in") G.lock();
+if (siteOk && !was) setTimeout(function () { if (G.locked && !document.getElementById("arena-gate")) G.open(); }, 4000);
+function fault(m) { m = String(m || "").slice(0, 160); if (!m || G.errs.indexOf(m) >= 0 || G.errs.length > 9 || /ResizeObserver loop|Failed to fetch|Load failed|NetworkError/.test(m)) return; G.errs.push(m); if (G.fault) G.fault(m); }
+function ours(u) { return !u || u.replace(/^blob:/, "").indexOf(location.origin) === 0; }
+addEventListener("error", function (e) {
+var t = e.target, u = t && t !== window && (t.currentSrc || t.src || t.href);
+if (e.message) { if (ours(e.filename) && e.message !== "Script error.") fault(e.message + " (line " + (e.lineno || 0) + ")"); }
+else if (u && ours(u) && !/^(data|blob):/.test(u) && navigator.onLine) fault("Didn’t load: " + u.split(/[?#]/)[0].split("/").slice(-2).join("/"));
+}, true);
+addEventListener("unhandledrejection", function (e) { var r = e.reason || {}; if (!/^(AbortError|NotAllowedError|NotSupportedError)$/.test(r.name) && r.message !== "offline") fault(r.message || r); });
+["keydown", "keyup", "keypress", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (ev) {
+addEventListener(ev, function (e) { if (G.locked && !(e.target && e.target.id === "arena-gate")) e.stopImmediatePropagation(); }, true); });
+function add(src, ok, no) { var s = document.createElement("script"); s.src = B + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }
+function miss() { if ((siteOk || !g.need) && was !== "password" && was !== "closed") { G.open(); return; } late(); }   // no internet and a password is needed: say so
+function late() { if (!G.locked) return; var d = document.createElement("div"); d.id = "arena-gate"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;background:#ffc928;color:#24104a;font:600 19px/1.4 system-ui,sans-serif;text-align:center";
+d.textContent = was === "closed" ? "This game was closed last time. Connect to the internet to see if it’s open again." : "Connect to the internet once to type the password. After that you can play offline."; var b = document.createElement("button"); b.textContent = "Try again"; b.style.cssText = "font:800 17px system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#24104a;color:#fff6da"; b.onclick = function () { location.reload(); }; d.appendChild(b); R.appendChild(d); }
+add("board-config.js", function () { add("gate.js", null, miss); }, miss);
+})();</script>
+<title>Compass</title>
+<meta name="description" content="A compass with true north, no ads and no account. Works offline.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10302b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compass">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--deep:#10302b;--panel:#1c463f;--face:#f7faf7;--ink:#10211d;--north:#d92d12;--held:#1b5fd9;--go:#ffb52e;
+ --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--deep);color:var(--face);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+p,h1,h2{margin:0}
+button,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.main{background:var(--go);color:#2a1a00;font-weight:700;font-size:20px;min-height:58px}
+.quiet{background:none;text-decoration:underline;text-underline-offset:3px}
+main{min-height:100vh;min-height:100dvh;padding:calc(14px + var(--t)) calc(18px + var(--r)) calc(16px + var(--b)) calc(18px + var(--l));display:flex;flex-direction:column;gap:14px;justify-content:center;max-width:560px;margin:auto}
+#start{gap:20px}#start svg{width:min(62vw,240px);align-self:center}
+h1{font-size:40px;line-height:1.05}
+#ref{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border-radius:16px;padding:4px}
+#ref button{background:none;border-radius:12px;min-height:46px;padding:6px}
+#ref [aria-pressed=true]{background:var(--face);color:var(--ink);font-weight:700}
+#app{justify-content:flex-start;padding-top:calc(clamp(12px,5vh,56px) + var(--t))}
+#dial{width:min(100%,calc(100dvh - 345px));min-width:200px;align-self:center;display:block;user-select:none;-webkit-user-select:none}
+#dial text{text-anchor:middle;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
+#num{font-size:78px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-2px}#dir{font-size:32px;font-weight:700}#kind{font-size:17px}
+#side{display:flex;flex-direction:column;gap:12px}
+#side .main{width:100%}
+#note{background:var(--face);color:var(--ink);border-radius:14px;padding:12px 14px}
+#info{font-size:16px}
+.row{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap}.row .quiet{padding:8px 2px;font-size:16px}
+dialog{border:0;border-radius:22px;background:var(--face);color:var(--ink);padding:22px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto}
+dialog::backdrop{background:#0009}dialog h2{font-size:23px;line-height:1.2;margin-bottom:12px}dialog ul{margin:0 0 18px;padding-left:1.2em}li+li{margin-top:8px}
+dialog button{width:100%}dialog .plain,dialog select{background:#dfe9e3;width:100%}dialog label{display:block;margin:16px 0 6px;font-weight:700}dialog .main{margin-top:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(orientation:landscape) and (max-height:560px){
+ #app{max-width:900px;padding-top:calc(8px + var(--t));padding-bottom:calc(8px + var(--b));display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:10px 26px}
+ #dial{grid-row:1/3;width:calc((100dvh - 18px - var(--t) - var(--b))*.97);max-width:48vw;min-width:0}#ref{align-self:end}#side{align-self:start}
+}
+</style>
+</head>
+<body>
+<main id="start">
+ <svg viewBox="-200 -200 400 400" aria-hidden="true"><circle r="190" fill="#f7faf7"/><circle r="172" fill="none" stroke="#10211d" stroke-width="16" stroke-dasharray="4 26.02"/><g transform="rotate(38)"><path d="M0-138 40 0h-80z" fill="#d92d12"/><path d="M0 138 40 0h-80z" fill="#1c463f"/></g><circle r="13" fill="#f7faf7"/></svg>
+ <h1>Compass</h1>
+ <p>True north, south, east and west. No ads, and it works with no signal.</p>
+ <button class="main" id="go">Start</button>
+ <p>Your phone may ask to share motion and location. Motion turns the dial. Location sets true north, stays on this phone and is never sent to us.</p>
+</main>
+<main id="app" hidden>
+ <div id="ref" role="group" aria-label="Which north"><button id="true" aria-pressed="true">True north</button><button id="mag" aria-pressed="false">Magnetic north</button></div>
+ <svg id="dial" viewBox="-200 -212 400 412" role="img" aria-labelledby="spoken">
+  <circle r="194" fill="var(--face)"/>
+  <g id="rose"></g>
+  <path d="M0-168-17-210h34z" fill="var(--go)" stroke="var(--deep)" stroke-width="5" stroke-linejoin="round"/>
+  <text id="num" y="14">–</text><text id="dir" y="50"></text><text id="kind" y="78"></text>
+ </svg>
+ <div id="side">
+  <p id="note" role="alert" hidden></p>
+  <p id="info"></p>
+  <button class="main" id="hold">Hold this direction</button>
+  <div class="row"><button class="quiet" id="place">Change place</button><button class="quiet" id="help">Wrong reading?</button></div>
+ </div>
+ <span class="vh" id="spoken">Waiting for the compass</span><span class="vh" id="live" aria-live="polite"></span>
+</main>
+<dialog id="placed" aria-labelledby="ph"><h2 id="ph">Where are you?</h2><p>True north needs a rough place. Your nearest city is close enough.</p>
+ <label for="city">Nearest city</label><select id="city"><option value="">Pick a city</option></select>
+ <button class="main" id="gps">Use my location</button><p id="gpsm" role="status"></p><button class="quiet" data-close>Close</button></dialog>
+<dialog id="helped" aria-labelledby="hh"><h2 id="hh">Get a better reading</h2><ul>
+ <li>Move away from cars, metal, magnets, speakers and other electronics.</li>
+ <li>Take off a magnetic case or wallet.</li>
+ <li>Move the phone in a figure of 8 a few times, turning your wrist.</li>
+ <li>Hold it flat for a few seconds.</li>
+ <li>Check it against something you know, such as a street on a map.</li></ul>
+ <p>Every phone compass can be several degrees out. Don’t rely on it alone where a mistake would be dangerous.</p><button class="main" data-close>Close</button></dialog>
+<script src="heading.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), C = window.Compass, KEY = "compass-1";
+const CITIES = "Abu Dhabi,24.5,54.4;Accra,5.6,-0.2;Addis Ababa,9,38.7;Amsterdam,52.4,4.9;Athens,38,23.7;Auckland,-36.8,174.8;Bangkok,13.8,100.5;Beijing,39.9,116.4;Berlin,52.5,13.4;Birmingham,52.5,-1.9;Bogotá,4.7,-74.1;Bridgetown,13.1,-59.6;Bristol,51.5,-2.6;Brisbane,-27.5,153;Brussels,50.8,4.4;Buenos Aires,-34.6,-58.4;Cairo,30,31.2;Cape Town,-33.9,18.4;Cardiff,51.5,-3.2;Chicago,41.9,-87.6;Copenhagen,55.7,12.6;Dakar,14.7,-17.4;Dallas,32.8,-96.8;Delhi,28.6,77.2;Denver,39.7,-105;Dubai,25.2,55.3;Dublin,53.3,-6.3;Edinburgh,56,-3.2;Glasgow,55.9,-4.3;Harare,-17.8,31;Hong Kong,22.3,114.2;Honolulu,21.3,-157.9;Istanbul,41,29;Jakarta,-6.2,106.8;Jerusalem,31.8,35.2;Johannesburg,-26.2,28;Karachi,24.9,67;Kingston,18,-76.8;Lagos,6.5,3.4;Leeds,53.8,-1.5;Lima,-12,-77;Lisbon,38.7,-9.1;Liverpool,53.4,-3;London,51.5,-0.1;Los Angeles,34.1,-118.2;Madrid,40.4,-3.7;Manchester,53.5,-2.2;Manila,14.6,121;Melbourne,-37.8,145;Mexico City,19.4,-99.1;Miami,25.8,-80.2;Montego Bay,18.5,-77.9;Moscow,55.8,37.6;Mumbai,19.1,72.9;Nairobi,-1.3,36.8;Newcastle upon Tyne,55,-1.6;New York,40.7,-74;Oslo,59.9,10.8;Paris,48.9,2.4;Perth,-32,115.9;Port of Spain,10.7,-61.5;Reykjavik,64.1,-21.9;Rio de Janeiro,-22.9,-43.2;Rome,41.9,12.5;San Francisco,37.8,-122.4;Santiago,-33.4,-70.7;São Paulo,-23.6,-46.6;Seattle,47.6,-122.3;Seoul,37.6,127;Singapore,1.4,103.8;Stockholm,59.3,18.1;Sydney,-33.9,151.2;Tokyo,35.7,139.7;Toronto,43.7,-79.4;Vancouver,49.3,-123.1;Vienna,48.2,16.4;Warsaw,52.2,21".split(";").map(c => c.split(","));
+let kept = {}; try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+if (!kept.place || !Number.isFinite(kept.place.lat) || !Number.isFinite(kept.place.lon)) kept.place = null;
+
+/* ---------- the dial ---------- */
+{
+  let s = "";
+  for (let d = 0; d < 360; d += 5) { const big = d % 30 === 0; s += `<path d="M0-190V${big ? -170 : -179}" transform="rotate(${d})" stroke="#10211d" stroke-width="${big ? 4 : 2}"/>`; }
+  for (let d = 0; d < 360; d += 30) if (d % 90) s += `<text transform="rotate(${d})" y="-150" font-size="16">${d}</text>`;
+  ["N", "NE", "E", "SE", "S", "SW", "W", "NW"].forEach((t, i) => { s += i % 2 ? `<text transform="rotate(${i * 45})" y="-122" font-size="17">${t}</text>` : `<text transform="rotate(${i * 45})" y="-126" font-size="42" font-weight="800"${i ? "" : ' style="fill:var(--north)"'}>${t}</text>`; });
+  s += '<path d="M0-122-13-102h26z" fill="var(--north)"/><g id="mark" visibility="hidden"><path d="M0-168V-192" stroke="var(--held)" stroke-width="14"/><circle cy="-164" r="11" fill="var(--held)"/></g>';
+  $("rose").innerHTML = s;
+}
+
+/* ---------- readings ---------- */
+const track = C.tracker();
+let raw = null, shown = null, acc = null, held = null, absolute = false, gotAt = 0, lostAt = 0, uncal = false, startAt = 0, frameAt = 0, spokenAt = 0, spoken = "", finding = false, blocked = "", on = false, n = null, wordsAt = 0;
+const angle = () => screen.orientation && typeof screen.orientation.angle === "number" ? screen.orientation.angle : +window.orientation || 0;
+function feel(e) {
+  if (e.type === "deviceorientationabsolute") { if (typeof e.alpha !== "number") return; absolute = true; } else if (absolute) return;   // Android sends both kinds: only this one knows north
+  const ios = typeof e.webkitCompassHeading === "number";
+  uncal = ios && !(e.webkitCompassAccuracy >= 0);
+  const h = track.push(e, angle(), performance.now());
+  if (h === null) { if (uncal || !gotAt) lose(); return; }   // pointing straight up or down: keep the last reading
+  raw = h; gotAt = performance.now(); lostAt = 0; blocked = ""; if (!on) begin(true); acc = ios ? e.webkitCompassAccuracy : null;
+}
+function lose() { if (gotAt && !lostAt) lostAt = performance.now(); if (lostAt && performance.now() - lostAt > 1000) raw = null; }
+function field() { return kept.place ? C.field(kept.place.lat, kept.place.lon, 0, Math.max(2025, C.yearOf(new Date()))) : null; }
+let F = field();
+const isTrue = () => kept.ref !== "mag" && !!F, shift = () => isTrue() ? F.declination : 0;
+
+function text(id, t) { if ($(id).textContent !== t) $(id).textContent = t; }
+function spin(id, d) { const t = `rotate(${d.toFixed(1)})`; if ($(id).getAttribute("transform") !== t) $(id).setAttribute("transform", t); }   // nothing is redrawn while you stand still
+function draw(now) {
+  requestAnimationFrame(draw);
+  const dt = Math.min(200, now - frameAt); frameAt = now;
+  if (raw === null) { shown = n = null; text("num", "–"); text("dir", ""); text("kind", ""); text("spoken", "No compass reading"); }
+  else {
+    const to = C.wrap(raw + shift());
+    shown = shown === null ? to : C.wrap(shown + C.turn(shown, to) * (1 - Math.exp(-dt / 90)));
+    spin("rose", -shown);
+    if (n === null || Math.abs(C.turn(n, shown)) > .65) n = C.whole(shown);   // a little slack, so the number doesn't flicker between two
+    const w = C.name(n); text("num", n + "°"); text("dir", w.short); text("kind", isTrue() ? "True" : "Magnetic");
+    const say = `${n} degrees, ${w.long}, ${isTrue() ? "true" : "magnetic"}`; text("spoken", say);
+    if (w.long !== spoken && now - spokenAt > 3000) { spoken = w.long; spokenAt = now; $("live").textContent = say; }
+    if (held !== null) {
+      const off = Math.round(C.turn(shown, held + shift()));
+      spin("mark", held + shift());
+      text("hold", Math.abs(off) <= 2 ? "On your direction. Tap to clear" : `Turn ${Math.abs(off)}° ${off > 0 ? "right" : "left"}. Tap to clear`);
+    }
+  }
+  if (held === null) text("hold", "Hold this direction");
+  if (now - wordsAt < 200) return; wordsAt = now;
+  $("mark").setAttribute("visibility", held === null ? "hidden" : "visible"); $("hold").disabled = raw === null; $("hold").style.opacity = raw === null ? .55 : 1;
+  const m = trouble(now); if ($("note").hidden === !!m) $("note").hidden = !m; text("note", m);
+  text("info", about());
+}
+function trouble(now) {
+  if (blocked) return blocked;
+  if (raw === null && uncal) return "The compass needs calibrating. Move the phone in a figure of 8 a few times.";
+  if (raw === null) return now - startAt > 3000 ? "No compass reading. Computers and some phones and tablets have no compass. On Android, also check that this browser is allowed to use motion sensors in its site settings." : "";
+  if (acc !== null && acc > 25) return `Poor reading: it could be ${Math.round(acc)}° out. Move away from metal and magnets, then move the phone in a figure of 8.`;
+  if (F && F.horizontal < 2000) return "You’re too near a magnetic pole for a compass to work.";
+  if (F && F.horizontal < 6000) return "You’re near a magnetic pole, so readings may be poor.";
+  return "";
+}
+function about() {
+  const a = [];
+  if (acc !== null && raw !== null && acc <= 25) a.push(`Accurate to about ${Math.max(1, Math.round(acc))}°.`);
+  if (kept.ref === "mag") a.push("Showing magnetic north.");
+  else if (!F) a.push(finding ? "Finding where you are. Showing magnetic north until then." : "Showing magnetic north. For true north, tap Choose place.");
+  else {
+    const d = F.declination, r = Math.abs(d).toFixed(1);
+    a.push((kept.place.city ? `Set for ${kept.place.city}.` : "Set for your location.") + (r === "0.0" ? " True and magnetic north match here." : ` Magnetic north is ${r}° ${d > 0 ? "east" : "west"} of true north here.`));
+    if (C.yearOf(new Date()) > C.UNTIL + .5) a.push("The magnetic map in this app is out of date. Connect to the internet to update it.");
+  }
+  return a.join(" ");
+}
+
+/* ---------- where you are: kept on this phone only, to about 10 km ---------- */
+function setPlace(p) { kept.place = p; F = field(); keep(); $("place").textContent = p ? "Change place" : "Choose place"; }
+function locate() {
+  return new Promise(done => {
+    if (!navigator.geolocation) return done("This browser can’t share your location. Pick a city instead.");
+    finding = true;
+    navigator.geolocation.getCurrentPosition(p => { finding = false; setPlace({ lat: +p.coords.latitude.toFixed(1), lon: +p.coords.longitude.toFixed(1) }); done(""); },
+      e => { finding = false; done(e.code === 1 ? "Location is blocked for this site. Pick a city, or allow location in your browser settings." : "Couldn’t find your location. Try again outside, or pick a city."); },
+      { maximumAge: 36e5, timeout: 20000 });
+  });
+}
+
+/* ---------- buttons ---------- */
+let wake = null;
+async function keepAwake() { try { if (document.visibilityState === "visible" && !$("app").hidden) wake = await navigator.wakeLock.request("screen"); } catch {} }
+document.addEventListener("visibilitychange", () => { keepAwake(); if (document.visibilityState === "visible") F = field(); });
+async function begin(back) {
+  if (on) return; on = true;
+  const D = window.DeviceOrientationEvent;
+  if (!back && D && D.requestPermission) {   // iPhones must be asked straight from the tap
+    let ok = "denied"; try { ok = await D.requestPermission(); } catch {}
+    blocked = ok === "granted" ? "" : "Motion is blocked, so the compass can’t turn. Close this page fully, open it again, tap Start and choose Allow. On Android, allow motion sensors in this site’s settings.";
+  }
+  if (!back) listen(); kept.used = true; keep();
+  $("start").hidden = true; $("app").hidden = false; startAt = frameAt = performance.now(); requestAnimationFrame(draw); keepAwake(); refs();
+  if (!(kept.place && kept.place.city)) locate();
+}
+function listen() { addEventListener("deviceorientationabsolute", feel); addEventListener("deviceorientation", feel); }   // adding the same one twice does nothing
+if (kept.used && kept.place) listen();   // been here before: if the phone already shares readings, skip the Start button
+$("go").onclick = () => { $("go").disabled = true; begin(); };
+function refs() { $("true").setAttribute("aria-pressed", kept.ref !== "mag"); $("mag").setAttribute("aria-pressed", kept.ref === "mag"); }
+$("true").onclick = () => { delete kept.ref; keep(); refs(); if (!F && !finding) $("placed").showModal(); };
+$("mag").onclick = () => { kept.ref = "mag"; keep(); refs(); };
+$("hold").onclick = () => { held = held === null ? raw : null; };   // kept as magnetic, so it stays put when you switch north
+$("help").onclick = () => $("helped").showModal();
+$("place").onclick = () => { $("gpsm").textContent = ""; $("placed").showModal(); };
+$("place").textContent = kept.place ? "Change place" : "Choose place";
+CITIES.forEach(([n], i) => $("city").add(new Option(n, i)));
+$("city").onchange = () => { const c = CITIES[$("city").value]; if ($("city").value === "") return; setPlace({ lat: +c[1], lon: +c[2], city: c[0] }); $("placed").close(); $("city").value = ""; };
+$("gps").onclick = async () => { $("gpsm").textContent = "Finding you…"; $("gps").disabled = true; const m = await locate(); $("gps").disabled = false; $("gpsm").textContent = m; if (!m) $("placed").close(); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

@@ -110,5 +110,9 @@
 {
 "slug": "overhead",
 "name": "Overhead"
+},
+{
+"slug": "compass",
+"name": "Compass"
 }
 ]
