@@ -11,6 +11,7 @@
 - "Hold this direction" marks a bearing and says how far to turn.
 - Steady when tilted, upright or sideways. Accuracy shown where the phone gives it (iPhone only). Calibration help.
 - No compass in the device: say so, never show a made-up reading.
+- Installs from the home page card (`compass/?install=1`) or the Install button on the first screen.
 - Same password as Overhead (its lock was copied in the database). No ads and no account. The arena's own visit count applies, as on every page.
 
 **Not included:** maps, levels, altitude, camera view.
