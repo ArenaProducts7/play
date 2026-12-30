@@ -48,6 +48,7 @@ p,h1,h2{margin:0}
 button,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;touch-action:manipulation;cursor:pointer}
 :focus-visible{outline:3px solid var(--go);outline-offset:3px}
 .main{background:var(--go);color:#2a1a00;font-weight:700;font-size:20px;min-height:58px}
+#get{background:none;border:2px solid var(--go);color:var(--go);font-weight:700;font-size:18px}
 .quiet{background:none;text-decoration:underline;text-underline-offset:3px}
 main{min-height:100vh;min-height:100dvh;padding:calc(14px + var(--t)) calc(18px + var(--r)) calc(16px + var(--b)) calc(18px + var(--l));display:flex;flex-direction:column;gap:14px;justify-content:center;max-width:560px;margin:auto}
 #start{gap:20px}#start svg{width:min(62vw,240px);align-self:center}
@@ -80,6 +81,7 @@ dialog button{width:100%}dialog .plain,dialog select{background:#dfe9e3;width:10
  <h1>Compass</h1>
  <p>True north, south, east and west. No ads, and it works with no signal.</p>
  <button class="main" id="go">Start</button>
+ <button id="get" hidden>Install on this phone</button>
  <p>Your phone may ask to share motion and location. Motion turns the dial. Location sets true north, stays on this phone and is never sent to us.</p>
 </main>
 <main id="app" hidden>
@@ -108,6 +110,8 @@ dialog button{width:100%}dialog .plain,dialog select{background:#dfe9e3;width:10
  <li>Hold it flat for a few seconds.</li>
  <li>Check it against something you know, such as a street on a map.</li></ul>
  <p>Every phone compass can be several degrees out. Don’t rely on it alone where a mistake would be dangerous.</p><button class="main" data-close>Close</button></dialog>
+<dialog id="install" aria-labelledby="ih"><h2 id="ih">Put Compass on your phone</h2><div id="steps"></div>
+ <button class="main" id="add" hidden>Install</button><button class="quiet" data-close>Close</button></dialog>
 <script src="heading.js"></script>
 <script>
 "use strict";
@@ -232,6 +236,24 @@ $("place").textContent = kept.place ? "Change place" : "Choose place";
 CITIES.forEach(([n], i) => $("city").add(new Option(n, i)));
 $("city").onchange = () => { const c = CITIES[$("city").value]; if ($("city").value === "") return; setPlace({ lat: +c[1], lon: +c[2], city: c[0] }); $("placed").close(); $("city").value = ""; };
 $("gps").onclick = async () => { $("gpsm").textContent = "Finding you…"; $("gps").disabled = true; const m = await locate(); $("gps").disabled = false; $("gpsm").textContent = m; if (!m) $("placed").close(); };
+
+/* ---------- install ---------- */
+let offer = null;
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+function steps() {
+  $("add").hidden = !offer;
+  $("steps").innerHTML = offer ? "<p>It gets its own icon and opens like any other app, even with no signal.</p>"
+    : apple ? "<ul><li>Open this page in Safari.</li><li>Tap the Share button, a square with an arrow. If you can’t see it, tap the three dots first.</li><li>Scroll down and tap Add to Home Screen, then Add.</li><li>Open the new Compass icon once while you’re online. If it asks, type the password again.</li></ul>"
+    : "<ul><li>Open this page in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap Add to Home screen or Install app, then Install.</li></ul>";
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); offer = e; steps(); });
+addEventListener("appinstalled", () => { offer = null; $("get").hidden = true; if ($("install").open) $("install").close(); });
+$("get").hidden = installed;
+$("get").onclick = () => { steps(); if (!$("install").open) $("install").showModal(); };
+$("add").onclick = async () => { const o = offer; offer = null; await o.prompt(); await o.userChoice; steps(); $("install").close(); };
+if (!installed && /[?&]install=1(&|$)/.test(location.search)) {   // from the Install button on the home page: wait until the password is in
+  const t = setInterval(() => { if (window.__gate && window.__gate.locked) return; clearInterval(t); $("get").click(); }, 200);
+}
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
