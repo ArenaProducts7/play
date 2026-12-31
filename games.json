@@ -16,6 +16,10 @@
 "name": "Gym Squads"
 },
 {
+"slug": "compass",
+"name": "Compass"
+},
+{
 "slug": "daily-lab",
 "name": "Daily Dare"
 },
@@ -56,16 +60,20 @@
 "name": "Original Zion"
 },
 {
+"slug": "overhead",
+"name": "Overhead"
+},
+{
 "slug": "phosphor-rally",
 "name": "Neon Tennis"
 },
 {
-"slug": "reflex-lab-gamer",
-"name": "Gamer Reflex"
-},
-{
 "slug": "reflex-lab",
 "name": "Mind & Reflex Trainer"
+},
+{
+"slug": "reflex-lab-gamer",
+"name": "Gamer Reflex"
 },
 {
 "slug": "reggae-tycoon",
@@ -78,6 +86,10 @@
 {
 "slug": "riddim-rush",
 "name": "Reggae Run"
+},
+{
+"slug": "road-sky-sea",
+"name": "Road Sky Sea"
 },
 {
 "slug": "salt-for-gold",
@@ -106,13 +118,5 @@
 {
 "slug": "words-born",
 "name": "Where Words Were Born"
-},
-{
-"slug": "overhead",
-"name": "Overhead"
-},
-{
-"slug": "compass",
-"name": "Compass"
 }
 ]
