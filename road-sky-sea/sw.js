@@ -1,9 +1,9 @@
 /* road-sky-sea offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'road-sky-sea-6496457827';
-var FILE_VERSION = 'a73e2fb64c';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "8a11468d4e0c", "./icon-192.png": "9cafee6f3152", "./icon-512.png": "68669c1b869a", "./index.html": "d68bdde77793", "./manifest.webmanifest": "13a45bc40509"};
+var VERSION = 'road-sky-sea-7e690bbd53';
+var FILE_VERSION = '30bba22d39';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "8a11468d4e0c", "./icon-192.png": "9cafee6f3152", "./icon-512.png": "68669c1b869a", "./index.html": "b5df294f5211", "./manifest.webmanifest": "13a45bc40509"};
 var EXTRA = {"./music/chequered-sun.mp3": "c75406375e0c", "./music/deep-water-dub.mp3": "1e168e8b0678", "./music/heavy-traffic.mp3": "14cdd76f218f", "./music/island-heat.mp3": "887b8da0fda7", "./music/last-corner.mp3": "9167a50d33fa", "./music/long-way-home.mp3": "103730181f39", "./music/neon-harbour.mp3": "2f00e2b656b8", "./music/night-shift.mp3": "4ea5995f1b48", "./music/open-throttle.mp3": "e73c0d4b6861", "./music/paddock-club.mp3": "3e7a86f9741a", "./music/sunset-run.mp3": "6e343f72ea42", "./music/tailwind.mp3": "4bd9ae709035"};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
