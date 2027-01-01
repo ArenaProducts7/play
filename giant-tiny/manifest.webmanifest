@@ -1,0 +1,38 @@
+{
+ "name": "Giant Tiny",
+ "short_name": "Giant Tiny",
+ "description": "1 to 4 players: race and steal size. Grow and a rival shrinks. Shrink and a rival blows up. Race through a kitchen, a garden and a cardboard city.",
+ "id": "/play/giant-tiny/",
+ "start_url": "./?utm_source=pwa&utm_medium=homescreen&utm_campaign=giant-tiny",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#ffb81f",
+ "theme_color": "#ffb81f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://arenaproducts7.github.io/play/giant-tiny/manifest.webmanifest",
+   "id": "https://arenaproducts7.github.io/play/giant-tiny/"
+  }
+ ]
+}
