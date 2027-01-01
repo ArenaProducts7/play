@@ -1,9 +1,9 @@
 /* road-sky-sea offline copy. Written by offline-games/tools/add_updates.py: don't edit by hand.
    The whole game is saved on install, so it plays with no signal. When any file changes, only the changed files are fetched, each is checked,
    and the new version waits until the player taps Update or next opens the game. */
-var VERSION = 'road-sky-sea-c0d2488443';
-var FILE_VERSION = '3ff62e8cee';   // the one-file download reads this to see if it is out of date
-var FILES = {"./apple-touch-icon.png": "8a11468d4e0c", "./icon-192.png": "9cafee6f3152", "./icon-512.png": "68669c1b869a", "./index.html": "21d5ec354c37", "./manifest.webmanifest": "13a45bc40509"};
+var VERSION = 'road-sky-sea-9c4848ae6c';
+var FILE_VERSION = 'e00f6c6c68';   // the one-file download reads this to see if it is out of date
+var FILES = {"./apple-touch-icon.png": "8a11468d4e0c", "./icon-192.png": "9cafee6f3152", "./icon-512.png": "68669c1b869a", "./index.html": "a850aa3e05aa", "./manifest.webmanifest": "13a45bc40509"};
 var EXTRA = {"./music/birds-of-feathers.mp3": "68085d358def", "./music/cant-stop-my-feet.mp3": "5c5e291d1ede", "./music/chequered-sun.mp3": "c75406375e0c", "./music/clone.mp3": "a829b8f874fc", "./music/deep-water-dub.mp3": "1e168e8b0678", "./music/enjoy-the-sunshine.mp3": "08a961563703", "./music/heavy-traffic.mp3": "14cdd76f218f", "./music/horizon.mp3": "4e6b21be3c74", "./music/im-on-fire.mp3": "c114439ccb34", "./music/island-heat.mp3": "887b8da0fda7", "./music/last-corner.mp3": "9167a50d33fa", "./music/lets-bounce.mp3": "f43efba13ef1", "./music/long-way-home.mp3": "103730181f39", "./music/neon-harbour.mp3": "2f00e2b656b8", "./music/night-shift.mp3": "4ea5995f1b48", "./music/open-throttle.mp3": "e73c0d4b6861", "./music/paddock-club.mp3": "3e7a86f9741a", "./music/sunset-run.mp3": "6e343f72ea42", "./music/tailwind.mp3": "4bd9ae709035", "./music/take-you-higher.mp3": "2bae66e1f1b8"};   // saved only once used (music and so on)
 var LIST = './.files';
 function hash(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.prototype.map.call(new Uint8Array(d).slice(0, 6), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
